@@ -276,12 +276,26 @@ export function Tracker() {
       const len = String(window.getSelection() ?? "").length;
       if (len) trackEvent("copy", { len });
     };
-    // Script errors, message only and capped, to see what broke for whom.
-    const onError = (message: unknown) => {
+    // Script errors, capped, to see what broke for whom: the message and, for page
+    // errors, the file and line. Errors thrown by scripts that aren't the site's
+    // (browser extensions, injected in-app browser code, "Script error." from other
+    // origins) are left out: they are not ours to fix and hid the real ones.
+    const onError = (message: unknown, src?: string) => {
       if (errors++ >= 5) return;
-      trackEvent("js_error", { msg: String(message).slice(0, 160) });
+      trackEvent("js_error", src ? { msg: String(message).slice(0, 160), src } : { msg: String(message).slice(0, 160) });
     };
-    const onWindowError = (e: ErrorEvent) => onError(e.message);
+    const onWindowError = (e: ErrorEvent) => {
+      const file = e.filename ?? "";
+      if (!file || e.message === "Script error.") return;
+      let url: URL;
+      try {
+        url = new URL(file);
+      } catch {
+        return;
+      }
+      if (url.origin !== window.location.origin) return;
+      onError(e.message, `${url.pathname.slice(-80)}:${e.lineno}:${e.colno}`);
+    };
     const onRejection = (e: PromiseRejectionEvent) => onError((e.reason as Error)?.message ?? e.reason);
     document.addEventListener("click", onClick, { capture: true });
     document.addEventListener("focusin", onFocus);

@@ -16,6 +16,7 @@ import { Voyage } from "@/components/sections/Voyage";
 import { AISystems } from "@/components/sections/AISystems";
 import { FlightGap } from "@/components/sections/FlightGap";
 import { InlineCta } from "@/components/sections/InlineCta";
+import { AuditOffer } from "@/components/contact/AuditOffer";
 import {
   AboutPreview,
   ContactFinale,
@@ -65,6 +66,7 @@ export default async function Home({
         <FlightGap />
         <WorkSection locale={locale} />
         <InlineCta locale={locale} after="work" />
+        <AuditOffer locale={locale} />
         <FlightGap size="lg" />
         <Manifesto line={t.manifesto.line} sub={t.manifesto.sub} />
         <FlightGap size="lg" />

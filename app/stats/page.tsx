@@ -21,6 +21,10 @@ const FUNNEL = [
   ["form_sent", "Formu gönderdi"],
   ["whatsapp", "WhatsApp'a geçti"],
   ["email", "E-posta linkine tıkladı"],
+  ["audit_start", "Site değerlendirmesi formuna başladı"],
+  ["audit_sent", "Site değerlendirmesi istedi"],
+  ["checklist_start", "Kontrol listesi formuna başladı"],
+  ["checklist_sent", "Kontrol listesini istedi"],
 ] as const;
 const DAY = 86400000;
 

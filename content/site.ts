@@ -69,6 +69,11 @@ export type SiteContent = {
       direct: string;
       whatsapp: string;
       whatsappNote: string;
+      contact: string; // the one field: a phone (WhatsApp) or an email
+      contactHint: string;
+      badReach: string;
+      more: string; // reveals company and message
+      or: string;
     };
   };
   footer: { rights: string; built: string };
@@ -174,14 +179,14 @@ const tr: SiteContent = {
     note: "Fiyat kapsama göre belirleniyor: kısa bir özet, zamanlama ve hedefle başlayabiliriz.",
     form: {
       intent: "Konu",
-      name: "Adın",
+      name: "Adın (isteğe bağlı)",
       email: "E-posta",
       company: "Şirket / web sitesi (isteğe bağlı)",
       phone: "Telefon / WhatsApp",
       message: "Mesajın (isteğe bağlı)",
       messageHint: "Ne üretmek istiyorsun, ne zamana, hangi hedefle? İki satır yeter.",
-      reach: "E-posta ya da telefon: biri yeterli.",
-      needReach: "Sana nasıl ulaşayım? Bir e-posta ya da telefon yaz.",
+      reach: "Hangisiyle dönmemi istersen onu yaz; adın ve not isteğe bağlı.",
+      needReach: "Sana nasıl ulaşayım? Bir telefon ya da e-posta yaz.",
       send: "Gönder",
       sending: "Gönderiliyor",
       sentTitle: "Mesajın ulaştı.",
@@ -192,6 +197,11 @@ const tr: SiteContent = {
       direct: "ya da doğrudan",
       whatsapp: "WhatsApp'tan yaz",
       whatsappNote: "Beklemek istemezsen projeni WhatsApp'tan hemen konuşalım.",
+      contact: "Telefon (WhatsApp) ya da e-posta",
+      contactHint: "0532 … ya da ad@firma.com",
+      badReach: "Bu bir telefon ya da e-posta gibi görünmüyor; tekrar bakar mısın?",
+      more: "Şirket ve not ekle (isteğe bağlı)",
+      or: "ya da",
     },
   },
   footer: { rights: "Tüm hakları saklıdır.", built: "Bu site, kendi geliştirdiğim web ajanının boru hattından çıktı." },
@@ -278,13 +288,13 @@ const en: SiteContent = {
     note: "Pricing follows the scope: a short outline, timeline and objective is enough to start.",
     form: {
       intent: "Topic",
-      name: "Your name",
+      name: "Your name (optional)",
       email: "Email",
       company: "Company / website (optional)",
       phone: "Phone / WhatsApp",
       message: "Your message (optional)",
       messageHint: "What do you want to make, by when, and to what end? Two lines will do.",
-      reach: "Email or phone: either is enough.",
+      reach: "Whichever way you want me to reply; name and note are optional.",
       needReach: "How should I reach you? Add an email or a phone number.",
       send: "Send",
       sending: "Sending",
@@ -296,6 +306,11 @@ const en: SiteContent = {
       direct: "or directly",
       whatsapp: "Message on WhatsApp",
       whatsappNote: "Rather not wait? Let's talk about your project on WhatsApp now.",
+      contact: "Phone (WhatsApp) or email",
+      contactHint: "+44 7… or you@company.com",
+      badReach: "That doesn't look like a phone number or an email; could you check it?",
+      more: "Add company and a note (optional)",
+      or: "or",
     },
   },
   footer: { rights: "All rights reserved.", built: "This site shipped through the web agent I build." },

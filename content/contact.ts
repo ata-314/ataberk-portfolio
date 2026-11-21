@@ -37,7 +37,7 @@ export const contactPage: Record<Locale, ContactPage> = {
     description:
       "Web sitesi, yapay zekâ reklam filmi, AI agent ya da marka tasarımı için projeni anlat. Ataberk Soylu kapsamı okuyup sana özel teklifle dönüyor. İstanbul ve uzaktan.",
     h1: "Projeni anlat.",
-    lead: "Fiyat, işin kapsamına göre belirleniyor. Ne yapmak istediğini kısaca yaz; okuyup e-postayla dönüyorum. Gönderdikten sonra istersen WhatsApp'tan hemen konuşalım.",
+    lead: "WhatsApp'tan hemen yazabilir ya da forma bir telefon veya e-posta bırakabilirsin; ben dönerim. Fiyat işin kapsamına göre belirleniyor.",
     cta: "Projeni anlat",
     steps: {
       heading: "Sonrasında ne oluyor",
@@ -52,7 +52,7 @@ export const contactPage: Record<Locale, ContactPage> = {
     faq: {
       heading: "Sık sorulanlar",
       items: [
-        { q: "Bir proje ne kadar tutar?", a: "Her proje kapsamına göre fiyatlanıyor. Formu doldur; kapsamı konuştuktan sonra net bir teklif gönderiyorum." },
+        { q: "Bir proje ne kadar tutar?", a: "Her proje kapsamına göre fiyatlanıyor. WhatsApp'tan yaz ya da formu doldur; kapsamı konuştuktan sonra net bir teklif gönderiyorum." },
         { q: "Hangi işleri alıyorsun?", a: "Web sitesi ve web uygulamaları, yapay zekâ destekli reklam filmi ve video, özel AI agent ve otomasyon, marka kimliği, grafik ve UI/UX tasarım." },
         { q: "İstanbul dışından ya da yurt dışından çalışabilir miyiz?", a: "Evet. İstanbul merkezliyim; Türkiye genelinde ve yurt dışıyla uzaktan, Türkçe ve İngilizce çalışıyorum." },
       ],
@@ -63,7 +63,7 @@ export const contactPage: Record<Locale, ContactPage> = {
     description:
       "Tell Ataberk Soylu about your website, AI commercial, AI agent or brand design project and get a proposal built for your scope. Based in Istanbul, working worldwide.",
     h1: "Tell me about your project.",
-    lead: "Pricing follows the scope of the work. Write a few lines about what you want to make; I read every message and reply by email. Once it's sent, we can also talk straight away on WhatsApp.",
+    lead: "Message me on WhatsApp right away, or leave a phone or an email in the form and I'll get back to you. Pricing follows the scope of the work.",
     cta: "Start a project",
     steps: {
       heading: "What happens next",
@@ -83,5 +83,48 @@ export const contactPage: Record<Locale, ContactPage> = {
         { q: "Do you work with clients outside Türkiye?", a: "Yes. I'm based in Istanbul and work remotely with clients worldwide, in English and Turkish." },
       ],
     },
+  },
+};
+
+// The free site review offer (components/contact/AuditOffer.tsx): one link and one
+// way back. What it looks at is what the owner reviews by hand; no promised turnaround.
+export const auditOffer: Record<Locale, {
+  intent: string; title: string; body: string; points: string[]; site: string; siteHint: string;
+  reach: string; reachHint: string; send: string; sending: string; sentTitle: string; sentBody: string;
+  badSite: string; badReach: string; error: string;
+}> = {
+  tr: {
+    intent: "Ücretsiz site ön değerlendirmesi",
+    title: "Siten müşteri getiriyor mu? Ücretsiz bakayım.",
+    body: "Mevcut sitenin linkini bırak; telefonda nasıl göründüğüne, hızına, ilk ekranın ne anlattığına ve ziyaretçinin sana ulaşmasının ne kadar kolay olduğuna bakıp kısa bir değerlendirme göndereyim. Bağlayıcı değil, satış görüşmesi değil.",
+    points: ["Telefonda görünüm ve hız", "İlk ekran ve mesaj", "Form ve iletişim yolları", "Arama motoru temelleri"],
+    site: "Sitenin adresi",
+    siteHint: "firman.com",
+    reach: "Telefon (WhatsApp) ya da e-posta",
+    reachHint: "Değerlendirmeyi nereye göndereyim?",
+    send: "Değerlendirme iste",
+    sending: "Gönderiliyor",
+    sentTitle: "Aldım.",
+    sentBody: "Siteye bakıp değerlendirmeyi yazdığın adrese göndereceğim.",
+    badSite: "Site adresi eksik görünüyor; örneğin firman.com",
+    badReach: "Bir telefon ya da e-posta yaz ki değerlendirmeyi gönderebileyim.",
+    error: "Gönderilemedi. Tekrar dene ya da WhatsApp'tan yaz.",
+  },
+  en: {
+    intent: "Free website review",
+    title: "Is your website bringing in clients? I'll take a look, free.",
+    body: "Leave your current site's link; I'll look at how it works on a phone, its speed, what the first screen says and how easy it is for a visitor to reach you, and send you a short review. No strings, no sales call.",
+    points: ["Phone layout and speed", "First screen and message", "Forms and ways to reach you", "Search basics"],
+    site: "Your website",
+    siteHint: "yourcompany.com",
+    reach: "Phone (WhatsApp) or email",
+    reachHint: "Where should I send the review?",
+    send: "Request a review",
+    sending: "Sending",
+    sentTitle: "Got it.",
+    sentBody: "I'll look at the site and send the review to the address you gave.",
+    badSite: "The address looks incomplete; for example yourcompany.com",
+    badReach: "Add a phone or an email so I can send you the review.",
+    error: "It didn't go through. Try again or message me on WhatsApp.",
   },
 };

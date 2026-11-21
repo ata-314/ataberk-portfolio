@@ -12,6 +12,7 @@ import { Tracker } from "@/components/track/Tracker";
 import { ConsentBanner } from "@/components/track/ConsentBanner";
 import { ContactFab } from "@/components/contact/ContactFab";
 import "../globals.css";
+import { ldJson } from "@/lib/ld";
 
 // The width axis gives the film strip its condensed titles.
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin", "latin-ext"], axes: ["wdth"] });
@@ -174,7 +175,7 @@ export default async function LocaleLayout({
         <ConsentBanner locale={locale} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: ldJson(schema) }}
         />
       </body>
     </html>

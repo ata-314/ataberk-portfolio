@@ -11,6 +11,7 @@ import { galleries } from "@/content/work-gallery";
 import { CaseShow } from "@/components/work/CaseShow";
 import { BASE_URL, PERSON_ID } from "@/lib/url";
 import { ContactBlock } from "@/components/contact/ContactPage";
+import { ldJson } from "@/lib/ld";
 
 const labels = {
   tr: {
@@ -269,7 +270,7 @@ export default async function CasePage({
         </div>
       </Link>
       <Footer t={site[locale].footer} name={site[locale].name} locale={locale} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(schema) }} />
     </main>
   );
 }

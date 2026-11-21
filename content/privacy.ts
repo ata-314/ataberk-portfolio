@@ -44,7 +44,7 @@ const tr: PrivacyContent = {
     {
       heading: "İletişim formu",
       body: [
-        "Formu gönderdiğinde adın, e-posta adresin, mesajın, seçtiğin konu ve sayfanın dili; yazarsan şirket/site adın ve telefonun kaydedilir. Formu kötüye kullanımdan (spam, aşırı gönderim) korumak için IP adresinin tuzlanmış, geri çevrilemeyen bir özeti de saklanır; ham IP adresin saklanmaz.",
+        "Formu gönderdiğinde adın, e-posta adresin, mesajın, seçtiğin konu ve sayfanın dili; yazarsan şirket/site adın ve telefonun kaydedilir. Site değerlendirmesi istediğinde site adresin ve telefonun ya da e-postan, kontrol listesini istediğinde e-posta adresin aynı şekilde kaydedilir; liste bu adrese bir kez gönderilir, başka bir e-posta listesine eklenmez. Formu kötüye kullanımdan (spam, aşırı gönderim) korumak için IP adresinin tuzlanmış, geri çevrilemeyen bir özeti de saklanır; ham IP adresin saklanmaz.",
         "Amaç: talebine dönüş yapmak, proje ve teklif görüşmesini yürütmek. Hukuki sebep: bir sözleşmenin kurulmasıyla doğrudan ilgili olması (KVKK m.5/2-c) ve formu güvende tutmaktaki meşru menfaatim (m.5/2-f).",
         "Mesajın bu tarayıcıdaki ziyaret kaydına bağlanır; IP adresinden çıkarılan yaklaşık şehir/ülke ve cihaz türü (ör. “Mobil · iOS · Safari”) mesaja eklenir. İstatistikleri kapattıysan bu bağlantı kurulmaz.",
       ],
@@ -160,7 +160,7 @@ const en: PrivacyContent = {
     {
       heading: "Contact form",
       body: [
-        "When you send the form, your name, email address, message, the topic you picked and the page language are stored; your company/site and phone too, if you fill them in. To protect the form from abuse (spam, flooding), a salted, irreversible hash of your IP address is kept; your raw IP address is not stored.",
+        "When you send the form, your name, email address, message, the topic you picked and the page language are stored; your company/site and phone too, if you fill them in. When you ask for a site review, your site address and your phone or email are stored the same way; when you ask for the checklist, your email address is, and the list is sent to it once, without adding you to any mailing list. To protect the form from abuse (spam, flooding), a salted, irreversible hash of your IP address is kept; your raw IP address is not stored.",
         "Purpose: to reply to you and run the project and quote conversation. Legal basis: steps prior to entering a contract (KVKK Art. 5/2-c; GDPR Art. 6(1)(b)) and my legitimate interest in keeping the form safe (KVKK Art. 5/2-f; GDPR Art. 6(1)(f)).",
         "Your message is linked to this browser's visit record, and the approximate city/country derived from your IP and your device type (e.g. “Mobile · iOS · Safari”) are added to it. If you turned statistics off, no such link is made.",
       ],

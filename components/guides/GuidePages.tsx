@@ -14,13 +14,14 @@ import { CodeRain } from "@/components/sections/CodeRain";
 import { ReadingProgress } from "./ReadingProgress";
 import "@/components/page/subpage.css";
 import "./guides.css";
+import { ldJson } from "@/lib/ld";
 
 // The guides hub (/tr/rehber, /en/guides) and one page per article: plain,
 // server-rendered reading pages for people and answer engines alike, each with
 // its contents, short answers (FAQPage) and the work it cites.
 
-function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(data) }} />;
 }
 
 const date = (iso: string, locale: Locale) =>

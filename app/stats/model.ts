@@ -288,6 +288,7 @@ export const HOME_SECTIONS: [string, string][] = [
   ["clients", "Müşteriler"],
   ["about", "Hakkımda"],
   ["work", "İşler"],
+  ["audit", "Site değerlendirmesi teklifi"],
   ["manifesto", "Manifesto"],
   ["ai-systems", "AI sistemleri"],
   ["contact", "İletişim formu"],
@@ -305,6 +306,10 @@ export function eventText(e: Pick<Event, "name" | "data">) {
     case "form_sent": return "Formu gönderdi";
     case "whatsapp": return "WhatsApp'a geçti";
     case "email": return "E-posta linkine tıkladı";
+    case "audit_start": return "Site değerlendirmesi formuna başladı";
+    case "audit_sent": return "Site değerlendirmesi istedi";
+    case "checklist_start": return "Kontrol listesi formuna başladı";
+    case "checklist_sent": return "Kontrol listesini istedi";
     case "outbound": return `Dış linke gitti: ${d.host ?? "?"}`;
     case "nav_click": return `${d.text ? `“${d.text}” linkine tıkladı` : "Site içi linke tıkladı"} → ${d.href ?? ""}`;
     case "lang_switch": return "Dili değiştirdi";
@@ -325,7 +330,9 @@ export const sectionName = (s: string) => SECTION.get(s) ?? s;
 export const filmName = film;
 
 // Event names the conversion tallies care about, and how the feed tints them.
-export const CONVERSION = new Set(["cta_contact", "form_start", "form_sent", "whatsapp", "email"]);
+export const CONVERSION = new Set([
+  "cta_contact", "form_start", "form_sent", "whatsapp", "email", "audit_start", "audit_sent", "checklist_start", "checklist_sent",
+]);
 
 export const EVENT_NAMES: Record<string, string> = {
   cta_contact: "İletişim butonu",
@@ -333,6 +340,10 @@ export const EVENT_NAMES: Record<string, string> = {
   form_sent: "Form gönderimi",
   whatsapp: "WhatsApp",
   email: "E-posta linki",
+  audit_start: "Değerlendirme formu başlatma",
+  audit_sent: "Değerlendirme isteği",
+  checklist_start: "Kontrol listesi formu başlatma",
+  checklist_sent: "Kontrol listesi isteği",
   outbound: "Dış link",
   nav_click: "Site içi link",
   lang_switch: "Dil değiştirme",

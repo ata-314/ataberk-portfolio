@@ -15,13 +15,14 @@ import { contactPage } from "@/content/contact";
 import "@/components/sections/services.css";
 import "@/components/page/subpage.css";
 import "./services-page.css";
+import { ldJson } from "@/lib/ld";
 
 // The service hub (/tr/hizmetler, /en/services) and one page per service.
 // Server-rendered text first: these pages exist to be read by search engines
 // and AI answer engines as much as by people, so every fact sits in plain HTML.
 
-function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+function JsonLd({ data }: { data: Record<string, unknown> | Record<string, unknown>[] }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(data) }} />;
 }
 
 // Which home-page scene stands for each service (components/sections/ServiceArt.tsx):

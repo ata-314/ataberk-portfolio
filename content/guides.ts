@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { hiringGuides } from "@/content/guides-hiring";
+import { realEstateGuides } from "@/content/guides-real-estate";
 
 // Guides (/tr/rehber, /en/guides): long answers to the questions clients search
 // before they hire, each tied to a service and to real work. Same rule as the
@@ -1102,8 +1103,8 @@ const en: Guides = {
 };
 
 // Guides kept in their own files, newest last.
-tr.items.push(...hiringGuides.tr);
-en.items.push(...hiringGuides.en);
+tr.items.push(...hiringGuides.tr, ...realEstateGuides.tr);
+en.items.push(...hiringGuides.en, ...realEstateGuides.en);
 
 export const guides: Record<Locale, Guides> = { tr, en };
 

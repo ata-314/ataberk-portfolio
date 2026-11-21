@@ -7,6 +7,7 @@ import type { SiteContent } from "@/content/site";
 import { trackEvent } from "@/components/track/Tracker";
 import { readConsent } from "@/lib/track/consent";
 import { privacy, privacyPath } from "@/content/privacy";
+import { WhatsAppButton } from "@/components/contact/WhatsAppButton";
 import "./contact.css";
 
 // The contact finale's form, centred on frosted glass over the returning matter.
@@ -23,7 +24,16 @@ const read = (key: string) => {
   }
 };
 
-type Status = "idle" | "sending" | "sent" | "error" | "fast" | "reach";
+type Status = "idle" | "sending" | "sent" | "error" | "fast" | "reach" | "bad";
+
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+// One field takes either way back: an @ makes it an email, otherwise it must hold
+// a phone of 7+ digits. Returned as the API's email/phone pair, or null if neither.
+export function splitReach(value: string): { email: string; phone: string } | null {
+  const v = value.trim();
+  if (v.includes("@")) return EMAIL.test(v) ? { email: v, phone: "" } : null;
+  return v.replace(/\D/g, "").length >= 7 && /^[\d+()\s.-]+$/.test(v) ? { email: "", phone: v } : null;
+}
 type T = SiteContent["contact"]["form"];
 // `initial` preselects a topic, e.g. "Web sitesi" on the web design page.
 type Props = { locale: Locale; intents: string[]; t: T; initial?: string };
@@ -39,10 +49,14 @@ function useContactForm(locale: Locale, first: string) {
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
-    // Either way to reach back is enough; the browser checks the email's shape.
-    if (!String(data.email ?? "").trim() && !String(data.phone ?? "").trim()) {
+    const { reach, ...data } = Object.fromEntries(new FormData(e.currentTarget));
+    if (!String(reach ?? "").trim()) {
       setStatus("reach");
+      return;
+    }
+    const back = splitReach(String(reach));
+    if (!back) {
+      setStatus("bad");
       return;
     }
     const linked = readConsent() !== "denied";
@@ -53,6 +67,7 @@ function useContactForm(locale: Locale, first: string) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
+          ...back,
           intent,
           locale,
           ref: linked ? read("ab_ref") : null,
@@ -155,9 +170,9 @@ function SendRow({ t, status, i, wide }: { t: T; status: Status; i: number; wide
         {status === "sending" ? `${t.sending}…` : t.send}
         <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
       </button>
-      {(status === "error" || status === "fast" || status === "reach") && (
+      {(status === "error" || status === "fast" || status === "reach" || status === "bad") && (
         <p role="alert" className="text-sm text-bone-dim">
-          {status === "fast" ? t.tooFast : status === "reach" ? t.needReach : t.error}
+          {status === "fast" ? t.tooFast : status === "reach" ? t.needReach : status === "bad" ? t.badReach : t.error}
         </p>
       )}
     </div>
@@ -258,34 +273,36 @@ export function ContactForm({ locale, intents, t, initial }: Props) {
         <form ref={form} onSubmit={submit} onFocus={onFocus} className="cf-glass cf-pane cf-sheen relative flex flex-col gap-5 p-6 md:p-10">
           <p data-a style={order(0)} className="cf-label text-center">{t.intent}</p>
           <TopicSlider intents={intents} intent={intent} setIntent={setIntent} />
+          {/* Two fields: who (optional) and one way back; the rest folds away. */}
           <div className="mt-1 grid gap-3 sm:grid-cols-2">
             <label data-a style={order(3)} className="cf-well">
-              <span className="cf-label">{t.name}</span>
-              <input name="name" required maxLength={120} autoComplete="name" className="cf-input" />
+              <span className="cf-label">{t.contact}</span>
+              <input name="reach" required maxLength={200} autoComplete="on" placeholder={t.contactHint} className="cf-input" />
             </label>
             <label data-a style={order(4)} className="cf-well">
-              <span className="cf-label">{t.email}</span>
-              <input name="email" type="email" maxLength={200} autoComplete="email" className="cf-input" />
+              <span className="cf-label">{t.name}</span>
+              <input name="name" maxLength={120} autoComplete="name" className="cf-input" />
             </label>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {/* Phone right after the email (on phones too): either one is enough. */}
-            <label data-a style={order(5)} className="cf-well">
-              <span className="cf-label">{t.phone}</span>
-              <input name="phone" type="tel" maxLength={40} autoComplete="tel" className="cf-input" />
-            </label>
-            <label data-a style={order(6)} className="cf-well">
-              <span className="cf-label">{t.company}</span>
-              <input name="company" maxLength={200} autoComplete="organization" className="cf-input" />
-            </label>
-          </div>
-          <p data-a style={order(6)} className="-mt-2 text-center text-xs text-bone-dim">{t.reach}</p>
-          <label data-a style={order(7)} className="cf-well">
-            <span className="cf-label">{t.message}</span>
-            <textarea name="message" rows={4} maxLength={5000} placeholder={t.messageHint} data-lenis-prevent className="cf-input resize-none" />
-          </label>
+          <p data-a style={order(5)} className="-mt-2 text-center text-xs text-bone-dim">{t.reach}</p>
+          <details data-a style={order(6)} className="cf-more">
+            <summary className="cursor-pointer text-center text-sm text-bone-dim">{t.more}</summary>
+            <div className="mt-4 grid gap-3">
+              <label className="cf-well">
+                <span className="cf-label">{t.company}</span>
+                <input name="company" maxLength={200} autoComplete="organization" className="cf-input" />
+              </label>
+              <label className="cf-well">
+                <span className="cf-label">{t.message}</span>
+                <textarea name="message" rows={4} maxLength={5000} placeholder={t.messageHint} data-lenis-prevent className="cf-input resize-none" />
+              </label>
+            </div>
+          </details>
           <Honeypot />
           <SendRow t={t} status={status} i={8} wide />
+          <p data-a style={order(9)} className="-mt-1 flex flex-wrap items-center justify-center gap-x-2 text-sm text-bone-dim">
+            {t.or} <WhatsAppButton locale={locale} topic={intent} variant="link" />
+          </p>
           <FormNote locale={locale} />
         </form>
       )}

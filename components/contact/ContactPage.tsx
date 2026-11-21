@@ -11,6 +11,9 @@ import "@/components/services/services-page.css";
 import "@/components/page/subpage.css";
 import { PageMotion } from "@/components/page/PageMotion";
 import { Faq } from "@/components/page/PageHero";
+import { WhatsAppButton } from "./WhatsAppButton";
+import { AuditOffer } from "./AuditOffer";
+import { OfferFor } from "./Offers";
 import "./contact-page.css";
 
 const EMAIL = "ataberk@ataberksoylu.com";
@@ -22,15 +25,19 @@ const SERVICE_INTENT: Record<string, number> = { "web-design": 0, "web-dev": 0, 
 // The full-width band closing inner pages: the line, what happens next and the
 // address beside a form that fills its column, so a visitor writes from where they
 // are instead of being sent to the home page. Rendered outside the page's column.
+// Web and real estate pages get their short offer (Offers.tsx) just above it.
 export function ContactBlock({ locale, heading, serviceKey }: { locale: Locale; heading: string; serviceKey?: string }) {
   const c = site[locale].contact;
   const at = serviceKey ? SERVICE_INTENT[serviceKey] : undefined;
   return (
+    <>
+    <OfferFor locale={locale} serviceKey={serviceKey} />
     <section id="contact" className="contact-band">
       <div className="contact-band-inner">
         <div className="contact-band-head">
           <h2 className="contact-band-title">{heading}</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-bone-dim">{c.note}</p>
+          <WhatsAppButton locale={locale} topic={at === undefined ? undefined : c.intents[at]} className="mt-7" />
         </div>
         {/* Phones: the form right under the line, what happens next after it. */}
         <div className="contact-band-form">
@@ -53,6 +60,7 @@ export function ContactBlock({ locale, heading, serviceKey }: { locale: Locale; 
         </div>
       </div>
     </section>
+    </>
   );
 }
 
@@ -64,9 +72,12 @@ export function ContactPage({ locale }: { locale: Locale }) {
     .map((slug) => work[locale].items.find((w) => w.slug === slug))
     .filter((w): w is NonNullable<typeof w> => Boolean(w));
 
-  const schema = [
+  // One object with a @graph, not a bare array: some readers of ld+json (browser
+  // extensions among them) expect "@context" on the top level and threw without it.
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
     {
-      "@context": "https://schema.org",
       "@type": "ContactPage",
       "@id": `${url}#page`,
       name: p.title,
@@ -86,11 +97,11 @@ export function ContactPage({ locale }: { locale: Locale }) {
       },
     },
     {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: p.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
-  ];
+    ],
+  };
 
   return (
     <main id="content" className="sub-page relative z-10">
@@ -101,9 +112,13 @@ export function ContactPage({ locale }: { locale: Locale }) {
           <header className="lg:col-span-5">
             <h1 className="sub-title font-display">{p.h1}</h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-bone-dim">{p.lead}</p>
-            <a href={`mailto:${EMAIL}`} data-track="email" className="link-draw mt-8 inline-block text-bone">
-              {EMAIL} <span aria-hidden className="text-lime">↗</span>
-            </a>
+            {/* Every way in on the first screen: WhatsApp now, the form beside, email. */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <WhatsAppButton locale={locale} />
+              <a href={`mailto:${EMAIL}`} data-track="email" className="link-draw text-bone">
+                {EMAIL} <span aria-hidden className="text-lime">↗</span>
+              </a>
+            </div>
           </header>
           <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
             <ContactForm locale={locale} intents={c.intents} t={c.form} />
@@ -121,6 +136,8 @@ export function ContactPage({ locale }: { locale: Locale }) {
           </section>
         </div>
       </div>
+
+      <AuditOffer locale={locale} className="mt-20" />
 
       <ClientStrip locale={locale} className="mt-16" />
 

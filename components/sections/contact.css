@@ -301,3 +301,18 @@ textarea.cf-well:focus {
     animation: none;
   }
 }
+
+/* Company and note fold under one line, so the form reads as two fields. */
+.cf-more > summary {
+  list-style: none;
+}
+.cf-more > summary::-webkit-details-marker {
+  display: none;
+}
+.cf-more > summary::before {
+  content: "+ ";
+  color: var(--lime);
+}
+.cf-more[open] > summary::before {
+  content: "− ";
+}
