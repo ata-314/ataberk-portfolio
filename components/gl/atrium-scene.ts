@@ -1,37 +1,40 @@
-import { buildProgramU } from "./program";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import { fetchBake } from "./bake-cache";
-import { fullscreenVertex, roomFragment, blitFragment } from "./atrium-room";
-import { beadVertex, beadFragment, wireVertex, wireFragment } from "./atrium-beads";
-import { CHAMBER_CENTRE, SPHERE_RADIUS, wireSegments, type Vec3 } from "./atrium-world";
+import { beadVertex, beadFragment } from "./atrium-beads";
+import {
+  archVertex, archFragment, ledVertex, ledFragment, airVertex, airFragment,
+  mirrorShader, wireVertex, wireFragment,
+} from "./atrium-room";
+import { CHAMBER_CENTRE, SPHERE_RADIUS, SURFACES, EMITTERS, chamberEdges, type Vec3 } from "./atrium-world";
 
-// The atrium's own canvas and clock. The clock only runs while the section
-// is on screen, so the visitor always sees the whole sequence:
-// enter → the wireframe draws the room → a hologram front lights it → the
-// bird flies into the chamber → its grains become the bead sphere.
+// The atrium's own canvas and clock. The room is the Blender bake
+// (/atrium/atrium.glb + lightmaps); the clock only runs while the section is
+// on screen, so the visitor always sees the whole sequence: enter → the
+// wireframe draws the room → a hologram front lights it → the bird flies into
+// the chamber → its grains become the bead sphere.
 
 const BIRD_SAMPLES = 9000;
 const TEX_W = 2048;
 const TEX_H = 16 * 5;
 const LEVEL_FRAME = 14.2 / 16;
+const BASE = "/atrium/";
 
 const smooth = (x: number, a: number, b: number) => {
   const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
 const damp = (c: number, t: number, s: number, d: number) => c + (t - c) * (1 - Math.exp(-s * d));
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const norm = (a: Vec3): Vec3 => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
-const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 // The flight in: from beside the camera, a dip, a climb round the back and
 // into the chamber.
-const PATH: Vec3[] = [[6.8, 3.9, 6.2], [2.4, 1.3, 5.2], [-3.4, 3.8, 1.4], [0, 2.25, 0]];
-function bezier(t: number): Vec3 {
-  const u = 1 - t;
-  const w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
-  return [0, 1, 2].map((k) => PATH.reduce((s, p, i) => s + p[k] * w[i], 0)) as Vec3;
-}
+const PATH = [new THREE.Vector3(6.8, 3.9, 6.2), new THREE.Vector3(2.4, 1.3, 5.2), new THREE.Vector3(-3.4, 3.8, 1.4), new THREE.Vector3(0, 2.25, 0)];
+const flightPath = new THREE.CubicBezierCurve3(PATH[0], PATH[1], PATH[2], PATH[3]);
 
 export type Atrium = {
   setArm(value: number): void;
@@ -42,133 +45,272 @@ export type Atrium = {
   dispose(): void;
 };
 
+function loadTexture(loader: THREE.TextureLoader, url: string, srgb: boolean) {
+  return loader.loadAsync(url).then((t) => {
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 4;
+    return t;
+  });
+}
+
+// The hologram reveal for the plants' standard materials (three's own fog
+// follows it).
+const revealOnly = /* glsl */ `
+uniform float uWave;
+uniform float uLit;
+uniform float uTime;
+vec3 reveal(vec3 lit, vec3 wp) {
+  float r = length(wp - vec3(0.0, 1.5, 0.0));
+  float front = uWave * 32.0;
+  float behind = smoothstep(front, front - 2.5, r);
+  float band = exp(-pow((r - front) / 0.8, 2.0)) * step(0.001, uWave) * (1.0 - smoothstep(0.85, 1.0, uWave));
+  float scan = 0.55 + 0.45 * sin(wp.y * 28.0 - uTime * 5.0);
+  return lit * behind * uLit + vec3(0.22, 0.48, 1.0) * scan * band * 2.2;
+}`;
+
 export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): Promise<Atrium | null> {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: true, powerPreference: "high-performance" });
-  if (!gl) return null;
-  const [room, blit, beads, wire, bake] = await Promise.all([
-    buildProgramU(gl, fullscreenVertex, roomFragment, "Atrium room"),
-    buildProgramU(gl, fullscreenVertex, blitFragment, "Atrium blit"),
-    buildProgramU(gl, beadVertex, beadFragment, "Atrium beads"),
-    buildProgramU(gl, wireVertex, wireFragment, "Atrium wire"),
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  let pixelRatio = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5);
+  renderer.setPixelRatio(pixelRatio);
+
+  const texLoader = new THREE.TextureLoader();
+  const [gltf, lmRoom, lmGlow, board, smoothTex, floorTex, bake] = await Promise.all([
+    new GLTFLoader().loadAsync(`${BASE}atrium.glb`),
+    loadTexture(texLoader, `${BASE}lm-room${mobile ? "-1k" : ""}.webp`, false),
+    loadTexture(texLoader, `${BASE}lm-glow${mobile ? "-1k" : ""}.webp`, false),
+    loadTexture(texLoader, `${BASE}board.webp`, true),
+    loadTexture(texLoader, `${BASE}smooth.webp`, true),
+    loadTexture(texLoader, `${BASE}floor.webp`, true),
     fetchBake("/models/bird-bake.bin"),
   ]);
+  for (const t of [lmRoom, lmGlow]) {
+    t.flipY = false;
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+    t.needsUpdate = true;
+  }
+  const albedo: Record<string, THREE.Texture> = { board, smooth: smoothTex, floor: floorTex };
 
-  const tri = gl.createVertexArray();
-  gl.bindVertexArray(tri);
-  const triBuffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, triBuffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  for (const p of [room.p, blit.p]) {
-    const loc = gl.getAttribLocation(p, "aPos");
-    if (loc >= 0) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0); }
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05070c);
+  scene.fog = new THREE.FogExp2(0x080c18, 0.034);
+  const camera = new THREE.PerspectiveCamera((2 * Math.atan(0.38) * 180) / Math.PI, 1, 0.1, 120);
+
+  // Uniforms every room shader shares.
+  const shared = {
+    uTime: { value: 0 },
+    uWave: { value: 0 },
+    uLit: { value: 0 },
+    uArm: { value: 0 },
+    uGlow: { value: 0 },
+  };
+
+  const room = gltf.scene;
+  const edgePositions: number[] = [];
+  const plantMaterials = new Set<THREE.MeshStandardMaterial>();
+  room.updateMatrixWorld(true);
+  room.traverse((node) => {
+    const mesh = node as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const name = (mesh.material as THREE.Material).name.replace(/\.\d+$/, "");
+    let isPlant = false;
+    for (let n: THREE.Object3D | null = mesh; n; n = n.parent) if (n.name.startsWith("inst_")) isPlant = true;
+    if (isPlant) {
+      plantMaterials.add(mesh.material as THREE.MeshStandardMaterial);
+      return;
+    }
+    if (name === "emit_led") {
+      mesh.material = new THREE.ShaderMaterial({ vertexShader: ledVertex, fragmentShader: ledFragment, uniforms: { ...shared, uLed: { value: 4.5 } } });
+      return;
+    }
+    const surface = SURFACES[name];
+    const emit = EMITTERS[name];
+    mesh.material = new THREE.ShaderMaterial({
+      vertexShader: archVertex,
+      fragmentShader: archFragment,
+      uniforms: {
+        ...shared,
+        uAlbedo: { value: surface ? albedo[surface.tex] : board },
+        uLmRoom: { value: lmRoom },
+        uLmGlow: { value: lmGlow },
+        uTint: { value: new THREE.Vector3(...(surface?.tint ?? [0.5, 0.5, 0.5])) },
+        uEmit: { value: new THREE.Vector3(...(emit ?? [0, 0, 0])) },
+        uKind: { value: emit ? 1 : name === "floor" ? 2 : 0 },
+        uExposure: { value: 1.0 },
+      },
+    });
+    // Wireframe: the hard edges of the room, drawn outward from the chamber.
+    if (mesh.name !== "water") {
+      const edges = new THREE.EdgesGeometry(mesh.geometry, 30);
+      const p = edges.attributes.position;
+      const a = new THREE.Vector3();
+      for (let i = 0; i < p.count; i++) {
+        a.fromBufferAttribute(p, i).applyMatrix4(mesh.matrixWorld);
+        edgePositions.push(a.x, a.y, a.z);
+      }
+      edges.dispose();
+    }
+  });
+  scene.add(room);
+
+  // Plants: their own textures, lit live (warm planter lights, the LED above,
+  // the sphere's glow), revealed by the same hologram front.
+  for (const m of plantMaterials) {
+    m.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, shared);
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying vec3 vRevealWp;")
+        .replace("#include <fog_vertex>", "#include <fog_vertex>\nvRevealWp = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+      shader.fragmentShader = shader.fragmentShader
+        .replace("#include <common>", `#include <common>\nvarying vec3 vRevealWp;\n${revealOnly}`)
+        .replace("#include <fog_fragment>", "gl_FragColor.rgb = reveal(gl_FragColor.rgb, vRevealWp);\n#include <fog_fragment>");
+    };
+    m.needsUpdate = true;
+  }
+  scene.add(new THREE.HemisphereLight(0x33405e, 0x0b0b0e, 0.5));
+  const ledLight = new THREE.SpotLight(0xd4e0ff, 0, 14, 0.95, 0.7, 2);
+  ledLight.position.set(0, 4.05, 0);
+  ledLight.target.position.set(0, 0, 0);
+  scene.add(ledLight, ledLight.target);
+  for (const [x, z] of [[-4.4, -2.0], [4.4, -2.0], [-7.8, 4.8], [7.8, 4.8], [-9.5, -5.2]]) {
+    const l = new THREE.PointLight(0xffc27a, 2.2, 4.5, 2);
+    l.position.set(x, 0.9, z);
+    scene.add(l);
+  }
+  const glowLight = new THREE.PointLight(0xc4d6ff, 0, 12, 2);
+  glowLight.position.set(...CHAMBER_CENTRE);
+  scene.add(glowLight);
+
+  // Light in the air.
+  const airMin = new THREE.Vector3(-12, 0, -10);
+  const airMax = new THREE.Vector3(12, 12.4, 11);
+  const air = new THREE.Mesh(
+    new THREE.BoxGeometry(airMax.x - airMin.x, airMax.y - airMin.y, airMax.z - airMin.z),
+    new THREE.ShaderMaterial({
+      vertexShader: airVertex, fragmentShader: airFragment,
+      uniforms: { ...shared, uBoxMin: { value: airMin }, uBoxMax: { value: airMax } },
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide,
+    }),
+  );
+  air.position.copy(airMin).add(airMax).multiplyScalar(0.5);
+  air.frustumCulled = false;
+  air.renderOrder = 2;
+  scene.add(air);
+
+  // The wet floor and pool reflect the room (skipped on phones).
+  let mirror: Reflector | null = null;
+  if (!mobile) {
+    mirror = new Reflector(new THREE.PlaneGeometry(40, 40), {
+      textureWidth: 1024, textureHeight: 1024, clipBias: 0.003, shader: mirrorShader,
+    });
+    mirror.rotation.x = -Math.PI / 2;
+    mirror.position.y = 0.004;
+    const mm = mirror.material as THREE.ShaderMaterial;
+    Object.assign(mm.uniforms, shared);
+    mm.transparent = true;
+    mm.depthWrite = false;
+    scene.add(mirror);
   }
 
-  const wires = wireSegments();
-  const wireVao = gl.createVertexArray();
-  gl.bindVertexArray(wireVao);
-  const wireBuffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, wireBuffer);
-  gl.bufferData(gl.ARRAY_BUFFER, wires.data, gl.STATIC_DRAW);
-  const attr = (name: string, size: number, offset: number) => {
-    const loc = gl.getAttribLocation(wire.p, name);
-    if (loc < 0) return;
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 32, offset * 4);
-  };
-  attr("aA", 3, 0); attr("aB", 3, 3); attr("aEnd", 1, 6); attr("aBirth", 1, 7);
-  const beadVao = gl.createVertexArray();
-  gl.bindVertexArray(null);
+  // Wireframe: the room's edges plus the chamber's glass.
+  const wireData: number[] = [];
+  const pushEdge = (a: Vec3, b: Vec3, birth: number) => wireData.push(...a, ...b, 0, birth, ...a, ...b, 1, birth);
+  for (let i = 0; i < edgePositions.length; i += 6) {
+    const a: Vec3 = [edgePositions[i], edgePositions[i + 1], edgePositions[i + 2]];
+    const b: Vec3 = [edgePositions[i + 3], edgePositions[i + 4], edgePositions[i + 5]];
+    const r = Math.hypot((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 1.5, (a[2] + b[2]) / 2);
+    const slab = [a, b].every((v) => Math.abs(v[0]) < 2.3 && Math.abs(v[2]) < 2.3 && v[1] > 4 && v[1] < 5.1);
+    pushEdge(a, b, slab ? -1 : Math.min(1, r / 20));
+  }
+  for (const [a, b] of chamberEdges()) pushEdge(a, b, -1);
+  const wireGeo = new THREE.BufferGeometry();
+  const wireBuf = new THREE.InterleavedBuffer(new Float32Array(wireData), 8);
+  wireGeo.setAttribute("position", new THREE.InterleavedBufferAttribute(wireBuf, 3, 0));
+  wireGeo.setAttribute("aA", new THREE.InterleavedBufferAttribute(wireBuf, 3, 0));
+  wireGeo.setAttribute("aB", new THREE.InterleavedBufferAttribute(wireBuf, 3, 3));
+  wireGeo.setAttribute("aEnd", new THREE.InterleavedBufferAttribute(wireBuf, 1, 6));
+  wireGeo.setAttribute("aBirth", new THREE.InterleavedBufferAttribute(wireBuf, 1, 7));
+  const wireMat = new THREE.ShaderMaterial({
+    vertexShader: wireVertex, fragmentShader: wireFragment,
+    uniforms: { uGrow: { value: 0 }, uAlpha: { value: 0 }, uKeep: { value: 0.45 } },
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  const wire = new THREE.LineSegments(wireGeo, wireMat);
+  wire.frustumCulled = false;
+  wire.renderOrder = 3;
+  scene.add(wire);
 
-  const birdTex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, birdTex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, TEX_W, TEX_H, 0, gl.RGBA, gl.HALF_FLOAT, new Uint16Array(bake, 0, TEX_W * TEX_H * 4));
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  // Beads: the bird's grains, then the sphere.
+  const copies = mobile ? 3 : 8;
+  const birdTex = new THREE.DataTexture(new Uint16Array(bake, 0, TEX_W * TEX_H * 4), TEX_W, TEX_H, THREE.RGBAFormat, THREE.HalfFloatType);
+  birdTex.needsUpdate = true;
+  const beadGeo = new THREE.BufferGeometry();
+  beadGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(BIRD_SAMPLES * copies * 3), 3));
+  const birdMat = new THREE.Matrix4();
+  const beadMat = new THREE.ShaderMaterial({
+    glslVersion: THREE.GLSL3,
+    vertexShader: beadVertex,
+    fragmentShader: beadFragment,
+    uniforms: {
+      uPos: { value: birdTex }, uBird: { value: birdMat }, uFlap: { value: 0 }, uMorph: { value: 0 },
+      uBirdOn: { value: 0 }, uTime: shared.uTime, uCopies: { value: copies },
+      uRayD: { value: new THREE.Vector3(0, 0, -1) }, uRayOn: { value: 0 },
+      uHitDir: { value: new THREE.Vector3(0, 0, 1) }, uHitAge: { value: -1 }, uPx: { value: 1000 },
+    },
+  });
+  const beads = new THREE.Points(beadGeo, beadMat);
+  beads.frustumCulled = false;
+  beads.visible = false;
+  scene.add(beads);
 
-  const roomTex = gl.createTexture();
-  const fbo = gl.createFramebuffer();
-  let roomW = 0, roomH = 0, width = 0, height = 0;
-  // The room is the costly pass: its resolution steps down while frames run
-  // long, never below a third of the canvas.
-  let roomScale = mobile ? 0.42 : 0.5;
-  let slow = 0;
-  let frameTime = 1 / 60;
+  // Post: bloom on the HDR frame, then ACES and sRGB.
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.7, 0.6, 0.95);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  let width = 0, height = 0;
   const resize = () => {
-    const dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.5);
-    const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
-    const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    const w = canvas.clientWidth, h = canvas.clientHeight;
     if (w === width && h === height) return;
-    width = canvas.width = w;
-    height = canvas.height = h;
-    const scale = roomScale;
-    roomW = Math.max(1, Math.round(w * scale));
-    roomH = Math.max(1, Math.round(h * scale));
-    gl.bindTexture(gl.TEXTURE_2D, roomTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, roomW, roomH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, roomTex, 0);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    width = w;
+    height = h;
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(w, h, false);
+    composer.setPixelRatio(pixelRatio);
+    composer.setSize(w, h);
+    camera.aspect = w / Math.max(h, 1);
+    camera.updateProjectionMatrix();
   };
 
-  const copies = mobile ? 2 : 4;
-  let arm = 0;
-  let entered = -1;
-  let clock = 0;
-  let last = 0;
-  let frameId = 0;
-  let active = false;
-  let flapPhase = 0;
+  let arm = 0, entered = -1, clock = 0, last = 0, frameId = 0, active = false, flapPhase = 0;
+  let slow = 0, frameTime = 1 / 60;
   const ptr = { x: 0, y: 0, on: 0, sx: 0, sy: 0, son: 0 };
-  let hitDir: Vec3 = [0, 0, 1];
   let hitAge = -1;
-  const viewProj = new Float32Array(16);
-  const birdMat = new Float32Array(16);
-  let basis = { eye: [0, 0, 0] as Vec3, fwd: [0, 0, -1] as Vec3, right: [1, 0, 0] as Vec3, up: [0, 1, 0] as Vec3, tan: 0.38, aspect: 1 };
+  const target = new THREE.Vector3(0, 2.55, 0);
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  const tangent = new THREE.Vector3(), side = new THREE.Vector3(), upv = new THREE.Vector3(), pos = new THREE.Vector3();
+  const worldUp = new THREE.Vector3(0, 1, 0);
 
-  const camera = () => {
-    const aspect = width / Math.max(height, 1);
-    const tan = mobile ? 0.44 : 0.38;
-    const distance = Math.max(11.5, 2.3 / (tan * aspect));
-    const eye: Vec3 = [ptr.sx * 0.55, 2.0 + ptr.sy * 0.25, distance];
-    const target: Vec3 = [0, 2.55, 0];
-    const fwd = norm(sub(target, eye));
-    const right = norm(cross(fwd, [0, 1, 0]));
-    const up = cross(right, fwd);
-    basis = { eye, fwd, right, up, tan, aspect };
-    // viewProj = P · V (column-major).
-    const f = 1 / tan, near = 0.1, far = 80;
-    const view = [
-      right[0], up[0], -fwd[0], 0,
-      right[1], up[1], -fwd[1], 0,
-      right[2], up[2], -fwd[2], 0,
-      -dot(right, eye), -dot(up, eye), dot(fwd, eye), 1,
-    ];
-    const proj = [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0];
-    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
-      let s = 0;
-      for (let k = 0; k < 4; k++) s += proj[k * 4 + r] * view[c * 4 + k];
-      viewProj[c * 4 + r] = s;
-    }
-  };
-  const rayAt = (x: number, y: number): Vec3 => {
-    const { fwd, right, up, tan, aspect } = basis;
-    return norm([0, 1, 2].map((k) => fwd[k] + right[k] * x * tan * aspect + up[k] * y * tan) as Vec3);
+  const placeCamera = () => {
+    const distance = Math.max(11.5, (camera.aspect < 1 ? 2.9 : 2.4) / (0.38 * camera.aspect));
+    camera.position.set(ptr.sx * 0.6, 2.0 + ptr.sy * 0.3, distance);
+    camera.lookAt(target);
   };
 
   const birdPose = (t: number) => {
-    const u = Math.min(1, t);
-    const k = 1 - Math.pow(1 - u, 1.7);
-    const pos = bezier(k);
-    const ahead = bezier(Math.min(1, k + 0.02));
-    const fwd = k > 0.98 ? norm(sub(PATH[3], PATH[2])) : norm(sub(ahead, pos));
-    const side = norm(cross([0, 1, 0], fwd));
-    const up = cross(fwd, side);
+    const k = 1 - Math.pow(1 - Math.min(1, t), 1.7);
+    flightPath.getPoint(k, pos);
+    if (k > 0.98) tangent.subVectors(PATH[3], PATH[2]).normalize();
+    else flightPath.getTangent(k, tangent);
+    side.crossVectors(worldUp, tangent).normalize();
+    upv.crossVectors(tangent, side);
     const s = mobile ? 0.36 : 0.42;
-    birdMat.set([side[0] * s, side[1] * s, side[2] * s, 0, up[0] * s, up[1] * s, up[2] * s, 0, fwd[0] * s, fwd[1] * s, fwd[2] * s, 0, pos[0], pos[1], pos[2], 1]);
+    birdMat.makeBasis(side.multiplyScalar(s), upv.multiplyScalar(s), tangent.multiplyScalar(s)).setPosition(pos);
   };
 
   const frame = (now: number) => {
@@ -176,10 +318,11 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     const delta = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
     last = now;
     clock += delta;
+    // Long frames step the resolution down, never below 0.75.
     frameTime += (delta - frameTime) * 0.05;
     slow = frameTime > 1 / 40 ? slow + delta : 0;
-    if (slow > 1.2 && roomScale > 0.34) {
-      roomScale = Math.max(0.33, roomScale * 0.8);
+    if (slow > 1.5 && pixelRatio > 0.76) {
+      pixelRatio = Math.max(0.75, pixelRatio * 0.8);
       slow = 0;
       width = 0;
     }
@@ -187,112 +330,65 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     ptr.sx = damp(ptr.sx, ptr.x, 3, delta);
     ptr.sy = damp(ptr.sy, ptr.y, 3, delta);
     ptr.son = damp(ptr.son, ptr.on, 6, delta);
-    camera();
+    placeCamera();
 
     const e = entered < 0 ? -1 : clock - entered;
-    const grow = e < 0 ? 0 : smooth(e, 0, 1.8);
-    const wave = e < 0 ? 0 : Math.min(1, Math.max(0, (e - 1.1) / 2.8));
-    const lit = e < 0 ? 0 : smooth(e, 1.4, 4.0);
-    const birdT = e - 3.0;
+    const lit = e < 0 ? 0 : smooth(e, 1.4, 4.2);
+    const birdT = e - 3.2;
     const morph = birdT < 2.3 ? 0 : Math.min(1.8, (birdT - 2.3) / 1.9);
     const glow = smooth(morph, 0.5, 1.6);
-    const beat = birdT < 2.8 ? 2.3 : 3.1;
-    flapPhase = (flapPhase + delta * beat * (1 - (birdT > 1.3 && birdT < 2.2 ? 0.9 : 0))) % 1;
-    const hold = birdT > 1.3 && birdT < 2.2 ? smooth(birdT, 1.3, 1.5) * (1 - smooth(birdT, 2.0, 2.2)) : 0;
+    shared.uTime.value = clock;
+    shared.uWave.value = e < 0 ? 0 : Math.min(1, Math.max(0, (e - 1.1) / 3.0));
+    shared.uLit.value = lit;
+    shared.uArm.value = Math.max(arm, e < 0 ? 0 : 1 - lit);
+    shared.uGlow.value = glow;
+    glowLight.intensity = glow * 30;
+    ledLight.intensity = 60 * lit;
+
+    const glide = birdT > 1.3 && birdT < 2.2;
+    flapPhase = (flapPhase + delta * (birdT < 2.8 ? 2.3 : 3.1) * (glide ? 0.1 : 1)) % 1;
+    const hold = glide ? smooth(birdT, 1.3, 1.5) * (1 - smooth(birdT, 2.0, 2.2)) : 0;
     const toHold = ((LEVEL_FRAME - flapPhase + 1.5) % 1) - 0.5;
-    const flap = (flapPhase + toHold * hold + 1) % 1;
     birdPose(Math.max(0, birdT) / 2.8);
     if (hitAge >= 0) hitAge = hitAge > 3 ? -1 : hitAge + delta;
 
-    // Room, at reduced resolution.
-    gl.disable(gl.DEPTH_TEST);
-    gl.disable(gl.BLEND);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-    gl.viewport(0, 0, roomW, roomH);
-    gl.useProgram(room.p);
-    gl.bindVertexArray(tri);
-    gl.uniform2f(room.u("uRes"), roomW, roomH);
-    gl.uniform1f(room.u("uTime"), clock);
-    gl.uniform3fv(room.u("uCam"), basis.eye);
-    gl.uniform3fv(room.u("uRight"), basis.right);
-    gl.uniform3fv(room.u("uUp"), basis.up);
-    gl.uniform3fv(room.u("uFwd"), basis.fwd);
-    gl.uniform1f(room.u("uTan"), basis.tan);
-    gl.uniform1f(room.u("uAspect"), basis.aspect);
-    gl.uniform1f(room.u("uArm"), Math.max(arm, e < 0 ? 0 : 1 - lit));
-    gl.uniform1f(room.u("uWave"), wave);
-    gl.uniform1f(room.u("uLit"), lit);
-    gl.uniform1f(room.u("uGlow"), glow);
-    gl.uniform1f(room.u("uRipple"), hitAge >= 0 ? Math.exp(-hitAge) : 0);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    beads.visible = birdT > 0;
+    const u = beadMat.uniforms;
+    u.uFlap.value = (flapPhase + toHold * hold + 1) % 1;
+    u.uMorph.value = morph;
+    u.uBirdOn.value = 1;
+    u.uRayOn.value = ptr.son * smooth(morph, 1.2, 1.8);
+    ndc.set(ptr.sx, ptr.sy);
+    ray.setFromCamera(ndc, camera);
+    u.uRayD.value.copy(ray.ray.direction);
+    u.uHitAge.value = hitAge;
+    u.uPx.value = (height * pixelRatio) / (2 * 0.38);
+    beadGeo.setDrawRange(0, BIRD_SAMPLES * (morph > 0 ? copies : 1));
 
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, width, height);
-    gl.useProgram(blit.p);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, roomTex);
-    gl.uniform1i(blit.u("uRoom"), 0);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-    // Beads, depth-tested against each other.
-    gl.clear(gl.DEPTH_BUFFER_BIT);
-    if (birdT > 0) {
-      gl.enable(gl.DEPTH_TEST);
-      gl.depthMask(true);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      gl.useProgram(beads.p);
-      gl.bindVertexArray(beadVao);
-      gl.bindTexture(gl.TEXTURE_2D, birdTex);
-      gl.uniform1i(beads.u("uPos"), 0);
-      gl.uniformMatrix4fv(beads.u("uViewProj"), false, viewProj);
-      gl.uniformMatrix4fv(beads.u("uBird"), false, birdMat);
-      gl.uniform1f(beads.u("uFlap"), flap);
-      gl.uniform1f(beads.u("uMorph"), morph);
-      gl.uniform1f(beads.u("uBirdOn"), 1);
-      gl.uniform1f(beads.u("uTime"), clock);
-      gl.uniform1f(beads.u("uCopies"), copies);
-      gl.uniform3fv(beads.u("uRayO"), basis.eye);
-      gl.uniform3fv(beads.u("uRayD"), rayAt(ptr.sx, ptr.sy));
-      gl.uniform1f(beads.u("uRayOn"), ptr.son * smooth(morph, 1.2, 1.8));
-      gl.uniform3fv(beads.u("uHitDir"), hitDir);
-      gl.uniform1f(beads.u("uHitAge"), hitAge);
-      gl.uniform1f(beads.u("uPx"), height / (2 * basis.tan));
-      gl.drawArrays(gl.POINTS, 0, BIRD_SAMPLES * (morph > 0 ? copies : 1));
+    wireMat.uniforms.uGrow.value = e < 0 ? 0 : smooth(e, 0, 1.8);
+    wireMat.uniforms.uAlpha.value = e < 0 ? 0 : 1 - smooth(e, 3.4, 4.8);
+    wireMat.uniforms.uKeep.value = e < 0 ? 0.45 + arm * 0.55 : 0.14;
+    if (mirror) {
+      (mirror.material as THREE.ShaderMaterial).uniforms.uRipple.value = hitAge >= 0 ? Math.exp(-hitAge) : 0;
+      mirror.visible = lit > 0.01;
     }
-
-    // Wireframe over everything: the room drawing itself, the chamber's
-    // edges staying as glass once it is lit.
-    gl.enable(gl.DEPTH_TEST);
-    gl.depthMask(false);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);
-    gl.useProgram(wire.p);
-    gl.bindVertexArray(wireVao);
-    gl.uniformMatrix4fv(wire.u("uViewProj"), false, viewProj);
-    gl.uniform1f(wire.u("uGrow"), grow);
-    gl.uniform1f(wire.u("uAlpha"), e < 0 ? 0 : 1 - smooth(e, 3.2, 4.6));
-    gl.uniform1f(wire.u("uKeep"), e < 0 ? 0.45 + arm * 0.55 : 0.18);
-    gl.drawArrays(gl.LINES, 0, wires.count);
-    gl.depthMask(true);
+    composer.render();
   };
 
   return {
     setArm(value) { arm = value; },
     enter(instant = false) {
       if (entered >= 0) return;
-      entered = instant ? clock - 12 : clock;
+      entered = instant ? clock - 14 : clock;
     },
     pointer(x, y, on) { ptr.x = x; ptr.y = y; ptr.on = on ? 1 : 0; },
     click(x, y) {
-      const d = rayAt(x, y);
-      const o = sub(basis.eye, CHAMBER_CENTRE);
-      const b = dot(o, d);
-      const c = dot(o, o) - SPHERE_RADIUS * SPHERE_RADIUS;
-      const disc = b * b - c;
-      if (disc < 0) return;
-      const t = -b - Math.sqrt(disc);
-      hitDir = norm([o[0] + d[0] * t, o[1] + d[1] * t, o[2] + d[2] * t]);
+      ndc.set(x, y);
+      ray.setFromCamera(ndc, camera);
+      const centre = new THREE.Vector3(...CHAMBER_CENTRE);
+      const hit = ray.ray.intersectSphere(new THREE.Sphere(centre, SPHERE_RADIUS), new THREE.Vector3());
+      if (!hit) return;
+      beadMat.uniforms.uHitDir.value.copy(hit.sub(centre).normalize());
       hitAge = 0;
     },
     setActive(next) {
@@ -303,12 +399,17 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     },
     dispose() {
       cancelAnimationFrame(frameId);
-      [room.p, blit.p, beads.p, wire.p].forEach((p) => gl.deleteProgram(p));
-      [triBuffer, wireBuffer].forEach((b) => gl.deleteBuffer(b));
-      [tri, wireVao, beadVao].forEach((v) => gl.deleteVertexArray(v));
-      [birdTex, roomTex].forEach((t) => gl.deleteTexture(t));
-      gl.deleteFramebuffer(fbo);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      scene.traverse((o) => {
+        const m = o as THREE.Mesh;
+        m.geometry?.dispose();
+        const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
+        mats.forEach((x) => x.dispose());
+      });
+      [lmRoom, lmGlow, board, smoothTex, floorTex, birdTex].forEach((t) => t.dispose());
+      mirror?.dispose();
+      composer.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
     },
   };
 }

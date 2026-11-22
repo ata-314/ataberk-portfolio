@@ -4,18 +4,16 @@
 // that flow over the surface. The cursor parts the beads, a click sends a
 // ripple across them.
 
-export const beadVertex = `#version 300 es
-precision highp float;
+// three ShaderMaterial, glslVersion GLSL3 (for gl_VertexID and texelFetch).
+export const beadVertex = /* glsl */ `
 precision highp sampler2D;
 uniform sampler2D uPos;
-uniform mat4 uViewProj;
 uniform mat4 uBird;
 uniform float uFlap;
 uniform float uMorph;
 uniform float uBirdOn;
 uniform float uTime;
 uniform float uCopies;
-uniform vec3 uRayO;
 uniform vec3 uRayD;
 uniform float uRayOn;
 uniform vec3 uHitDir;
@@ -73,7 +71,7 @@ void main() {
   }
   vec3 sphere = CENTRE + n * radius;
   // The cursor parts the beads.
-  vec3 off = sphere - (uRayO + uRayD * dot(sphere - uRayO, uRayD));
+  vec3 off = sphere - (cameraPosition + uRayD * dot(sphere - cameraPosition, uRayD));
   float push = (1.0 - smoothstep(0.0, 0.45, length(off))) * uRayOn;
   sphere += normalize(off + 1e-4) * push * 0.22 + n * push * 0.1;
 
@@ -88,57 +86,33 @@ void main() {
 
   // Light: from the LED slab above, darker in the grooves, a few sparkles.
   vec3 toLed = normalize(vec3(0.0, 4.1, 0.0) - p);
-  vec3 toEye = normalize(uRayO - p);
+  vec3 toEye = normalize(cameraPosition - p);
   float diffuse = max(dot(n, toLed), 0.0);
   float front = max(dot(n, toEye), 0.0);
-  float lum = mix(0.95, (0.16 + diffuse * 1.05 + front * 0.42) * (1.0 - groove * 0.5), e);
-  float sparkle = step(0.992, hash(id + floor(uTime * 2.5 + h * 3.0)));
-  vec3 col = mix(vec3(0.95, 0.93, 0.87), vec3(0.82, 0.88, 1.0), e) * (lum + sparkle * 1.6 * e);
+  float under = smoothstep(0.3, -0.9, n.y);
+  float lum = mix(0.55, (0.07 + pow(diffuse, 1.5) * 1.7 + front * 0.2) * (1.0 - groove * 0.68) * (1.0 - under * 0.5) * (0.65 + 0.7 * h2), e);
+  float sparkle = step(0.996, hash(id + floor(uTime * 2.5 + h * 3.0))) * (1.0 - groove);
+  vec3 col = mix(vec3(0.95, 0.93, 0.87), vec3(0.8, 0.87, 1.0), e) * (lum + sparkle * 3.0 * e);
   col = mix(col, vec3(0.78, 1.0, 0.24), push * push * 0.3);
 
-  vec4 clip = uViewProj * vec4(p, 1.0);
+  vec4 clip = projectionMatrix * viewMatrix * vec4(p, 1.0);
   gl_Position = clip;
-  float world = mix(0.03, 0.036, e);
+  float world = mix(0.03, 0.024, e);
   gl_PointSize = max(1.5, world * uPx / clip.w);
   vCol = col;
   vAlpha = alpha;
 }`;
 
-export const beadFragment = `#version 300 es
-precision highp float;
+export const beadFragment = /* glsl */ `
 in vec3 vCol;
 in float vAlpha;
 out vec4 outColor;
 void main() {
   vec2 c = gl_PointCoord * 2.0 - 1.0;
-  if (vAlpha < 0.01 || max(abs(c.x), abs(c.y)) > 0.86) discard;
+  // Fading beads dissolve by dither, so every bead stays opaque.
+  float dither = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+  if (vAlpha < dither || max(abs(c.x), abs(c.y)) > 0.86) discard;
   // A small lit cube: brighter top face, darker lower edge.
   float shade = 1.05 - 0.3 * smoothstep(-0.2, 0.86, c.y) - 0.1 * c.x;
-  outColor = vec4(vCol * shade, vAlpha);
-}`;
-
-export const wireVertex = `#version 300 es
-precision highp float;
-in vec3 aA;
-in vec3 aB;
-in float aEnd;
-in float aBirth;
-uniform mat4 uViewProj;
-uniform float uGrow;
-uniform float uAlpha;
-uniform float uKeep;
-out float vA;
-void main() {
-  float g = aBirth < 0.0 ? 1.0 : clamp((uGrow * 1.3 - aBirth) / 0.25, 0.0, 1.0);
-  vec3 p = aEnd < 0.5 ? aA : mix(aA, aB, g);
-  vA = step(0.001, g) * (aBirth < 0.0 ? max(uAlpha, uKeep) : uAlpha);
-  gl_Position = uViewProj * vec4(p, 1.0);
-}`;
-
-export const wireFragment = `#version 300 es
-precision highp float;
-in float vA;
-out vec4 outColor;
-void main() {
-  outColor = vec4(vec3(0.62, 0.74, 1.0) * vA * 0.55, 1.0);
+  outColor = vec4(vCol * shade, 1.0);
 }`;
