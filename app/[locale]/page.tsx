@@ -17,6 +17,7 @@ import { AISystems } from "@/components/sections/AISystems";
 import { FlightGap } from "@/components/sections/FlightGap";
 import { InlineCta } from "@/components/sections/InlineCta";
 import { AuditOffer } from "@/components/contact/AuditOffer";
+import { Atrium } from "@/components/sections/Atrium";
 import {
   AboutPreview,
   ContactFinale,
@@ -73,6 +74,7 @@ export default async function Home({
         <AISystems locale={locale} t={t.aiSystems} />
         <FlightGap size="lg" />
         <ContactFinale locale={locale} t={t.contact} />
+        <Atrium locale={locale} />
         <Footer t={t.footer} name={t.name} locale={locale} />
       </main>
     </SmoothScroll>
