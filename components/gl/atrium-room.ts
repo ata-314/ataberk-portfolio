@@ -42,9 +42,11 @@ attribute vec2 uv1;
 varying vec2 vUv;
 varying vec2 vLm;
 varying vec3 vWp;
+varying vec3 vN;
 void main() {
   vUv = uv;
   vLm = uv1;
+  vN = normalize(mat3(modelMatrix) * normal);
   vec4 wp = modelMatrix * vec4(position, 1.0);
   vWp = wp.xyz;
   gl_Position = projectionMatrix * viewMatrix * wp;
@@ -54,6 +56,8 @@ void main() {
 export const archFragment = /* glsl */ `
 ${commonGlsl}
 uniform sampler2D uAlbedo;
+uniform sampler2D uRelief;
+uniform float uHasRelief;
 uniform sampler2D uLmRoom;
 uniform sampler2D uLmGlow;
 uniform vec3 uTint;
@@ -64,6 +68,25 @@ uniform float uExposure;
 varying vec2 vUv;
 varying vec2 vLm;
 varying vec3 vWp;
+varying vec3 vN;
+// The concrete's relief, lit by the light falling from above and the LED:
+// the bake holds the light, this lets the surface catch it.
+float relief() {
+  if (uHasRelief < 0.5) return 1.0;
+  vec3 ng = normalize(vN);
+  vec3 dp1 = dFdx(vWp), dp2 = dFdy(vWp);
+  vec2 du1 = dFdx(vUv), du2 = dFdy(vUv);
+  vec3 dp2perp = cross(dp2, ng), dp1perp = cross(ng, dp1);
+  vec3 tg = dp2perp * du1.x + dp1perp * du2.x;
+  vec3 bt = dp2perp * du1.y + dp1perp * du2.y;
+  float inv = inversesqrt(max(dot(tg, tg), dot(bt, bt)) + 1e-8);
+  vec3 tn = texture2D(uRelief, vUv).xyz * 2.0 - 1.0;
+  vec3 nd = normalize(tg * inv * tn.x + bt * inv * tn.y + ng * tn.z);
+  vec3 l = normalize(normalize(vec3(0.0, 4.1, 0.0) - vWp) + vec3(0.0, 0.8, 0.0));
+  // Fades out where the texture is too fine to resolve (no sparkle).
+  float far = smoothstep(0.004, 0.02, length(fwidth(vUv)));
+  return clamp(1.0 + dot(nd - ng, l) * 0.7 * (1.0 - far), 0.8, 1.2);
+}
 vec3 decode(vec3 v) { return (exp2(v * ${LOG_RANGE}) - 1.0) / ${LM_K.toFixed(1)}; }
 void main() {
   // The bake's warm accents are pulled toward the site's palette: mostly
@@ -76,7 +99,7 @@ void main() {
     col = uEmit + light * 0.003;
   } else {
     vec3 albedo = texture2D(uAlbedo, vUv).rgb * uTint;
-    col = albedo * light * uExposure;
+    col = albedo * light * uExposure * relief();
   }
   col = reveal(col, vWp);
   if (uKind > 1.5) {
@@ -105,7 +128,11 @@ void main() {
   vec2 g = vWp.xz / 0.13;
   vec2 cell = floor(g);
   float h = hash12(cell);
-  float dotShape = smoothstep(0.26, 0.05, length(fract(g) - 0.5));
+  // Antialiased dots that settle to an even glow when too small to resolve
+  // (no moiré as the camera drifts).
+  float d = length(fract(g) - 0.5);
+  float aa = fwidth(d) * 1.5;
+  float dotShape = mix(1.0 - smoothstep(0.17 - aa, 0.17 + aa, d), 0.09, smoothstep(0.08, 0.25, aa));
   float twinkle = 0.8 + 0.2 * sin(uTime * (0.25 + h * 0.5) + h * 40.0);
   vec3 col = vec3(0.02) + vec3(0.8, 0.88, 1.0) * dotShape * twinkle * uLed;
   gl_FragColor = vec4(fogged(reveal(col, vWp) + vec3(0.6, 0.7, 1.0) * dotShape * uArm * 0.25 * (1.0 - uLit), vWp), 1.0);
@@ -145,7 +172,8 @@ void main() {
     float stripe = pow(0.5 + 0.5 * sin(u * 1.25 + sin(u * 0.29) * 3.0), 10.0);
     shafts += stripe * smoothstep(0.0, 8.0, q.y) * smoothstep(13.0, 7.0, q.y) * (0.6 + 0.4 * vnoise(q.xz * 0.7 + uTime * 0.05));
     float inside = smoothstep(2.3, 1.8, max(abs(q.x), abs(q.z))) * step(q.y, 4.1) * step(0.0, q.y);
-    beam += inside * (0.5 + 0.5 * vnoise(q.xy * 1.3 + vec2(0.0, uTime * 0.2))) * (0.4 + 0.6 * q.y / 4.1);
+    float streak = pow(vnoise(q.xz * 7.0), 6.0) * 5.0;
+    beam += inside * (0.35 + 0.35 * vnoise(q.xy * 1.3 + vec2(0.0, uTime * 0.12)) + streak) * (0.4 + 0.6 * q.y / 4.1);
   }
   shafts *= span / 14.0;
   beam *= span / 14.0;
@@ -190,12 +218,12 @@ void main() {
   float r = length(p);
   vec2 shift = pool
     ? normalize(p + 1e-4) * sin(r * 12.0 - uTime * 1.8) * 0.012 * (0.5 + uRipple) * exp(-r * 0.4)
-    : (vec2(vnoise(p * 3.0), vnoise(p * 3.0 + 9.0)) - 0.5) * 0.005;
+    : vec2(0.0);
   vec4 uv = vUv;
   uv.xy += shift * uv.w;
   vec3 refl = texture2DProj(tDiffuse, uv).rgb * 0.5;
   // The pool reads as deep, dark water under its reflections.
-  if (pool) refl *= 0.7;
+  if (pool) refl *= 0.45;
   refl += texture2DProj(tDiffuse, uv + vec4(0.006, 0.0, 0.0, 0.0) * uv.w).rgb * 0.25;
   refl += texture2DProj(tDiffuse, uv - vec4(0.006, 0.0, 0.0, 0.0) * uv.w).rgb * 0.25;
   float puddle = smoothstep(0.42, 0.66, vnoise(p * 0.32 + 3.0));
@@ -231,8 +259,8 @@ void main() {
   gl_FragColor = vec4(vec3(0.62, 0.74, 1.0) * vA * 0.7, 1.0);
 }`;
 
-// Haze round the sphere, a curtain of light falling from the LED slab, and
-// mist over the pool. All additive, all slow: nothing here may flicker.
+// Haze round the sphere and mist over the pool (the light curtain falls
+// inside the air volume). All additive, all slow: nothing here may flicker.
 export const hazeVertex = /* glsl */ `
 varying vec2 vUv;
 varying vec3 vWp;
@@ -262,24 +290,6 @@ void main() {
   float n = vnoise(p * 1.1 + vec2(uTime * 0.05, uTime * 0.03)) * 0.6 + vnoise(p * 2.7 - uTime * 0.04) * 0.4;
   float fall = exp(-dot(p, p) * 0.12);
   gl_FragColor = vec4(vec3(0.55, 0.65, 0.9) * pow(n, 3.0) * fall * 0.05 * uLit * (0.35 + uGlow), 1.0);
-}`;
-
-export const curtainVertex = /* glsl */ `
-attribute float aSeed;
-attribute float aT;
-uniform float uTime;
-varying float vB;
-void main() {
-  float wave = pow(0.5 + 0.5 * sin(uTime * 0.35 + aSeed * 6.2832), 4.0);
-  vB = (0.25 + 0.75 * wave) * pow(1.0 - aT, 1.6);
-  gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0);
-}`;
-
-export const curtainFragment = /* glsl */ `
-uniform float uAmount;
-varying float vB;
-void main() {
-  gl_FragColor = vec4(vec3(0.7, 0.8, 1.0) * vB * uAmount, 1.0);
 }`;
 
 // Last: the site's still grain and a vignette, in display space.

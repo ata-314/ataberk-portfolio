@@ -109,9 +109,14 @@ export function Atrium({ locale }: { locale: Locale }) {
     }, { rootMargin: "800px 0px" });
     near.observe(section);
     const onScreen = new IntersectionObserver((entries) => {
-      visible = entries.some((e) => e.isIntersecting);
-      scene?.setActive(visible);
-    });
+      for (const e of entries) {
+        visible = e.isIntersecting;
+        scene?.setActive(visible);
+        // Nearly all of the screen: the main stage behind may rest.
+        if (e.intersectionRatio > 0.9) document.documentElement.dataset.atrium = "cover";
+        else delete document.documentElement.dataset.atrium;
+      }
+    }, { threshold: [0, 0.5, 0.9, 0.95, 1] });
     onScreen.observe(section);
 
     return () => {
@@ -119,6 +124,7 @@ export function Atrium({ locale }: { locale: Locale }) {
       cancelAnimationFrame(frame);
       near.disconnect();
       onScreen.disconnect();
+      delete document.documentElement.dataset.atrium;
       section.removeEventListener("pointerdown", onDown);
       section.removeEventListener("pointermove", onMove);
       section.removeEventListener("pointerup", onUp);

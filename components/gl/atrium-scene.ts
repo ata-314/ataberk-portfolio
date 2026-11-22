@@ -9,8 +9,7 @@ import { fetchBake } from "./bake-cache";
 import { beadVertex, beadFragment } from "./atrium-beads";
 import {
   archVertex, archFragment, ledVertex, ledFragment, airVertex, airFragment,
-  mirrorShader, wireVertex, wireFragment, hazeVertex, haloFragment, mistFragment,
-  curtainVertex, curtainFragment, grainShader,
+  mirrorShader, wireVertex, wireFragment, hazeVertex, haloFragment, mistFragment, grainShader,
 } from "./atrium-room";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { CHAMBER_CENTRE, SPHERE_RADIUS, SURFACES, EMITTERS, chamberEdges, type Vec3 } from "./atrium-world";
@@ -79,13 +78,16 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
   renderer.setPixelRatio(pixelRatio);
 
   const texLoader = new THREE.TextureLoader();
-  const [gltf, lmRoom, lmGlow, board, smoothTex, floorTex, bake] = await Promise.all([
+  const [gltf, lmRoom, lmGlow, board, smoothTex, floorTex, boardN, smoothN, floorN, bake] = await Promise.all([
     new GLTFLoader().loadAsync(`${BASE}atrium.glb`),
     loadTexture(texLoader, `${BASE}lm-room${mobile ? "-1k" : ""}.webp`, false),
     loadTexture(texLoader, `${BASE}lm-glow${mobile ? "-1k" : ""}.webp`, false),
     loadTexture(texLoader, `${BASE}board.webp`, true),
     loadTexture(texLoader, `${BASE}smooth.webp`, true),
     loadTexture(texLoader, `${BASE}floor.webp`, true),
+    loadTexture(texLoader, `${BASE}board-n.webp`, false),
+    loadTexture(texLoader, `${BASE}smooth-n.webp`, false),
+    loadTexture(texLoader, `${BASE}floor-n.webp`, false),
     fetchBake("/models/bird-bake.bin"),
   ]);
   for (const t of [lmRoom, lmGlow]) {
@@ -94,6 +96,7 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     t.needsUpdate = true;
   }
   const albedo: Record<string, THREE.Texture> = { board, smooth: smoothTex, floor: floorTex };
+  const relief: Record<string, THREE.Texture> = { board: boardN, smooth: smoothN, floor: floorN };
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x050506);
@@ -120,7 +123,10 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     let isPlant = false;
     for (let n: THREE.Object3D | null = mesh; n; n = n.parent) if (n.name.startsWith("inst_")) isPlant = true;
     if (isPlant) {
-      plantMaterials.add(mesh.material as THREE.MeshStandardMaterial);
+      const pm = mesh.material as THREE.MeshStandardMaterial;
+      // Leaf cut-outs resolve through MSAA instead of shimmering.
+      pm.alphaToCoverage = !mobile;
+      plantMaterials.add(pm);
       return;
     }
     // The pool's water: dark, its look comes from the reflection laid over it.
@@ -140,6 +146,8 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
       uniforms: {
         ...shared,
         uAlbedo: { value: surface ? albedo[surface.tex] : board },
+        uRelief: { value: surface ? relief[surface.tex] : boardN },
+        uHasRelief: { value: surface ? 1 : 0 },
         uLmRoom: { value: lmRoom },
         uLmGlow: { value: lmGlow },
         uTint: { value: new THREE.Vector3(...(surface?.tint ?? [0.5, 0.5, 0.5])) },
@@ -258,7 +266,7 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
   wire.renderOrder = 3;
   scene.add(wire);
 
-  // Haze round the sphere, mist over the pool, the light curtain.
+  // Haze round the sphere and mist over the pool.
   const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 7.5), new THREE.ShaderMaterial({ vertexShader: hazeVertex, fragmentShader: haloFragment, uniforms: { uGlow: shared.uGlow }, ...additive }));
   halo.position.set(...CHAMBER_CENTRE);
@@ -267,22 +275,7 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
   mist.rotation.x = -Math.PI / 2;
   mist.position.y = 0.35;
   mist.renderOrder = 1;
-  const curtainPos: number[] = [], curtainSeed: number[] = [], curtainT: number[] = [];
-  for (let i = 0; i < 260; i++) {
-    const x = (Math.random() * 2 - 1) * 1.95, z = (Math.random() * 2 - 1) * 1.95, seed = Math.random();
-    const bottom = 0.3 + Math.random() * 1.6;
-    curtainPos.push(x, 4.08, z, x, bottom, z);
-    curtainSeed.push(seed, seed);
-    curtainT.push(0, 1);
-  }
-  const curtainGeo = new THREE.BufferGeometry();
-  curtainGeo.setAttribute("position", new THREE.Float32BufferAttribute(curtainPos, 3));
-  curtainGeo.setAttribute("aSeed", new THREE.Float32BufferAttribute(curtainSeed, 1));
-  curtainGeo.setAttribute("aT", new THREE.Float32BufferAttribute(curtainT, 1));
-  const curtainMat = new THREE.ShaderMaterial({ vertexShader: curtainVertex, fragmentShader: curtainFragment, uniforms: { uTime: shared.uTime, uAmount: { value: 0 } }, ...additive });
-  const curtain = new THREE.LineSegments(curtainGeo, curtainMat);
-  curtain.renderOrder = 1;
-  scene.add(halo, mist, curtain);
+  scene.add(halo, mist);
 
   // Beads: the bird's grains, then the sphere.
   const copies = mobile ? 4 : 10;
@@ -296,8 +289,8 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     vertexShader: beadVertex,
     fragmentShader: beadFragment,
     uniforms: {
-      uPos: { value: birdTex }, uBird: { value: birdMat }, uFlap: { value: 0 }, uMorph: { value: 0 },
-      uBirdOn: { value: 0 }, uTime: shared.uTime, uCopies: { value: copies },
+      uPos: { value: birdTex }, uBird: { value: birdMat }, uFlap: { value: 0 }, uForm: { value: 0 },
+      uDense: { value: 0 }, uTime: shared.uTime, uCopies: { value: copies },
       uRayD: { value: new THREE.Vector3(0, 0, -1) }, uRayOn: { value: 0 },
       uHitDir: { value: new THREE.Vector3(0, 0, 1) }, uHitAge: { value: -1 }, uPx: { value: 1000 },
     },
@@ -308,7 +301,10 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
   scene.add(beads);
 
   // Post: bloom on the HDR frame, then ACES and sRGB.
-  const composer = new EffectComposer(renderer);
+  // Rendered with MSAA: without it every hard edge crawls as the camera
+  // drifts with the cursor.
+  const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: mobile ? 0 : 4 });
+  const composer = new EffectComposer(renderer, target);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.55, 0.6, 1.0);
   composer.addPass(bloom);
@@ -329,11 +325,11 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     camera.updateProjectionMatrix();
   };
 
-  let arm = 0, entered = -1, clock = 0, last = 0, frameId = 0, active = false, flapPhase = 0;
+  let arm = 0, entered = -1, clock = 0, last = 0, frameId = 0, active = false, flapPhase = 0, hold = 0;
   let slow = 0, frameTime = 1 / 60;
   const ptr = { x: 0, y: 0, on: 0, sx: 0, sy: 0, son: 0 };
   let hitAge = -1;
-  const target = new THREE.Vector3(0, 2.55, 0);
+  const lookAt = new THREE.Vector3(0, 2.55, 0);
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   const tangent = new THREE.Vector3(), side = new THREE.Vector3(), upv = new THREE.Vector3(), pos = new THREE.Vector3();
@@ -341,18 +337,27 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
 
   const placeCamera = () => {
     const distance = Math.max(11.5, (camera.aspect < 1 ? 2.9 : 2.4) / (0.38 * camera.aspect));
-    camera.position.set(ptr.sx * 0.6, 2.0 + ptr.sy * 0.3, distance);
-    camera.lookAt(target);
+    camera.position.set(ptr.sx * 0.25, 2.0 + ptr.sy * 0.12, distance);
+    camera.lookAt(lookAt);
   };
 
-  const birdPose = (t: number) => {
-    const k = 1 - Math.pow(1 - Math.min(1, t), 1.7);
-    flightPath.getPoint(k, pos);
-    if (k > 0.98) tangent.subVectors(PATH[3], PATH[2]).normalize();
-    else flightPath.getTangent(k, tangent);
+  // First the flight in along the path; afterwards the bird circles slowly
+  // inside the chamber whenever the sphere pours back into it.
+  const birdPose = (t: number, loop: number, amp: number) => {
+    const s = mobile ? 0.42 : 0.58;
+    if (loop < 0) {
+      const k = 1 - Math.pow(1 - Math.min(1, t), 1.7);
+      flightPath.getPoint(k, pos);
+      if (k > 0.98) tangent.subVectors(PATH[3], PATH[2]).normalize();
+      else flightPath.getTangent(k, tangent);
+    } else {
+      const a = loop * 0.45;
+      // A slow lazy-eight across the chamber, seen mostly side-on.
+      pos.set(Math.sin(a) * 0.7 * amp, 2.25 + Math.sin(loop * 1.2) * 0.12 * amp, Math.sin(2 * a) * 0.25 * amp);
+      tangent.set(Math.cos(a) * 0.7, Math.cos(loop * 1.2) * 0.05, Math.cos(2 * a) * 0.5 * amp + 0.001).normalize();
+    }
     side.crossVectors(worldUp, tangent).normalize();
     upv.crossVectors(tangent, side);
-    const s = mobile ? 0.36 : 0.42;
     birdMat.makeBasis(side.multiplyScalar(s), upv.multiplyScalar(s), tangent.multiplyScalar(s)).setPosition(pos);
   };
 
@@ -370,16 +375,26 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
       width = 0;
     }
     resize();
-    ptr.sx = damp(ptr.sx, ptr.x, 3, delta);
-    ptr.sy = damp(ptr.sy, ptr.y, 3, delta);
+    ptr.sx = damp(ptr.sx, ptr.x, 1.5, delta);
+    ptr.sy = damp(ptr.sy, ptr.y, 1.5, delta);
     ptr.son = damp(ptr.son, ptr.on, 6, delta);
     placeCamera();
 
     const e = entered < 0 ? -1 : clock - entered;
     const lit = e < 0 ? 0 : smooth(e, 1.4, 4.2);
     const birdT = e - 3.2;
-    const morph = birdT < 2.3 ? 0 : Math.min(1.8, (birdT - 2.3) / 1.9);
-    const glow = smooth(morph, 0.5, 1.6);
+    // The form: 0 bird, 1 sphere. It forms once after the flight in, then
+    // cycles: sphere 10 s, pours into the bird 3 s, bird 6 s, back 3 s.
+    const FORMED = 5.7;
+    const loop = birdT - FORMED;
+    let form = Math.min(1, Math.max(0, (birdT - 2.3) / (FORMED - 2.3)));
+    let amp = 0;
+    if (loop > 0) {
+      const c = loop % 22;
+      form = c < 10 ? 1 : c < 13 ? 1 - smooth(c, 10, 13) : c < 19 ? 0 : smooth(c, 19, 22);
+      amp = smooth(c, 11, 14) * (1 - smooth(c, 18, 21));
+    }
+    const glow = smooth(form, 0.3, 0.9) * smooth(birdT, 3.0, 5.0);
     shared.uTime.value = clock;
     shared.uWave.value = e < 0 ? 0 : Math.min(1, Math.max(0, (e - 1.1) / 3.0));
     shared.uLit.value = lit;
@@ -388,25 +403,27 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     glowLight.intensity = glow * 30;
     ledLight.intensity = 60 * lit;
 
-    const glide = birdT > 1.3 && birdT < 2.2;
-    flapPhase = (flapPhase + delta * (birdT < 2.8 ? 2.3 : 3.1) * (glide ? 0.1 : 1)) % 1;
-    const hold = glide ? smooth(birdT, 1.3, 1.5) * (1 - smooth(birdT, 2.0, 2.2)) : 0;
+    // Wing beat: steady on the way in, slower with long glides in the loop.
+    const inLoop = loop > 0;
+    const glide = inLoop ? Math.sin(loop * 0.9) > 0.55 : birdT > 1.3 && birdT < 2.2;
+    flapPhase = (flapPhase + delta * (inLoop ? 1.5 : 2.3) * (glide ? 0.15 : 1)) % 1;
+    hold = damp(hold, glide ? 1 : 0, 4, delta);
     const toHold = ((LEVEL_FRAME - flapPhase + 1.5) % 1) - 0.5;
-    birdPose(Math.max(0, birdT) / 2.8);
+    birdPose(Math.max(0, birdT) / 2.8, inLoop ? loop : -1, amp);
     if (hitAge >= 0) hitAge = hitAge > 3 ? -1 : hitAge + delta;
 
     beads.visible = birdT > 0;
     const u = beadMat.uniforms;
     u.uFlap.value = (flapPhase + toHold * hold + 1) % 1;
-    u.uMorph.value = morph;
-    u.uBirdOn.value = 1;
-    u.uRayOn.value = ptr.son * smooth(morph, 1.2, 1.8);
+    u.uForm.value = form;
+    u.uDense.value = inLoop ? 1 : 0;
+    u.uRayOn.value = ptr.son * smooth(form, 0.8, 1);
     ndc.set(ptr.sx, ptr.sy);
     ray.setFromCamera(ndc, camera);
     u.uRayD.value.copy(ray.ray.direction);
     u.uHitAge.value = hitAge;
     u.uPx.value = (height * pixelRatio) / (2 * 0.38);
-    beadGeo.setDrawRange(0, BIRD_SAMPLES * (morph > 0 ? copies : 1));
+    beadGeo.setDrawRange(0, BIRD_SAMPLES * (form > 0 || inLoop ? copies : 1));
 
     wireMat.uniforms.uGrow.value = e < 0 ? 0 : smooth(e, 0, 1.8);
     wireMat.uniforms.uAlpha.value = e < 0 ? 0 : 1 - smooth(e, 3.4, 4.8);
@@ -416,7 +433,6 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
       mirror.visible = lit > 0.01;
     }
     halo.lookAt(camera.position);
-    curtainMat.uniforms.uAmount.value = 0.05 * lit + 0.05 * glow;
     composer.render();
   };
 
@@ -450,7 +466,8 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
         const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
         mats.forEach((x) => x.dispose());
       });
-      [lmRoom, lmGlow, board, smoothTex, floorTex, birdTex].forEach((t) => t.dispose());
+      [lmRoom, lmGlow, board, smoothTex, floorTex, boardN, smoothN, floorN, birdTex].forEach((t) => t.dispose());
+      target.dispose();
       mirror?.dispose();
       composer.dispose();
       renderer.dispose();

@@ -793,6 +793,13 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
     const render = (now: number) => {
       if (disposed) return;
       frameId = requestAnimationFrame(render);
+      // The atrium at the foot of the page covers the whole screen with its
+      // own canvas: while it does, this stage rests instead of competing
+      // with it for the GPU.
+      if (document.documentElement.dataset.atrium === "cover") {
+        paceLast = now;
+        return;
+      }
       const raw = now - paceLast;
       paceLast = now;
       if (time > 4 && raw < 250 && document.visibilityState === "visible") {
