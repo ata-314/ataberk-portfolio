@@ -1,8 +1,8 @@
 // Beads: the site's baked bird flies into the glass chamber and its grains
 // come apart into a sphere of small voxel beads (each grain spawns a few
-// copies on the way), lit from the LED slab above, with slow spiral grooves
-// that flow over the surface. The cursor parts the beads, a click sends a
-// ripple across them.
+// copies on the way): a thick, wobbling shell wound with white ribbons over
+// dark navy, lit from the LED slab above; now and then a ribbon peels off and
+// settles again. The cursor parts the beads, a click ripples them.
 
 // three ShaderMaterial, glslVersion GLSL3 (for gl_VertexID and texelFetch).
 export const beadVertex = /* glsl */ `
@@ -35,6 +35,7 @@ vec3 birdAt(float idx, float frame) {
 
 mat3 rotY(float a) { float c = cos(a), s = sin(a); return mat3(c, 0.0, -s, 0.0, 1.0, 0.0, s, 0.0, c); }
 mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1.0, 0.0, 0.0, 0.0, c, s, 0.0, -s, c); }
+mat3 rotZ(float a) { float c = cos(a), s = sin(a); return mat3(c, s, 0.0, -s, c, 0.0, 0.0, 0.0, 1.0); }
 
 void main() {
   float id = float(gl_VertexID);
@@ -50,26 +51,42 @@ void main() {
   local -= vec3(0.0, -1.0, -0.25);
   vec3 bird = (uBird * vec4(local, 1.0)).xyz;
 
-  // Its place on the sphere: a Fibonacci lattice over every bead.
+  // Its place on the sphere: a Fibonacci lattice over every bead, spread
+  // through a thick shell, with a few loose beads drifting outside it.
   float total = N * uCopies;
   float si = grain * uCopies + copy;
   float y = 1.0 - 2.0 * (si + 0.5) / total;
   float ring = sqrt(max(0.0, 1.0 - y * y));
   float phi = si * 2.39996323;
   vec3 s = vec3(cos(phi) * ring, y, sin(phi) * ring);
-  // Spiral grooves flowing slowly over the surface.
-  float lat = asin(clamp(s.y, -1.0, 1.0));
-  float lon = atan(s.z, s.x);
-  float band = sin(lon * 2.0 + lat * 5.0 + uTime * 0.22);
-  float groove = smoothstep(0.15, 0.75, band);
-  mat3 spin = rotX(0.38) * rotY(uTime * 0.16);
+  float h3 = hash(id * 1.37 + 5.0);
+  float h4 = hash(id * 0.71 + 11.0);
+  // Diagonal ribbons wound round the sphere: white beads on them, dark navy
+  // beads between, with soft noisy edges. They turn with the sphere.
+  vec3 bs = rotX(-0.35) * rotZ(0.6) * s;
+  float lat = asin(clamp(bs.y, -1.0, 1.0));
+  float lon = atan(bs.z, bs.x);
+  float fuzz = sin(s.x * 9.0 + uTime * 0.3) * sin(s.y * 7.0 - uTime * 0.21) * sin(s.z * 8.0 + uTime * 0.17);
+  float stripe = sin(lat * 6.5 + lon + uTime * 0.12);
+  float white = smoothstep(0.0, 0.6, stripe + fuzz * 0.55 + (h4 - 0.5) * 0.35);
+  mat3 spin = rotX(0.42) * rotY(uTime * 0.11);
   vec3 n = spin * s;
-  float radius = R * (1.0 - 0.17 * groove) + (h - 0.5) * 0.06 + sin(uTime * 0.9 + h * 6.28) * 0.012;
+  // A slow wobble keeps the outline from ever being a clean sphere.
+  float wobble = 1.0 + 0.05 * sin(dot(s, vec3(2.1, 1.3, -1.7)) * 2.0 + uTime * 0.55) + 0.03 * sin(dot(s, vec3(-1.1, 2.7, 0.6)) * 3.0 - uTime * 0.4);
+  float loose = step(0.955, h3);
+  float radius = R * (0.84 + 0.16 * sqrt(h4)) * wobble;
+  radius += loose * R * (0.08 + 0.3 * h) * (0.7 + 0.3 * sin(uTime * 0.5 + h * 6.28));
   if (uHitAge >= 0.0) {
     float ang = acos(clamp(dot(n, uHitDir), -1.0, 1.0));
     radius += exp(-pow(ang - uHitAge * 2.4, 2.0) * 18.0) * exp(-uHitAge * 1.3) * 0.32;
   }
   vec3 sphere = CENTRE + n * radius;
+  // Every few seconds part of a ribbon peels off, streams round and settles.
+  float cycle = fract(uTime / 9.0 + 0.3);
+  float window = exp(-pow(sin((lon - cycle * 6.2832) * 0.5) * 3.0, 2.0)) * white * step(0.55, h);
+  float peel = window * sin(cycle * 3.14159) * sin(cycle * 3.14159);
+  vec3 along = normalize(cross(spin * vec3(0.0, 1.0, 0.0), n) + vec3(1e-4));
+  sphere += (n * 0.45 + along * 0.9) * peel * (0.4 + h2);
   // The cursor parts the beads.
   vec3 off = sphere - (cameraPosition + uRayD * dot(sphere - cameraPosition, uRayD));
   float push = (1.0 - smoothstep(0.0, 0.45, length(off))) * uRayOn;
@@ -84,20 +101,21 @@ void main() {
 
   float alpha = copy < 0.5 ? max(uBirdOn, step(0.001, e)) : smoothstep(0.0, 0.3, e);
 
-  // Light: from the LED slab above, darker in the grooves, a few sparkles.
+  // Light: the LED slab above. Ribbon beads are white, bright on top (into
+  // bloom), dimmer below; beads between are dark navy with a sheen.
   vec3 toLed = normalize(vec3(0.0, 4.1, 0.0) - p);
-  vec3 toEye = normalize(cameraPosition - p);
   float diffuse = max(dot(n, toLed), 0.0);
-  float front = max(dot(n, toEye), 0.0);
-  float under = smoothstep(0.3, -0.9, n.y);
-  float lum = mix(0.55, (0.07 + pow(diffuse, 1.5) * 1.7 + front * 0.2) * (1.0 - groove * 0.68) * (1.0 - under * 0.5) * (0.65 + 0.7 * h2), e);
-  float sparkle = step(0.996, hash(id + floor(uTime * 2.5 + h * 3.0))) * (1.0 - groove);
-  vec3 col = mix(vec3(0.95, 0.93, 0.87), vec3(0.8, 0.87, 1.0), e) * (lum + sparkle * 3.0 * e);
-  col = mix(col, vec3(0.78, 1.0, 0.24), push * push * 0.3);
+  float top = smoothstep(-0.7, 1.0, n.y);
+  vec3 bright = vec3(0.84, 0.9, 1.0) * (0.22 + 0.95 * top * top + diffuse * 0.2) * (0.7 + 0.6 * h2);
+  vec3 dark = vec3(0.05, 0.068, 0.1) * (0.5 + 1.6 * diffuse) + vec3(0.25, 0.3, 0.4) * step(0.93, h2) * diffuse;
+  float sparkle = pow(0.5 + 0.5 * sin(uTime * (0.7 + h * 1.6) + h2 * 40.0), 40.0) * white * 1.6;
+  vec3 sphereCol = mix(dark, bright, white) + vec3(0.9, 0.95, 1.0) * sparkle + bright * loose * 0.3;
+  vec3 col = mix(vec3(0.85, 0.85, 0.82), sphereCol, e);
+  col = mix(col, vec3(0.78, 1.0, 0.24) * 1.2, push * push * 0.15);
 
   vec4 clip = projectionMatrix * viewMatrix * vec4(p, 1.0);
   gl_Position = clip;
-  float world = mix(0.03, 0.024, e);
+  float world = mix(0.028, mix(0.019, 0.023, white) * (1.0 - loose * 0.35), e);
   gl_PointSize = max(1.5, world * uPx / clip.w);
   vCol = col;
   vAlpha = alpha;

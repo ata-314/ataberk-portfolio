@@ -29,12 +29,12 @@ vec3 reveal(vec3 lit, vec3 wp) {
   float band = exp(-pow((r - front) / 0.8, 2.0)) * step(0.001, uWave) * (1.0 - smoothstep(0.85, 1.0, uWave));
   float scan = 0.55 + 0.45 * sin(wp.y * 28.0 - uTime * 5.0);
   vec3 holo = vec3(0.22, 0.48, 1.0) * scan;
-  return lit * behind * uLit + holo * (band * 2.2 + 0.4 * behind * exp(-max(front - r, 0.0) * 0.3) * (1.0 - uLit * 0.85));
+  return lit * behind * uLit + holo * (band * 2.2 + 0.4 * behind * exp(-max(front - r, 0.0) * 0.3) * (1.0 - uLit));
 }
 vec3 fogged(vec3 c, vec3 wp) {
   float d = distance(cameraPosition, wp);
-  float f = 1.0 - exp(-d * 0.034);
-  return mix(c, vec3(0.022, 0.032, 0.058) * (0.35 + uLit * 0.65), f);
+  float f = 1.0 - exp(-d * 0.045);
+  return mix(c, vec3(0.012, 0.015, 0.022) * (0.4 + uLit * 0.6), f);
 }`;
 
 export const archVertex = /* glsl */ `
@@ -66,7 +66,11 @@ varying vec2 vLm;
 varying vec3 vWp;
 vec3 decode(vec3 v) { return (exp2(v * ${LOG_RANGE}) - 1.0) / ${LM_K.toFixed(1)}; }
 void main() {
-  vec3 light = decode(texture2D(uLmRoom, vLm).rgb) + decode(texture2D(uLmGlow, vLm).rgb) * uGlow;
+  // The bake's warm accents are pulled toward the site's palette: mostly
+  // neutral, slightly cool; the sphere's glow stays as baked.
+  vec3 room = decode(texture2D(uLmRoom, vLm).rgb);
+  room = mix(vec3(dot(room, vec3(0.3, 0.59, 0.11))), room, 0.3) * vec3(0.86, 0.92, 1.04);
+  vec3 light = room + decode(texture2D(uLmGlow, vLm).rgb) * uGlow;
   vec3 col;
   if (uKind > 0.5 && uKind < 1.5) {
     col = uEmit + light * 0.003;
@@ -102,7 +106,7 @@ void main() {
   vec2 cell = floor(g);
   float h = hash12(cell);
   float dotShape = smoothstep(0.26, 0.05, length(fract(g) - 0.5));
-  float twinkle = 0.55 + 0.45 * sin(uTime * (0.8 + h * 2.2) + h * 40.0);
+  float twinkle = 0.8 + 0.2 * sin(uTime * (0.25 + h * 0.5) + h * 40.0);
   vec3 col = vec3(0.02) + vec3(0.8, 0.88, 1.0) * dotShape * twinkle * uLed;
   gl_FragColor = vec4(fogged(reveal(col, vWp) + vec3(0.6, 0.7, 1.0) * dotShape * uArm * 0.25 * (1.0 - uLit), vWp), 1.0);
 }`;
@@ -133,7 +137,7 @@ void main() {
   float span = max(leave - enter, 0.0);
   vec3 sd = normalize(vec3(-0.35, -1.0, 0.25));
   vec3 su = normalize(cross(sd, vec3(0.0, 0.0, 1.0)));
-  float jitter = hash12(gl_FragCoord.xy + fract(uTime) * 37.0);
+  float jitter = hash12(gl_FragCoord.xy);
   float shafts = 0.0, beam = 0.0;
   for (int i = 0; i < 14; i++) {
     vec3 q = ro + rd * (enter + (float(i) + jitter) / 14.0 * span);
@@ -190,12 +194,14 @@ void main() {
   vec4 uv = vUv;
   uv.xy += shift * uv.w;
   vec3 refl = texture2DProj(tDiffuse, uv).rgb * 0.5;
+  // The pool reads as deep, dark water under its reflections.
+  if (pool) refl *= 0.7;
   refl += texture2DProj(tDiffuse, uv + vec4(0.006, 0.0, 0.0, 0.0) * uv.w).rgb * 0.25;
   refl += texture2DProj(tDiffuse, uv - vec4(0.006, 0.0, 0.0, 0.0) * uv.w).rgb * 0.25;
   float puddle = smoothstep(0.42, 0.66, vnoise(p * 0.32 + 3.0));
   vec3 v = normalize(cameraPosition - vWp);
   float fres = 0.04 + 0.96 * pow(1.0 - max(v.y, 0.0), 5.0);
-  float k = pool ? 0.9 : mix(0.1, 0.55, puddle);
+  float k = pool ? 0.6 : mix(0.04, 0.32, puddle);
   float a = clamp(k * (0.35 + 0.65 * fres), 0.0, 1.0);
   float r2 = length(vWp - vec3(0.0, 1.5, 0.0));
   float behind = smoothstep(uWave * 32.0, uWave * 32.0 - 2.5, r2) * uLit;
@@ -224,3 +230,73 @@ varying float vA;
 void main() {
   gl_FragColor = vec4(vec3(0.62, 0.74, 1.0) * vA * 0.7, 1.0);
 }`;
+
+// Haze round the sphere, a curtain of light falling from the LED slab, and
+// mist over the pool. All additive, all slow: nothing here may flicker.
+export const hazeVertex = /* glsl */ `
+varying vec2 vUv;
+varying vec3 vWp;
+void main() {
+  vUv = uv;
+  vec4 wp = modelMatrix * vec4(position, 1.0);
+  vWp = wp.xyz;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}`;
+
+export const haloFragment = /* glsl */ `
+uniform float uGlow;
+varying vec2 vUv;
+void main() {
+  float d = length(vUv - 0.5) * 2.0;
+  float a = exp(-d * d * 5.0) * 0.12 + exp(-d * d * 18.0) * 0.08;
+  gl_FragColor = vec4(vec3(0.62, 0.72, 1.0) * a * uGlow, 1.0);
+}`;
+
+export const mistFragment = /* glsl */ `
+${commonGlsl}
+uniform float uGlow;
+varying vec2 vUv;
+varying vec3 vWp;
+void main() {
+  vec2 p = vWp.xz;
+  float n = vnoise(p * 1.1 + vec2(uTime * 0.05, uTime * 0.03)) * 0.6 + vnoise(p * 2.7 - uTime * 0.04) * 0.4;
+  float fall = exp(-dot(p, p) * 0.12);
+  gl_FragColor = vec4(vec3(0.55, 0.65, 0.9) * pow(n, 3.0) * fall * 0.05 * uLit * (0.35 + uGlow), 1.0);
+}`;
+
+export const curtainVertex = /* glsl */ `
+attribute float aSeed;
+attribute float aT;
+uniform float uTime;
+varying float vB;
+void main() {
+  float wave = pow(0.5 + 0.5 * sin(uTime * 0.35 + aSeed * 6.2832), 4.0);
+  vB = (0.25 + 0.75 * wave) * pow(1.0 - aT, 1.6);
+  gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0);
+}`;
+
+export const curtainFragment = /* glsl */ `
+uniform float uAmount;
+varying float vB;
+void main() {
+  gl_FragColor = vec4(vec3(0.7, 0.8, 1.0) * vB * uAmount, 1.0);
+}`;
+
+// Last: the site's still grain and a vignette, in display space.
+export const grainShader = {
+  uniforms: { tDiffuse: { value: null } },
+  vertexShader: /* glsl */ `
+varying vec2 vUv;
+void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: /* glsl */ `
+uniform sampler2D tDiffuse;
+varying vec2 vUv;
+float h(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+void main() {
+  vec4 c = texture2D(tDiffuse, vUv);
+  vec2 d = vUv - 0.5;
+  c.rgb *= 1.0 - dot(d, d) * 1.1;
+  c.rgb += (h(gl_FragCoord.xy) - 0.5) * 0.035;
+  gl_FragColor = c;
+}`,
+};

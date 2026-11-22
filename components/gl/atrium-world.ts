@@ -26,9 +26,9 @@ export const SURFACES: Record<string, { tex: string; tint: Vec3 }> = {
 
 // Emissive materials, linear HDR colour (bloom picks up what passes ~1).
 export const EMITTERS: Record<string, Vec3> = {
-  emit_warm: [2.4, 1.2, 0.5],
-  emit_window_warm: [0.09, 0.06, 0.035],
-  emit_window_cool: [0.07, 0.11, 0.19],
+  emit_warm: [1.15, 1.08, 0.98],
+  emit_window_warm: [0.022, 0.02, 0.018],
+  emit_window_cool: [0.014, 0.02, 0.032],
   glass_dark: [0.006, 0.008, 0.012],
   pool: [0.004, 0.005, 0.007],
 };

@@ -9,8 +9,10 @@ import { fetchBake } from "./bake-cache";
 import { beadVertex, beadFragment } from "./atrium-beads";
 import {
   archVertex, archFragment, ledVertex, ledFragment, airVertex, airFragment,
-  mirrorShader, wireVertex, wireFragment,
+  mirrorShader, wireVertex, wireFragment, hazeVertex, haloFragment, mistFragment,
+  curtainVertex, curtainFragment, grainShader,
 } from "./atrium-room";
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { CHAMBER_CENTRE, SPHERE_RADIUS, SURFACES, EMITTERS, chamberEdges, type Vec3 } from "./atrium-world";
 
 // The atrium's own canvas and clock. The room is the Blender bake
@@ -94,8 +96,8 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
   const albedo: Record<string, THREE.Texture> = { board, smooth: smoothTex, floor: floorTex };
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x05070c);
-  scene.fog = new THREE.FogExp2(0x080c18, 0.034);
+  scene.background = new THREE.Color(0x050506);
+  scene.fog = new THREE.FogExp2(0x0a0a0b, 0.045);
   const camera = new THREE.PerspectiveCamera((2 * Math.atan(0.38) * 180) / Math.PI, 1, 0.1, 120);
 
   // Uniforms every room shader shares.
@@ -121,6 +123,11 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
       plantMaterials.add(mesh.material as THREE.MeshStandardMaterial);
       return;
     }
+    // The pool's water: dark, its look comes from the reflection laid over it.
+    if (mesh.name.startsWith("water")) {
+      mesh.material = new THREE.MeshBasicMaterial({ color: 0x030405 });
+      return;
+    }
     if (name === "emit_led") {
       mesh.material = new THREE.ShaderMaterial({ vertexShader: ledVertex, fragmentShader: ledFragment, uniforms: { ...shared, uLed: { value: 4.5 } } });
       return;
@@ -138,7 +145,7 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
         uTint: { value: new THREE.Vector3(...(surface?.tint ?? [0.5, 0.5, 0.5])) },
         uEmit: { value: new THREE.Vector3(...(emit ?? [0, 0, 0])) },
         uKind: { value: emit ? 1 : name === "floor" ? 2 : 0 },
-        uExposure: { value: 1.0 },
+        uExposure: { value: 0.45 },
       },
     });
     // Wireframe: the hard edges of the room, drawn outward from the chamber.
@@ -169,13 +176,14 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     };
     m.needsUpdate = true;
   }
-  scene.add(new THREE.HemisphereLight(0x33405e, 0x0b0b0e, 0.5));
+  scene.add(new THREE.HemisphereLight(0x2a3042, 0x0a0a0b, 0.22));
   const ledLight = new THREE.SpotLight(0xd4e0ff, 0, 14, 0.95, 0.7, 2);
   ledLight.position.set(0, 4.05, 0);
   ledLight.target.position.set(0, 0, 0);
   scene.add(ledLight, ledLight.target);
   for (const [x, z] of [[-4.4, -2.0], [4.4, -2.0], [-7.8, 4.8], [7.8, 4.8], [-9.5, -5.2]]) {
-    const l = new THREE.PointLight(0xffc27a, 2.2, 4.5, 2);
+    // Planter lights in the site's lime.
+    const l = new THREE.PointLight(0xb4f03c, 1.5, 4.0, 2);
     l.position.set(x, 0.9, z);
     scene.add(l);
   }
@@ -212,6 +220,14 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     mm.transparent = true;
     mm.depthWrite = false;
     scene.add(mirror);
+    // The reflection camera sits below the floor: seen from there the air
+    // volume would add up over its whole height into a grey sheet.
+    const reflect = mirror.onBeforeRender.bind(mirror);
+    mirror.onBeforeRender = (...args) => {
+      air.visible = false;
+      reflect(...args);
+      air.visible = true;
+    };
   }
 
   // Wireframe: the room's edges plus the chamber's glass.
@@ -242,8 +258,34 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
   wire.renderOrder = 3;
   scene.add(wire);
 
+  // Haze round the sphere, mist over the pool, the light curtain.
+  const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 7.5), new THREE.ShaderMaterial({ vertexShader: hazeVertex, fragmentShader: haloFragment, uniforms: { uGlow: shared.uGlow }, ...additive }));
+  halo.position.set(...CHAMBER_CENTRE);
+  halo.renderOrder = 1;
+  const mist = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.ShaderMaterial({ vertexShader: hazeVertex, fragmentShader: mistFragment, uniforms: { ...shared }, ...additive, side: THREE.DoubleSide }));
+  mist.rotation.x = -Math.PI / 2;
+  mist.position.y = 0.35;
+  mist.renderOrder = 1;
+  const curtainPos: number[] = [], curtainSeed: number[] = [], curtainT: number[] = [];
+  for (let i = 0; i < 260; i++) {
+    const x = (Math.random() * 2 - 1) * 1.95, z = (Math.random() * 2 - 1) * 1.95, seed = Math.random();
+    const bottom = 0.3 + Math.random() * 1.6;
+    curtainPos.push(x, 4.08, z, x, bottom, z);
+    curtainSeed.push(seed, seed);
+    curtainT.push(0, 1);
+  }
+  const curtainGeo = new THREE.BufferGeometry();
+  curtainGeo.setAttribute("position", new THREE.Float32BufferAttribute(curtainPos, 3));
+  curtainGeo.setAttribute("aSeed", new THREE.Float32BufferAttribute(curtainSeed, 1));
+  curtainGeo.setAttribute("aT", new THREE.Float32BufferAttribute(curtainT, 1));
+  const curtainMat = new THREE.ShaderMaterial({ vertexShader: curtainVertex, fragmentShader: curtainFragment, uniforms: { uTime: shared.uTime, uAmount: { value: 0 } }, ...additive });
+  const curtain = new THREE.LineSegments(curtainGeo, curtainMat);
+  curtain.renderOrder = 1;
+  scene.add(halo, mist, curtain);
+
   // Beads: the bird's grains, then the sphere.
-  const copies = mobile ? 3 : 8;
+  const copies = mobile ? 4 : 10;
   const birdTex = new THREE.DataTexture(new Uint16Array(bake, 0, TEX_W * TEX_H * 4), TEX_W, TEX_H, THREE.RGBAFormat, THREE.HalfFloatType);
   birdTex.needsUpdate = true;
   const beadGeo = new THREE.BufferGeometry();
@@ -268,9 +310,10 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
   // Post: bloom on the HDR frame, then ACES and sRGB.
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.7, 0.6, 0.95);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.55, 0.6, 1.0);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
+  composer.addPass(new ShaderPass(grainShader));
 
   let width = 0, height = 0;
   const resize = () => {
@@ -367,11 +410,13 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
 
     wireMat.uniforms.uGrow.value = e < 0 ? 0 : smooth(e, 0, 1.8);
     wireMat.uniforms.uAlpha.value = e < 0 ? 0 : 1 - smooth(e, 3.4, 4.8);
-    wireMat.uniforms.uKeep.value = e < 0 ? 0.45 + arm * 0.55 : 0.14;
+    wireMat.uniforms.uKeep.value = e < 0 ? 0.45 + arm * 0.55 : 0.45 * (1 - smooth(e, 3.4, 4.8));
     if (mirror) {
       (mirror.material as THREE.ShaderMaterial).uniforms.uRipple.value = hitAge >= 0 ? Math.exp(-hitAge) : 0;
       mirror.visible = lit > 0.01;
     }
+    halo.lookAt(camera.position);
+    curtainMat.uniforms.uAmount.value = 0.05 * lit + 0.05 * glow;
     composer.render();
   };
 
