@@ -730,20 +730,8 @@ html[data-stage-static="true"] .scroll-hint-intro {
   object-fit: cover;
 }
 
-/* The atrium belongs to the page rather than sitting on it as a block: its
-   top dissolves out of the grain field above and its foot melts into the
-   footer's ink. While it covers the screen the main stage rests; it fades
-   out then, so no frozen grains linger in the dissolve. */
-.atrium {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
-}
+/* The atrium is transparent over the page's grain field; its foot melts
+   into the footer's ink. */
 .atrium-foot {
   background: linear-gradient(to bottom, transparent, var(--ink));
-}
-.stage-layer {
-  transition: opacity 0.6s ease;
-}
-html[data-atrium="cover"] .stage-layer {
-  opacity: 0;
 }
