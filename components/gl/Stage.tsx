@@ -8,7 +8,7 @@ import { RawStage } from "./RawStage";
 // never resizes the canvas while scrolling.
 export default function Stage({ onReady }: { onReady?: () => void }) {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[15] h-lvh">
+    <div aria-hidden className="stage-layer pointer-events-none fixed inset-x-0 top-0 z-[15] h-lvh">
       <RawStage onReady={onReady} />
     </div>
   );

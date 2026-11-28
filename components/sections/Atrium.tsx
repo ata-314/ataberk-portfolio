@@ -144,6 +144,8 @@ export function Atrium({ locale }: { locale: Locale }) {
       style={{ WebkitTouchCallout: "none" }}
     >
       <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
+      {/* The room's foot melts into the footer's ink. */}
+      <div aria-hidden className="atrium-foot pointer-events-none absolute inset-x-0 bottom-0 h-[22%]" />
       <div
         className={`pointer-events-none absolute inset-x-0 bottom-[11%] flex flex-col items-center gap-3 transition-opacity duration-700 ${entered || !ready ? "opacity-0" : "opacity-100"}`}
       >
