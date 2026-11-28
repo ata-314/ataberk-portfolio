@@ -17,7 +17,7 @@ const ms = (v: number | null) => (v == null ? "–" : v >= 1000 ? `${(v / 1000).
 export default async function Performance({ searchParams }: { searchParams: Promise<Search> }) {
   const r = readRange(await searchParams);
   const d = await load(r);
-  const nums = (vs: Visit[], k: "ttfb_ms" | "dom_ms" | "lcp_ms") => vs.map((v) => v[k]).filter((n): n is number => typeof n === "number" && n > 0);
+  const nums = (vs: Visit[], k: "ttfb_ms" | "dom_ms" | "lcp_ms") => vs.map((v) => v[k]).filter((n): n is number => typeof n === "number" && n > 0 && n < 60_000); // older rows held background-tab waits (capped at 120 s)
   const lasts = d.list.map((b) => b.visits[0]);
   const measured = lasts.filter((v) => v.scheme);
   const pick = (f: (v: Visit) => boolean) => measured.filter(f).length;

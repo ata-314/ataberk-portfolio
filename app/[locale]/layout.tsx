@@ -163,7 +163,7 @@ export default async function LocaleLayout({
         className={`${archivo.variable} ${audiowide.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
       >
         <noscript>
-          <style>{`header, [data-hero-identity] { opacity: 1 !important; pointer-events: auto !important; }`}</style>
+          <style>{`header, [data-hero-name] { opacity: 1 !important; pointer-events: auto !important; }`}</style>
         </noscript>
         <a href="#content" className="skip-link">
           {t.a11y.skip}

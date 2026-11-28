@@ -97,20 +97,35 @@ function signals() {
 }
 
 // Load speed of the document itself (first view only; later views are client-side).
+// Measured the way Google's web-vitals does: from activation (a prerendered page
+// counts from when it was shown), and nothing that happened after the tab was first
+// hidden, so a page opened in a background tab doesn't report minutes of waiting.
+const activation = () =>
+  (performance.getEntriesByType?.("navigation")[0] as (PerformanceNavigationTiming & { activationStart?: number }) | undefined)
+    ?.activationStart ?? 0;
+let firstHidden = typeof document === "undefined" || document.visibilityState === "hidden" ? 0 : Infinity;
+if (typeof document !== "undefined")
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") firstHidden = Math.min(firstHidden, performance.now());
+  }, { capture: true });
+
 function timing() {
   const n = performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
-  if (!n) return {};
+  if (!n || firstHidden === 0) return {};
+  const a = activation();
   return {
-    ttfb: Math.round(n.responseStart) || undefined,
-    dom: Math.round(n.domContentLoadedEventEnd) || undefined,
+    ttfb: Math.max(0, Math.round(n.responseStart - a)) || undefined,
+    dom: Math.max(0, Math.round(n.domContentLoadedEventEnd - a)) || undefined,
   };
 }
 
 function watchLcp() {
   try {
     new PerformanceObserver((list) => {
-      const last = list.getEntries().at(-1);
-      if (last) lcp = Math.round(last.startTime);
+      for (const e of list.getEntries()) {
+        // Only candidates painted while the page was still on screen count.
+        if (e.startTime < firstHidden) lcp = Math.max(0, Math.round(e.startTime - activation()));
+      }
     }).observe({ type: "largest-contentful-paint", buffered: true });
   } catch {}
 }

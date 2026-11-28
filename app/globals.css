@@ -102,21 +102,20 @@ html[data-stage-static="true"] .hero-static-field {
     0 2px 22px rgba(10, 10, 11, 0.7);
 }
 
-/* Keep entrance animations at their authored first frame while WebGL performs
-   its setup and the opening assembly plays. The copy begins rising as the
-   field settles (data-stage-intro), so shader initialization can never
-   present as a frozen entrance. */
+/* The hero copy (tagline, roles, buttons) rises from the first paint, so the
+   page's largest text never waits for WebGL (LCP). Only the name, which the
+   glyph canvas assembles, holds its entrance until the field settles
+   (data-stage-intro), so shader setup can never present as a frozen name. */
 html:not([data-stage-intro="done"]):not([data-stage-static="true"])
-  :is([data-hero-identity] *) {
+  :is([data-hero-name], [data-hero-name] *) {
   animation-play-state: paused !important;
 }
 
-/* Nothing on screen before the opening assembly lands: site chrome and hero
-   copy are hidden from the very first paint and only return once the stage
-   reports the intro done (or the static fallback engages). A <noscript>
+/* The site chrome and the name stay hidden until the opening assembly lands
+   (or the static fallback engages); the hero copy does not wait. A <noscript>
    override in the layout restores everything for no-JS visitors. */
 html:not([data-stage-intro="done"]):not([data-stage-static="true"])
-  :is(header, [data-hero-identity]) {
+  :is(header, [data-hero-name]) {
   opacity: 0 !important;
   pointer-events: none !important;
 }
