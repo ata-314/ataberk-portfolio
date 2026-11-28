@@ -4,7 +4,8 @@ import { networkOf } from "@/lib/track/network";
 
 // Page-view beacon from components/track/Tracker.tsx.
 // { id, visitor, ref, path, referrer, …signals } records a view; { id, duration, scroll }
-// closes it; { event, visitor, path, data } records an action.
+// closes it (with { attention } seconds per twentieth of the page); { id, visitor, path,
+// click } records a click for the click map; { event, visitor, path, data } an action.
 // Bots (lib/track/ua.ts) never count: link previews and scanners would drown the
 // people. The raw IP is never stored, only its salted hash (lib/track/network.ts).
 
@@ -66,13 +67,34 @@ export async function POST(request: Request) {
   const id = typeof body.id === "string" && UUID.test(body.id) ? body.id : null;
   if (!id) return new Response(null, { status: 400 });
 
+  // A click for the click map: where it landed and on what (never typed content).
+  if (body.click && typeof body.click === "object") {
+    const c = body.click as Record<string, unknown>;
+    const visitor = typeof body.visitor === "string" && UUID.test(body.visitor) ? body.visitor : null;
+    const path = clip(body.path, 300);
+    const x = num(c.x, 0, 1);
+    const py = num(c.py, 0, 1);
+    if (!visitor || !path?.startsWith("/") || x == null || py == null) return new Response(null, { status: 400 });
+    await sql()`insert into clicks (visit, visitor, path, layout, x, py, vy, doc_h, vw, label, kind, href, dead)
+      values (${id}, ${visitor}, ${path}, ${pick(c.layout, ["d", "m"]) ?? "d"}, ${x}, ${py}, ${num(c.vy, 0, 1)},
+        ${int(c.docH, 0, 200000)}, ${int(c.vw, 0, 10000)}, ${clip(c.label, 80)},
+        ${pick(c.kind, ["link", "button", "field", "media", "text", "other"])}, ${clip(c.href, 300)}, ${c.dead === true})`;
+    return new Response(null, { status: 204 });
+  }
+
   if (typeof body.duration === "number") {
     const seconds = Math.max(0, Math.min(Math.round(body.duration), 6 * 3600));
     const scroll = int(body.scroll, 0, 100);
     const lcp = int(body.lcp, 0, 120000);
+    // Seconds per twentieth of the page; each report carries the running totals.
+    const attention =
+      Array.isArray(body.attention) && body.attention.length === 20
+        ? body.attention.map((n) => int(n, 0, 6 * 3600) ?? 0)
+        : null;
     await sql()`update visits set duration_s = ${seconds},
         scroll_pct = greatest(coalesce(scroll_pct, 0), ${scroll}::int),
-        lcp_ms = coalesce(${lcp}::int, lcp_ms)
+        lcp_ms = coalesce(${lcp}::int, lcp_ms),
+        attention = coalesce(${attention}::int[], attention)
       where id = ${id} and created_at > now() - interval '1 day'`;
     return new Response(null, { status: 204 });
   }

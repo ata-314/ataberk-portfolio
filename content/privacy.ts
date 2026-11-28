@@ -10,7 +10,7 @@ export const privacyBase: Record<Locale, string> = { tr: "gizlilik", en: "privac
 export const privacyPath = (locale: Locale) => `/${locale}/${privacyBase[locale]}`;
 
 export const OWNER = { name: "Ataberk Soylu", city: { tr: "İstanbul, Türkiye", en: "Istanbul, Türkiye" } };
-export const UPDATED = "2026-11-01";
+export const UPDATED = "2026-11-28";
 
 type Section = { heading: string; body?: string[]; items?: string[] };
 type Row = { key: string; what: string; kind: string; keep: string };
@@ -35,7 +35,7 @@ const tr: PrivacyContent = {
   h1: "Gizlilik ve KVKK Aydınlatma Metni",
   lead:
     "Bu site bir şirketin değil, benim, Ataberk Soylu'nun kişisel sitesi. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m.10 uyarınca hangi verini neden işlediğimi aşağıda açıkça yazıyorum. Avrupa Birliği'nden ziyaret ediyorsan aynı bilgiler GDPR m.13 için de geçerli.",
-  updated: "Son güncelleme: 1 Kasım 2026",
+  updated: "Son güncelleme: 28 Kasım 2026",
   sections: [
     {
       heading: "Veri sorumlusu",
@@ -56,8 +56,8 @@ const tr: PrivacyContent = {
       ],
       items: [
         "Tarayıcında saklanan rastgele bir ziyaretçi kimliği ve oturum sayısı",
-        "Gezdiğin sayfalar, sayfada geçen süre, ne kadar aşağı kaydırdığın, görünen bölümler",
-        "Tıkladığın bağlantı ve butonlar; bir form alanına odaklandığın (yazdığın içerik değil); bir şey kopyaladığın (metnin kendisi değil, yalnızca uzunluğu); sayfa hataları",
+        "Gezdiğin sayfalar, sayfada geçen süre, ne kadar aşağı kaydırdığın, sayfanın hangi kısmında ne kadar durduğun, görünen bölümler",
+        "Tıkladığın bağlantı ve butonlar, tıklamaların sayfadaki konumu (tıklama haritası için); bir form alanına odaklandığın (yazdığın içerik değil); bir şey kopyaladığın (metnin kendisi değil, yalnızca uzunluğu); sayfa hataları",
         "Nereden geldiğin: önceki sayfa adresi, kampanya etiketleri (UTM), reklam tıklamasının türü (ör. “Google Ads”)",
         "Dil, saat dilimi, ekran ve pencere boyutu, cihaz/tarayıcı/işletim sistemi türü, açık/koyu tema, bağlantı hızı türü, sayfa yüklenme süresi",
         "IP adresinden çıkarılan yaklaşık ülke, bölge, şehir, posta kodu ve şehir düzeyinde koordinat; IP adresinin tuzlanmış özeti (aynı ağdan gelen ziyaretleri gruplamak için)",
@@ -151,7 +151,7 @@ const en: PrivacyContent = {
   h1: "Privacy Notice",
   lead:
     "This is my personal site, Ataberk Soylu's, not a company's. Below is what personal data I process and why, as Türkiye's data protection law (KVKK, Law No. 6698, Art. 10) and, for visitors from the EU, the GDPR (Art. 13) require.",
-  updated: "Last updated: 1 November 2026",
+  updated: "Last updated: 28 November 2026",
   sections: [
     {
       heading: "Controller",
@@ -172,8 +172,8 @@ const en: PrivacyContent = {
       ],
       items: [
         "A random visitor ID stored in your browser, and a session count",
-        "The pages you view, time on page, how far you scroll, the sections you see",
-        "The links and buttons you click; that you focused a form field (not what you typed); that you copied something (only its length, never the text); page errors",
+        "The pages you view, time on page, how far you scroll, how long you stay on each part of the page, the sections you see",
+        "The links and buttons you click, and where on the page your clicks land (for a click map); that you focused a form field (not what you typed); that you copied something (only its length, never the text); page errors",
         "Where you came from: the previous page address, campaign tags (UTM), the type of ad click (e.g. “Google Ads”)",
         "Language, time zone, screen and window size, device/browser/OS type, light/dark theme, connection speed type, page load time",
         "The approximate country, region, city, postal code and city-level coordinates derived from your IP address; a salted hash of your IP address (to group visits from the same network)",

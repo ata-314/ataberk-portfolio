@@ -12,7 +12,8 @@
     "bake:model": "node scripts/bake-model.mjs",
     "qa": "node scripts/qa.mjs /private/tmp/ataberk-portfolio-qa",
     "shoot:live": "node scripts/shoot-live.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "shots:stats": "node scripts/heatmap-shots.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

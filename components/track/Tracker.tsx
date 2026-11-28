@@ -225,6 +225,47 @@ export function Tracker() {
       document.querySelectorAll("main section[id], [data-section]").forEach((el) => io.observe(el));
     }, 300);
 
+    // Attention map: once a second while the page is on screen, the twentieth of the
+    // page under the middle of the window gets a second.
+    const attention = Array(20).fill(0) as number[];
+    const docH = () => Math.max(document.documentElement.scrollHeight, innerHeight);
+    const sample = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      const mid = (scrollY + innerHeight / 2) / docH();
+      attention[Math.min(19, Math.max(0, Math.floor(mid * 20)))]++;
+    }, 1000);
+
+    // Click map: where each click landed on the page and on what kind of thing.
+    // Clicks on nothing clickable are kept too ("dead" clicks show what people
+    // expected to work). Capped per page view.
+    let clicks = 0;
+    const onPageClick = (e: MouseEvent) => {
+      if (clicks++ >= 60 || readConsent() === "denied" || !e.isTrusted) return;
+      const t = e.target as Element | null;
+      const hit = t?.closest?.("a[href], button, [role=button], input, select, textarea, label, summary, [data-track], [data-cursor]");
+      const a = t?.closest?.("a[href]") as HTMLAnchorElement | null;
+      const tag = hit?.tagName ?? "";
+      const kind = a ? "link" : /^(INPUT|SELECT|TEXTAREA|LABEL)$/.test(tag) ? "field" : hit ? "button"
+        : t?.closest?.("img, video, canvas, picture") ? "media" : t?.closest?.("p, h1, h2, h3, h4, li, span") ? "text" : "other";
+      const h = docH();
+      send({
+        id, visitor, path: pathname,
+        click: {
+          x: e.clientX / innerWidth,
+          py: (scrollY + e.clientY) / h,
+          vy: e.clientY / innerHeight,
+          docH: Math.round(h),
+          vw: innerWidth,
+          layout: innerWidth >= 900 ? "d" : "m",
+          label: hit ? label(hit) || hit.getAttribute("data-track") || tag.toLowerCase() : null,
+          kind,
+          href: a ? (a.host === location.host ? a.pathname + a.hash : a.href).slice(0, 300) : null,
+          dead: !hit,
+        },
+      });
+    };
+    document.addEventListener("click", onPageClick, { capture: true });
+
     // Time on page counts only while visible. Reported on every hide and on leaving;
     // the last report wins, so a tab closed later still counts.
     let visible = 0;
@@ -236,7 +277,7 @@ export function Tracker() {
       if (since) visible += Date.now() - since;
       since = 0;
       write("ab_seen", String(Date.now()));
-      if (visible > 0) send({ id, duration: visible / 1000, scroll: depth, lcp: id === firstId && lcp ? lcp : undefined });
+      if (visible > 0) send({ id, duration: visible / 1000, scroll: depth, attention, lcp: id === firstId && lcp ? lcp : undefined });
     };
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {
@@ -254,10 +295,12 @@ export function Tracker() {
     // the dashboard's live view knows who is still here (same figure, nothing new).
     const beat = setInterval(() => {
       if (document.visibilityState !== "visible" || !since || readConsent() === "denied") return;
-      send({ id, duration: (visible + Date.now() - since) / 1000, scroll: depth });
+      send({ id, duration: (visible + Date.now() - since) / 1000, scroll: depth, attention });
     }, 30_000);
     return () => {
       clearInterval(beat);
+      clearInterval(sample);
+      document.removeEventListener("click", onPageClick, { capture: true });
       cancelAnimationFrame(settle);
       clearTimeout(watch);
       io.disconnect();

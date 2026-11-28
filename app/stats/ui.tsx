@@ -24,6 +24,7 @@ const I = {
   funnel: <path d="M4 5h16l-6 7.5V19l-4-1.8v-4.7z" />,
   inbox: <path d="M4 13h4l1.5 2.5h5L16 13h4M4 13l2-7.5h12L20 13v6H4z" />,
   link: <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />,
+  heat: <><rect x="4" y="3.5" width="16" height="17" rx="2" /><circle cx="10" cy="10" r="2.6" /><circle cx="15" cy="15.5" r="1.6" /></>,
 };
 export type Icon = keyof typeof I;
 export const Ico = ({ name }: { name: Icon }) => <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">{I[name]}</svg>;
@@ -40,6 +41,7 @@ export const NAV: { group: string; items: { href: string; label: string; icon: I
   ] },
   { group: "Davranış", items: [
     { href: "/stats/sayfalar", label: "Sayfalar", icon: "pages" },
+    { href: "/stats/haritalar", label: "Tıklama ve kaydırma", icon: "heat" },
     { href: "/stats/etkilesim", label: "Etkileşim", icon: "touch" },
     { href: "/stats/performans", label: "Hız ve cihaz", icon: "speed" },
   ] },
