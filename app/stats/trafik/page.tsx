@@ -1,9 +1,9 @@
 import { type Search, periodText, readRange } from "../lib/range";
 import { load } from "../lib/data";
-import { hoursGrid, sessionsWithEvents, sourceTable } from "../lib/calc";
+import { cohorts, hoursGrid, sessionsWithEvents, sourceTable } from "../lib/calc";
 import { count, host, minutes } from "../model";
 import { PageHead } from "../ui";
-import { BarList, Card, Empty, Hours, Pill, num, share } from "../views";
+import { BarList, Card, Cohort, Empty, Hours, Pill, num, share } from "../views";
 
 export const dynamic = "force-dynamic";
 
@@ -75,9 +75,14 @@ export default async function Traffic({ searchParams }: { searchParams: Promise<
         </Card>
       </div>
 
-      <Card title="Gün ve saat" hint="Ziyaretlerin haftanın günü ve saatine dağılımı (İstanbul saati)" className="mt">
-        <Hours cells={hoursGrid(d.visits)} />
-      </Card>
+      <div className="grid g-2 mt">
+        <Card title="Gün ve saat" hint="Ziyaretlerin haftanın günü ve saatine dağılımı (İstanbul saati)">
+          <Hours cells={hoursGrid(d.visits)} />
+        </Card>
+        <Card title="Geri dönenler" hint="İlk kez gelinen haftaya göre gruplar; sonraki haftalarda dönenlerin payı (yüklenen dönem içinde)">
+          <Cohort rows={cohorts(d)} weeks={8} />
+        </Card>
+      </div>
     </>
   );
 }
