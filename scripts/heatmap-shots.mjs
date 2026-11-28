@@ -6,7 +6,10 @@
 //   npm run shots:stats                       # default pages, live site
 //   npm run shots:stats -- http://localhost:3000 /tr /tr/lab
 //
-// Writes public/stats-shots/<page>/<d|m>-<n>.jpg and app/stats/shots.json.
+// Writes public/stats-shots/<page>/<d|m>-<n>.jpg and app/stats/shots.json. The manifest
+// also lists where every link and tracked button sits on the page ("anchors"), so
+// clicks recorded before click positions were (only which link was clicked) can be
+// placed on the map at their element.
 // Re-run after a layout change so clicks land on the right picture.
 import { chromium } from "playwright";
 import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
@@ -40,6 +43,7 @@ for (const path of paths) {
     const docH = await page.evaluate(() => document.documentElement.scrollHeight);
     const last = Math.max(0, docH - l.height);
     const frames = [];
+    const anchors = new Map();
     for (let y = 0; frames.length < MAX_FRAMES; y += l.height) {
       const top = Math.min(y, last);
       await page.evaluate((t) => window.scrollTo({ top: t, behavior: "instant" }), top);
@@ -47,9 +51,32 @@ for (const path of paths) {
       const at = await page.evaluate(() => Math.round(scrollY));
       await page.screenshot({ path: `${dir}/${key}-${frames.length}.jpg`, type: "jpeg", quality: 58 });
       frames.push(at);
+      const found = await page.evaluate((top) => [...document.querySelectorAll("a[href], [data-track]")].map((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return null;
+        let fixed = false;
+        for (let n = el; n && !fixed; n = n.parentElement) {
+          const cs = getComputedStyle(n);
+          if (cs.visibility === "hidden" || cs.display === "none" || Number(cs.opacity) === 0) return null;
+          fixed = cs.position === "fixed";
+        }
+        const a = el.closest("a[href]");
+        let href = null;
+        if (a) { const u = new URL(a.href, location.href); href = u.host === location.host ? u.pathname + u.search + u.hash : a.href; }
+        return {
+          href, track: el.getAttribute("data-track"),
+          text: (el.textContent || el.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 60),
+          x: +((r.left + r.width / 2) / innerWidth).toFixed(4), y: Math.round(top + r.top + r.height / 2), fixed,
+        };
+      }).filter(Boolean), at);
+      for (const f of found) {
+        const k = `${f.href}|${f.track}|${f.text}|${f.fixed}`;
+        if (!anchors.has(k)) anchors.set(k, f);
+      }
       if (top >= last) break;
     }
-    manifest[path][key] = { w: l.width, h: l.height, docH, frames, at: new Date().toISOString().slice(0, 10) };
+    const list = [...anchors.values()].map(({ y, ...a }) => ({ ...a, py: +(y / docH).toFixed(5) }));
+    manifest[path][key] = { w: l.width, h: l.height, docH, frames, at: new Date().toISOString().slice(0, 10), anchors: list };
     console.log(path, key, `${frames.length} kare, ${docH}px`);
     await ctx.close();
   }

@@ -6,8 +6,9 @@ import { useEffect, useRef, useState } from "react";
 // their scroll offsets) with a click heat map, click dots, scroll reach or attention
 // painted over it on one canvas.
 
-export type Shot = { w: number; h: number; docH: number; frames: number[]; at: string };
-export type Click = { x: number; py: number; dead: boolean };
+export type Anchor = { href: string | null; track: string | null; text: string; x: number; py: number; fixed: boolean };
+export type Shot = { w: number; h: number; docH: number; frames: number[]; at: string; anchors?: Anchor[] };
+export type Click = { x: number; py: number; dead: boolean; est?: boolean };
 export type Mode = "tik" | "nokta" | "kaydirma" | "dikkat";
 
 // Heat ramp: transparent → cyan → lime → amber → red.
@@ -88,15 +89,18 @@ export function PageMap({ base, shot, mode, clicks, reach, attention }: {
     }
 
     if (mode === "nokta") {
-      for (const k of clicks) {
+      clicks.forEach((k, i) => {
+        // past clicks share their element's spot; spread them a little so the count shows
+        const jx = k.est ? Math.sin(i * 12.9898) * 9 * scale : 0;
+        const jy = k.est ? Math.cos(i * 78.233) * 6 * scale : 0;
         g.beginPath();
-        g.arc(k.x * width, k.py * height, Math.max(3, 5 * scale), 0, Math.PI * 2);
-        g.fillStyle = k.dead ? "rgba(255,110,90,.9)" : "rgba(200,255,62,.9)";
+        g.arc(k.x * width + jx, k.py * height + jy, Math.max(3, 5 * scale), 0, Math.PI * 2);
+        g.fillStyle = k.dead ? "rgba(255,110,90,.9)" : k.est ? "rgba(138,230,255,.85)" : "rgba(200,255,62,.9)";
         g.strokeStyle = "rgba(10,10,11,.85)";
         g.lineWidth = 1.5;
         g.fill();
         g.stroke();
-      }
+      });
     }
 
     if (mode === "kaydirma" && reach.length) {
