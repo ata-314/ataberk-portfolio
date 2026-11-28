@@ -184,6 +184,12 @@ uniform float linksReady;
 // one texel per grain id, SIM_W wide. See the simulation pass below.
 uniform sampler2D simState;
 uniform float simReady;
+// Finale globe: gather amount, frame (centre ndc xy, radius in ndc y, spin),
+// cursor (ndc xy, on) and the equirectangular land mask.
+uniform float globe;
+uniform vec4 globeFrame;
+uniform vec3 globePointer;
+uniform sampler2D globeMap;
 out vec3 tint;
 out float alpha;
 // 1 for grains packed into the formed bird: opaque, depth-tested beads.
@@ -238,8 +244,10 @@ void renderGrain(float id) {
   vec4 surface=texture(surfaceMap,screen*.5+.5);
   tint=vec3(0); alpha=0.0; gl_PointSize=1.0; solid=0.0;
   gl_Position=vec4(2.0,2.0,2.0,1.0);
-  if(surface.b<.98) return;
-  float distance=(surface.r+surface.g/255.0)*12.0;
+  // Grains off the relief are hidden, except that the globe gathers all.
+  float onRelief=step(.98,surface.b);
+  if(onRelief<.5 && globe<.001) return;
+  float distance=onRelief>.5?(surface.r+surface.g/255.0)*12.0:9.0;
   vec3 p=ro+rd*distance;
   vec3 local=vec3(p.x/spread,p.y,p.z);
   float assembly=smoothstep(.055+seed*.055,.61+seed*.055,hero)*birdReady;
@@ -513,11 +521,79 @@ void renderGrain(float id) {
     helixMix=m;
     helixPulse=pow(.5+.5*sin(u*3.0-time*2.2),18.0);
   }
+  // Finale: every grain on the page gathers into a turning globe of the
+  // earth (land in lime and citron, sea in deep forest, a bright limb). It
+  // breathes, throws off streams of energy, ripples round the cursor and
+  // rings out from a click. Driven by RawStage as the last section arrives.
+  float globeMix=0.0;
+  float globeDepth=.3;
+  float globeAlpha=1.0;
+  float globeSize=1.0;
+  vec3 globeTint=vec3(0);
+  if(globe>.001) {
+    float count=grid.x*grid.y;
+    float gy=1.0-2.0*(id+.5)/count;
+    float gr=sqrt(max(0.0,1.0-gy*gy));
+    float gphi=id*2.39996323;
+    vec3 body=vec3(cos(gphi)*gr,gy,sin(gphi)*gr);
+    // A little jitter breaks the lattice's spiral rows (no moiré).
+    body=normalize(body+(vec3(grainRandom(uint(id)+5101u),grainRandom(uint(id)+5209u),grainRandom(uint(id)+5303u))-.5)*.014);
+    gy=body.y;
+    float land=texture(globeMap,vec2(fract(atan(body.z,body.x)/6.28318531+.5),.5-asin(gy)/3.14159265)).r;
+    // Spin about the axis, the earth's tilt, and a lean toward the cursor.
+    float sa=globeFrame.w;
+    vec3 v=vec3(body.x*cos(sa)-body.z*sin(sa),body.y,body.x*sin(sa)+body.z*cos(sa));
+    float tz=.41,tx=.22-globePointer.y*.3*globePointer.z,ty=globePointer.x*.45*globePointer.z;
+    v.xy=vec2(v.x*cos(tz)-v.y*sin(tz),v.x*sin(tz)+v.y*cos(tz));
+    v.yz=vec2(v.y*cos(tx)-v.z*sin(tx),v.y*sin(tx)+v.z*cos(tx));
+    v.xz=vec2(v.x*cos(ty)+v.z*sin(ty),-v.x*sin(ty)+v.z*cos(ty));
+    // A restless surface: travelling swells, land standing slightly proud.
+    float r=1.0+land*.015
+      +.03*sin(dot(body,vec3(3.1,1.7,-2.3))*2.0+time*1.4)
+      +.018*sin(dot(body,vec3(-1.3,2.9,1.1))*4.0-time*2.1);
+    // Energy: one grain in twelve streams off along its normal and fades.
+    float ejecta=step(.915,seed);
+    float life=fract(time*(.22+seed*.4)+grainRandom(uint(id)+3313u));
+    r+=ejecta*life*life*(.5+grainRandom(uint(id)+3539u)*1.1);
+    // The cursor sends rings across the surface; a click a bigger one.
+    vec2 onScreen=globeFrame.xy+v.xy*globeFrame.z/asp;
+    float pd=length((onScreen-globePointer.xy)*asp)/globeFrame.z;
+    float ripple=sin(pd*13.0-time*7.5)*exp(-pd*pd*2.2)*globePointer.z*(1.0-ejecta);
+    r+=ripple*.07;
+    if(burst.z>=0.0) {
+      float bd=length((onScreen-burst.xy)*asp)/globeFrame.z;
+      float ring=exp(-pow((bd-burst.z*2.4)/.14,2.0))*exp(-burst.z*1.1);
+      r+=ring*.22;
+      ripple+=ring;
+    }
+    float persp=1.0/(1.0-v.z*r*.16);
+    vec2 target=globeFrame.xy+v.xy*r*globeFrame.z*persp/asp;
+    float front=smoothstep(-.2,.25,v.z);
+    float limb=pow(1.0-abs(v.z),3.0);
+    float sun=.4+.8*max(dot(v,normalize(vec3(-.55,.55,.75))),0.0);
+    vec3 earth=mix(lime,citron,smoothstep(.35,.85,noise(body*5.0+vec3(time*.04))));
+    vec3 sea=vec3(.025,.13,.075)*(.6+.6*sun)+vec3(.05,.45,.38)*limb;
+    globeTint=mix(sea,earth*sun,land);
+    globeTint+=vec3(.55,1.0,.85)*limb*.45;
+    globeTint+=mix(citron,vec3(1.0),.5)*abs(ripple)*.9;
+    globeTint=mix(globeTint,mix(citron,vec3(1.0),.45)*1.5,ejecta*(1.0-life*.6));
+    globeAlpha=mix(.1,1.0,front)*mix(.6,1.0,land)*mix(1.0,1.0-life,ejecta);
+    globeSize=(1.15+seed*.6+land*.45)*mix(.6,1.15,front)*(1.0+abs(ripple)*.7)*(1.0+ejecta*.4);
+    globeDepth=.3-v.z*r*.05;
+    // Each grain leaves the relief on its own curl.
+    float order=mix(seed,grainRandom(uint(id)+771u),.5);
+    float m=smoothstep(order*.5,order*.5+.5,globe);
+    vec2 travel=(target-position)*asp;
+    vec2 curl=vec2(-travel.y,travel.x)/asp*sin(m*3.14159265)*(.25+seed*.4);
+    position=mix(position,target,m)+curl;
+    globeMix=m;
+  }
   float depth=mix(.999,birdZ,assembly);
   depth=mix(depth,.3,bustMix);
   depth=mix(depth,.3-helixDepth*.05,helixMix);
+  depth=mix(depth,globeDepth,globeMix);
   gl_Position=vec4(position,depth,1.0);
-  solid=assembly*(1.0-bustMix)*(1.0-helixMix);
+  solid=assembly*(1.0-bustMix)*(1.0-helixMix)*(1.0-globeMix);
   float fluidSize=(2.2+seed*1.1)*pixelScale*7.0/(-view.z);
   gl_PointSize=max(1.0,mix(fluidSize*introSize,(2.9+seed*.3)*pixelScale*mix(1.0,.85,shellDepth)*mix(1.0,1.1,birdDisturb)*(1.0+birdGlint*.3),assembly));
   // Bright frosted body washed with the head-to-tail hue gradient.
@@ -584,6 +660,12 @@ void renderGrain(float id) {
     alpha*=mix(1.0,mix(.45,1.0,front),helixMix);
     gl_PointSize=mix(gl_PointSize,(1.1+seed*.7)*pixelScale*mix(.7,1.45,front)*(1.0+helixPulse*.5),helixMix);
   }
+  if(globeMix>0.0) {
+    tint=mix(tint,globeTint,globeMix);
+    alpha=mix(alpha,globeAlpha*opacity,globeMix);
+    gl_PointSize=mix(gl_PointSize,globeSize*pixelScale,globeMix);
+  }
+  alpha*=mix(onRelief,1.0,globeMix);
   if(glowPass>.5) {
     // Halo pass: only bird grains, drawn large and soft with additive blend.
     solid=0.0;
@@ -827,6 +909,9 @@ export type SculptureFlight = {
     texture: WebGLTexture | null; ready: boolean; rows: number; count: number;
     rect: Float32Array; aspect: number; yaw: number; pitch: number; lift: number; morph: number;
   };
+  // Finale globe: amount 0..1, frame (centre ndc xy, radius ndc y, spin),
+  // pointer (ndc xy, on).
+  globe: { amount: number; frame: Float32Array; pointer: Float32Array };
 };
 
 export async function createSculptureLayer(gl: WebGL2RenderingContext, mobile: boolean) {
@@ -913,8 +998,24 @@ export async function createSculptureLayer(gl: WebGL2RenderingContext, mobile: b
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   let mapWidth=0,mapHeight=0;
+  // The finale globe's land mask (scripts/earth-mask.mjs), on unit 2: the
+  // film strip rebinds that unit on every draw of its own.
+  const globeTex=gl.createTexture();
+  let globeReady=false;
+  const globeImage=new Image();
+  globeImage.onload=()=>{
+    gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,globeTex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,globeImage);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    globeReady=true;
+  };
+  globeImage.src="/models/earth-mask.png";
   const vao=gl.createVertexArray();
-  const uniforms=Object.fromEntries(["resolution","grid","pointer","time","fieldTime","activity","opacity","pixelScale","hero","birdReady","flap","finale","services","birdMatrix","birdView","birdProjection","birdPositions","birdNormals","edgeAges","trail","burst","glowPass","intro","bustData","bustRows","bustCount","bustRect","bustAspect","bustYaw","bustPitch","bustLift","morph","orbitRing","orbitMix","birdLinks","linksReady","simState","simReady"].map(name=>[name,gl.getUniformLocation(program,name)]));
+  const uniforms=Object.fromEntries(["resolution","grid","pointer","time","fieldTime","activity","opacity","pixelScale","hero","birdReady","flap","finale","services","birdMatrix","birdView","birdProjection","birdPositions","birdNormals","edgeAges","trail","burst","glowPass","intro","bustData","bustRows","bustCount","bustRect","bustAspect","bustYaw","bustPitch","bustLift","morph","orbitRing","orbitMix","birdLinks","linksReady","simState","simReady","globe","globeFrame","globePointer","globeMap"].map(name=>[name,gl.getUniformLocation(program,name)]));
   let flowTime=0,lastTime=0,lastProbe=-1;
   let sourceX=0,sourceY=0,sourceActivity=0;
   let mapDirty=true;
@@ -1090,6 +1191,14 @@ export async function createSculptureLayer(gl: WebGL2RenderingContext, mobile: b
         gl.uniform1f(uniforms.bustYaw,bust.yaw);gl.uniform1f(uniforms.bustPitch,bust.pitch);
         gl.uniform1f(uniforms.bustLift,bust.lift);
       }
+      const globe=globeReady?flight.globe.amount:0;
+      gl.uniform1f(uniforms.globe,globe);
+      if(globe>0) {
+        gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,globeTex);
+        gl.uniform1i(uniforms.globeMap,2);
+        gl.uniform4fv(uniforms.globeFrame,flight.globe.frame);
+        gl.uniform3fv(uniforms.globePointer,flight.globe.pointer);
+      }
       // Constant draw count and frozen source mask throughout assembly. The
       // formed bird's beads are depth-tested so the near side occludes the
       // far side; the sea sits at the far plane behind it.
@@ -1109,6 +1218,6 @@ export async function createSculptureLayer(gl: WebGL2RenderingContext, mobile: b
         gl.uniform1f(uniforms.glowPass,0);
       }
     },
-    dispose() {gl.deleteProgram(program);gl.deleteProgram(surfaceProgram);if(simProgram) gl.deleteProgram(simProgram);simTargets.forEach(t=>{gl.deleteFramebuffer(t.fbo);gl.deleteTexture(t.disp);gl.deleteTexture(t.vel);});if(flowProgram) gl.deleteProgram(flowProgram);flowTargets.forEach(t=>{gl.deleteFramebuffer(t.fbo);gl.deleteTexture(t.tex);});gl.deleteTexture(texture);gl.deleteFramebuffer(target);gl.deleteBuffer(probeBuffer);if(probeFence) gl.deleteSync(probeFence);gl.deleteVertexArray(vao);},
+    dispose() {gl.deleteProgram(program);gl.deleteProgram(surfaceProgram);if(simProgram) gl.deleteProgram(simProgram);simTargets.forEach(t=>{gl.deleteFramebuffer(t.fbo);gl.deleteTexture(t.disp);gl.deleteTexture(t.vel);});if(flowProgram) gl.deleteProgram(flowProgram);flowTargets.forEach(t=>{gl.deleteFramebuffer(t.fbo);gl.deleteTexture(t.tex);});gl.deleteTexture(texture);gl.deleteTexture(globeTex);gl.deleteFramebuffer(target);gl.deleteBuffer(probeBuffer);if(probeFence) gl.deleteSync(probeFence);gl.deleteVertexArray(vao);},
   };
 }

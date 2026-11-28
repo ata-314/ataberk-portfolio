@@ -606,6 +606,12 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
     const wakeFollow: [number, number] = [0, 0];
     let wakeArmed = false;
     const burst = new Float32Array([0, 0, -1]);
+    // Finale globe: every grain gathers into a turning earth as the last
+    // section (section.atrium) arrives; it leans and ripples to the cursor.
+    const globe = { amount: 0, frame: new Float32Array([0, 0, 0.6, 0]), pointer: new Float32Array(3) };
+    const globeAim = [0, 0, 0];
+    let globeSpin = 0;
+    let atriumElement: HTMLElement | null = null;
     // Cursor presence for the bird scatter: follows the damped wake point
     // and fades in while the pointer is over the page (or a finger is down).
     const hover = new Float32Array(3);
@@ -663,6 +669,9 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
       pointer[0] = (event.clientX / stageW * 2 - 1) * (aspect < 1 ? 1.7 : 3.2);
       pointer[1] = -(event.clientY / stageH * 2 - 1) * 2;
       pointerActive = mobile ? 0 : 1;
+      globeAim[0] = (event.clientX / stageW) * 2 - 1;
+      globeAim[1] = -((event.clientY / stageH) * 2 - 1);
+      globeAim[2] = event.pointerType === "mouse" ? 1 : 0;
       if (!mobile) {
         const halfY = 8.2 * Math.tan(Math.PI / 8);
         const sx = (event.clientX / stageW * 2 - 1) * halfY * aspect;
@@ -682,6 +691,7 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
     };
     const onPointerLeave = () => {
       pointerActive = 0;
+      globeAim[2] = 0;
       hoverTarget = 0;
     };
     const onPointerUp = (event: PointerEvent) => {
@@ -883,6 +893,18 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
       const contactTop = contactElement ? contactElement.getBoundingClientRect().top / stageH : 2;
       dissolve = damp(dissolve, smoothstep(contactTop, 0.8, 0.35), 5, delta);
       finale = damp(finale, smoothstep(contactTop, 1, 0.35), 5, delta);
+      atriumElement ??= document.querySelector<HTMLElement>("section.atrium");
+      if (atriumElement) {
+        const r = atriumElement.getBoundingClientRect();
+        globe.amount = damp(globe.amount, smoothstep(r.top / stageH, 0.9, 0.12), 2.6, delta);
+        // The globe rides with the section: centred on it, sized to the
+        // screen's height, or its width on narrow screens.
+        globe.frame[1] = 1 - ((r.top + r.height * 0.5) / stageH) * 2;
+        globe.frame[2] = Math.min(0.6, 0.8 * (stageW / Math.max(stageH, 1)));
+      }
+      globeSpin += delta * (0.16 + 0.5 * (1 - globe.amount));
+      globe.frame[3] = globeSpin;
+      for (let i = 0; i < 3; i++) globe.pointer[i] = damp(globe.pointer[i], globeAim[i], 4, delta);
       pointerSmooth[0] = damp(pointerSmooth[0], pointer[0], 7, delta);
       pointerSmooth[1] = damp(pointerSmooth[1], pointer[1], 7, delta);
       if (waveAge >= 0) waveAge = waveAge > 3.5 ? -1 : waveAge + delta;
@@ -1298,7 +1320,7 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
           hero, ready: readyMix, flap, finale, services,
           matrix: birdMatrix, view, projection,
           positions: positionTexture, normals: normalTexture,
-          trail: wake, burst, intro, bust,
+          trail: wake, burst, intro, bust, globe,
           orbit, orbitRing,
           links: linksReady ? linkTexture : null,
           sim: simInput,
