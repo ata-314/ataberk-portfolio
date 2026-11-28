@@ -65,6 +65,7 @@ uniform vec3 uEmit;
 uniform float uKind;
 uniform float uGlow;
 uniform float uExposure;
+uniform float uCut;
 varying vec2 vUv;
 varying vec2 vLm;
 varying vec3 vWp;
@@ -89,6 +90,9 @@ float relief() {
 }
 vec3 decode(vec3 v) { return (exp2(v * ${LOG_RANGE}) - 1.0) / ${LM_K.toFixed(1)}; }
 void main() {
+  // Behind the chamber the room frays out into grains on a noisy edge.
+  float edge = vWp.z - (uCut + (vnoise(vWp.xy * 1.7 + vWp.z * 0.3) - 0.5) * 1.6);
+  if (edge < 0.0) discard;
   // The bake's warm accents are pulled toward the site's palette: mostly
   // neutral, slightly cool; the sphere's glow stays as baked.
   vec3 room = decode(texture2D(uLmRoom, vLm).rgb);
@@ -107,6 +111,8 @@ void main() {
     float dots = smoothstep(0.3, 0.12, length(fract(vWp.xz * 5.0) - 0.5));
     col += vec3(0.5, 0.62, 0.9) * dots * 0.1 * exp(-length(vWp.xz) * 0.3) * (0.3 + uArm) * (1.0 - uLit);
   }
+  // A faint lime ember where the room frays.
+  col += vec3(0.58, 1.0, 0.05) * smoothstep(0.3, 0.0, edge) * 0.35 * (0.3 + 0.7 * uLit);
   gl_FragColor = vec4(fogged(col, vWp), 1.0);
 }`;
 

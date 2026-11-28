@@ -12,7 +12,8 @@ import {
   mirrorShader, wireVertex, wireFragment, hazeVertex, haloFragment, mistFragment, grainShader,
 } from "./atrium-room";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
-import { CHAMBER_CENTRE, SPHERE_RADIUS, SURFACES, EMITTERS, chamberEdges, type Vec3 } from "./atrium-world";
+import { CHAMBER_CENTRE, SPHERE_RADIUS, SURFACES, EMITTERS, BACK_CUT, chamberEdges, type Vec3 } from "./atrium-world";
+import { createCodeField } from "./atrium-code";
 
 // The atrium's own canvas and clock. The room is the Blender bake
 // (/atrium/atrium.glb + lightmaps); the clock only runs while the section is
@@ -123,6 +124,8 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     let isPlant = false;
     for (let n: THREE.Object3D | null = mesh; n; n = n.parent) if (n.name.startsWith("inst_")) isPlant = true;
     if (isPlant) {
+      // Plants past the cut would float in the open: gone with the wall.
+      if (mesh.getWorldPosition(new THREE.Vector3()).z < BACK_CUT) { mesh.visible = false; return; }
       const pm = mesh.material as THREE.MeshStandardMaterial;
       // Leaf cut-outs resolve through MSAA instead of shimmering.
       pm.alphaToCoverage = !mobile;
@@ -154,6 +157,7 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
         uEmit: { value: new THREE.Vector3(...(emit ?? [0, 0, 0])) },
         uKind: { value: emit ? 1 : name === "floor" ? 2 : 0 },
         uExposure: { value: 0.45 },
+        uCut: { value: BACK_CUT },
       },
     });
     // Wireframe: the hard edges of the room, drawn outward from the chamber.
@@ -200,7 +204,7 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
   scene.add(glowLight);
 
   // Light in the air.
-  const airMin = new THREE.Vector3(-12, 0, -10);
+  const airMin = new THREE.Vector3(-12, 0, BACK_CUT);
   const airMax = new THREE.Vector3(12, 12.4, 11);
   const air = new THREE.Mesh(
     new THREE.BoxGeometry(airMax.x - airMin.x, airMax.y - airMin.y, airMax.z - airMin.z),
@@ -244,6 +248,14 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
   for (let i = 0; i < edgePositions.length; i += 6) {
     const a: Vec3 = [edgePositions[i], edgePositions[i + 1], edgePositions[i + 2]];
     const b: Vec3 = [edgePositions[i + 3], edgePositions[i + 4], edgePositions[i + 5]];
+    // The room's edges stop where its walls dissolve.
+    if (a[2] < BACK_CUT && b[2] < BACK_CUT) continue;
+    for (const [p, q] of [[a, b], [b, a]] as const) {
+      if (p[2] < BACK_CUT) {
+        const k = (BACK_CUT - q[2]) / (p[2] - q[2]);
+        for (let j = 0; j < 3; j++) p[j] = q[j] + (p[j] - q[j]) * k;
+      }
+    }
     const r = Math.hypot((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 1.5, (a[2] + b[2]) / 2);
     const slab = [a, b].every((v) => Math.abs(v[0]) < 2.3 && Math.abs(v[2]) < 2.3 && v[1] > 4 && v[1] < 5.1);
     pushEdge(a, b, slab ? -1 : Math.min(1, r / 20));
@@ -265,6 +277,10 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
   wire.frustumCulled = false;
   wire.renderOrder = 3;
   scene.add(wire);
+
+  // Falling code where the back wall was.
+  const code = createCodeField(mobile, shared);
+  scene.add(code.points);
 
   // Haze round the sphere and mist over the pool.
   const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
@@ -423,6 +439,7 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
     u.uRayD.value.copy(ray.ray.direction);
     u.uHitAge.value = hitAge;
     u.uPx.value = (height * pixelRatio) / (2 * 0.38);
+    code.uPx.value = u.uPx.value;
     beadGeo.setDrawRange(0, BIRD_SAMPLES * (form > 0 || inLoop ? copies : 1));
 
     wireMat.uniforms.uGrow.value = e < 0 ? 0 : smooth(e, 0, 1.8);
@@ -468,6 +485,7 @@ export async function createAtrium(canvas: HTMLCanvasElement, mobile: boolean): 
       });
       [lmRoom, lmGlow, board, smoothTex, floorTex, boardN, smoothN, floorN, birdTex].forEach((t) => t.dispose());
       target.dispose();
+      code.dispose();
       mirror?.dispose();
       composer.dispose();
       renderer.dispose();

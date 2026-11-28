@@ -10,6 +10,9 @@ export const CHAMBER_CENTRE: Vec3 = [0, 2.25, 0];
 export const SPHERE_RADIUS = 1.3;
 export const CHAMBER = { half: 1.7, bottom: 0.16, top: 4.1 };
 export const POOL_HALF = 2.12;
+// Everything of the room past this depth (behind the chamber) dissolves:
+// no back wall, only falling code (atrium-code.ts).
+export const BACK_CUT = -5;
 
 // Lightmaps are log-encoded into 8 bits by the build:
 // v = log2(1 + L * K) / log2(1 + MAX * K).
