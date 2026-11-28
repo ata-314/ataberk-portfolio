@@ -184,12 +184,11 @@ uniform float linksReady;
 // one texel per grain id, SIM_W wide. See the simulation pass below.
 uniform sampler2D simState;
 uniform float simReady;
-// Finale globe: gather amount, frame (centre ndc xy, radius in ndc y, spin),
-// cursor (ndc xy, on) and the equirectangular land mask.
+// Finale brain: gather amount, frame (centre ndc xy, radius in ndc y, spin)
+// and cursor (ndc xy, on).
 uniform float globe;
 uniform vec4 globeFrame;
 uniform vec3 globePointer;
-uniform sampler2D globeMap;
 out vec3 tint;
 out float alpha;
 // 1 for grains packed into the formed bird: opaque, depth-tested beads.
@@ -244,7 +243,7 @@ void renderGrain(float id) {
   vec4 surface=texture(surfaceMap,screen*.5+.5);
   tint=vec3(0); alpha=0.0; gl_PointSize=1.0; solid=0.0;
   gl_Position=vec4(2.0,2.0,2.0,1.0);
-  // Grains off the relief are hidden, except that the globe gathers all.
+  // Grains off the relief are hidden, except that the finale gathers all.
   float onRelief=step(.98,surface.b);
   if(onRelief<.5 && globe<.001) return;
   float distance=onRelief>.5?(surface.r+surface.g/255.0)*12.0:9.0;
@@ -521,65 +520,131 @@ void renderGrain(float id) {
     helixMix=m;
     helixPulse=pow(.5+.5*sin(u*3.0-time*2.2),18.0);
   }
-  // Finale: every grain on the page gathers into a turning globe of the
-  // earth (land in lime and citron, sea in deep forest, a bright limb). It
-  // breathes, throws off streams of energy, ripples round the cursor and
-  // rings out from a click. Driven by RawStage as the last section arrives.
+  // Finale: every grain on the page gathers into a turning brain. Most
+  // grains build the cortex (two folded hemispheres split by the fissure,
+  // temporal lobes, a flat base) in pale bone with deep sulci; the
+  // cerebellum and stem sit below; a fifth of the grains trace a neuron
+  // network inside, its paths carrying signal pulses and glowing through
+  // the cortex. It throws off sparks, leans toward the cursor, sends rings
+  // across itself under it, and a click rings out. Driven by RawStage.
   float globeMix=0.0;
   float globeDepth=.3;
   float globeAlpha=1.0;
   float globeSize=1.0;
   vec3 globeTint=vec3(0);
   if(globe>.001) {
-    float count=grid.x*grid.y;
-    float gy=1.0-2.0*(id+.5)/count;
-    float gr=sqrt(max(0.0,1.0-gy*gy));
-    float gphi=id*2.39996323;
-    vec3 body=vec3(cos(gphi)*gr,gy,sin(gphi)*gr);
-    // A little jitter breaks the lattice's spiral rows (no moiré).
-    body=normalize(body+(vec3(grainRandom(uint(id)+5101u),grainRandom(uint(id)+5209u),grainRandom(uint(id)+5303u))-.5)*.014);
-    gy=body.y;
-    float land=texture(globeMap,vec2(fract(atan(body.z,body.x)/6.28318531+.5),.5-asin(gy)/3.14159265)).r;
-    // Spin about the axis, the earth's tilt, and a lean toward the cursor.
+    float role=grainRandom(uint(id)+8807u);
+    vec3 b;
+    float crown=.5;
+    float net=0.0,pulse=0.0,soma=0.0,cere=0.0;
+    if(role<.2) {
+      // Neuron network: ~280 curved paths between points inside the brain.
+      float k=floor(grainRandom(uint(id)+9001u)*280.0);
+      uint ku=uint(k)*7919u;
+      float t=grainRandom(uint(id)+9103u);
+      vec3 ra=vec3(grainRandom(ku+1u),grainRandom(ku+2u),grainRandom(ku+3u))*2.0-1.0;
+      vec3 a=normalize(ra+1e-4)*pow(grainRandom(ku+4u),.6);
+      a*=vec3(.58,.48,.78);
+      a.y+=.05;
+      vec3 dir=normalize(vec3(grainRandom(ku+5u),grainRandom(ku+6u),grainRandom(ku+7u))*2.0-1.0+1e-4);
+      vec3 c=a+dir*(.3+.45*grainRandom(ku+8u));
+      c=c/max(1.0,length(c/vec3(.6,.5,.8)));
+      vec3 side=normalize(cross(dir,vec3(.3,1.0,.2)));
+      b=mix(a,c,t)+side*sin(t*3.14159265)*(grainRandom(ku+9u)-.5)*.18;
+      float s0=fract(time*(.35+.6*grainRandom(ku+10u))+grainRandom(ku+11u));
+      pulse=exp(-pow((t-s0)/.06,2.0));
+      soma=max(smoothstep(.06,0.0,t),smoothstep(.94,1.0,t));
+      b+=(vec3(grainRandom(uint(id)+9203u),grainRandom(uint(id)+9301u),grainRandom(uint(id)+9403u))-.5)*(.004+soma*.035);
+      net=1.0;
+    } else if(role<.29) {
+      // Cerebellum: a ridged mass under the back of the brain.
+      vec3 d=normalize(vec3(grainRandom(uint(id)+9511u),grainRandom(uint(id)+9613u),grainRandom(uint(id)+9719u))*2.0-1.0+1e-4);
+      float folia=1.0+.06*abs(sin(d.y*26.0+d.z*4.0));
+      b=vec3(0.0,-.4,-.52)+d*vec3(.44,.2,.27)*folia;
+      crown=abs(sin(d.y*26.0+d.z*4.0));
+      cere=1.0;
+    } else if(role<.315) {
+      // Brain stem.
+      float h=grainRandom(uint(id)+9811u),a0=grainRandom(uint(id)+9907u)*6.2832;
+      b=vec3(cos(a0)*.1,-.32-h*.5,-.24-h*.08+sin(a0)*.1);
+      crown=.4;
+    } else {
+      // Cortex, from the even sphere lattice.
+      float count=grid.x*grid.y;
+      float gy=1.0-2.0*(id+.5)/count;
+      float gr=sqrt(max(0.0,1.0-gy*gy));
+      float gphi=id*2.39996323;
+      vec3 d=vec3(cos(gphi)*gr,gy,sin(gphi)*gr);
+      d=normalize(d+(vec3(grainRandom(uint(id)+5101u),grainRandom(uint(id)+5209u),grainRandom(uint(id)+5303u))-.5)*.014);
+      float sideX=d.x<0.0?-1.0:1.0;
+      float ax=abs(d.x);
+      b=vec3(sideX*(.035+ax*.6),d.y*.6,d.z*.9);
+      if(b.y<-.18) b.y=-.18+(b.y+.18)*.5;
+      b.x*=1.0-.14*smoothstep(.3,1.0,d.z);
+      float temporal=exp(-pow((d.y+.32)/.22,2.0))*smoothstep(-.4,.4,d.z)*ax;
+      b.x+=sideX*temporal*.09;
+      b.y-=temporal*.06;
+      // Gyri and sulci: warped ridged noise, sulci sink along the normal.
+      // Broad rounded crowns parted by thin dark sulci (zero crossings of
+      // two warped noise octaves).
+      vec3 q=b*vec3(6.4,6.8,5.6);
+      q+=(vec3(noise(q*.7),noise(q*.7+7.1),noise(q*.7+13.7))-.5)*2.2;
+      float s1=abs(noise(q)*2.0-1.0);
+      float s2=abs(noise(q*1.9+3.3)*2.0-1.0);
+      crown=smoothstep(.02,.32,min(s1,s2*1.5));
+      vec3 nrm=normalize(b/vec3(.36,.32,.75));
+      b+=nrm*(crown-.6)*.06;
+    }
+    b.y+=.08;
+    // A slow turn about the vertical, a lean toward the cursor.
     float sa=globeFrame.w;
-    vec3 v=vec3(body.x*cos(sa)-body.z*sin(sa),body.y,body.x*sin(sa)+body.z*cos(sa));
-    float tz=.41,tx=.22-globePointer.y*.3*globePointer.z,ty=globePointer.x*.45*globePointer.z;
-    v.xy=vec2(v.x*cos(tz)-v.y*sin(tz),v.x*sin(tz)+v.y*cos(tz));
+    vec3 v=vec3(b.x*cos(sa)-b.z*sin(sa),b.y,b.x*sin(sa)+b.z*cos(sa));
+    float tx=.18-globePointer.y*.3*globePointer.z,ty=globePointer.x*.45*globePointer.z;
     v.yz=vec2(v.y*cos(tx)-v.z*sin(tx),v.y*sin(tx)+v.z*cos(tx));
     v.xz=vec2(v.x*cos(ty)+v.z*sin(ty),-v.x*sin(ty)+v.z*cos(ty));
-    // A restless surface: travelling swells, land standing slightly proud.
-    float r=1.0+land*.015
-      +.03*sin(dot(body,vec3(3.1,1.7,-2.3))*2.0+time*1.4)
-      +.018*sin(dot(body,vec3(-1.3,2.9,1.1))*4.0-time*2.1);
-    // Energy: one grain in twelve streams off along its normal and fades.
-    float ejecta=step(.915,seed);
+    vec3 vn=normalize(v+1e-4);
+    // A living surface: travelling swells.
+    float swell=.018*sin(dot(b,vec3(4.1,2.7,-3.3))*2.0+time*1.6)+.01*sin(dot(b,vec3(-2.3,3.9,1.1))*3.0-time*2.2);
+    v+=vn*swell*(1.0-net);
+    // Energy: one cortex grain in sixteen flies off as a spark and fades.
+    float ejecta=step(.94,seed)*(1.0-net)*(1.0-cere);
     float life=fract(time*(.22+seed*.4)+grainRandom(uint(id)+3313u));
-    r+=ejecta*life*life*(.5+grainRandom(uint(id)+3539u)*1.1);
-    // The cursor sends rings across the surface; a click a bigger one.
+    v+=vn*ejecta*life*life*(.4+grainRandom(uint(id)+3539u)*.9);
     vec2 onScreen=globeFrame.xy+v.xy*globeFrame.z/asp;
     float pd=length((onScreen-globePointer.xy)*asp)/globeFrame.z;
     float ripple=sin(pd*13.0-time*7.5)*exp(-pd*pd*2.2)*globePointer.z*(1.0-ejecta);
-    r+=ripple*.07;
+    v+=vn*ripple*.05;
     if(burst.z>=0.0) {
       float bd=length((onScreen-burst.xy)*asp)/globeFrame.z;
       float ring=exp(-pow((bd-burst.z*2.4)/.14,2.0))*exp(-burst.z*1.1);
-      r+=ring*.22;
+      v+=vn*ring*.16;
       ripple+=ring;
     }
-    float persp=1.0/(1.0-v.z*r*.16);
-    vec2 target=globeFrame.xy+v.xy*r*globeFrame.z*persp/asp;
-    float front=smoothstep(-.2,.25,v.z);
-    float limb=pow(1.0-abs(v.z),3.0);
-    float sun=.4+.8*max(dot(v,normalize(vec3(-.55,.55,.75))),0.0);
-    vec3 earth=mix(lime,citron,smoothstep(.35,.85,noise(body*5.0+vec3(time*.04))));
-    vec3 sea=vec3(.025,.13,.075)*(.6+.6*sun)+vec3(.05,.45,.38)*limb;
-    globeTint=mix(sea,earth*sun,land);
-    globeTint+=vec3(.55,1.0,.85)*limb*.45;
-    globeTint+=mix(citron,vec3(1.0),.5)*abs(ripple)*.9;
+    float persp=1.0/(1.0-v.z*.16);
+    vec2 target=globeFrame.xy+v.xy*globeFrame.z*1.3*persp/asp;
+    float front=smoothstep(-.35,.2,v.z);
+    float sun=.35+.85*max(dot(vn,normalize(vec3(-.5,.6,.7))),0.0);
+    float limb=pow(1.0-abs(vn.z),3.0);
+    // Cortex: pale bone crowns, deep warm sulci, a cool rim.
+    vec3 cortex=mix(vec3(.07,.045,.045),vec3(1.0,.94,.9)*1.15,smoothstep(.2,.8,crown))*sun;
+    cortex+=vec3(.55,.9,1.0)*limb*.25;
+    vec3 cereCol=mix(vec3(.14,.1,.1),vec3(.85,.78,.74),crown)*sun;
+    globeTint=mix(cortex,cereCol,cere);
+    globeAlpha=mix(.07,.9,front)*mix(.35,1.0,smoothstep(.15,.7,crown));
+    globeSize=(1.15+seed*.5)*mix(.6,1.05,front)*mix(.8,1.15,crown);
+    globeDepth=.3-v.z*.05;
+    if(net>.5) {
+      // Signals: lime paths, pulses burning to white, bright somata.
+      vec3 path=mix(vec3(.45,.95,.1),vec3(.4,.9,1.0),grainRandom(uint(id)+9001u));
+      globeTint=path*(.5+soma*1.0)+mix(citron,vec3(1.0),.5)*pulse*1.8;
+      globeAlpha=(.55+pulse*.45+soma*.4)*mix(.5,1.0,front);
+      globeSize=(1.05+pulse*1.4+soma*1.2);
+      globeDepth=.2-v.z*.02;
+    }
+    globeTint+=mix(citron,vec3(1.0),.5)*abs(ripple)*.8;
     globeTint=mix(globeTint,mix(citron,vec3(1.0),.45)*1.5,ejecta*(1.0-life*.6));
-    globeAlpha=mix(.1,1.0,front)*mix(.6,1.0,land)*mix(1.0,1.0-life,ejecta);
-    globeSize=(1.15+seed*.6+land*.45)*mix(.6,1.15,front)*(1.0+abs(ripple)*.7)*(1.0+ejecta*.4);
-    globeDepth=.3-v.z*r*.05;
+    globeAlpha=mix(globeAlpha,1.0-life,ejecta);
+    globeSize*=1.0+abs(ripple)*.6;
     // Each grain leaves the relief on its own curl.
     float order=mix(seed,grainRandom(uint(id)+771u),.5);
     float m=smoothstep(order*.5,order*.5+.5,globe);
@@ -909,7 +974,7 @@ export type SculptureFlight = {
     texture: WebGLTexture | null; ready: boolean; rows: number; count: number;
     rect: Float32Array; aspect: number; yaw: number; pitch: number; lift: number; morph: number;
   };
-  // Finale globe: amount 0..1, frame (centre ndc xy, radius ndc y, spin),
+  // Finale brain: amount 0..1, frame (centre ndc xy, radius ndc y, spin),
   // pointer (ndc xy, on).
   globe: { amount: number; frame: Float32Array; pointer: Float32Array };
 };
@@ -998,24 +1063,8 @@ export async function createSculptureLayer(gl: WebGL2RenderingContext, mobile: b
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   let mapWidth=0,mapHeight=0;
-  // The finale globe's land mask (scripts/earth-mask.mjs), on unit 2: the
-  // film strip rebinds that unit on every draw of its own.
-  const globeTex=gl.createTexture();
-  let globeReady=false;
-  const globeImage=new Image();
-  globeImage.onload=()=>{
-    gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,globeTex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,globeImage);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    globeReady=true;
-  };
-  globeImage.src="/models/earth-mask.png";
   const vao=gl.createVertexArray();
-  const uniforms=Object.fromEntries(["resolution","grid","pointer","time","fieldTime","activity","opacity","pixelScale","hero","birdReady","flap","finale","services","birdMatrix","birdView","birdProjection","birdPositions","birdNormals","edgeAges","trail","burst","glowPass","intro","bustData","bustRows","bustCount","bustRect","bustAspect","bustYaw","bustPitch","bustLift","morph","orbitRing","orbitMix","birdLinks","linksReady","simState","simReady","globe","globeFrame","globePointer","globeMap"].map(name=>[name,gl.getUniformLocation(program,name)]));
+  const uniforms=Object.fromEntries(["resolution","grid","pointer","time","fieldTime","activity","opacity","pixelScale","hero","birdReady","flap","finale","services","birdMatrix","birdView","birdProjection","birdPositions","birdNormals","edgeAges","trail","burst","glowPass","intro","bustData","bustRows","bustCount","bustRect","bustAspect","bustYaw","bustPitch","bustLift","morph","orbitRing","orbitMix","birdLinks","linksReady","simState","simReady","globe","globeFrame","globePointer"].map(name=>[name,gl.getUniformLocation(program,name)]));
   let flowTime=0,lastTime=0,lastProbe=-1;
   let sourceX=0,sourceY=0,sourceActivity=0;
   let mapDirty=true;
@@ -1191,11 +1240,9 @@ export async function createSculptureLayer(gl: WebGL2RenderingContext, mobile: b
         gl.uniform1f(uniforms.bustYaw,bust.yaw);gl.uniform1f(uniforms.bustPitch,bust.pitch);
         gl.uniform1f(uniforms.bustLift,bust.lift);
       }
-      const globe=globeReady?flight.globe.amount:0;
+      const globe=flight.globe.amount;
       gl.uniform1f(uniforms.globe,globe);
       if(globe>0) {
-        gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,globeTex);
-        gl.uniform1i(uniforms.globeMap,2);
         gl.uniform4fv(uniforms.globeFrame,flight.globe.frame);
         gl.uniform3fv(uniforms.globePointer,flight.globe.pointer);
       }
@@ -1218,6 +1265,6 @@ export async function createSculptureLayer(gl: WebGL2RenderingContext, mobile: b
         gl.uniform1f(uniforms.glowPass,0);
       }
     },
-    dispose() {gl.deleteProgram(program);gl.deleteProgram(surfaceProgram);if(simProgram) gl.deleteProgram(simProgram);simTargets.forEach(t=>{gl.deleteFramebuffer(t.fbo);gl.deleteTexture(t.disp);gl.deleteTexture(t.vel);});if(flowProgram) gl.deleteProgram(flowProgram);flowTargets.forEach(t=>{gl.deleteFramebuffer(t.fbo);gl.deleteTexture(t.tex);});gl.deleteTexture(texture);gl.deleteTexture(globeTex);gl.deleteFramebuffer(target);gl.deleteBuffer(probeBuffer);if(probeFence) gl.deleteSync(probeFence);gl.deleteVertexArray(vao);},
+    dispose() {gl.deleteProgram(program);gl.deleteProgram(surfaceProgram);if(simProgram) gl.deleteProgram(simProgram);simTargets.forEach(t=>{gl.deleteFramebuffer(t.fbo);gl.deleteTexture(t.disp);gl.deleteTexture(t.vel);});if(flowProgram) gl.deleteProgram(flowProgram);flowTargets.forEach(t=>{gl.deleteFramebuffer(t.fbo);gl.deleteTexture(t.tex);});gl.deleteTexture(texture);gl.deleteFramebuffer(target);gl.deleteBuffer(probeBuffer);if(probeFence) gl.deleteSync(probeFence);gl.deleteVertexArray(vao);},
   };
 }
