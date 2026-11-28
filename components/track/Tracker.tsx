@@ -235,7 +235,14 @@ export function Tracker() {
     };
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pagehide", report);
+    // While the page stays open and visible, the running time is re-sent every 30 s, so
+    // the dashboard's live view knows who is still here (same figure, nothing new).
+    const beat = setInterval(() => {
+      if (document.visibilityState !== "visible" || !since || readConsent() === "denied") return;
+      send({ id, duration: (visible + Date.now() - since) / 1000, scroll: depth });
+    }, 30_000);
     return () => {
+      clearInterval(beat);
       cancelAnimationFrame(settle);
       clearTimeout(watch);
       io.disconnect();
