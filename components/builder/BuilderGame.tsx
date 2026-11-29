@@ -197,7 +197,7 @@ export function BuilderGame({ locale, where }: { locale: Locale; where: "section
               {status === "sent" ? (
                 <div role="status">
                   <h3 className="bg-done">{t.sentTitle}</h3>
-                  <p className="mt-2 text-[#86868b]">{t.sentBody}</p>
+                  <p className="mt-2 text-bone-dim">{t.sentBody}</p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a href={`/api/wa?l=${locale}&t=${encodeURIComponent(summary.join(" · "))}`} target="_blank" rel="noopener nofollow" data-track="whatsapp" className="bg-buy">
                       {t.whatsapp}
@@ -221,8 +221,8 @@ export function BuilderGame({ locale, where }: { locale: Locale; where: "section
                     <button type="submit" disabled={status === "sending"} className="bg-buy">
                       {status === "sending" ? `${t.sending}…` : t.send}
                     </button>
-                    {message && <p role="alert" className="text-sm text-[#86868b]">{message}</p>}
-                    <p className="text-xs text-[#86868b]">
+                    {message && <p role="alert" className="text-sm text-bone-dim">{message}</p>}
+                    <p className="text-xs text-bone-dim">
                       {note.before}
                       <Link href={privacyPath(locale)} target="_blank" className="text-bone underline underline-offset-4">{note.link}</Link>
                       {note.after}
