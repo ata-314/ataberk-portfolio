@@ -17,6 +17,7 @@ import { AISystems } from "@/components/sections/AISystems";
 import { FlightGap } from "@/components/sections/FlightGap";
 import { InlineCta } from "@/components/sections/InlineCta";
 import { AuditOffer } from "@/components/contact/AuditOffer";
+import { ProjectBuilder } from "@/components/builder/ProjectBuilder";
 import {
   AboutPreview,
   ContactFinale,
@@ -59,7 +60,7 @@ export default async function Home({
         <Strip locale={locale} />
         <Voyage locale={locale} />
         <Services locale={locale} />
-        <InlineCta locale={locale} after="services" />
+        <ProjectBuilder locale={locale} />
         <ClientStrip locale={locale} />
         <FlightGap />
         <AboutPreview locale={locale} t={t.aboutPreview} about={t.about} />

@@ -852,8 +852,10 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
         introSettled = true;
         document.documentElement.dataset.stageSettled = "true";
       }
-      // The work captures load once the opening has settled.
-      if (introSettled) work.prepare();
+      // The work captures (~1 MB) load only once the work section is within
+      // three screens, so they never compete with the opening for bandwidth.
+      workElement ??= document.querySelector<HTMLElement>("[data-work-helix]");
+      if (introSettled && workElement && workElement.getBoundingClientRect().top < stageH * 3) work.prepare();
       hero = damp(hero, scrollState.hero.current, 24, delta);
       // Disperse behind the service grid, then hand back to the bust. The
       // viewport envelope is reversible and independent of page length.
@@ -978,7 +980,9 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
         stripFrame.position = Math.abs(target - stripFrame.position) > 1.5 ? target : damp(stripFrame.position, target, 6, delta);
         stripFrame.enter = Math.max(0, Math.min(1, (stageH - r.top) / (stageH + lead)));
         stripFrame.leave = Math.max(0, Math.min(1, (stageH - r.bottom) / stageH));
-        if (r.top < stageH * 3) strip.prepare();
+        // Posters wait for the opening to land (or the first scroll), so the
+        // bird and the field get the line first.
+        if (r.top < stageH * 3 && (introMarked || window.scrollY > 0)) strip.prepare();
       }
       stripHold = strip.hold(stripFrame);
       // The X condenses, opens as a portal, the bird flies in, the ring

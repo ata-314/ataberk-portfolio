@@ -111,11 +111,12 @@ html:not([data-stage-intro="done"]):not([data-stage-static="true"])
   animation-play-state: paused !important;
 }
 
-/* The site chrome and the name stay hidden until the opening assembly lands
-   (or the static fallback engages); the hero copy does not wait. A <noscript>
-   override in the layout restores everything for no-JS visitors. */
+/* The name stays hidden until the opening assembly lands (or the static
+   fallback engages); the hero copy and the nav do not wait (on a slow laptop
+   the nav used to arrive ~8 s in). A <noscript> override in the layout
+   restores everything for no-JS visitors. */
 html:not([data-stage-intro="done"]):not([data-stage-static="true"])
-  :is(header, [data-hero-name]) {
+  [data-hero-name] {
   opacity: 0 !important;
   pointer-events: none !important;
 }
@@ -266,12 +267,10 @@ header {
 }
 
 /* Navigation motion, on Apple's spring curve. The capsule opens like the
-   Dynamic Island once the opening has landed (header animations hold until
-   the stage reports the intro done) and its links come into focus one by
+   Dynamic Island from the first paint and its links come into focus one by
    one; on desktop a glass pill slides under the hovered link and rests under
    the section on screen. */
 :root { --spring: cubic-bezier(0.32, 0.72, 0, 1); }
-html:not([data-stage-intro="done"]):not([data-stage-static="true"]) header * { animation-play-state: paused !important; }
 .nav-capsule { animation: navCapsule 1s var(--spring) both; transition: opacity 0.2s ease; }
 @keyframes navCapsule {
   from { opacity: 0; transform: scale(0.3, 0.8); }

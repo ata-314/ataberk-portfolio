@@ -11,6 +11,7 @@ import { Nav } from "@/components/nav/Nav";
 import { Tracker } from "@/components/track/Tracker";
 import { ConsentBanner } from "@/components/track/ConsentBanner";
 import { ContactFab } from "@/components/contact/ContactFab";
+import { QuickContact } from "@/components/contact/QuickContact";
 import "../globals.css";
 import { ldJson } from "@/lib/ld";
 
@@ -171,6 +172,7 @@ export default async function LocaleLayout({
         <Nav locale={locale} t={t.nav} />
         {children}
         <ContactFab locale={locale} />
+        <QuickContact locale={locale} />
         <Tracker />
         <ConsentBanner locale={locale} />
         <script

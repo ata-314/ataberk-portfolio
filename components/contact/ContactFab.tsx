@@ -31,12 +31,15 @@ export function ContactFab({ locale }: { locale: Locale }) {
   }, [pathname, locale]);
 
   useEffect(() => {
-    const form = document.getElementById("contact");
-    if (!form) return;
-    const io = new IntersectionObserver(([entry]) => setFormOn(entry.isIntersecting ? pathname : null), {
-      rootMargin: "0px 0px -15% 0px",
-    });
-    io.observe(form);
+    // The contact form and the project game both carry their own way in.
+    const panes = document.querySelectorAll("#contact, #proje-kur");
+    if (!panes.length) return;
+    const on = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? on.add(e.target) : on.delete(e.target)));
+      setFormOn(on.size ? pathname : null);
+    }, { rootMargin: "0px 0px -15% 0px" });
+    panes.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [pathname]);
 
