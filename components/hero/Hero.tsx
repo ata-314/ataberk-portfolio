@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { builder } from "@/content/builder";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -104,6 +105,16 @@ export function Hero({ t }: { t: HeroStrings }) {
             >
               {t.tagline}
             </p>
+            <a
+              href="#proje-kur"
+              data-track="hero_game"
+              className="hero-enter hero-game pointer-events-auto md:col-span-6 md:row-start-2 lg:col-span-5"
+              style={{ ["--d" as string]: "0.35s" }}
+            >
+              <span aria-hidden className="hero-game-card" />
+              <span>{builder[t.locale === "en" ? "en" : "tr"].entry}</span>
+              <span aria-hidden className="text-lime">→</span>
+            </a>
             <div
               className="hero-enter pointer-events-auto flex flex-col gap-6 md:col-span-4 md:col-start-9 md:items-end md:text-right"
               style={{ ["--d" as string]: "0.25s" }}

@@ -18,8 +18,9 @@ function rng(seed: number) {
 
 function paint(ctx: CanvasRenderingContext2D, w: number, h: number, seed: number, fill: number, scale: number) {
   const r = rng(seed);
-  ctx.fillStyle = "#0a0a0b";
-  ctx.fillRect(0, 0, w, h);
+  // Transparent ground: the card's graphite shows through (the PNG export
+  // fills it first).
+  ctx.clearRect(0, 0, w, h);
   const a = 1.2 + r() * 2.4;
   const b = 1.2 + r() * 2.4;
   const p = r() * Math.PI * 2;
@@ -44,11 +45,13 @@ function paint(ctx: CanvasRenderingContext2D, w: number, h: number, seed: number
   }
   // Fade the top so the card's words stay readable over it.
   const g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, "rgba(10,10,11,0.92)");
-  g.addColorStop(0.45, "rgba(10,10,11,0.55)");
-  g.addColorStop(1, "rgba(10,10,11,0)");
+  g.addColorStop(0, "rgba(0,0,0,1)");
+  g.addColorStop(0.5, "rgba(0,0,0,0.6)");
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.globalCompositeOperation = "destination-out";
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
+  ctx.globalCompositeOperation = "source-over";
 }
 
 export function drawField(canvas: HTMLCanvasElement, seed: number, fill: number) {
@@ -76,7 +79,18 @@ export function exportCard(c: Card) {
   canvas.height = H;
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
-  paint(ctx, W, H, c.seed, 1, 2.2);
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#17171b");
+  bg.addColorStop(0.45, "#0b0b0d");
+  bg.addColorStop(1, "#121215");
+  const art = document.createElement("canvas");
+  art.width = W;
+  art.height = H;
+  const actx = art.getContext("2d");
+  if (actx) paint(actx, W, H, c.seed, 1, 2.2);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(art, 0, 0);
   const font = getComputedStyle(document.documentElement).getPropertyValue("--font-archivo").trim() || "sans-serif";
   ctx.textBaseline = "top";
   ctx.fillStyle = "#b9b5ac";

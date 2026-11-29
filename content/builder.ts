@@ -11,7 +11,8 @@ export const SLOTS = 3;
 type Copy = {
   title: string;
   lead: string;
-  steps: { kind: string; pieces: string; goal: string; when: string };
+  steps: Record<"kind" | "pieces" | "goal" | "when" | "send", [string, string]>;
+  entry: string;
   kinds: Record<Kind, { name: string; line: string }>;
   pieces: Record<Kind, string[]>;
   goals: string[];
@@ -44,8 +45,15 @@ type Copy = {
 export const builder: Record<Locale, Copy> = {
   tr: {
     title: "30 saniyede projeni kur.",
-    lead: "Dört seçim yap, proje kartın oluşsun. Kartı gönderdiğinde elimde net bir özet olur; sana kapsamına göre dönerim.",
-    steps: { kind: "Ne yapıyoruz?", pieces: "Olmazsa olmaz üç parça", goal: "Asıl hedef ne?", when: "Ne zaman?" },
+    lead: "Dört seçim, bir kart. Gönderdiğinde elimde net bir özet olur, sana kapsamına göre dönerim.",
+    steps: {
+      kind: ["Tür.", "Ne yapıyoruz?"],
+      pieces: ["Parçalar.", "Olmazsa olmaz üç şey."],
+      goal: ["Hedef.", "Asıl istediğin ne?"],
+      when: ["Zaman.", "Ne zaman başlıyoruz?"],
+      send: ["Kart hazır.", "Kime göndereyim?"],
+    },
+    entry: "30 saniyede projeni kur",
     kinds: {
       web: { name: "Web sitesi", line: "Kurumsal site, proje sitesi, web uygulaması" },
       film: { name: "AI tanıtım filmi", line: "Lansman, sosyal medya, proje tanıtımı" },
@@ -65,9 +73,9 @@ export const builder: Record<Locale, Copy> = {
     back: "Geri",
     next: "Devam",
     slot: "Boş parça",
-    slotsLeft: (n) => (n ? `${n} parça daha seç` : "Üç parça tamam"),
+    slotsLeft: (n) => `${SLOTS - n}/${SLOTS}`,
     cardLabel: "Proje kartı",
-    cardEmpty: "Seçtikçe kartın burada oluşuyor.",
+    cardEmpty: "Seçtikçe kartın oluşuyor",
     goalLabel: "Hedef",
     whenLabel: "Zaman",
     reach: "Telefon (WhatsApp) ya da e-posta",
@@ -86,8 +94,15 @@ export const builder: Record<Locale, Copy> = {
   },
   en: {
     title: "Build your project in 30 seconds.",
-    lead: "Make four picks and your project card builds itself. Send it and I have a clear brief; I'll come back to you on its scope.",
-    steps: { kind: "What are we making?", pieces: "Three must-haves", goal: "What's the real goal?", when: "When?" },
+    lead: "Four picks, one card. Send it and I have a clear brief; I'll come back to you on its scope.",
+    steps: {
+      kind: ["Type.", "What are we making?"],
+      pieces: ["Pieces.", "Three must-haves."],
+      goal: ["Goal.", "What do you really want?"],
+      when: ["Timing.", "When do we start?"],
+      send: ["Card ready.", "Where should I send it?"],
+    },
+    entry: "Build your project in 30 seconds",
     kinds: {
       web: { name: "Website", line: "Company site, project site, web app" },
       film: { name: "AI brand film", line: "Launch, social, project showcase" },
@@ -107,9 +122,9 @@ export const builder: Record<Locale, Copy> = {
     back: "Back",
     next: "Next",
     slot: "Open slot",
-    slotsLeft: (n) => (n ? `Pick ${n} more` : "Three picked"),
+    slotsLeft: (n) => `${SLOTS - n}/${SLOTS}`,
     cardLabel: "Project card",
-    cardEmpty: "Your card builds here as you pick.",
+    cardEmpty: "Your card builds as you pick",
     goalLabel: "Goal",
     whenLabel: "When",
     reach: "Phone (WhatsApp) or email",
