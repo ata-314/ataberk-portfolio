@@ -1,178 +1,29 @@
-/* "Build your project" (ProjectBuilder.tsx), laid out like a product
-   configurator: the system typeface, a big centred headline, the card held on
-   the left while the questions stack on the right, tiles that take a lime
-   ring when chosen. Opaque band: the stage's bird flies behind the sections. */
+/* The home section of the project game (ProjectBuilder.tsx). Opaque band:
+   the stage's bird flies behind the home sections. */
 
 .pb {
   position: relative;
   z-index: 20;
   isolation: isolate;
-  padding: clamp(5rem, 14vh, 9rem) clamp(1.25rem, 4vw, 2.5rem) clamp(5rem, 12vh, 8rem);
+  padding: clamp(5rem, 13vh, 8rem) clamp(1.25rem, 4vw, 2.5rem);
   background: #000;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
-.pb-head { max-width: 60rem; margin: 0 auto; text-align: center; }
+.pb-head { max-width: 56rem; margin: 0 auto; text-align: center; }
 .pb-title {
-  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  font-size: clamp(2.5rem, 6vw, 5.2rem);
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 .pb-lead {
-  margin: 1.25rem auto 0;
-  max-width: 34rem;
-  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  margin: 1.1rem auto 0;
+  max-width: 32rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
   line-height: 1.4;
   color: #86868b;
   text-wrap: balance;
 }
-
-.pb-grid {
-  margin: clamp(3rem, 8vh, 5.5rem) auto 0;
-  max-width: 76rem;
-  display: grid;
-  gap: 2.5rem;
-}
-@media (min-width: 1024px) {
-  .pb-grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    column-gap: clamp(3rem, 6vw, 6rem);
-    align-items: start;
-  }
-  .pb-hold { position: sticky; top: 6.5rem; }
-}
-/* Phones: the card rides along at the top while the questions scroll. */
-@media (max-width: 1023px) {
-  .pb-hold {
-    position: sticky;
-    top: 4.6rem;
-    z-index: 2;
-    padding-bottom: 0.5rem;
-    background: #000;
-  }
-  .pb-hold::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 1.75rem;
-    background: linear-gradient(#000, transparent);
-    pointer-events: none;
-  }
-  .pb-tools { margin-top: 0.6rem; }
-}
-
-.pb-tools { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.1rem; }
-.pb-text { font-size: 0.95rem; color: var(--lime); }
-.pb-text:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-.pb-steps { display: grid; gap: clamp(2.75rem, 6vh, 4rem); }
-.pb-step {
-  border: 0;
-  min-width: 0;
-  transition: opacity 0.5s ease;
-}
-.pb-step:disabled { opacity: 0.32; }
-.pb-q { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
-.pb-q h3 {
-  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: #86868b;
-}
-.pb-q h3 strong { color: var(--bone); font-weight: 600; }
-.pb-count { font-size: 1rem; color: #86868b; font-variant-numeric: tabular-nums; }
-
-.pb-tiles { display: grid; gap: 0.75rem; }
-.pb-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.pb-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 479px) {
-  .pb-3 { grid-template-columns: 1fr; }
-}
-.pb-tile {
-  position: relative;
-  text-align: left;
-  min-height: 4.2rem;
-  border-radius: 1.1rem;
-  padding: 1.15rem 1.2rem;
-  background: #111113;
-  box-shadow: inset 0 0 0 1px #2c2c2e;
-  transition: box-shadow 0.25s ease, background 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
-}
-.pb-tile:hover:not(:disabled) { box-shadow: inset 0 0 0 1px #6e6e73; }
-.pb-tile:active:not(:disabled) { transform: scale(0.985); }
-.pb-tile[aria-pressed="true"] {
-  background: #15170f;
-  box-shadow: inset 0 0 0 2px var(--lime);
-}
-.pb-tile:disabled { cursor: default; }
-.pb-step:not(:disabled) .pb-tile:disabled { opacity: 0.4; }
-.pb-tile-name {
-  display: block;
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--bone);
-}
-.pb-sm .pb-tile-name { font-size: 1rem; font-weight: 500; }
-.pb-tile-line { display: block; margin-top: 0.35rem; font-size: 0.9rem; line-height: 1.35; color: #86868b; }
-
-.pb-field {
-  display: block;
-  border-radius: 1.1rem;
-  padding: 0.75rem 1.1rem 0.8rem;
-  background: #111113;
-  box-shadow: inset 0 0 0 1px #2c2c2e;
-  transition: box-shadow 0.25s ease;
-}
-.pb-field:focus-within { box-shadow: inset 0 0 0 2px var(--lime); }
-.pb-field span { display: block; font-size: 0.78rem; color: #86868b; }
-.pb-field input {
-  margin-top: 0.2rem;
-  width: 100%;
-  background: transparent;
-  border: 0;
-  outline: none;
-  font-size: 1.1rem;
-  color: var(--bone);
-}
-.pb-field input::placeholder { color: #55555a; }
-
-.pb-buy {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.4rem;
-  padding: 0 1.8rem;
-  border-radius: 999px;
-  background: var(--lime);
-  color: #000;
-  font-size: 1.05rem;
-  font-weight: 600;
-  transition: filter 0.2s ease, transform 0.2s ease;
-}
-.pb-buy:hover { filter: brightness(1.06); }
-.pb-buy:active { transform: scale(0.98); }
-.pb-buy:disabled { opacity: 0.6; }
-.pb-ghost {
-  min-height: 3.4rem;
-  padding: 0 1.6rem;
-  border-radius: 999px;
-  font-weight: 600;
-  box-shadow: inset 0 0 0 1px #48484a;
-}
-.pb-ghost:hover { box-shadow: inset 0 0 0 1px var(--bone); }
-.pb-done {
-  font-size: clamp(2rem, 3.4vw, 2.8rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-/* Advancing scrolls the next question to just under the nav (desktop) or the
-   riding card (phones). */
-.pb-step { scroll-margin-top: 7rem; }
-@media (max-width: 1023px) {
-  .pb-step { scroll-margin-top: calc(4.6rem + min(100vw - 2.5rem, 26rem) / 1.58 + 3.5rem); }
-}
+.pb-body { margin: clamp(2.5rem, 7vh, 4.5rem) auto 0; max-width: 72rem; }

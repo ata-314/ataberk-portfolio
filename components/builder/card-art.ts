@@ -28,7 +28,7 @@ function paint(ctx: CanvasRenderingContext2D, w: number, h: number, seed: number
   const strands = Math.round((70 + 420 * fill) * scale);
   for (let i = 0; i < strands; i++) {
     let x = r();
-    let y = 0.35 + r() * 0.65;
+    let y = r();
     const lime = r() < 0.25 + 0.55 * fill;
     ctx.fillStyle = lime ? "rgba(200,255,62," : "rgba(243,239,231,";
     const steps = 30 + Math.round(r() * 50);
@@ -43,10 +43,10 @@ function paint(ctx: CanvasRenderingContext2D, w: number, h: number, seed: number
       ctx.fillRect(x * w, y * h, d, d);
     }
   }
-  // Fade the top so the card's words stay readable over it.
-  const g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, "rgba(0,0,0,1)");
-  g.addColorStop(0.5, "rgba(0,0,0,0.6)");
+  // Thin the field towards the left, where the card's words sit.
+  const g = ctx.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, "rgba(0,0,0,0.85)");
+  g.addColorStop(0.55, "rgba(0,0,0,0.45)");
   g.addColorStop(1, "rgba(0,0,0,0)");
   ctx.globalCompositeOperation = "destination-out";
   ctx.fillStyle = g;
@@ -70,10 +70,11 @@ type Card = {
   goal: string | null; when: string | null; goalLabel: string; whenLabel: string;
 };
 
-// A 1080 × 1350 PNG of the card for the visitor to keep or share.
+// A 1586 × 1000 PNG of the card (same layout as HoloCard, foil caught
+// mid-sweep) for the visitor to keep or share.
 export function exportCard(c: Card) {
-  const W = 1080;
-  const H = 1350;
+  const W = 1586;
+  const H = 1000;
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -81,39 +82,58 @@ export function exportCard(c: Card) {
   if (!ctx) return "";
   const bg = ctx.createLinearGradient(0, 0, W, H);
   bg.addColorStop(0, "#17171b");
-  bg.addColorStop(0.45, "#0b0b0d");
-  bg.addColorStop(1, "#121215");
+  bg.addColorStop(0.5, "#0a0a0c");
+  bg.addColorStop(1, "#111114");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
   const art = document.createElement("canvas");
   art.width = W;
   art.height = H;
   const actx = art.getContext("2d");
-  if (actx) paint(actx, W, H, c.seed, 1, 2.2);
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
+  if (actx) paint(actx, W, H, c.seed, 1, 2.4);
+  ctx.globalAlpha = 0.85;
   ctx.drawImage(art, 0, 0);
-  const font = getComputedStyle(document.documentElement).getPropertyValue("--font-archivo").trim() || "sans-serif";
-  ctx.textBaseline = "top";
-  ctx.fillStyle = "#b9b5ac";
-  ctx.font = `500 30px ${font}`;
-  ctx.fillText(c.label, 72, 72);
+  ctx.globalAlpha = 1;
+  // A band of pastel foil across the middle.
+  const foil = ctx.createLinearGradient(W * 0.25, 0, W * 0.75, H);
+  ["#ffb3d900", "#c7b8ff55", "#9fe8ff66", "#b8ffd966", "#ecff9a55", "#ffd9b300"].forEach((col, i, all) => foil.addColorStop(i / (all.length - 1), col));
+  ctx.globalCompositeOperation = "screen";
+  ctx.fillStyle = foil;
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = "source-over";
+  // The chip.
+  const chip = ctx.createLinearGradient(100, 95, 274, 229);
+  ["#e9e4ff", "#a9f1ff", "#d6ffd9", "#fff0b8", "#ffc9e6"].forEach((col, i) => chip.addColorStop(i / 4, col));
+  ctx.fillStyle = chip;
+  ctx.beginPath();
+  ctx.roundRect(100, 95, 174, 134, 26);
+  ctx.fill();
+  const font = "-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif";
+  ctx.textBaseline = "alphabetic";
   ctx.textAlign = "right";
-  ctx.fillText(`No. ${c.number}`, W - 72, 72);
+  ctx.fillStyle = "rgba(245,243,238,0.62)";
+  ctx.font = `500 48px ${font}`;
+  ctx.fillText(`№ ${c.number}`, W - 100, 180);
   ctx.textAlign = "left";
-  ctx.fillStyle = "#f3efe7";
-  ctx.font = `600 92px ${font}`;
-  ctx.fillText(c.kind, 72, 170);
-  ctx.font = `500 44px ${font}`;
+  ctx.font = `500 42px ${font}`;
+  ctx.fillText(c.label, 100, 470);
+  ctx.fillStyle = "#f5f3ee";
+  ctx.font = `700 128px ${font}`;
+  ctx.fillText(c.kind, 96, 590);
+  ctx.font = `500 50px ${font}`;
   c.pieces.forEach((p, i) => {
+    const y = 680 + i * 78;
+    ctx.fillStyle = "rgba(255,255,255,0.14)";
+    ctx.fillRect(100, y - 52, W - 200, 2);
     ctx.fillStyle = "#c8ff3e";
-    ctx.fillText("+", 72, 320 + i * 70);
-    ctx.fillStyle = "#f3efe7";
-    ctx.fillText(p, 124, 320 + i * 70);
+    ctx.beginPath();
+    ctx.arc(118, y - 16, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#f5f3ee";
+    ctx.fillText(p, 150, y);
   });
-  ctx.font = `500 30px ${font}`;
-  ctx.fillStyle = "#b9b5ac";
-  if (c.goal) ctx.fillText(`${c.goalLabel}: ${c.goal}`, 72, 560);
-  if (c.when) ctx.fillText(`${c.whenLabel}: ${c.when}`, 72, 606);
-  ctx.fillStyle = "#f3efe7";
-  ctx.fillText("ataberksoylu.com", 72, H - 102);
+  ctx.font = `600 40px ${font}`;
+  ctx.fillStyle = "#f5f3ee";
+  ctx.fillText([c.goal, c.when].filter(Boolean).join("  ·  "), 100, H - 70);
   return canvas.toDataURL("image/png");
 }

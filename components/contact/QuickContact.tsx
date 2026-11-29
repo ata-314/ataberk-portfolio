@@ -67,7 +67,6 @@ export function QuickContact({ locale }: { locale: Locale }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const opened = useRef(0);
-  const home = pathname === `/${locale}`;
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -152,19 +151,9 @@ export function QuickContact({ locale }: { locale: Locale }) {
         <div className="qc-or"><span>{t.or}</span></div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <WhatsAppButton locale={locale} />
-          <Link
-            href={home ? "#proje-kur" : `/${locale}#proje-kur`}
-            onClick={() => {
-              close();
-              if (home) {
-                setTimeout(() => document.getElementById("proje-kur")?.scrollIntoView({ behavior: "smooth" }), 60);
-              }
-            }}
-            data-track="quick_game"
-            className="link-draw text-bone"
-          >
+          <button type="button" data-open-builder="quick" className="link-draw text-bone">
             {t.game} <span aria-hidden className="text-lime">→</span>
-          </Link>
+          </button>
         </div>
         <Link href={contactPath(locale)} onClick={close} className="qc-long">{t.long}</Link>
       </div>

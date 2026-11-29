@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { builder } from "@/content/builder";
+import { HoloCard } from "@/components/builder/HoloCard";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -105,16 +106,15 @@ export function Hero({ t }: { t: HeroStrings }) {
             >
               {t.tagline}
             </p>
-            <a
-              href="#proje-kur"
-              data-track="hero_game"
-              className="hero-enter hero-game pointer-events-auto md:col-span-6 md:row-start-2 lg:col-span-5"
+            <button
+              type="button"
+              data-open-builder="hero"
+              aria-label={builder[t.locale === "en" ? "en" : "tr"].entry}
+              className="hero-enter hero-card pointer-events-auto md:col-span-6 md:row-start-2 lg:col-span-5"
               style={{ ["--d" as string]: "0.35s" }}
             >
-              <span aria-hidden className="hero-game-card" />
-              <span>{builder[t.locale === "en" ? "en" : "tr"].entry}</span>
-              <span aria-hidden className="text-lime">→</span>
-            </a>
+              <HoloCard mini seed={427} fill={0.85} number="0427" title={builder[t.locale === "en" ? "en" : "tr"].entry} placeholder="" />
+            </button>
             <div
               className="hero-enter pointer-events-auto flex flex-col gap-6 md:col-span-4 md:col-start-9 md:items-end md:text-right"
               style={{ ["--d" as string]: "0.25s" }}
