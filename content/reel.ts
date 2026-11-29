@@ -14,7 +14,9 @@ export type ReelItem = {
   aspect: number;
 };
 
-export const reelItems: ReelItem[] = [
+// Off since 2026-11-29 (owner: no videos in the tunnel). The films stay
+// listed here; to bring them back, set reelItems = reelFilms.
+export const reelFilms: ReelItem[] = [
   { slug: "piyes-levent", title: "Piyes Levent", kind: "film", aspect: 9 / 16 },
   { slug: "dbh-group", title: "DBH Group", kind: "web", aspect: 16 / 9 },
   { slug: "elega-gunesli", title: "Elega Güneşli", kind: "film", aspect: 9 / 16 },
@@ -23,6 +25,8 @@ export const reelItems: ReelItem[] = [
   { slug: "ala-cekmekoy", title: "ALA Çekmeköy Nefes", kind: "web", aspect: 16 / 9 },
   { slug: "en-bostanci", title: "eN Bostancı", kind: "film", aspect: 9 / 16 },
 ];
+
+export const reelItems: ReelItem[] = [];
 
 export const reelKinds: Record<Locale, Record<ReelItem["kind"], string>> = {
   tr: { film: "AI tanıtım filmi", web: "Web deneyimi" },
