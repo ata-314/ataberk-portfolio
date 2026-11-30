@@ -45,11 +45,14 @@ export function BuilderGame({ locale, where }: { locale: Locale; where: "section
     trackEvent("builder_start", { where });
   };
   const next = (n: number) => window.setTimeout(() => setStep(n), 260);
+  // One event per answered question, so /stats/oyun can show where people stop.
+  const answered = (step: (typeof KEYS)[number], value: string) => trackEvent("builder_step", { step, value, where });
 
   const chooseKind = (k: Kind) => {
     touch();
     if (k !== kind) setPieces([]);
     setKind(k);
+    answered("kind", k);
     next(1);
   };
   const togglePiece = (p: string) => {
@@ -57,17 +60,22 @@ export function BuilderGame({ locale, where }: { locale: Locale; where: "section
     const has = pieces.includes(p);
     const list = has ? pieces.filter((x) => x !== p) : pieces.length < SLOTS ? [...pieces, p] : pieces;
     setPieces(list);
-    if (!has && list.length === SLOTS) next(2);
+    if (!has && list.length === SLOTS) {
+      answered("pieces", list.join(" | "));
+      next(2);
+    }
   };
   const chooseGoal = (g: string) => {
     touch();
     setGoal(g);
+    answered("goal", g);
     next(3);
   };
   const chooseWhen = (w: string) => {
     touch();
     setWhen(w);
-    trackEvent("builder_done", { kind: kind ?? "", where });
+    answered("when", w);
+    trackEvent("builder_done", { kind: kind ?? "", pieces: pieces.join(" | "), goal: goal ?? "", when: w, where });
     next(4);
   };
   const random = () => {
@@ -93,7 +101,10 @@ export function BuilderGame({ locale, where }: { locale: Locale; where: "section
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const back = splitReach(String(data.reach ?? ""));
-    if (!back) return setStatus("badReach");
+    if (!back) {
+      trackEvent("builder_error", { reason: "badReach", where });
+      return setStatus("badReach");
+    }
     setStatus("sending");
     const out = await quickSend(
       { ...back, name: String(data.name ?? ""), intent: t.intent, message: summary.join("\n"), website: data.website, locale },
@@ -101,6 +112,7 @@ export function BuilderGame({ locale, where }: { locale: Locale; where: "section
     );
     setStatus(out);
     if (out === "sent") trackEvent("builder_sent", { kind: kind ?? "", where });
+    else trackEvent("builder_error", { reason: out, where });
   }
 
   const download = () => {
@@ -108,7 +120,7 @@ export function BuilderGame({ locale, where }: { locale: Locale; where: "section
     a.href = exportCard({ seed, number, label: t.cardLabel, kind: kind ? t.kinds[kind].name : "", pieces, goal, when, goalLabel: t.goalLabel, whenLabel: t.whenLabel });
     a.download = `proje-karti-${number}.png`;
     a.click();
-    trackEvent("builder_download");
+    trackEvent("builder_download", { where });
   };
 
   const message = status === "badReach" ? t.badReach : status === "error" || status === "fast" ? t.error : null;
@@ -211,11 +223,11 @@ export function BuilderGame({ locale, where }: { locale: Locale; where: "section
                   <form onSubmit={submit} className="grid gap-2.5" noValidate>
                     <label className="bg-field">
                       <span>{t.reach}</span>
-                      <input name="reach" maxLength={200} autoComplete="on" placeholder={t.reachHint} />
+                      <input name="reach" onFocus={() => trackEvent("builder_field", { field: "reach", where })} maxLength={200} autoComplete="on" placeholder={t.reachHint} />
                     </label>
                     <label className="bg-field">
                       <span>{t.name}</span>
-                      <input name="name" maxLength={120} autoComplete="name" placeholder={t.nameHint} />
+                      <input name="name" onFocus={() => trackEvent("builder_field", { field: "name", where })} maxLength={120} autoComplete="name" placeholder={t.nameHint} />
                     </label>
                     <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
                     <button type="submit" disabled={status === "sending"} className="bg-buy">

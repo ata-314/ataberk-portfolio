@@ -357,6 +357,15 @@ export const EVENT_NAMES: Record<string, string> = {
   copy: "Kopyalama",
   tab_return: "Sekmeye dönüş",
   js_error: "Sayfa hatası",
+  builder_open: "Proje oyunu açma",
+  builder_start: "Proje oyunu başlatma",
+  builder_step: "Proje oyunu cevabı",
+  builder_random: "Proje oyunu rastgele",
+  builder_done: "Proje kartı tamamlama",
+  builder_field: "Proje kartı iletişim alanı",
+  builder_error: "Proje kartı gönderim hatası",
+  builder_sent: "Proje kartı gönderimi",
+  builder_download: "Proje kartı indirme",
 };
 
 // `bits` is a page view's time and scroll, for views that show the path on its own.
