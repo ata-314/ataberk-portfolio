@@ -12,6 +12,8 @@ import "./strip.css";
 gsap.registerPlugin(useGSAP);
 
 const RUNWAY_SVH = STRIP_LEAD_SVH + stripFilms.length * STRIP_STEP_SVH;
+// The index shows the films either side of the one in front, not all of them.
+const INDEX_REACH = 3;
 
 // Film strip: the scroll runway for the band of brand films the stage draws
 // between the hero and the X (it reads this section's box through
@@ -124,7 +126,7 @@ export function Strip({ locale }: { locale: Locale }) {
           <div className="strip-index">
             <span className="strip-kind">{t.kind}</span>
             <ol>
-              {stripFilms.map((f, i) => (
+              {stripFilms.map((f, i) => Math.abs(i - active) > INDEX_REACH ? null : (
                 <li key={f.slug}>
                   <button type="button" data-active={i === active ? "true" : undefined} aria-current={i === active ? "true" : undefined} onClick={() => goTo(i)}>{f.title}</button>
                 </li>

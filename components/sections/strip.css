@@ -86,12 +86,14 @@
 :root[data-stage-static] .strip-static {
   position: absolute;
   inset: 12svh clamp(1rem, 2.6vw, 2.5rem) auto;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
   pointer-events: auto;
 }
-.strip-static button { display: block; padding: 0; cursor: pointer; }
+/* Four posters across (two on phones); the rest scroll sideways. */
+.strip-static button { display: block; flex: 0 0 calc((100% - 2.25rem) / 4); padding: 0; cursor: pointer; scroll-snap-align: start; }
 :root[data-stage-static] .strip-static img { width: 100%; aspect-ratio: 9 / 16; max-height: 56svh; object-fit: cover; border-radius: 4px; }
 :root[data-stage-static] .strip-block { opacity: 1 !important; transform: none !important; }
 
@@ -181,7 +183,7 @@
   .strip-index ol { display: none; }
   .strip-buttons { margin-top: 0; }
   .strip-hit { inset: 12svh 0 30svh; }
-  :root[data-stage-static] .strip-static { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root[data-stage-static] .strip-static button { flex-basis: calc((100% - 0.75rem) / 2); }
   :root[data-stage-static] .strip-static img { max-height: 30svh; }
   .strip-player-frame { height: min(74svh, calc((100vw - 2rem) * 16 / 9)); translate: 0 -2svh; }
   .strip-player-meta { left: 4.25rem; bottom: 1rem; }

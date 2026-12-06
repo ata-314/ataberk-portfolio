@@ -5,7 +5,8 @@ import type { Locale } from "@/lib/i18n";
 // muted loops cut from the delivered piece, poster <slug>-<n>.jpg). The scroll
 // turns the band film by film; at its end it breaks into the grains of the X.
 // Only work the owner has cleared for the portfolio goes here (the same films
-// as the reel).
+// as the reel, and the real estate films added 2026-12-07; originals in the
+// gitignored media-source/kadir).
 
 // `shots`: where each shot was cut from the full film (s), so the player can
 // carry on from the very frame the clicked shot is showing.
@@ -16,6 +17,23 @@ export const stripFilms: StripFilm[] = [
   { slug: "elega-gunesli", title: "Elega Güneşli", shots: [2, 8, 13] },
   { slug: "eska-edition", title: "Eska Édition", shots: [0.2, 13, 24] },
   { slug: "en-bostanci", title: "eN Bostancı", shots: [0.2, 11, 21] },
+  { slug: "aydur-nezih-park", title: "Aydur Nezih Park", shots: [5.3, 19.7, 34.2] },
+  { slug: "kaia", title: "Kaia", shots: [5.5, 20.8, 36.1] },
+  { slug: "ala-cekmekoy-nefes", title: "ALA Çekmeköy Nefes", shots: [6.1, 22.8, 39.5] },
+  { slug: "aydur-arkent", title: "Aydur Arkent", shots: [5.2, 19.5, 33.8] },
+  { slug: "regnum-riva", title: "Regnum Riva", shots: [6.5, 24.2, 42] },
+  { slug: "mab-maslak", title: "MAB Maslak", shots: [5.8, 21.7, 37.6] },
+  { slug: "the-lock", title: "The Lock", shots: [4.5, 16.8, 29.1] },
+  { slug: "motim", title: "Motim", shots: [5.3, 19.7, 34.1] },
+  { slug: "ala-cekmekoy", title: "ALA Çekmeköy", shots: [5.2, 19.7, 34.1] },
+  { slug: "bexpres", title: "Bexpres", shots: [4.7, 17.7, 30.8] },
+  { slug: "ucay-360", title: "Üçay 360", shots: [4.8, 18.1, 31.4] },
+  { slug: "sega-atakent", title: "Sega Atakent", shots: [1.7, 6.3, 8.9] },
+  { slug: "bayraktar", title: "Bayraktar", shots: [2.4, 9, 15.1] },
+  { slug: "sega-metropark", title: "Sega Metropark", shots: [0.5, 6.5, 12] },
+  { slug: "ala-cekmekoy-eylul", title: "ALA Çekmeköy Eylül", shots: [2.8, 10.4, 18.1] },
+  { slug: "intaya-inox", title: "İntaya Inox", shots: [1.8, 6.8, 10] },
+  { slug: "sega-yapi", title: "Sega Yapı", shots: [1.6, 3.5, 8] },
 ];
 
 export const STRIP_SHOTS = 3;
@@ -39,7 +57,7 @@ export const stripCopy: Record<Locale, {
 export const stripFilmSrc = (slug: string) => `/strip/films/${slug}.mp4`;
 
 // Scroll given to each film (svh), and the lead-in before the first one.
-export const STRIP_STEP_SVH = 85;
+export const STRIP_STEP_SVH = 50;
 export const STRIP_LEAD_SVH = 40;
 
 // Progress along the strip's pinned runway (0..1) to a position in films:

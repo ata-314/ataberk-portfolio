@@ -1,0 +1,4 @@
+/media-source
+.next
+node_modules
+.env*

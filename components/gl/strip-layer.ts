@@ -322,7 +322,11 @@ export async function createStripLayer(gl: WebGL2RenderingContext, mobile: boole
     return { src: `/strip/${film.slug}-${s + 1}`, texture, video: null, shown: -1, playing: false, ready: false };
   }));
   const count = panels.length;
-  const STEP = (Math.PI * 2) / count;
+  // The panel's arc is fixed (twelve round the drum, as it was tuned for four
+  // films), however many films there are: the band runs on past the twelve
+  // and wraps only after its last panel, so a long list keeps its size.
+  const STEP = (Math.PI * 2) / 12;
+  const PERIOD = Math.max(count, 12) * STEP;
   const RADIUS = 1;
   // Height from the panel's arc, kept at the films' 9:16.
   const HEIGHT = RADIUS * STEP * (16 / 9);
@@ -457,7 +461,7 @@ export async function createStripLayer(gl: WebGL2RenderingContext, mobile: boole
       const view = narrow ? 0.75 : 1.4;
       const angles = panels.map((_, i) => {
         let a = (i + 0.5) * STEP - turn;
-        a -= Math.round(a / (Math.PI * 2)) * Math.PI * 2;
+        a -= Math.round(a / PERIOD) * PERIOD;
         return a;
       });
       lastAngles = present && f.enter > 0.7 && f.leave < 0.02 ? angles : [];
