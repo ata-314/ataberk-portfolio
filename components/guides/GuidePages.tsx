@@ -5,7 +5,7 @@ import { BASE_URL, PERSON_ID } from "@/lib/url";
 import { site } from "@/content/site";
 import { work } from "@/content/work";
 import { services, servicePath } from "@/content/services";
-import { guides, guidePath, getGuide, guideAlternates, readingMinutes, sectionId, type Guide } from "@/content/guides";
+import { guides, guidePath, getGuide, guideAlternates, readingMinutes, sectionId, wordCount, type Guide } from "@/content/guides";
 import { Footer } from "@/components/sections/HomeSections";
 import { ContactBlock } from "@/components/contact/ContactPage";
 import { PageHero, SubSection, Faq } from "@/components/page/PageHero";
@@ -132,7 +132,15 @@ export function GuideArticle({ locale, guide }: { locale: Locale; guide: Guide }
   const url = `${BASE_URL}${guidePath(locale, guide.slug)}`;
   const service = services[locale].items.find((s) => s.key === guide.service);
   const minutes = readingMinutes(guide);
-  const others = g.items.filter((x) => x.slug !== guide.slug);
+  // The three closest articles, not the whole list: same service first, then
+  // those citing the same work, then the newest.
+  const shared = (x: Guide) => x.work.filter((w) => guide.work.includes(w)).length;
+  const others = g.items
+    .filter((x) => x.slug !== guide.slug)
+    .map((x) => ({ x, score: (x.service === guide.service ? 10 : 0) + shared(x) }))
+    .sort((a, b) => b.score - a.score || b.x.updated.localeCompare(a.x.updated))
+    .slice(0, 3)
+    .map(({ x }) => x);
   const cited = guide.work
     .map((slug) => work[locale].items.find((w) => w.slug === slug))
     .filter((w): w is NonNullable<typeof w> => Boolean(w));
@@ -148,7 +156,7 @@ export function GuideArticle({ locale, guide }: { locale: Locale; guide: Guide }
       inLanguage: locale,
       datePublished: guide.published,
       dateModified: guide.updated,
-      wordCount: minutes * 200,
+      wordCount: wordCount(guide),
       timeRequired: `PT${minutes}M`,
       author: { "@id": PERSON_ID },
       publisher: { "@id": PERSON_ID },
@@ -157,6 +165,7 @@ export function GuideArticle({ locale, guide }: { locale: Locale; guide: Guide }
       articleSection: g.hub.h1,
       ...(service ? { about: { "@type": "Service", name: service.name, url: `${BASE_URL}${servicePath(locale, service.slug)}` } } : {}),
       mentions: cited.map((w) => ({ "@type": "CreativeWork", name: w.title, url: `${BASE_URL}/${locale}/work/${w.slug}` })),
+      ...(guide.sources ? { citation: guide.sources.map((c) => ({ "@type": "CreativeWork", name: c.label, url: c.url })) } : {}),
     },
     {
       "@context": "https://schema.org",
@@ -189,7 +198,14 @@ export function GuideArticle({ locale, guide }: { locale: Locale; guide: Guide }
           title={guide.h1}
           meta={
             <>
-              Ataberk Soylu · {g.labels.updated} <time dateTime={guide.updated}>{date(guide.updated, locale)}</time> · {minutes} {g.labels.minutes}
+              <Link href={`/${locale}/about`} rel="author" className="link-draw">Ataberk Soylu</Link> · {g.labels.published}{" "}
+              <time dateTime={guide.published}>{date(guide.published, locale)}</time>
+              {guide.updated !== guide.published && (
+                <>
+                  {" "}· {g.labels.updated} <time dateTime={guide.updated}>{date(guide.updated, locale)}</time>
+                </>
+              )}{" "}
+              · {minutes} {g.labels.minutes}
             </>
           }
           lead={guide.lead}
@@ -226,8 +242,51 @@ export function GuideArticle({ locale, guide }: { locale: Locale; guide: Guide }
                     ))}
                   </ul>
                 )}
+                {s.table && (
+                  <div className="guide-table">
+                    <table>
+                      <caption>{s.table.caption}</caption>
+                      <thead>
+                        <tr>
+                          {s.table.rows[0].map((c) => (
+                            <th key={c} scope="col">{c}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {s.table.rows.slice(1).map((row) => (
+                          <tr key={row[0]}>
+                            {row.map((c, i) => (i === 0 ? <th key={c} scope="row">{c}</th> : <td key={i}>{c}</td>))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {s.links && (
+                  <p className="guide-links">
+                    {s.links.map((l) => (
+                      <Link key={l.href} href={l.href} className="link-draw">
+                        {l.label} →
+                      </Link>
+                    ))}
+                  </p>
+                )}
               </section>
             ))}
+
+            {guide.sources && (
+              <section id="sources">
+                <h2>{g.labels.sources}</h2>
+                <ul>
+                  {guide.sources.map((c) => (
+                    <li key={c.url}>
+                      <a href={c.url} target="_blank" rel="noopener" className="link-draw">{c.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <section id="faq">
               <h2>{g.labels.faq}</h2>

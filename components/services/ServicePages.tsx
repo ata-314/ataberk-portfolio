@@ -16,6 +16,9 @@ import "@/components/sections/services.css";
 import "@/components/page/subpage.css";
 import "./services-page.css";
 import { ldJson } from "@/lib/ld";
+import { films, filmLd, FILMS_SERVICE } from "@/content/films";
+import { stripCopy } from "@/content/strip";
+import { FilmGrid } from "./FilmGrid";
 
 // The service hub (/tr/hizmetler, /en/services) and one page per service.
 // Server-rendered text first: these pages exist to be read by search engines
@@ -65,6 +68,21 @@ function HeroActions({ locale }: { locale: Locale }) {
 
 function Cta({ locale, serviceKey }: { locale: Locale; serviceKey?: string }) {
   return <ContactBlock locale={locale} heading={services[locale].labels.ctaLine} serviceKey={serviceKey} />;
+}
+
+// Name + line cards in the offers' matter (who it's for, what it solves).
+function Cards({ items }: { items: { name: string; desc: string }[] }) {
+  return (
+    <div className="sub-cards">
+      {items.map((o, i) => (
+        <div key={o.name} className="sub-card" data-rise style={{ ["--rd" as string]: `${(i % 2) * 0.08}s` }}>
+          <span className="sub-card-dot" aria-hidden />
+          <h3>{o.name}</h3>
+          <p>{o.desc}</p>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 function OtherServices({ locale, except }: { locale: Locale; except?: string }) {
@@ -149,9 +167,16 @@ export function ServiceDetail({ locale, item }: { locale: Locale; item: Service 
   const projects = item.work
     .map((slug) => work[locale].items.find((w) => w.slug === slug))
     .filter((w): w is NonNullable<typeof w> => Boolean(w));
-  const reading = guides[locale].items.filter((g) => g.service === item.key);
+  // This service's own guides first, then the ones it names as worth reading.
+  const reading = [
+    ...guides[locale].items.filter((g) => g.service === item.key),
+    ...(item.guides ?? []).flatMap((key) => guides[locale].items.filter((g) => g.key === key && g.service !== item.key)),
+  ];
+
+  const reel = item.key === FILMS_SERVICE ? films(locale) : [];
 
   const schema = [
+    ...reel.map((f) => ({ "@context": "https://schema.org", ...filmLd(f, url, PERSON_ID) })),
     {
       "@context": "https://schema.org",
       "@type": "Service",
@@ -161,6 +186,7 @@ export function ServiceDetail({ locale, item }: { locale: Locale; item: Service 
       description: item.description,
       url,
       provider: { "@id": PERSON_ID },
+      ...(item.fit ? { audience: item.fit.map((f) => ({ "@type": "Audience", audienceType: f.name })) } : {}),
       areaServed: [{ "@type": "City", name: "İstanbul" }, { "@type": "Country", name: "Türkiye" }],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -207,6 +233,18 @@ export function ServiceDetail({ locale, item }: { locale: Locale; item: Service 
       />
 
       <div className="sub-body">
+        {item.fit && (
+          <SubSection heading={s.labels.fit}>
+            <Cards items={item.fit} />
+          </SubSection>
+        )}
+
+        {item.problems && (
+          <SubSection heading={s.labels.problems}>
+            <Cards items={item.problems} />
+          </SubSection>
+        )}
+
         <SubSection heading={s.labels.offers}>
           <div className="sub-cards">
             {item.offers.map((o, i) => (
@@ -218,6 +256,12 @@ export function ServiceDetail({ locale, item }: { locale: Locale; item: Service 
             ))}
           </div>
         </SubSection>
+
+        {reel.length > 0 && (
+          <SubSection heading={stripCopy[locale].label} id="films">
+            <FilmGrid locale={locale} items={reel} />
+          </SubSection>
+        )}
 
         <SubSection heading={s.labels.approach}>
           <ol className="sub-steps">
@@ -257,7 +301,7 @@ export function ServiceDetail({ locale, item }: { locale: Locale; item: Service 
         </SubSection>
 
         {reading.length > 0 && (
-          <SubSection heading={guides[locale].hub.h1}>
+          <SubSection heading={s.labels.reading}>
             <ul className="sub-links">
               {reading.map((g) => (
                 <li key={g.slug}>

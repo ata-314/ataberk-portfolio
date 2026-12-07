@@ -4,7 +4,7 @@ import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { site } from "@/content/site";
 import { Footer } from "@/components/sections/HomeSections";
 import { ContactBlock } from "@/components/contact/ContactPage";
-import { BASE_URL, PERSON_ID } from "@/lib/url";
+import { BASE_URL, PERSON_ID, PROFILES } from "@/lib/url";
 import Link from "next/link";
 import { HologramBust } from "@/components/gl/HologramBust";
 import { CodeRain } from "@/components/sections/CodeRain";
@@ -28,6 +28,9 @@ const meta = {
     ventures: "Kurduklarım",
     disciplines: "Disiplinler",
     academic: "Akademik",
+    names: "Adlar ve profiller",
+    namesBody:
+      "Ataberk Soylu adıyla çalışıyorum. Ana sayfadaki ATABERX imzası benim; Instagram'da @theataberx olarak paylaşıyorum. Oneavex kurduğum stüdyo, ModdTeam geliştirdiğim ürün. Aşağıdaki profillerin hepsi bana ait.",
   },
   en: {
     title: "Who is Ataberk Soylu? Creative Technologist and AI Specialist",
@@ -40,6 +43,9 @@ const meta = {
     ventures: "What I built",
     disciplines: "Disciplines",
     academic: "Academic",
+    names: "Names and profiles",
+    namesBody:
+      "I work as Ataberk Soylu. The ATABERX mark on the home page is mine, and I post on Instagram as @theataberx. Oneavex is the studio I founded; ModdTeam is the product I build. Every profile below is mine.",
   },
 };
 
@@ -157,6 +163,20 @@ export default async function AboutPage({
 
         <SubSection heading={m.academic}>
           <p data-rise className="text-lg leading-relaxed text-bone-dim">{t.thesis}</p>
+        </SubSection>
+
+        <SubSection heading={m.names}>
+          <p data-rise className="text-lg leading-relaxed text-bone-dim">{m.namesBody}</p>
+          <ul className="sub-links mt-6">
+            {PROFILES.map((p) => (
+              <li key={p.url}>
+                <a href={p.url} target="_blank" rel="me noopener">
+                  <span>{p.name}</span>
+                  <span aria-hidden>↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </SubSection>
 
         <SubSection heading={t.collaboration.heading}>

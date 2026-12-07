@@ -16,9 +16,10 @@ const tr: Guide[] = [
     h1: "Web sitesi yaptırırken nelere dikkat edilmeli?",
     lead: "Bir web sitesi yaptırmak, birkaç ekran tasarlatmaktan fazlası: alan adından form mesajlarının kime düştüğüne kadar sonradan değiştirmesi zor kararlar içerir. Aşağıda iş başlamadan ve sürerken bakılacakları, yaptığım projelerden örneklerle sıraladım.",
     published: "2026-11-01",
-    updated: "2026-11-01",
+    updated: "2026-12-07",
     service: "web-design",
     work: ["ala-cekmekoy", "ucay-360", "the-lock", "fidan-property"],
+    sources: [{ label: "6698 sayılı Kişisel Verilerin Korunması Kanunu (mevzuat.gov.tr)", url: "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf" }, { label: "SEO başlangıç rehberi (Google Search Central)", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" }],
     keywords: [
       "web sitesi yaptırmak", "web sitesi yaptırırken dikkat edilmesi gerekenler", "web tasarım firması seçimi",
       "web tasarımcı seçerken", "web sitesi teklifi", "web sitesi yaptırma",
@@ -45,6 +46,7 @@ const tr: Guide[] = [
           "Kimin yaptığı: tasarımı ve kodu kim yapıyor; iş başka birine devrediliyorsa bunu baştan bilin.",
           "Süreç: işin nasıl ilerleyeceği, ara teslimlerin ne zaman geleceği ve kiminle konuşacağınız net mi?",
         ],
+        links: [{ label: "Web sitesi fiyatları neye göre değişir?", href: "/tr/rehber/web-sitesi-fiyatlari" }],
       },
       {
         h2: "Alan adı, barındırma ve kod kimin?",
@@ -71,6 +73,7 @@ const tr: Guide[] = [
           "Hazır tema hızlıdır ve genellikle daha ucuzdur, ama marka temaya uyar. Özel tasarımda site markaya göre kurulur. İkisi de doğru olabilir; önemli olan ihtiyaca göre seçmek.",
           "Fidan Property, WordPress ve Elementor ile kuruldu: çok dilli, konum, durum, tür ve fiyatla filtrelenen bir portföyün içeriği panelden kolayca güncellenebilmeliydi. Üçay 360 ise kaydırmayla ilerleyen sinematik bir anlatım istediği için özel kodlandı. Fiyat farklarını web sitesi fiyatları rehberinde anlattım.",
         ],
+        links: [{ label: "Web tasarım hizmeti", href: "/tr/hizmetler/web-tasarim" }],
       },
       {
         h2: "Telefonda hız ve deneme",
@@ -121,6 +124,7 @@ const tr: Guide[] = [
           "Form mesajlarının kime gideceği ve KVKK metni belli mi?",
           "Teklifte kapsam, düzeltme turu, takvim ve teslim edilecekler yazıyor mu?",
         ],
+        links: [{ label: "Web sitesi ne kadar sürede yapılır?", href: "/tr/rehber/web-sitesi-ne-kadar-surede-yapilir" }],
       },
     ],
   },
@@ -133,7 +137,7 @@ const tr: Guide[] = [
     h1: "Web sitesi ne kadar sürede yapılır?",
     lead: "Kısa cevap: kapsama göre değişir ve net takvim, kapsam konuşulduktan sonra teklifte yazılır. Ama süreyi neyin belirlediğini bilmek, hem gerçekçi bir tarih koymanızı hem de işi hızlandırmanızı sağlar. Aşağıda bir sitenin aşamalarını ve süreyi etkileyen şeyleri anlattım.",
     published: "2026-11-01",
-    updated: "2026-11-01",
+    updated: "2026-12-07",
     service: "web-dev",
     work: ["ala-cekmekoy", "ucay-360", "dbh-group", "fidan-property"],
     keywords: [
@@ -171,6 +175,7 @@ const tr: Guide[] = [
           "Entegrasyonlar: filtreleme, arama, CRM ya da ödeme gibi bağlantılar.",
           "İçeriğin hazır olup olmadığı ve kararı kimin verdiği.",
         ],
+        links: [{ label: "Web sitesi fiyatları neye göre değişir?", href: "/tr/rehber/web-sitesi-fiyatlari" }],
       },
       {
         h2: "Gerçek projelerde ne fark etti",
@@ -179,6 +184,7 @@ const tr: Guide[] = [
           "Üçay 360'ın açılışı mağazadan eve, ısı pompasından güneş panellerine uzanan, kaydırmayla ilerleyen bir film. Site bölüm bölüm, her adım gözden geçirilerek kuruldu; bu tür bir anlatımda her sahne ayrı bir onay demek.",
           "DBH Group'ta grubun altı alanı tam ekran bölümler halinde akıyor; her alan için görüntü ve metin hazır olmadan o bölüm bitmiyor. Fidan Property ise çok dilli ve filtrelenebilir bir portföy: burada süreyi tasarımdan çok içerik ve dil sayısı belirliyor.",
         ],
+        links: [{ label: "Üçay 360 vaka çalışması", href: "/tr/work/ucay-360" }, { label: "A'lâ Çekmeköy Nefes vaka çalışması", href: "/tr/work/ala-cekmekoy" }],
       },
       {
         h2: "Süreyi uzatan şeyler",
@@ -212,6 +218,7 @@ const tr: Guide[] = [
           "Site haritasının Search Console'a gönderilmesi",
           "Eski site varsa eski adreslerin yeni sayfalara yönlendirilmesi",
         ],
+        links: [{ label: "Web geliştirme hizmeti", href: "/tr/hizmetler/web-gelistirme" }],
       },
     ],
   },
@@ -227,9 +234,10 @@ const en: Guide[] = [
     h1: "Hiring someone to build a website: what to check",
     lead: "Having a website built is more than getting a few screens designed: from the domain to where form messages land, it involves decisions that are hard to change later. Below are the things to check before and during the work, with examples from projects I've built.",
     published: "2026-11-01",
-    updated: "2026-11-01",
+    updated: "2026-12-07",
     service: "web-design",
     work: ["ala-cekmekoy", "ucay-360", "the-lock", "fidan-property"],
+    sources: [{ label: "Personal Data Protection Law No. 6698 (KVKK, official English text)", url: "https://www.kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law" }, { label: "SEO Starter Guide (Google Search Central)", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide" }],
     keywords: [
       "hire a web designer", "what to look for when hiring a web designer", "website proposal", "choosing a web design agency",
       "questions to ask a web designer", "getting a website built",
@@ -256,6 +264,7 @@ const en: Guide[] = [
           "Who does the work: who designs and who codes; if the work is passed to someone else, know it from the start.",
           "Process: is it clear how the work will run, when interim deliveries come and who you'll talk to?",
         ],
+        links: [{ label: "What drives the cost of a website?", href: "/en/guides/website-cost" }],
       },
       {
         h2: "Who owns the domain, hosting and code?",
@@ -280,6 +289,7 @@ const en: Guide[] = [
           "A theme is fast and usually cheaper, but the brand bends to the theme. A custom design builds the site around the brand. Either can be right; what matters is choosing for the need.",
           "Fidan Property was built with WordPress and Elementor: the content of a multilingual portfolio filtered by location, status, type and price had to be easy to update from a panel. Üçay 360 was custom-coded because it wanted a cinematic story that plays as you scroll. I cover the price differences in the website cost guide.",
         ],
+        links: [{ label: "Web design service", href: "/en/services/web-design" }],
       },
       {
         h2: "Speed on a phone, and trying it yourself",
@@ -330,6 +340,7 @@ const en: Guide[] = [
           "Is it clear where form messages go, and is there a privacy notice?",
           "Does the proposal state scope, revision rounds, timeline and deliverables?",
         ],
+        links: [{ label: "How long does it take to build a website?", href: "/en/guides/how-long-does-a-website-take" }],
       },
     ],
   },
@@ -342,7 +353,7 @@ const en: Guide[] = [
     h1: "How long does it take to build a website?",
     lead: "The short answer: it depends on the scope, and a firm timeline is written in the proposal once the scope is agreed. But knowing what drives the time helps you set a realistic date and speed the work up. Below are a site's stages and the things that affect how long it takes.",
     published: "2026-11-01",
-    updated: "2026-11-01",
+    updated: "2026-12-07",
     service: "web-dev",
     work: ["ala-cekmekoy", "ucay-360", "dbh-group", "fidan-property"],
     keywords: [
@@ -380,6 +391,7 @@ const en: Guide[] = [
           "Integrations: filtering, search, a CRM or payments.",
           "Whether the content is ready, and who makes the decisions.",
         ],
+        links: [{ label: "What drives the cost of a website?", href: "/en/guides/website-cost" }],
       },
       {
         h2: "What made the difference on real projects",
@@ -388,6 +400,7 @@ const en: Guide[] = [
           "Üçay 360 opens with a film that plays as you scroll, from the shop to the home, from heat pumps to solar panels. The site was built section by section, each step reviewed; in this kind of story every scene is its own approval.",
           "At DBH Group the group's six fields flow as full-screen sections; a section isn't done until its imagery and copy are. Fidan Property is a multilingual, filterable portfolio: here content and the number of languages set the pace more than design.",
         ],
+        links: [{ label: "Üçay 360 case study", href: "/en/work/ucay-360" }, { label: "A'lâ Çekmeköy Nefes case study", href: "/en/work/ala-cekmekoy" }],
       },
       {
         h2: "What slows it down",
@@ -421,6 +434,7 @@ const en: Guide[] = [
           "Submitting the sitemap to Search Console",
           "Redirecting old addresses to the new pages, if there was an old site",
         ],
+        links: [{ label: "Web development service", href: "/en/services/web-development" }],
       },
     ],
   },

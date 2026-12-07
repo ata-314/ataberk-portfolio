@@ -20,12 +20,18 @@ export type Service = {
   work: string[]; // work slugs
   faq: { q: string; a: string }[];
   terms: string[]; // the phrases this page answers for (schema + llms.txt)
+  // Who the service is for and the situations it answers: plain cards on the
+  // page, written from the work itself, never from imagined clients.
+  fit?: { name: string; desc: string }[];
+  problems?: { name: string; desc: string }[];
+  guides?: string[]; // guide keys worth reading beyond those tied to this service
+  updated?: string; // ISO date of the last real content change (sitemap lastmod)
 };
 
 type Services = {
   base: string; // URL segment under the locale
   hub: { title: string; description: string; h1: string; lead: string; who: string };
-  labels: { offers: string; approach: string; work: string; faq: string; cta: string; ctaLine: string; all: string; home: string };
+  labels: { offers: string; approach: string; work: string; faq: string; cta: string; ctaLine: string; all: string; home: string; fit: string; problems: string; reading: string };
   items: Service[];
 };
 
@@ -48,6 +54,9 @@ const tr: Services = {
     ctaLine: "Aklındaki işi kısaca yaz; kapsamı ve yolu birlikte netleştirelim.",
     all: "Tüm hizmetler",
     home: "Ana sayfa",
+    fit: "Kimler için",
+    problems: "Çözdüğü sorunlar",
+    reading: "Karar vermeden önce okumak için",
   },
   items: [
     {
@@ -80,6 +89,18 @@ const tr: Services = {
         { q: "İstanbul dışından çalışabilir miyiz?", a: "Evet. İstanbul merkezliyim; Türkiye genelinde ve uzaktan çalışıyorum." },
       ],
       terms: ["yapay zeka uzmanı", "yapay zeka mühendisi", "yapay zeka danışmanı", "AI agent geliştirme", "yapay zeka otomasyon uzmanı", "üretken yapay zeka uzmanı", "çok ajanlı sistemler", "yapay zeka danışmanlığı"],
+      fit: [
+        { name: "İçerik üreten ajanslar ve marka ekipleri", desc: "Birden fazla markanın sesini, paletini ve geçmiş işlerini her üretimde yeniden hatırlamak zorunda kalan ekipler." },
+        { name: "Tekrarlayan operasyonu olan küçük ekipler", desc: "Her hafta aynı brief'i, raporu ya da hazırlığı elle yapan ve bunu bir akışa devretmek isteyenler." },
+        { name: "Kendi araçlarıyla çalışan bir asistan isteyen şirketler", desc: "Hazır chatbot'un ötesinde, kendi verisine ve araçlarına bağlı çalışan bir sistem arayanlar." },
+      ],
+      problems: [
+        { name: "Aynı iş her seferinde sıfırdan başlıyor", desc: "İşin adımları tanımlanıyor ve rollere bölünmüş ajanlara veriliyor; her rolün girdisi, çıktısı ve denetimi belli." },
+        { name: "Marka kuralları kişilerin aklında", desc: "Ses, palet, yasaklı ifadeler ve işe yaramış desenler tek bir marka hafızasına yazılıyor; her üretim bu hafızaya göre denetleniyor." },
+        { name: "Hazır chatbot işi yürütemiyor", desc: "Özel ajan araçlara bağlanıyor, işi adım adım yürütüyor ve sonucu kayda geçiriyor." },
+        { name: "Yapay zekânın kendi başına yayın yapmasından çekiniliyor", desc: "Yayın ve gönderim gibi geri alınamayan adımlar insan onayı olmadan çalışmıyor." },
+      ],
+      updated: "2026-12-07",
     },
     {
       key: "ai-art",
@@ -109,6 +130,18 @@ const tr: Services = {
         { q: "Üretilen görseller markama uygun olur mu?", a: "Her üretim markanın paleti, tonu ve kurallarıyla sınırlanır; uymayan kareler teslim edilmez." },
       ],
       terms: ["yapay zeka artist", "yapay zeka sanatçısı", "AI artist", "yapay zeka reklam filmi", "AI video prodüksiyon", "yapay zeka video", "üretken sanat"],
+      fit: [
+        { name: "Çekim yapılamayan ürün ve projeler", desc: "Henüz yükselen bir konut projesi ya da prototip aşamasındaki bir ürün için film gereken markalar." },
+        { name: "Çok formatlı kampanya hazırlayan markalar", desc: "Aynı fikrin dikey, yatay ve kısa sosyal medya kesitlerine ihtiyaç duyan ekipler." },
+        { name: "Kendi görsel dilini koruması gereken markalar", desc: "Hazır yapay zekâ görsellerinin paletini ve tonunu tutmadığını gören markalar." },
+      ],
+      problems: [
+        { name: "Set kurmak mümkün değil ya da çok pahalı", desc: "Sahneler storyboard'a göre yapay zekâyla üretiliyor; ışık, kamera hareketi ve kurgu bir film disipliniyle kuruluyor." },
+        { name: "Yapay zekâ çıktısı markaya benzemiyor", desc: "Görsel dil markanın paletine ve kurallarına bağlanıyor; uymayan kareler teslim edilmiyor." },
+        { name: "Tek film yetmiyor, kesitler de gerekiyor", desc: "Ana film, sosyal medya ve kampanya için farklı oran ve sürelere aynı dille bölünüyor." },
+      ],
+      guides: ["real-estate-launch"],
+      updated: "2026-12-07",
     },
     {
       key: "web-design",
@@ -139,6 +172,18 @@ const tr: Services = {
         { q: "Site Google'da bulunur mu?", a: "Sayfa başlıkları, açıklamalar, yapısal veri, site haritası ve hız arama motorları için baştan ayarlanıyor." },
       ],
       terms: ["web tasarımcısı", "web tasarım İstanbul", "kurumsal web sitesi tasarımı", "gayrimenkul web sitesi", "interaktif web sitesi", "freelance web tasarımcı", "web sitesi yaptırmak", "kurumsal site yaptırmak"],
+      fit: [
+        { name: "Sitesini yenilemek isteyen şirketler", desc: "Mevcut sitesinin markasının kalitesini yansıtmadığını düşünen kurumlar." },
+        { name: "Lansman ya da kampanya sayfası gereken markalar", desc: "Tek bir ürünü, projeyi ya da kampanyayı tek bir aksiyona yönlendirmek isteyenler." },
+        { name: "Gayrimenkul ve inşaat firmaları", desc: "Projesini alıcıya şantiyeden önce göstermesi gereken geliştiriciler." },
+      ],
+      problems: [
+        { name: "Site markayı olduğundan sıradan gösteriyor", desc: "Sitenin tek cümlelik fikri bulunuyor; tipografi, hareket ve görseller bu fikre göre kuruluyor." },
+        { name: "Tasarımdaki detay yayında kayboluyor", desc: "Tasarım ve kod aynı elden çıktığı için tasarımda vaat edilen hareket yayındaki sitede de çalışıyor." },
+        { name: "Ziyaretçi ne yapacağını bilmiyor", desc: "Her sayfada tek bir ana aksiyon var; iletişim formu ve WhatsApp sayfanın akışında kayboluyor." },
+      ],
+      guides: ["real-estate-launch", "website-timeline"],
+      updated: "2026-12-07",
     },
     {
       key: "web-dev",
@@ -168,6 +213,18 @@ const tr: Services = {
         { q: "Mobil uygulama da geliştiriyor musun?", a: "Evet. Patika, React Native ile iOS ve Android için geliştirdiğim bir odak uygulaması." },
       ],
       terms: ["web geliştiricisi", "frontend geliştirici", "Next.js geliştirici", "React geliştirici", "WebGL geliştirici", "Three.js", "mobil uygulama geliştirme", "3D web sitesi", "interaktif web sitesi"],
+      fit: [
+        { name: "Ürününü interaktif ya da 3B anlatmak isteyen markalar", desc: "Videonun ve sabit görselin yetmediği, ziyaretçinin dokunup döndürmesi gereken anlatımlar." },
+        { name: "Hızlı ve yönetimi kolay bir siteye geçmek isteyen şirketler", desc: "Yavaş ya da değiştirmesi zor bir altyapıdan Next.js tabanlı bir siteye geçiş." },
+        { name: "Bir fikri uygulamaya çevirmek isteyenler", desc: "Web ya da iOS ve Android için ilk çalışan sürüme ihtiyaç duyan girişimler." },
+      ],
+      problems: [
+        { name: "3B ve video siteyi yavaşlatıyor", desc: "Shader'lar paralel derleniyor, çözünürlük cihaza göre ayarlanıyor; zayıf cihazlarda daha hafif bir sürüm çalışıyor." },
+        { name: "Site bazı cihazlarda takılıyor ya da bozuk görünüyor", desc: "Düşük güçlü telefonlar ve Windows makineler dahil gerçek cihazlarda test edilip cihazda teşhis ediliyor." },
+        { name: "Değişiklik yapmak zor ve yavaş", desc: "Yayın Vercel gibi altyapılarla otomatikleşiyor; her değişiklik izlenebilir ve geri alınabilir kalıyor." },
+      ],
+      guides: ["website-cost"],
+      updated: "2026-12-07",
     },
     {
       key: "graphic",
@@ -283,6 +340,19 @@ const tr: Services = {
         { q: "Bir proje sitesi ne kadar tutar?", a: "Kapsama göre fiyatlanıyor: tek sayfalık lansman sitesi ile çok projeli kurumsal site farklı. İletişim formundan projeyi anlat, net teklif göndereyim." },
       ],
       terms: ["gayrimenkul web sitesi", "konut projesi web sitesi", "proje lansman sitesi", "inşaat firması web sitesi", "emlak web sitesi tasarımı", "gayrimenkul web tasarım İstanbul"],
+      fit: [
+        { name: "Konut projesi geliştiren firmalar", desc: "Lansmana hazırlanan ya da satışı süren tek bir proje için alıcıdan bilgi talebi toplayacak bir site isteyenler." },
+        { name: "Birden fazla projesi olan inşaat firmaları", desc: "Tamamlanan ve süren projelerini, mimari dilini, filmlerini ve e-kataloğunu tek bir kurumsal sitede toplamak isteyenler." },
+        { name: "Yabancı alıcıya satış yapan gayrimenkul danışmanları", desc: "Portföyünü birden fazla dilde, konum, durum, tür ve fiyatla filtrelenebilir sunması gerekenler." },
+      ],
+      problems: [
+        { name: "Proje henüz şantiye halinde", desc: "Alıcıya gösterilecek şey render, plan ve fikir. Site bunları kaydırdıkça ilerleyen bir anlatıya ve proje rakamlarına çeviriyor; inşaat ilerledikçe güncelleniyor." },
+        { name: "Bilgiler broşürde var, sitede dağınık", desc: "Blok, konut sayısı, daire tipleri, konum ve yaşam alanları tek akışta, aranabilir metin olarak duruyor; bilgi formu her bölümün yanında." },
+        { name: "Video telefonda ağır ya da hiç oynamıyor", desc: "Kaydırmayla ilerleyen video ve hareket telefona göre ayarlanıyor; zayıf cihazlarda hafif bir sürüm çalışıyor." },
+        { name: "Talebin nereden geldiği bilinmiyor", desc: "Form talebi satış ekibine ulaştırılıyor ve hangi kaynaktan geldiği görülebilecek şekilde kuruluyor." },
+      ],
+      guides: ["website-cost", "interactive-website"],
+      updated: "2026-12-07",
     },
   ],
 };
@@ -306,6 +376,9 @@ const en: Services = {
     ctaLine: "Write a few lines about the work; we'll shape the scope and the path together.",
     all: "All services",
     home: "Home",
+    fit: "Who it's for",
+    problems: "What it solves",
+    reading: "Worth reading before you decide",
   },
   items: [
     {
@@ -337,6 +410,18 @@ const en: Services = {
         { q: "Can you work outside Istanbul?", a: "Yes. I'm based in Istanbul and work across Türkiye and remotely." },
       ],
       terms: ["AI specialist", "AI engineer", "AI consultant", "custom AI agents", "AI automation", "multi-agent systems"],
+      fit: [
+        { name: "Content agencies and brand teams", desc: "Teams who must recall several brands' voice, palette and past work on every piece." },
+        { name: "Small teams with repeating operations", desc: "Those who prepare the same brief, report or set-up by hand each week and want a flow to take it over." },
+        { name: "Companies that want an assistant working with their own tools", desc: "Those looking beyond an off-the-shelf chatbot, for a system tied to their own data and tools." },
+      ],
+      problems: [
+        { name: "The same job starts from zero every time", desc: "The steps are defined and handed to agents split into roles; each role has a defined input, output and check." },
+        { name: "Brand rules live in people's heads", desc: "Voice, palette, banned phrases and proven patterns are written into one brand memory; every output is checked against it." },
+        { name: "An off-the-shelf chatbot can't do the work", desc: "A custom agent connects to your tools, runs the job step by step and records the result." },
+        { name: "Worry about AI publishing on its own", desc: "Irreversible steps such as publishing or sending never run without human approval." },
+      ],
+      updated: "2026-12-07",
     },
     {
       key: "ai-art",
@@ -365,6 +450,18 @@ const en: Services = {
         { q: "Can a commercial be made with AI?", a: "Yes. At Oneavex I produce AI-driven video, motion design and cinematic commercials without a physical set." },
       ],
       terms: ["AI artist", "AI video production", "AI commercial", "generative art", "AI filmmaker"],
+      fit: [
+        { name: "Products and projects that can't be filmed yet", desc: "Brands that need a film for a residential project still rising, or a product still at prototype." },
+        { name: "Brands running multi-format campaigns", desc: "Teams that need one idea cut into vertical, horizontal and short social versions." },
+        { name: "Brands that must keep their visual language", desc: "Brands that find stock AI imagery drifts from their palette and tone." },
+      ],
+      problems: [
+        { name: "A shoot isn't possible, or costs too much", desc: "Scenes are generated to a storyboard; light, camera movement and edit follow film discipline." },
+        { name: "AI output doesn't look like the brand", desc: "The visual language is tied to the brand's palette and rules; frames that don't fit are not delivered." },
+        { name: "One film isn't enough", desc: "The main film is cut, in the same language, to the ratios and lengths each channel needs." },
+      ],
+      guides: ["real-estate-launch"],
+      updated: "2026-12-07",
     },
     {
       key: "web-design",
@@ -393,6 +490,18 @@ const en: Services = {
         { q: "Which sectors have you built for?", a: "Residential and real estate projects (A'lâ Çekmeköy Nefes, The Lock Adres Barbarossa, Fidan Property), HVAC and energy (Üçay 360) and a multi-sector group (DBH Group), all live under Work." },
       ],
       terms: ["web designer", "web design Istanbul", "corporate website design", "real estate website", "interactive website", "freelance web designer"],
+      fit: [
+        { name: "Companies renewing their website", desc: "Firms that feel their current site doesn't show the quality of the brand." },
+        { name: "Brands that need a launch or campaign page", desc: "Those who want one product, project or campaign led to a single action." },
+        { name: "Real estate and construction firms", desc: "Developers who must show a project to buyers before the building exists." },
+      ],
+      problems: [
+        { name: "The site makes the brand look ordinary", desc: "The site's one-line idea comes first; type, motion and imagery are built around it." },
+        { name: "Detail promised in design gets lost in the build", desc: "Design and code come from the same hand, so the motion shown in design works on the live site." },
+        { name: "Visitors don't know what to do", desc: "Each page has one main action; the form and WhatsApp stay within reach in the flow." },
+      ],
+      guides: ["real-estate-launch", "website-timeline"],
+      updated: "2026-12-07",
     },
     {
       key: "web-dev",
@@ -421,6 +530,18 @@ const en: Services = {
         { q: "Don't 3D and particles slow a site down?", a: "Not when built right. Here shaders compile in parallel, resolution adapts to the device and weak devices get a lighter version." },
       ],
       terms: ["web developer", "frontend developer", "Next.js developer", "React developer", "WebGL developer", "Three.js developer", "creative developer", "creative web developer"],
+      fit: [
+        { name: "Brands that want to show a product in 3D or interactively", desc: "Stories where video and stills aren't enough and the visitor should touch and turn things." },
+        { name: "Companies moving to a fast, easy-to-run site", desc: "A move from a slow or hard-to-change stack to a Next.js site." },
+        { name: "People turning an idea into an app", desc: "Start-ups that need a first working version on the web or on iOS and Android." },
+      ],
+      problems: [
+        { name: "3D and video slow the site down", desc: "Shaders compile in parallel and resolution follows the device; weaker devices get a lighter version." },
+        { name: "The site stutters or breaks on some devices", desc: "Tested on real devices, low-power phones and Windows machines included, and diagnosed on the device." },
+        { name: "Changes are slow and hard", desc: "Deploys run automatically on platforms such as Vercel; every change stays traceable and can be rolled back." },
+      ],
+      guides: ["website-cost"],
+      updated: "2026-12-07",
     },
     {
       key: "graphic",
@@ -533,6 +654,19 @@ const en: Services = {
         { q: "Do you work with developers outside Türkiye?", a: "Yes. I'm based in Istanbul and work remotely in English and Turkish." },
       ],
       terms: ["real estate website design", "property launch website", "residential project website", "real estate developer website", "property website Turkey", "real estate web designer"],
+      fit: [
+        { name: "Residential developers", desc: "Those preparing a launch, or selling a project, who need a site that turns interested buyers into enquiries." },
+        { name: "Construction firms with several projects", desc: "Those who want completed and ongoing projects, their architecture, films and e-catalogue in one company site." },
+        { name: "Agents selling to foreign buyers", desc: "Those who must show a portfolio in several languages, filterable by location, status, type and price." },
+      ],
+      problems: [
+        { name: "The project is still a construction site", desc: "What buyers can see is renders, plans and an idea. The site turns them into a story that moves with the scroll, plus the project's figures, and grows with the build." },
+        { name: "The facts live in a brochure, scattered online", desc: "Blocks, homes, unit types, location and amenities sit in one flow as readable text, with the enquiry form beside every section." },
+        { name: "The video is heavy on phones or doesn't play", desc: "Scroll-driven video and motion are tuned for phones; weaker devices get a lighter version." },
+        { name: "Nobody knows where enquiries come from", desc: "Form enquiries reach the sales team and are set up so their source can be seen." },
+      ],
+      guides: ["website-cost", "interactive-website"],
+      updated: "2026-12-07",
     },
   ],
 };

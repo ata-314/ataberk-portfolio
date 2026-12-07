@@ -21,6 +21,8 @@ export function privacyMetadata(locale: Locale): Metadata {
       canonical: privacyPath(locale),
       languages: { tr: privacyPath("tr"), en: privacyPath("en"), "x-default": privacyPath("tr") },
     },
+    // Without its own openGraph block the page would inherit the layout's, which points at the home page.
+    openGraph: { title: p.title, description: p.description, url: privacyPath(locale), type: "website", images: [`/${locale}/opengraph-image`] },
   };
 }
 

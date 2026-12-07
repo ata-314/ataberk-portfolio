@@ -531,3 +531,71 @@ html[data-rise="ready"] [data-rise]:not([data-in]) {
 .contact-band-form .cf-stage {
   width: 100%;
 }
+
+/* Brand films on the AI artist page: vertical posters in the work frame's matter. */
+.sub-films {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .sub-films {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.sub-film-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
+}
+.sub-film-frame button,
+.sub-film-frame video,
+.sub-film-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sub-film-frame button {
+  position: relative;
+  cursor: pointer;
+}
+.sub-film-frame img {
+  transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.sub-film-frame button:hover img {
+  transform: scale(1.035);
+}
+.sub-film-frame button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+}
+.sub-film-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding-left: 0.2rem;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 10, 11, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--bone);
+  font-size: 0.95rem;
+}
+.sub-film-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+}

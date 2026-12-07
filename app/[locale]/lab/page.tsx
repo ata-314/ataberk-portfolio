@@ -23,8 +23,9 @@ export async function generateMetadata({
     description: site[l].lab.lead,
     alternates: {
       canonical: `/${l}/lab`,
-      languages: { tr: "/tr/lab", en: "/en/lab" },
+      languages: { tr: "/tr/lab", en: "/en/lab", "x-default": "/tr/lab" },
     },
+    openGraph: { title: site[l].lab.metaTitle, description: site[l].lab.lead, url: `/${l}/lab`, type: "website", images: [`/${l}/opengraph-image`] },
   };
 }
 

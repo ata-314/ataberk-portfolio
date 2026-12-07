@@ -7,7 +7,15 @@ import { realEstateGuides } from "@/content/guides-real-estate";
 // rest of the site: no invented statistics, prices or outcomes; examples are
 // the projects in content/work.ts. `key` pairs the TR and EN articles.
 
-export type GuideSection = { h2: string; body: string[]; list?: string[] };
+// `table`: a small comparison, first row the header. `links`: in-text pointers
+// to the service, case or guide a section talks about (label says where).
+export type GuideSection = {
+  h2: string;
+  body: string[];
+  list?: string[];
+  table?: { caption: string; rows: string[][] };
+  links?: { label: string; href: string }[];
+};
 
 export type Guide = {
   key: string;
@@ -23,12 +31,13 @@ export type Guide = {
   work: string[]; // work slugs cited
   keywords: string[]; // the searches this guide answers (meta keywords, Article schema, topic chips)
   faq: { q: string; a: string }[]; // short answers, also as FAQPage data
+  sources?: { label: string; url: string }[]; // primary sources for technical or legal claims
 };
 
 type Guides = {
   base: string;
   hub: { title: string; description: string; h1: string; lead: string };
-  labels: { all: string; read: string; updated: string; related: string; service: string; cta: string; toc: string; minutes: string; topics: string; faq: string; more: string; author: string; authorBio: string };
+  labels: { all: string; read: string; updated: string; published: string; related: string; service: string; cta: string; toc: string; minutes: string; topics: string; faq: string; more: string; author: string; authorBio: string; sources: string };
   items: Guide[];
 };
 
@@ -41,7 +50,7 @@ const tr: Guides = {
     lead: "Bir projeye başlamadan önce sorulan sorulara uzun ve net cevaplar. Örnekler, yaptığım gerçek işlerden.",
   },
   labels: {
-    all: "Tüm yazılar", read: "Oku", updated: "Güncellendi", related: "Yazıda geçen işler", service: "İlgili hizmet",
+    all: "Tüm yazılar", read: "Oku", updated: "Güncellendi", published: "Yayınlandı", sources: "Kaynaklar", related: "Yazıda geçen işler", service: "İlgili hizmet",
     cta: "Kendi projen için konuşalım: aklındakini kısaca yaz.", toc: "Bu yazıda", minutes: "dk okuma", topics: "Konular",
     faq: "Kısa cevaplar", more: "Diğer yazılar", author: "Yazar",
     authorBio: "İstanbul'da tasarım, motion, yapay zekâ ve web geliştirmeyi tek üretim sürecinde birleştiren creative technologist.",
@@ -56,9 +65,10 @@ const tr: Guides = {
       h1: "Konut projesi lansman sitesi nasıl olmalı?",
       lead: "Alıcı bir projeyi şantiyeden önce sitesinde görür. Lansman sitesinin işi projeyi güzel göstermekten fazlası: doğru kişiyi bilgi formuna, oradan satış ofisine götürmek. Aşağıda böyle bir sitenin parçaları ve yayından önce bakılacaklar var.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "real-estate",
       work: ["ala-cekmekoy", "the-lock", "fidan-property"],
+      sources: [{ label: "6698 sayılı Kişisel Verilerin Korunması Kanunu (mevzuat.gov.tr)", url: "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf" }, { label: "Core Web Vitals: sayfa deneyimi ölçütleri (web.dev, Google)", url: "https://web.dev/articles/vitals" }],
       keywords: ["konut projesi web sitesi", "proje lansman sitesi", "gayrimenkul web sitesi", "inşaat firması web sitesi", "emlak projesi tanıtım sitesi", "konut projesi landing page"],
       faq: [
         { q: "Konut projesi sitesi tek sayfa mı olmalı?", a: "Tek bir projenin lansman sitesi için çoğu zaman evet: proje yukarıdan aşağı bir hikâye gibi anlatılır ve bilgi formu her an yakında olur. Birden fazla projesi olan geliştirici firmalar için çok sayfalı kurumsal site daha uygundur." },
@@ -72,6 +82,15 @@ const tr: Guides = {
             "Kurumsal bir sitenin birçok görevi olabilir; bir proje lansman sitesinin görevi tek: ilgilenen alıcıdan bilgi talebi almak. Her bölüm bu soruya göre değerlendirilmeli: bu ekran alıcıyı forma yaklaştırıyor mu, uzaklaştırıyor mu?",
             "Bu yüzden lansman sitesi çoğu zaman tek, uzun bir sayfadır. Ziyaretçi menüler arasında kaybolmaz; proje bir hikâye gibi yukarıdan aşağı anlatılır ve form her an bir dokunuş uzaklıktadır.",
           ],
+          table: {
+            caption: "Tek sayfalık lansman sitesi mi, çok sayfalı kurumsal site mi?",
+            rows: [
+              ["", "Tek sayfalık lansman sitesi", "Çok sayfalı kurumsal site"],
+              ["Ne için", "Tek bir projenin satışı", "Birden fazla projesi olan firma"],
+              ["Ana hedef", "Bilgi formu", "Güven ve projeler arasında gezinme"],
+              ["Yapı", "Yukarıdan aşağı tek bir hikâye", "Proje, kurumsal ve iletişim sayfaları"],
+            ],
+          },
         },
         {
           h2: "İlk ekran: projenin fikri ve görüntüsü",
@@ -79,6 +98,7 @@ const tr: Guides = {
             "İlk saniyede üç şey anlaşılmalı: proje ne, nerede ve neden farklı. Bunu en hızlı anlatan şey güçlü bir görüntü ya da kısa bir film ile tek cümlelik bir fikirdir.",
             "A'lâ Çekmeköy Nefes'te proje videosu kaydırdıkça ilerliyor; ziyaretçi ormanın yanındaki projeyi bir film izler gibi dolaşıyor. The Lock Adres Barbarossa'da ise gün batımında bir açılış ve ölçülü tipografi, projenin “zamanın içinde zamansız mimari” fikrini taşıyor.",
           ],
+          links: [{ label: "A'lâ Çekmeköy Nefes vaka çalışması", href: "/tr/work/ala-cekmekoy" }, { label: "The Lock Adres Barbarossa vaka çalışması", href: "/tr/work/the-lock" }],
         },
         {
           h2: "Rakamlar net ve ilk bakışta",
@@ -105,6 +125,7 @@ const tr: Guides = {
             "Form, sayfanın en altında saklanmamalı. Telefonda sabit bir buton, masaüstünde görünür bir alan ve her bölümün sonunda bir çağrı olmalı.",
             "Form kısa tutulmalı: ad, telefon, e-posta ve ilgilenilen daire tipi çoğu zaman yeterlidir. KVKK aydınlatma metni ve açık rıza onayı forma eklenmeli. Talebin satış ekibine anında ulaşması ve hangi kaynaktan (reklam, sosyal medya, arama) geldiğinin görülmesi, pazarlama bütçesinin nereye gideceğine karar vermeyi kolaylaştırır.",
           ],
+          links: [{ label: "Gayrimenkul web sitesi hizmeti", href: "/tr/hizmetler/gayrimenkul-web-sitesi" }],
         },
         {
           h2: "Telefonda hızlı ve akıcı",
@@ -125,6 +146,7 @@ const tr: Guides = {
             "Proje yabancı yatırımcıya da satılacaksa site birden fazla dilde olmalı; fiyat, konum ve süreç bilgisi her dilde aynı netlikte verilmeli. Gayrimenkul yoluyla vatandaşlık gibi konular ayrı ve anlaşılır bölümler ister.",
             "Fidan Property, İstanbul ve Bodrum'da gayrimenkul arayan yabancı yatırımcılar için kuruldu: konum, durum, tür ve fiyatla filtrelenen proje araması, bölge rehberleri ve çok dilli içerik bu yüzden var.",
           ],
+          links: [{ label: "Yabancı alıcıya gayrimenkul sitesi rehberi", href: "/tr/rehber/yabanci-aliciya-gayrimenkul-sitesi" }, { label: "Fidan Property vaka çalışması", href: "/tr/work/fidan-property" }],
         },
         {
           h2: "Arama motorunda bulunmak",
@@ -157,9 +179,10 @@ const tr: Guides = {
       h1: "Özel AI agent nedir, işletmene ne kazandırır?",
       lead: "“Yapay zekâ kullanalım” kararı çoğu zaman bir sohbet penceresiyle başlar ve orada kalır. Özel bir AI agent ise bir işi baştan sona yürütür: araçlarını kullanır, kendi çıktısını denetler ve onay gereken yerde durur. Bu yazıda farkı, parçaları ve nasıl başlanacağını anlatıyorum.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "ai",
       work: ["modd-ai", "web-development-agent"],
+      sources: [{ label: "Building effective AI agents (Anthropic)", url: "https://www.anthropic.com/engineering/building-effective-agents" }],
       keywords: ["AI agent nedir", "özel AI agent geliştirme", "yapay zeka ajanı", "çok ajanlı sistem", "yapay zeka otomasyon", "işletmeler için yapay zeka"],
       faq: [
         { q: "AI agent ile chatbot aynı şey mi?", a: "Hayır. Chatbot soruya cevap verir; agent bir işi adım adım yürütür, araçlarını kullanır, çıktısını denetler ve onay gereken yerde durur." },
@@ -173,6 +196,17 @@ const tr: Guides = {
             "Hazır bir chatbot soruya cevap verir; işi yapmak yine sana kalır. Bir agent ise bir hedefe doğru adım adım ilerler: brief'i okur, gereken bilgiyi bulur, araçlarını kullanır, sonucu üretir, kendi kurallarına göre kontrol eder ve kayda geçirir.",
             "Fark, cevap ile iş arasındaki farktır. Chatbot “şu postu nasıl yazarım?” sorusuna öneri verir; agent markanın sesine uygun postu yazar, görsel brief'ini hazırlar, yasaklı ifadelere karşı denetler ve onaya sunar.",
           ],
+          table: {
+            caption: "Hazır chatbot ve özel AI agent",
+            rows: [
+              ["", "Hazır chatbot", "Özel AI agent"],
+              ["Ne yapar", "Soruya cevap verir", "İşi adım adım yürütür"],
+              ["Araçlar", "Çoğu zaman bağlı değildir", "Dosya, veritabanı, takvim ya da API'ye tanımlı yetkiyle bağlanır"],
+              ["Marka bilgisi", "Genel bilgiyle cevaplar", "Markanın sesini, kurallarını ve geçmiş işlerini hafızasında tutar"],
+              ["Denetim", "Çıktıyı kullanıcı kontrol eder", "Çıktı yayından önce kurallara göre denetlenir"],
+              ["Geri alınamayan adımlar", "Kullanıcıya kalır", "İnsan onayı olmadan çalışmaz"],
+            ],
+          },
         },
         {
           h2: "Bir agent'ın parçaları",
@@ -198,6 +232,7 @@ const tr: Guides = {
             "Karmaşık bir işi tek bir modele yüklemek yerine rollere bölmek daha güvenilir sonuç verir. Her rolün girdisi, çıktısı ve denetimi tanımlı olur; hata nerede çıktıysa orada yakalanır.",
             "ModdTeam'de içerik üretimi stratejist, art direktör, üretim tasarımcısı ve kalite kontrol rollerine bölünmüş durumda. Her markanın sesi, paleti ve yasaklı ifadeleri bir hafızada tutuluyor; her üretim yayından önce bu hafızaya göre denetleniyor ve onay kapısından geçmeden hiçbir içerik dışarı çıkmıyor.",
           ],
+          links: [{ label: "ModdTeam vaka çalışması", href: "/tr/work/modd-ai" }],
         },
         {
           h2: "Sistem kullanıldıkça öğrenmeli",
@@ -205,6 +240,7 @@ const tr: Guides = {
             "Bir agent'ın değeri zamanla artmalı. Onaylanan desenler hafızaya, tek seferlik denemeler günlüğe yazılırsa sistem her işten biraz daha yetkin çıkar.",
             "Web Development Agent bu şekilde çalışıyor: görev yönlendirme kuralları, operasyonel beceriler ve doğrulanmış bir bilgi tabanıyla web projelerini brief'ten yayına yürütüyor ve her projeden öğrendiğini bilgi tabanına ekliyor. Bu portfolyo sitesi de o boru hattından çıktı.",
           ],
+          links: [{ label: "Web Development Agent vaka çalışması", href: "/tr/work/web-development-agent" }],
         },
         {
           h2: "Güvenlik ve kontrol",
@@ -222,6 +258,7 @@ const tr: Guides = {
             "Birkaç hafta kullan, hataları kurallara dönüştür.",
             "İşe yarıyorsa ikinci işe genişlet.",
           ],
+          links: [{ label: "Özel AI agent geliştirme hizmeti", href: "/tr/hizmetler/yapay-zeka-uzmani" }],
         },
       ],
     },
@@ -234,7 +271,7 @@ const tr: Guides = {
       h1: "Web sitesi fiyatları neye göre değişir?",
       lead: "“Bir web sitesi ne kadar?” sorusunun tek bir cevabı yok, çünkü “web sitesi” tek bir şey değil. Bu yazıda fiyatı neyin belirlediğini, hazır tema ile özel tasarımın farkını ve doğru teklif alabilmek için neleri hazırlaman gerektiğini anlatıyorum.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "web-design",
       work: ["ucay-360", "the-lock", "fidan-property"],
       keywords: ["web sitesi fiyatları", "web sitesi yaptırma fiyatları", "kurumsal web sitesi fiyat", "web tasarım fiyatları 2026", "özel web sitesi tasarımı", "web sitesi teklifi"],
@@ -250,6 +287,16 @@ const tr: Guides = {
             "Beş sayfalık bir kurumsal site ile kaydırdıkça oynayan videolu bir proje lansman sitesi, ya da filtreli arama yapılan çok dilli bir portföy aynı işler değildir. Fiyatı belirleyen ilk şey sitenin türü ve kapsamıdır.",
             "Örneğin Üçay 360'ın kaydırmayla ilerleyen sinematik açılışı, The Lock'un projeyi, konumu, filmleri ve e-kataloğu taşıyan kurumsal akışı ve Fidan Property'nin konum, durum, tür ve fiyatla filtrelenen proje araması üç farklı iş yüküdür.",
           ],
+          table: {
+            caption: "Üç farklı iş yükü, bu sitedeki işlerden",
+            rows: [
+              ["Site türü", "Örnek", "İş yükünü artıran"],
+              ["Kaydırmayla ilerleyen sinematik site", "Üçay 360", "Kaydırmaya bağlı video ve sahne geçişleri"],
+              ["Proje tanıtım sitesi", "The Lock Adres Barbarossa", "Proje, konum, filmler ve e-katalog akışı"],
+              ["Filtreli, çok dilli portföy", "Fidan Property", "Konum, durum, tür ve fiyat filtresi; birden fazla dil"],
+            ],
+          },
+          links: [{ label: "Üçay 360 vaka çalışması", href: "/tr/work/ucay-360" }, { label: "The Lock vaka çalışması", href: "/tr/work/the-lock" }, { label: "Fidan Property vaka çalışması", href: "/tr/work/fidan-property" }],
         },
         {
           h2: "Fiyatı belirleyen başlıca şeyler",
@@ -300,6 +347,7 @@ const tr: Guides = {
             "Elindeki içerikler: logo, metin, görsel, video.",
             "Dil sayısı ve istenen yayın tarihi.",
           ],
+          links: [{ label: "Web sitesi ne kadar sürede yapılır?", href: "/tr/rehber/web-sitesi-ne-kadar-surede-yapilir" }, { label: "Web sitesi yaptırırken nelere dikkat edilmeli?", href: "/tr/rehber/web-sitesi-yaptirirken-dikkat-edilmesi-gerekenler" }],
         },
       ],
     },
@@ -312,7 +360,7 @@ const tr: Guides = {
       h1: "AI reklam filmi nasıl üretilir?",
       lead: "Yapay zekâ ile film üretmek bir komut yazıp sonucu beklemek değil. İyi bir AI reklam filmi, klasik bir prodüksiyonun disipliniyle başlar: fikir, senaryo, storyboard, ışık ve kurgu. Modeller bu sürecin araçlarıdır. Bu yazıda süreci adım adım anlatıyorum.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "ai-art",
       work: ["oneavex-ai-studio", "ecombox"],
       keywords: ["AI reklam filmi", "yapay zeka reklam filmi", "AI tanıtım filmi", "yapay zeka ile video üretimi", "AI video prodüksiyon", "yapay zeka reklam ajansı"],
@@ -328,6 +376,7 @@ const tr: Guides = {
             "Bir AI filmini iyi yapan şey modelin kendisi değil, arkasındaki fikirdir. Filmin tek cümlelik fikri, kime ne hissettireceği ve izleyiciye hangi aksiyonu aldıracağı en başta netleşmelidir.",
             "Oneavex'te AI video üretimini gerçek sinematografi disipliniyle birleştiriyoruz: storyboard, ürün doğruluğu, ışık ve kurgu önce geliyor; modeller araç.",
           ],
+          links: [{ label: "Oneavex AI Studio", href: "/tr/work/oneavex-ai-studio" }],
         },
         {
           h2: "Senaryo ve storyboard",
@@ -363,12 +412,24 @@ const tr: Guides = {
             "Reklam için farklı uzunlukta kesitler.",
             "Siteye gömülecekse hızlı yüklenecek şekilde sıkıştırılmış dosyalar.",
           ],
+          links: [{ label: "Yapay zeka reklam filmi hizmeti", href: "/tr/hizmetler/yapay-zeka-artist" }],
         },
         {
           h2: "Nerede dikkat etmeli?",
           body: [
             "Telif ve kullanım hakları, gerçek kişilerin benzerliği ve ürünün doğru temsili baştan konuşulmalı. Yapay zekâ ile üretilen görüntülerin markanın iddialarını abartmaması, özellikle gayrimenkul gibi alıcının karar verdiği sektörlerde önemlidir.",
           ],
+          table: {
+            caption: "AI üretim mi, klasik çekim mi?",
+            rows: [
+              ["Durum", "Daha uygun olan"],
+              ["Mekân ya da bina henüz yok", "AI üretim: sahneler render ve planlardan kurulur"],
+              ["Çok sayıda format ve varyasyon gerekiyor", "AI üretim: aynı görsel dille hızlı varyasyon"],
+              ["Ürünün birebir doğruluğu kritik", "Gerçek ürün görselleri ya da çekimle birlikte AI"],
+              ["Gerçek kişiler ve tanıklıklar", "Klasik çekim"],
+            ],
+          },
+          links: [{ label: "Konut projesi lansman sitesi rehberi", href: "/tr/rehber/konut-projesi-lansman-sitesi" }],
         },
       ],
     },
@@ -381,9 +442,10 @@ const tr: Guides = {
       h1: "Kurumsal web sitesi nasıl olmalı?",
       lead: "Bir şirketle ilk tanışma çoğu zaman sitesinde olur: müşteri, yatırımcı, iş ortağı, aday çalışan. Kurumsal sitenin işi, şirketin ne yaptığını birkaç saniyede anlatmak ve doğru kişiyi iletişime geçirmek. Aşağıda böyle bir sitenin parçaları ve yayından önce bakılacaklar var.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "web-design",
       work: ["dbh-group", "ucay-360", "the-lock"],
+      sources: [{ label: "Yapılandırılmış veriye giriş (Google Search Central)", url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" }, { label: "Google Search Console", url: "https://search.google.com/search-console/about" }, { label: "Core Web Vitals: sayfa deneyimi ölçütleri (web.dev, Google)", url: "https://web.dev/articles/vitals" }],
       keywords: ["kurumsal web sitesi", "kurumsal web sitesi nasıl olmalı", "kurumsal web tasarım", "şirket web sitesi", "kurumsal site yaptırmak", "firma web sitesi"],
       faq: [
         { q: "Kurumsal web sitesinde hangi sayfalar olmalı?", a: "Çoğu şirket için ana sayfa, hizmetler (her ana hizmete ayrı sayfa), projeler ya da referanslar, hakkımızda ve iletişim yeterli. Blog ya da rehber, arama motorundan müşteri getirmek isteniyorsa eklenir." },
@@ -412,6 +474,7 @@ const tr: Guides = {
             "DBH Group'un ana sayfasında grubun altı alanı (inşaat, gayrimenkul, maden, teknoloji, enerji ve turizm) kaydırdıkça tam ekran bölümler halinde akıyor. Her alan kendi görüntüsü ve kısa açıklamasıyla ayrı bir durak; hepsi tek bir grup kimliğinin altında.",
             "Arama motoru açısından da her ana hizmetin kendi sayfası olması önemli: “ısı pompası”, “güneş paneli” ya da “elektrikli araç şarj istasyonu” arayan biri, tüm hizmetlerin tek paragrafta geçtiği bir sayfaya değil, o hizmetin anlatıldığı sayfaya gelmeli.",
           ],
+          links: [{ label: "Üçay 360 vaka çalışması", href: "/tr/work/ucay-360" }],
         },
         {
           h2: "Güven veren bölümler",
@@ -430,6 +493,7 @@ const tr: Guides = {
             "Renk, tipografi ve hareket şirket hakkında cümlelerden önce konuşur. Ölçülü bir mimari marka ile genç bir teknoloji markası aynı dili kullanmamalı.",
             "The Lock Adres Barbarossa'da projenin taş, ışık ve suyla kurulan mimari dili sitenin tonunu belirliyor: gün batımında bir açılış, ölçülü tipografi ve projeyi, konumu, tanıtım filmlerini ve e-kataloğu taşıyan sade bir akış. Sitedeki sakinlik, projenin “zamanın içinde zamansız mimari” fikrinin bir parçası.",
           ],
+          links: [{ label: "DBH Group vaka çalışması", href: "/tr/work/dbh-group" }],
         },
         {
           h2: "Telefon ve hız",
@@ -472,6 +536,7 @@ const tr: Guides = {
             "KVKK ve çerez metinleri yerinde mi?",
             "Site haritası Search Console'a gönderildi mi?",
           ],
+          links: [{ label: "Web tasarım hizmeti", href: "/tr/hizmetler/web-tasarim" }],
         },
       ],
     },
@@ -484,9 +549,10 @@ const tr: Guides = {
       h1: "İnteraktif ve 3D web sitesi ne zaman işe yarar?",
       lead: "Kaydırdıkça oynayan bir film, imleçle hareket eden partiküller, tarayıcıda dönen bir 3B model. İnteraktif siteler akılda kalır, ama her marka için doğru seçim değildir. Bu yazıda türlerini, ne zaman işe yaradıklarını ve dikkat edilmesi gerekenleri gerçek projelerden örneklerle anlatıyorum.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "web-dev",
       work: ["ala-cekmekoy", "modd-ai-web-experience", "spatial-3d-web"],
+      sources: [{ label: "Core Web Vitals: sayfa deneyimi ölçütleri (web.dev, Google)", url: "https://web.dev/articles/vitals" }, { label: "JavaScript SEO temelleri (Google Search Central)", url: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" }, { label: "prefers-reduced-motion (MDN)", url: "https://developer.mozilla.org/tr/docs/Web/CSS/@media/prefers-reduced-motion" }],
       keywords: ["interaktif web sitesi", "3D web sitesi", "WebGL web sitesi", "Three.js web sitesi", "scroll animasyonlu web sitesi", "sinematik web tasarım"],
       faq: [
         { q: "3D web sitesi telefonda çalışır mı?", a: "Doğru kurulursa evet. Sahne telefonun gücüne göre sadeleştirilmeli, hareket azaltma tercihi olan kullanıcıya sakin bir sürüm gösterilmeli ve gerçek cihazlarda denenmeli." },
@@ -507,6 +573,7 @@ const tr: Guides = {
             "En yaygın ve çoğu zaman en verimli katman bu. Sayfa yukarıdan aşağı bir hikâye anlatır; bölümler, rakamlar ve görüntüler kaydırdıkça sahneye girer. GSAP ve Lenis gibi kütüphaneler hareketin akıcı ve titremesiz olmasını sağlar.",
             "A'lâ Çekmeköy Nefes'te proje videosu kaydırmayla ilerliyor; cam paneller projenin rakamlarını (14.300 m² arazi, 9 blok, 72 konut) ve yaşam alanlarını taşıyor, bilgi formu her an elinizin altında. Ziyaretçi videoyu izlemiyor, kendi hızında içinde dolaşıyor.",
           ],
+          links: [{ label: "A'lâ Çekmeköy Nefes vaka çalışması", href: "/tr/work/ala-cekmekoy" }],
         },
         {
           h2: "WebGL ve Three.js: tarayıcıda gerçek zamanlı sahneler",
@@ -514,6 +581,7 @@ const tr: Guides = {
             "WebGL, tarayıcının ekran kartını kullanarak 3B grafik çizmesini sağlar; Three.js bunun üstünde en yaygın kullanılan kütüphanedir. Bu sayede partikül sistemleri, shader efektleri ve ziyaretçinin çevirebildiği 3B modeller doğrudan sitenin içinde çalışır.",
             "MODD-AI Web Experience'ta üretken sistemler sayfanın dokusunu oluşturuyor, kaydırma anlatının zamanlamasını yönetiyor; landing bir broşür değil, ürünün kendisinin bir kanıtı. Bu sitenin ana sayfasındaki partikül büst ve Lab sayfasındaki altı canlı deney de aynı teknolojiyle, Three.js ve React Three Fiber ile kuruldu.",
           ],
+          links: [{ label: "Lab: tarayıcıda canlı WebGL denemeleri", href: "/tr/lab" }, { label: "MODD-AI Web Experience", href: "/tr/work/modd-ai-web-experience" }],
         },
         {
           h2: "3D modeller ve dijital ikiz",
@@ -521,6 +589,7 @@ const tr: Guides = {
             "Bir mekânı, binayı ya da ürünü tarayıcıda gezilebilir hale getirmek de mümkün. Burada model dosyalarının (çoğu zaman GLB) web için hafifletilmesi, yükleme sırasının iyi kurulması ve verinin sahneye bağlanması gerekir.",
             "3D Web & Digital Twin araştırmalarımda mekânın dijital ikizini yalnızca geometri olarak değil, veri, durum ve etkileşimin aynı sahnede yaşadığı bir yüzey olarak ele alıyorum: GLB boru hatları, CRM bağlantıları ve VR/AR yüzeyleri.",
           ],
+          links: [{ label: "3D Web & Digital Twin araştırmaları", href: "/tr/work/spatial-3d-web" }],
         },
         {
           h2: "Ne zaman işe yarar?",
@@ -537,6 +606,16 @@ const tr: Guides = {
           body: [
             "Öte yandan bilgi yoğun sitelerde (geniş ürün katalogları, sık güncellenen içerik, ziyaretçinin hızla bir şey bulması gereken sayfalar) fazla hareket yük olur. Böyle sitelerde interaktiviteyi küçük dokunuşlarla sınırlamak daha doğru.",
           ],
+          table: {
+            caption: "İnteraktivite ne zaman değer katar?",
+            rows: [
+              ["Site", "İnteraktivite"],
+              ["Konut projesi ya da ürün lansmanı", "Güçlü: deneyim, satılan şeyin parçası"],
+              ["Kısa ömürlü kampanya", "Güçlü: ilk izlenim belirleyici"],
+              ["Kurumsal site", "Ölçülü: ilk ekranda ve geçişlerde"],
+              ["Geniş katalog, sık güncellenen içerik", "Az: hız ve aradığını bulmak önce gelir"],
+            ],
+          },
         },
         {
           h2: "Telefon performansı",
@@ -562,6 +641,7 @@ const tr: Guides = {
             "Site kısa bir lansman için mi, yıllarca kullanılacak bir kurumsal site mi?",
             "Beğendiğiniz ve beğenmediğiniz birkaç örnek site.",
           ],
+          links: [{ label: "Web geliştirme hizmeti: Next.js, WebGL ve 3B web", href: "/tr/hizmetler/web-gelistirme" }],
         },
       ],
     },
@@ -577,7 +657,7 @@ const en: Guides = {
     lead: "Long, plain answers to the questions people ask before starting a project. The examples come from work I have shipped.",
   },
   labels: {
-    all: "All guides", read: "Read", updated: "Updated", related: "Work cited", service: "Related service",
+    all: "All guides", read: "Read", updated: "Updated", published: "Published", sources: "Sources", related: "Work cited", service: "Related service",
     cta: "Let's talk about your project: tell me what you have in mind.", toc: "In this guide", minutes: "min read", topics: "Topics",
     faq: "Short answers", more: "More guides", author: "Author",
     authorBio: "Istanbul-based creative technologist joining design, motion, AI and web development in one production process.",
@@ -592,9 +672,10 @@ const en: Guides = {
       h1: "What a real estate launch website needs",
       lead: "Buyers meet a development on its website before they see the building. A launch site has to do more than look good: it has to bring the right person to the enquiry form and on to the sales office. Here are the parts of such a site, and what to check before it goes live.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "real-estate",
       work: ["ala-cekmekoy", "the-lock", "fidan-property"],
+      sources: [{ label: "Personal Data Protection Law No. 6698 (KVKK, official English text)", url: "https://www.kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law" }, { label: "Web Vitals (web.dev, Google)", url: "https://web.dev/articles/vitals" }],
       keywords: ["real estate launch website", "property launch website", "residential project website", "real estate developer website", "property landing page", "real estate website design Turkey"],
       faq: [
         { q: "Should a project launch site be a single page?", a: "For one development, usually yes: the project is told top to bottom like a story and the enquiry form is always close. Developers with several projects are better served by a multi-page site." },
@@ -608,6 +689,15 @@ const en: Guides = {
             "A corporate website can serve many purposes; a project launch site serves one: getting an enquiry from an interested buyer. Every section should be judged by that: does this screen bring the buyer closer to the form, or further away?",
             "That is why a launch site is often a single long page. Visitors don't get lost in menus; the project is told top to bottom like a story, and the form is always one tap away.",
           ],
+          table: {
+            caption: "A one-page launch site or a multi-page company site?",
+            rows: [
+              ["", "One-page launch site", "Multi-page company site"],
+              ["For", "Selling one project", "A firm with several projects"],
+              ["Main goal", "The enquiry form", "Trust, and moving between projects"],
+              ["Structure", "One story, top to bottom", "Project, company and contact pages"],
+            ],
+          },
         },
         {
           h2: "The first screen: the idea and the image",
@@ -615,6 +705,7 @@ const en: Guides = {
             "In the first second three things should be clear: what the project is, where it is and why it is different. A strong image or a short film with a one-line idea says this fastest.",
             "On A'lâ Çekmeköy Nefes the project film advances as you scroll, so visitors move through a development beside the forest as if watching a film. On The Lock Adres Barbarossa a sunset opening and restrained type carry the project's idea of “timeless architecture within time”.",
           ],
+          links: [{ label: "A'lâ Çekmeköy Nefes case study", href: "/en/work/ala-cekmekoy" }, { label: "The Lock Adres Barbarossa case study", href: "/en/work/the-lock" }],
         },
         {
           h2: "Figures, plainly and early",
@@ -641,6 +732,7 @@ const en: Guides = {
             "The form should not hide at the bottom of the page. A fixed button on phones, a visible area on desktop and a call at the end of each section all help.",
             "Keep the form short: name, phone, email and unit type of interest are usually enough, plus the consent your market's privacy law requires. Enquiries should reach the sales team at once, with the channel they came from (ads, social, search), so marketing spend goes where it works.",
           ],
+          links: [{ label: "Real estate website design service", href: "/en/services/real-estate-website-design" }],
         },
         {
           h2: "Fast and smooth on a phone",
@@ -661,6 +753,7 @@ const en: Guides = {
             "If the project is also sold abroad, the site needs more than one language, with price, location and process just as clear in each. Topics such as citizenship by investment deserve their own clear sections.",
             "Fidan Property was built for foreign investors looking for property in Istanbul and Bodrum: that is why it has project search filtered by location, status, type and price, area guides and multilingual content.",
           ],
+          links: [{ label: "Guide: a real estate website for foreign buyers", href: "/en/guides/real-estate-website-for-foreign-buyers" }, { label: "Fidan Property case study", href: "/en/work/fidan-property" }],
         },
         {
           h2: "Being found in search",
@@ -693,9 +786,10 @@ const en: Guides = {
       h1: "What is a custom AI agent, and what can it do for your business?",
       lead: "A decision to “use AI” often starts with a chat window and stays there. A custom AI agent carries a piece of work from start to finish: it uses its tools, checks its own output and stops where approval is needed. This guide covers the difference, the parts and how to begin.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "ai",
       work: ["modd-ai", "web-development-agent"],
+      sources: [{ label: "Building effective AI agents (Anthropic)", url: "https://www.anthropic.com/engineering/building-effective-agents" }],
       keywords: ["what is an AI agent", "custom AI agent development", "AI agents for business", "multi-agent system", "AI workflow automation", "hire AI agent developer"],
       faq: [
         { q: "Is an AI agent the same as a chatbot?", a: "No. A chatbot answers questions; an agent carries out a task step by step, uses its tools, checks its output and stops where approval is needed." },
@@ -709,6 +803,17 @@ const en: Guides = {
             "An off-the-shelf chatbot answers questions; the work is still yours. An agent moves step by step toward a goal: it reads the brief, finds what it needs, uses its tools, produces the result, checks it against its rules and records it.",
             "The difference is the one between an answer and a job done. A chatbot suggests how to write a post; an agent writes the post in the brand's voice, prepares the visual brief, checks it against banned phrases and puts it up for approval.",
           ],
+          table: {
+            caption: "An off-the-shelf chatbot and a custom AI agent",
+            rows: [
+              ["", "Off-the-shelf chatbot", "Custom AI agent"],
+              ["What it does", "Answers questions", "Carries out the work step by step"],
+              ["Tools", "Usually not connected", "Connects to files, databases, calendars or APIs with defined permissions"],
+              ["Brand knowledge", "Answers from general knowledge", "Keeps the brand's voice, rules and past work in memory"],
+              ["Checks", "The user checks the output", "Output is checked against the rules before release"],
+              ["Irreversible steps", "Left to the user", "Never run without human approval"],
+            ],
+          },
         },
         {
           h2: "The parts of an agent",
@@ -734,6 +839,7 @@ const en: Guides = {
             "Splitting complex work into roles gives more reliable results than loading it onto one model. Each role has a defined input, output and check, so a mistake is caught where it happens.",
             "In ModdTeam, content production is split into strategist, art director, production designer and quality control roles. Each brand's voice, palette and banned phrases live in one memory; every piece is checked against it before release, and nothing leaves without passing the approval gate.",
           ],
+          links: [{ label: "ModdTeam case study", href: "/en/work/modd-ai" }],
         },
         {
           h2: "The system should learn as it is used",
@@ -741,6 +847,7 @@ const en: Guides = {
             "An agent's value should grow over time. If approved patterns go into memory and one-off experiments into a log, the system comes out of every job a little more capable.",
             "Web Development Agent works this way: with routing rules, operational skills and a verified knowledge base it runs web projects from brief to launch and adds what each project teaches to its knowledge base. This portfolio came out of that pipeline.",
           ],
+          links: [{ label: "Web Development Agent case study", href: "/en/work/web-development-agent" }],
         },
         {
           h2: "Security and control",
@@ -758,6 +865,7 @@ const en: Guides = {
             "Use it for a few weeks and turn its mistakes into rules.",
             "If it works, extend it to the next task.",
           ],
+          links: [{ label: "Custom AI agent development service", href: "/en/services/ai-specialist" }],
         },
       ],
     },
@@ -770,7 +878,7 @@ const en: Guides = {
       h1: "What drives the cost of a website?",
       lead: "“How much is a website?” has no single answer, because “a website” is not one thing. This guide covers what sets the price, the difference between a template and a custom design, and what to prepare to get an accurate quote.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "web-design",
       work: ["ucay-360", "the-lock", "fidan-property"],
       keywords: ["website cost", "how much does a website cost", "custom website design price", "website design quote", "hire a web designer", "website development cost 2026"],
@@ -786,6 +894,16 @@ const en: Guides = {
             "A five-page corporate site, a launch site with scroll-driven video and a multilingual portfolio with filtered search are different jobs. The first thing that sets the price is the type and scope of the site.",
             "Üçay 360's scroll-driven cinematic opening, The Lock's corporate flow carrying the project, location, films and e-catalogue, and Fidan Property's project search filtered by location, status, type and price are three different workloads.",
           ],
+          table: {
+            caption: "Three different workloads, from the work on this site",
+            rows: [
+              ["Kind of site", "Example", "What adds the work"],
+              ["Cinematic site that moves with the scroll", "Üçay 360", "Scroll-driven video and scene transitions"],
+              ["Project presentation site", "The Lock Adres Barbarossa", "Project, location, films and e-catalogue flow"],
+              ["Filterable multilingual portfolio", "Fidan Property", "Location, status, type and price filters; several languages"],
+            ],
+          },
+          links: [{ label: "Üçay 360 case study", href: "/en/work/ucay-360" }, { label: "The Lock case study", href: "/en/work/the-lock" }, { label: "Fidan Property case study", href: "/en/work/fidan-property" }],
         },
         {
           h2: "What mainly drives the price",
@@ -836,6 +954,7 @@ const en: Guides = {
             "The content you have: logo, copy, images, video.",
             "Number of languages and the launch date you want.",
           ],
+          links: [{ label: "How long does it take to build a website?", href: "/en/guides/how-long-does-a-website-take" }, { label: "Hiring someone to build a website: what to check", href: "/en/guides/hiring-someone-to-build-a-website" }],
         },
       ],
     },
@@ -848,7 +967,7 @@ const en: Guides = {
       h1: "How is an AI commercial made?",
       lead: "Making a film with AI is not typing a prompt and waiting. A good AI commercial starts with the discipline of a classic production: idea, script, storyboard, light and edit. The models are tools within that process. This guide walks through it step by step.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "ai-art",
       work: ["oneavex-ai-studio", "ecombox"],
       keywords: ["AI commercial", "AI brand film", "AI video production", "AI advertising agency", "AI generated commercial", "hire AI video artist"],
@@ -864,6 +983,7 @@ const en: Guides = {
             "What makes an AI film good is not the model but the idea behind it. The film's one-line idea, what it should make whom feel and what action it should prompt need to be clear at the start.",
             "At Oneavex we join AI video production with the discipline of real cinematography: storyboard, product accuracy, light and edit come first; the models are tools.",
           ],
+          links: [{ label: "Oneavex AI Studio", href: "/en/work/oneavex-ai-studio" }],
         },
         {
           h2: "Script and storyboard",
@@ -899,12 +1019,24 @@ const en: Guides = {
             "Cut-downs of different lengths for ads.",
             "Compressed files that load fast when embedded on a site.",
           ],
+          links: [{ label: "AI commercial production service", href: "/en/services/ai-artist" }],
         },
         {
           h2: "Where to be careful",
           body: [
             "Copyright and usage rights, the likeness of real people and an accurate depiction of the product should be agreed up front. AI imagery should not overstate a brand's claims, especially in sectors like real estate where buyers make decisions based on it.",
           ],
+          table: {
+            caption: "AI production or a traditional shoot?",
+            rows: [
+              ["Situation", "Better fit"],
+              ["The place or building doesn't exist yet", "AI production: scenes built from renders and plans"],
+              ["Many formats and variations are needed", "AI production: fast variations in one visual language"],
+              ["Exact product accuracy is critical", "AI together with real product images or a shoot"],
+              ["Real people and testimonials", "A traditional shoot"],
+            ],
+          },
+          links: [{ label: "Guide: a real estate launch website", href: "/en/guides/real-estate-launch-website" }],
         },
       ],
     },
@@ -917,9 +1049,10 @@ const en: Guides = {
       h1: "What does a corporate website need?",
       lead: "Most people meet a company on its website first: clients, investors, partners, future hires. A corporate site has to say what the company does within seconds and move the right person to get in touch. Below are the parts of such a site and what to check before launch.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "web-design",
       work: ["dbh-group", "ucay-360", "the-lock"],
+      sources: [{ label: "Introduction to structured data (Google Search Central)", url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" }, { label: "Google Search Console", url: "https://search.google.com/search-console/about" }, { label: "Web Vitals (web.dev, Google)", url: "https://web.dev/articles/vitals" }],
       keywords: ["corporate website", "what a corporate website needs", "corporate website design", "company website design", "business website checklist", "corporate web design Istanbul"],
       faq: [
         { q: "Which pages should a corporate website have?", a: "For most companies: home, services (one page per main service), projects or references, about and contact. A blog or guides section is added when the site should bring in clients from search." },
@@ -948,6 +1081,7 @@ const en: Guides = {
             "DBH Group's homepage runs the group's six fields (construction, real estate, mining, technology, energy and tourism) as full-screen sections as you scroll. Each field is its own stop with its own image and short text, all under one group identity.",
             "For search engines a page per main service matters too: someone searching for “heat pump”, “solar panels” or “EV charging station” should land on the page about that service, not on a page that names every service in one paragraph.",
           ],
+          links: [{ label: "Üçay 360 case study", href: "/en/work/ucay-360" }],
         },
         {
           h2: "Sections that build trust",
@@ -966,6 +1100,7 @@ const en: Guides = {
             "Colour, type and motion speak about a company before any sentence does. A restrained architectural brand and a young tech brand should not share one language.",
             "On The Lock Adres Barbarossa the project's architecture of stone, light and water sets the site's tone: an opening at sunset, restrained typography and a calm flow carrying the project, the location, the films and the e-catalogue. The calm of the site is part of the project's idea, “timeless architecture within time”.",
           ],
+          links: [{ label: "DBH Group case study", href: "/en/work/dbh-group" }],
         },
         {
           h2: "Phones and speed",
@@ -1006,6 +1141,7 @@ const en: Guides = {
             "Are the privacy and cookie notices in place?",
             "Has the sitemap been submitted to Search Console?",
           ],
+          links: [{ label: "Web design service", href: "/en/services/web-design" }],
         },
       ],
     },
@@ -1018,9 +1154,10 @@ const en: Guides = {
       h1: "When does an interactive or 3D website work?",
       lead: "A film that plays as you scroll, particles that follow the cursor, a 3D model turning in the browser. Interactive sites stay in mind, but they are not the right choice for every brand. This guide covers the kinds, when they work and what to watch, with examples from real projects.",
       published: "2026-10-25",
-      updated: "2026-10-25",
+      updated: "2026-12-07",
       service: "web-dev",
       work: ["ala-cekmekoy", "modd-ai-web-experience", "spatial-3d-web"],
+      sources: [{ label: "Web Vitals (web.dev, Google)", url: "https://web.dev/articles/vitals" }, { label: "Understand JavaScript SEO basics (Google Search Central)", url: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" }, { label: "prefers-reduced-motion (MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" }],
       keywords: ["interactive website", "3D website design", "WebGL website", "Three.js website", "scroll animation website", "creative web developer"],
       faq: [
         { q: "Do 3D websites work on phones?", a: "Built right, yes. The scene is simplified to the phone's power, visitors who prefer reduced motion get a calm version, and it is tested on real devices." },
@@ -1041,6 +1178,7 @@ const en: Guides = {
             "This is the most common layer and often the most efficient. The page tells a story from top to bottom; sections, figures and images enter as you scroll. Libraries such as GSAP and Lenis keep the motion smooth and free of jitter.",
             "On A'lâ Çekmeköy Nefes the project film advances with the scroll; glass panels carry the project's figures (14,300 m² of land, 9 blocks, 72 homes) and its living spaces, with the enquiry form always at hand. The visitor does not watch the film, they move through it at their own pace.",
           ],
+          links: [{ label: "A'lâ Çekmeköy Nefes case study", href: "/en/work/ala-cekmekoy" }],
         },
         {
           h2: "WebGL and Three.js: real-time scenes in the browser",
@@ -1048,6 +1186,7 @@ const en: Guides = {
             "WebGL lets the browser draw 3D graphics on the graphics card; Three.js is the most widely used library on top of it. With them, particle systems, shader effects and 3D models the visitor can turn run right inside the site.",
             "In MODD-AI Web Experience generative systems form the texture of the page and the scroll sets the timing of the story; the landing is not a brochure but proof of the product itself. The particle bust on this site's home page and the six live experiments on the Lab page are built with the same technology, Three.js and React Three Fiber.",
           ],
+          links: [{ label: "Lab: live WebGL experiments in the browser", href: "/en/lab" }, { label: "MODD-AI Web Experience", href: "/en/work/modd-ai-web-experience" }],
         },
         {
           h2: "3D models and digital twins",
@@ -1055,6 +1194,7 @@ const en: Guides = {
             "A place, a building or a product can also be made explorable in the browser. That takes model files (usually GLB) slimmed for the web, a well-planned loading order and data wired into the scene.",
             "In my 3D Web & Digital Twin research I treat a place's digital twin not just as geometry but as a surface where data, state and interaction live in one scene: GLB pipelines, CRM connections and VR/AR surfaces.",
           ],
+          links: [{ label: "3D Web & Digital Twin research", href: "/en/work/spatial-3d-web" }],
         },
         {
           h2: "When does it work?",
@@ -1071,6 +1211,16 @@ const en: Guides = {
           body: [
             "On information-heavy sites (large product catalogues, content updated often, pages where visitors need to find something fast) heavy motion becomes a burden. There it is better to keep interactivity to small touches.",
           ],
+          table: {
+            caption: "When does interactivity add value?",
+            rows: [
+              ["Site", "Interactivity"],
+              ["Residential project or product launch", "Strong: the experience is part of what is sold"],
+              ["Short-lived campaign", "Strong: the first impression decides"],
+              ["Company site", "Measured: on the first screen and in transitions"],
+              ["Large catalogue, often-updated content", "Light: speed and findability come first"],
+            ],
+          },
         },
         {
           h2: "Phone performance",
@@ -1096,6 +1246,7 @@ const en: Guides = {
             "Is it for a short launch, or a corporate site used for years?",
             "A few example sites you like and dislike.",
           ],
+          links: [{ label: "Web development service: Next.js, WebGL and 3D web", href: "/en/services/web-development" }],
         },
       ],
     },
@@ -1110,9 +1261,13 @@ export const guides: Record<Locale, Guides> = { tr, en };
 
 export const guidePath = (locale: Locale, slug?: string) => `/${locale}/${guides[locale].base}${slug ? `/${slug}` : ""}`;
 
-// Reading time at a steady 200 words a minute.
-export const readingMinutes = (g: Guide) =>
-  Math.max(1, Math.round([g.lead, ...g.sections.flatMap((s) => [...s.body, ...(s.list ?? [])])].join(" ").split(/\s+/).length / 200));
+// Words in the article body, and reading time at a steady 200 words a minute.
+export const wordCount = (g: Guide) =>
+  [g.lead, ...g.sections.flatMap((s) => [...s.body, ...(s.list ?? []), ...(s.table?.rows.flat() ?? [])])]
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+export const readingMinutes = (g: Guide) => Math.max(1, Math.round(wordCount(g) / 200));
 
 // Anchor id for a section heading, for the table of contents.
 export const sectionId = (h2: string) =>

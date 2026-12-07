@@ -19,6 +19,7 @@ export function GET() {
     "",
     tr.hub.who,
     "",
+    "Names: Ataberk Soylu; the ATABERX mark on the home page; @theataberx on Instagram (explained on the About page). Founder of the studio Oneavex; builder of ModdTeam.",
     "Contact: ataberk@ataberksoylu.com · Location: İstanbul, Türkiye (works remotely) · Languages: Turkish, English",
     `Project enquiries (pricing is quoted per scope): ${BASE_URL}${contactPath("en")} · ${BASE_URL}${contactPath("tr")}`,
     `Profiles: ${PROFILES.map((p) => `[${p.name}](${p.url})`).join(" · ")}`,

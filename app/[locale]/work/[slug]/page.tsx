@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "@/components/sections/work.css";
 import "@/components/work/case.css";
+import "@/components/page/subpage.css";
 import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/lib/i18n";
 import { work, getWorkItem } from "@/content/work";
@@ -12,17 +13,21 @@ import { CaseShow } from "@/components/work/CaseShow";
 import { BASE_URL, PERSON_ID } from "@/lib/url";
 import { ContactBlock } from "@/components/contact/ContactPage";
 import { ldJson } from "@/lib/ld";
+import { services, servicePath } from "@/content/services";
+import { guides, guidePath } from "@/content/guides";
 
 const labels = {
   tr: {
     role: "Rol", year: "Yıl", category: "Kategori", next: "Sonraki proje", back: "Tüm işler",
     built: "Kullanılanlar", chapter: "Bölüm", phones: "Cepte de aynı his.", scroll: "Kaydır", screens: "Ekranlar", desktop: "Masaüstü", phone: "Mobil", app: "Uygulama ekranları",
     ask: "Markan için benzerini birlikte kuralım.", askCta: "İletişime geç",
+    related: "Bu işle ilgili", service: "Hizmet", guide: "Rehber",
   },
   en: {
     role: "Role", year: "Year", category: "Category", next: "Next project", back: "All work",
     built: "Built with", chapter: "Chapter", phones: "The same feel, in hand.", scroll: "Scroll", screens: "Screens", desktop: "Desktop", phone: "Mobile", app: "App screens",
     ask: "Let's build something like this for your brand.", askCta: "Get in touch",
+    related: "Related to this work", service: "Service", guide: "Guide",
   },
 };
 
@@ -74,6 +79,9 @@ export default async function CasePage({
   const stack = item.sections.find((s) => s.kind === "technical")?.body.join(" · ").split(/\s*·\s*/).map((t) => t.replace(/\.$/, "")).filter(Boolean) ?? [];
   const story = item.sections.filter((s) => s.kind !== "technical");
   const host = item.live?.host;
+  // The services this work shows and the guides that cite it: the way on from a case.
+  const relatedServices = services[locale].items.filter((s) => s.work.includes(slug)).slice(0, 3);
+  const relatedGuides = guides[locale].items.filter((g) => g.work.includes(slug)).slice(0, 3);
 
   const pageUrl = `${BASE_URL}/${locale}/work/${slug}`;
   const image = item.media && "image" in item.media ? item.media.image : item.media?.poster;
@@ -234,6 +242,29 @@ export default async function CasePage({
               </div>
             </section>
           ))}
+          {(relatedServices.length > 0 || relatedGuides.length > 0) && (
+            <section className="case-rise grid grid-cols-12 gap-6">
+              <h2 className="font-display col-span-12 text-2xl font-semibold tracking-tight md:col-span-4">{l.related}</h2>
+              <ul className="sub-links col-span-12 md:col-span-6 md:col-start-6">
+                {relatedServices.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={servicePath(locale, s.slug)}>
+                      <span><span className="text-bone-dim">{l.service}: </span>{s.name}</span>
+                      <span aria-hidden>→</span>
+                    </Link>
+                  </li>
+                ))}
+                {relatedGuides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={guidePath(locale, g.slug)}>
+                      <span><span className="text-bone-dim">{l.guide}: </span>{g.h1}</span>
+                      <span aria-hidden>→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {stack.length > 0 && (
             <section className="case-rise grid grid-cols-12 gap-6">
               <h2 className="font-display col-span-12 text-2xl font-semibold tracking-tight md:col-span-4">{l.built}</h2>

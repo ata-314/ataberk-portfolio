@@ -35,7 +35,7 @@ export const contactPage: Record<Locale, ContactPage> = {
   tr: {
     title: "İletişim ve Proje Teklifi: Web Sitesi, AI, Tasarım",
     description:
-      "Web sitesi, yapay zekâ reklam filmi, AI agent ya da marka tasarımı için projeni anlat. Ataberk Soylu kapsamı okuyup sana özel teklifle dönüyor. İstanbul ve uzaktan.",
+      "Web sitesi, yapay zekâ reklam filmi, AI agent ya da marka tasarımı için projeni anlat; Ataberk Soylu kapsamı okuyup teklifle dönüyor. İstanbul ve uzaktan.",
     h1: "Projeni anlat.",
     lead: "WhatsApp'tan hemen yazabilir ya da forma bir telefon veya e-posta bırakabilirsin; ben dönerim. Fiyat işin kapsamına göre belirleniyor.",
     cta: "Projeni anlat",
@@ -61,7 +61,7 @@ export const contactPage: Record<Locale, ContactPage> = {
   en: {
     title: "Contact and Project Enquiry | AI, Web and Design",
     description:
-      "Tell Ataberk Soylu about your website, AI commercial, AI agent or brand design project and get a proposal built for your scope. Based in Istanbul, working worldwide.",
+      "Tell Ataberk Soylu about your website, AI commercial, AI agent or brand design project and get a proposal for your scope. Based in Istanbul, works worldwide.",
     h1: "Tell me about your project.",
     lead: "Message me on WhatsApp right away, or leave a phone or an email in the form and I'll get back to you. Pricing follows the scope of the work.",
     cta: "Start a project",

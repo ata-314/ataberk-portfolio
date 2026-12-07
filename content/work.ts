@@ -120,6 +120,14 @@ const tr: WorkContent = {
             "Açılış, kaydırmayla ilerleyen bir film: mağazadan eve, ısı pompasından bataryaya, elektrikli araç şarjından güneş panellerine markanın bütün hizmetleri tek sahnede dolaşılır. Site bölüm bölüm, her adım gözden geçirilerek kuruldu.",
           ],
         },
+        {
+          kind: "system",
+          title: "Kapsam",
+          body: [
+            "Açılış filminin arkasında aranabilir, katmanlı bir site var: iklimlendirme, enerji ve e-mobilite için ayrı hizmet sayfaları ve iklimlendirmenin alt hizmetleri (klima ve VRF, ısı pompası, yerden ısıtma gibi) kendi adreslerinde duruyor. Bir ziyaretçi aradığı hizmete doğrudan ulaşabiliyor.",
+            "Yanında şubeler, referanslar, sıkça sorulan sorular, uzman profilleri, müşterinin sorularını cevaplayan blog yazıları, franchise başvuru formu, KVKK aydınlatma metinleri ve çerez politikası. Hepsi canlı sitede.",
+          ],
+        },
         { kind: "technical", title: "Teknik", body: ["Next.js · Tailwind CSS · Framer Motion · kaydırmayla kontrol edilen video · cam navigasyon."] },
       ],
     },
@@ -440,6 +448,14 @@ const en: WorkContent = {
           title: "Creative approach",
           body: [
             "The opening is a film played by scrolling: from the store to the home, from the heat pump to the battery, from EV charging to the solar roof, every service of the brand in one scene. The site was built section by section, each step reviewed.",
+          ],
+        },
+        {
+          kind: "system",
+          title: "Scope",
+          body: [
+            "Behind the opening film sits a searchable, layered site: climate, energy and e-mobility each have a service page, and climate's sub-services (air conditioning and VRF, heat pumps, underfloor heating and more) have their own addresses, so a visitor lands straight on the service they looked for.",
+            "Alongside: branches, references, FAQs, expert profiles, blog articles answering customers' questions, a franchise application form, privacy notices and a cookie policy. All live on the site.",
           ],
         },
         { kind: "technical", title: "Technical", body: ["Next.js · Tailwind CSS · Framer Motion · scroll-driven video · glass navigation."] },
