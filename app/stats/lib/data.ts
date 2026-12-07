@@ -88,7 +88,7 @@ export async function load(r: Range): Promise<Data> {
 }
 
 /** Actions that count as reaching out: a sent form or request, WhatsApp, the email link. */
-export const GOALS = new Set(["form_sent", "whatsapp", "email", "audit_sent", "checklist_sent"]);
+export const GOALS = new Set(["form_sent", "builder_sent", "quick_sent", "whatsapp", "email", "audit_sent", "checklist_sent"]);
 
 /** Distinct people per event name, for funnels. */
 export const stepPeople = (events: Event[]) => new Map(reach(events, (e) => e.name));

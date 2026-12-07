@@ -137,7 +137,7 @@ export const SOURCES: [RegExp, string][] = [
   [/github\.com$/, "GitHub"],
   [/whatsapp\.com$/, "WhatsApp"],
   [/^t\.me$|telegram\.org$/, "Telegram"],
-  [/chatgpt\.com$|openai\.com$/, "ChatGPT"],
+  [/^(?:www\.)?chatgpt\.com$|^chat\.openai\.com$/, "ChatGPT"],
   [/perplexity\.ai$/, "Perplexity"],
   [/claude\.ai$/, "Claude"],
   [/mail\.|outlook\.|webmail/, "E-posta"],
@@ -146,7 +146,11 @@ export const SOURCES: [RegExp, string][] = [
 // Where a visit came from: campaign tag or ad click first, then the referring site,
 // then the in-app browser it was opened in (Instagram and LinkedIn send no referrer).
 export function sourceOf(v: Visit) {
-  if (v.utm) return v.utm;
+  if (v.utm) {
+    const source = v.utm.split(" / ")[0].trim().toLowerCase();
+    if (["chatgpt", "chatgpt.com", "chat.openai.com"].includes(source)) return "ChatGPT";
+    return v.utm;
+  }
   if (v.referrer) {
     const h = host(v.referrer);
     return SOURCES.find(([re]) => re.test(h))?.[1] ?? h;

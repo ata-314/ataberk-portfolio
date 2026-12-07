@@ -1,7 +1,7 @@
 import { type Search, periodText, readRange } from "../lib/range";
 import { load } from "../lib/data";
 import { cohorts, hoursGrid, sessionsWithEvents, sourceTable } from "../lib/calc";
-import { count, host, minutes } from "../model";
+import { count, host, minutes, sourceOf } from "../model";
 import { PageHead } from "../ui";
 import { BarList, Card, Cohort, Empty, Hours, Pill, num, share } from "../views";
 
@@ -14,6 +14,17 @@ export default async function Traffic({ searchParams }: { searchParams: Promise<
   const sources = sourceTable(d);
   const firsts = d.list.map((b) => b.visits[b.visits.length - 1]);
   const sessions = sessionsWithEvents(d.list, d.events);
+  const searchEntries = new Map<string, { source: string; path: string; visits: number; enquiries: number }>();
+  for (const session of sessions) {
+    const entry = session.views[0];
+    const source = sourceOf(entry);
+    if (source !== "Google" && source !== "ChatGPT") continue;
+    const key = source + ":" + entry.path;
+    const row = searchEntries.get(key) ?? { source, path: entry.path, visits: 0, enquiries: 0 };
+    row.visits++;
+    if (session.events.some((e) => ["builder_sent", "quick_sent", "form_sent"].includes(e.name))) row.enquiries++;
+    searchEntries.set(key, row);
+  }
   const fresh = d.list.filter((b) => !b.returning).length;
   const labels = new Map(d.links.map((l) => [l.slug, l.label]));
   const lang = (l: string | null) => {
@@ -48,6 +59,17 @@ export default async function Traffic({ searchParams }: { searchParams: Promise<
               </tbody>
             </table>
           </div>
+        )}
+      </Card>
+
+      <Card title="Google ve ChatGPT üzerinden gelen talepler" hint="Oturumun ilk sayfasına göre, proje kartı veya iletişim formu başarıyla gönderilen oturumlar.">
+        {searchEntries.size === 0 ? <Empty /> : (
+          <div className="tbl-wrap"><table className="tbl">
+            <thead><tr><th>Kaynak</th><th>Giriş sayfası</th><th className="n">Oturum</th><th className="n">Talep gelen oturum</th></tr></thead>
+            <tbody>{[...searchEntries.entries()].sort(([, a], [, b]) => b.enquiries - a.enquiries || b.visits - a.visits).map(([key, row]) => (
+              <tr key={key}><td>{row.source}</td><td>{row.path}</td><td className="n">{num(row.visits)}</td><td className="n">{num(row.enquiries)}</td></tr>
+            ))}</tbody>
+          </table></div>
         )}
       </Card>
 

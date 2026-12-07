@@ -53,14 +53,14 @@ function Scene({ serviceKey, locale }: { serviceKey: string; locale: Locale }) {
   );
 }
 
-function HeroActions({ locale }: { locale: Locale }) {
+function HeroActions({ locale, showFilms }: { locale: Locale; showFilms: boolean }) {
   return (
     <>
       <a href="#contact" data-track="cta_contact" className="hero-cta">
         {contactPage[locale].cta} <span aria-hidden>↗</span>
       </a>
-      <a href="#work" className="link-draw text-bone">
-        {locale === "tr" ? "İşleri gör" : "See the work"}
+      <a href={showFilms ? "#films" : "#work"} className="link-draw text-bone">
+        {showFilms ? stripCopy[locale].label : locale === "tr" ? "İşleri gör" : "See the work"}
       </a>
     </>
   );
@@ -228,7 +228,7 @@ export function ServiceDetail({ locale, item }: { locale: Locale; item: Service 
         ]}
         title={item.h1}
         lead={item.lead}
-        actions={<HeroActions locale={locale} />}
+        actions={<HeroActions locale={locale} showFilms={reel.length > 0} />}
         visual={<Scene serviceKey={item.key} locale={locale} />}
       />
 

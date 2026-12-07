@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
-import { services, servicePath } from "@/content/services";
+import { services, servicePath, serviceAlternates } from "@/content/services";
 import { ServiceArt } from "./ServiceArt";
 import "./services.css";
 
@@ -17,24 +17,24 @@ const content = {
     heading: "Fikirden deneyime.",
     lead: "Tasarım, yazılım ve yapay zekâyı bir araya getirerek markanız için çalışan dijital deneyimler üretiyorum.",
     items: [
-      ["Web Siteleri & Dijital Platformlar", "Markanızın karakterini taşıyan, hızlı ve ölçeklenebilir web deneyimleri."],
-      ["Mobil & Web Uygulamaları", "Bir fikri, her ekranda kullanımı kolay bir ürüne dönüştüren uygulamalar."],
-      ["İş Akışı Otomasyonları", "Araçlarınızı birbirine bağlayan, tekrarlayan işleri sizin yerinize yürüten akışlar."],
-      ["Özel AI Agent Geliştirme", "İşinizi anlayan, araçlarınızı kullanan ve sizinle birlikte çalışan yapay zekâ ajanları."],
-      ["AI Reklam Filmleri & Video", "Konseptten son kareye, markanızın hikâyesini anlatan yapay zekâ destekli filmler."],
-      ["AI Destekli Tasarım & Marka Stratejisi", "Doğru konumlandırmadan özgün görsel kimliğe, tutarlı bir marka dünyası."],
+      ["web-design", "Kurumsal Web Tasarım ve Proje Siteleri", "Markanızın karakterini taşıyan, hızlı ve ölçeklenebilir web deneyimleri."],
+      ["web-dev", "Mobil & Web Uygulamaları", "Bir fikri, her ekranda kullanımı kolay bir ürüne dönüştüren uygulamalar."],
+      ["ai", "İş Akışı Otomasyonları", "Araçlarınızı birbirine bağlayan, tekrarlayan işleri sizin yerinize yürüten akışlar."],
+      ["ai", "Özel AI Agent Geliştirme", "İşinizi anlayan, araçlarınızı kullanan ve sizinle birlikte çalışan yapay zekâ ajanları."],
+      ["ai-art", "Yapay Zekâ Reklam ve Tanıtım Filmleri", "Konseptten son kareye, markanızın hikâyesini anlatan yapay zekâ destekli filmler."],
+      ["graphic", "AI Destekli Tasarım & Marka Stratejisi", "Doğru konumlandırmadan özgün görsel kimliğe, tutarlı bir marka dünyası."],
     ],
   },
   en: {
     heading: "From idea to experience.",
     lead: "I bring design, code and AI together to build digital experiences that work for your brand.",
     items: [
-      ["Websites & Digital Platforms", "Fast, scalable web experiences with your brand’s character at their core."],
-      ["Mobile & Web Apps", "Turning ideas into intuitive products that feel at home on every screen."],
-      ["Workflow Automation", "Connected tools and thoughtful workflows that take repetitive work off your hands."],
-      ["Custom AI Agents", "Purpose-built agents that understand your business and work with your tools."],
-      ["AI Films & Video", "From first concept to final frame, AI-powered films that tell your brand’s story."],
-      ["AI-Assisted Design & Brand Strategy", "From clear positioning to a distinctive identity, a coherent world for your brand."],
+      ["web-design", "Websites & Digital Platforms", "Fast, scalable web experiences with your brand’s character at their core."],
+      ["web-dev", "Mobile & Web Apps", "Turning ideas into intuitive products that feel at home on every screen."],
+      ["ai", "Workflow Automation", "Connected tools and thoughtful workflows that take repetitive work off your hands."],
+      ["ai", "Custom AI Agents", "Purpose-built agents that understand your business and work with your tools."],
+      ["ai-art", "AI Films & Video", "From first concept to final frame, AI-powered films that tell your brand’s story."],
+      ["graphic", "AI-Assisted Design & Brand Strategy", "From clear positioning to a distinctive identity, a coherent world for your brand."],
     ],
   },
 };
@@ -114,14 +114,14 @@ export function Services({ locale }: { locale: Locale }) {
           </div>
         </div>
         <div className="services-grid" data-services-grid>
-          {t.items.map(([title, description], index) => (
+          {t.items.map(([serviceKey, title, description], index) => (
             <article key={title} className={`service-card service-card-${index}`} onPointerMove={follow} onPointerLeave={event => {
               event.currentTarget.style.setProperty("--rx", "0deg");
               event.currentTarget.style.setProperty("--ry", "0deg");
             }}>
               <span className="service-beam" aria-hidden="true" /><span className="service-flare" aria-hidden="true" />
               <div className="service-visual"><span className="service-halo" aria-hidden="true" /><ServiceArt kind={index} locale={locale} /></div>
-              <div className="service-copy"><h3>{title}</h3><p>{description}</p></div>
+              <div className="service-copy"><h3><Link href={serviceAlternates(serviceKey)[locale]} className="hover:underline focus-visible:underline">{title}</Link></h3><p>{description}</p></div>
             </article>
           ))}
         </div>

@@ -67,7 +67,7 @@ const tr: Services = {
       description:
         "İstanbul'da yapay zeka uzmanı ve mühendisi: özel AI agent geliştirme, çok ajanlı sistemler, iş akışı otomasyonu ve marka hafızası kuran içerik zekâsı.",
       h1: "Yapay zeka uzmanı ve AI agent geliştirici",
-      lead: "İşini anlayan, araçlarını kullanan ve her üretimden öğrenen yapay zekâ sistemleri kuruyorum. Sohbet penceresi değil; ekibinin yanında gerçekten iş yapan ajanlar.",
+      lead: "Ajanslar ve marka ekipleri için özel yapay zekâ ajanları geliştiriyor, tekrarlanan işleri otomatikleştiriyorum. Geliştirdiğim ModdTeam, birden fazla markanın görsel kimliğini ve önceki işlerini kullanarak içerik üretiyor ve çıktıları marka kurallarına göre denetliyor.",
       offers: [
         { name: "Özel AI agent geliştirme", desc: "Belirli bir işi baştan sona yürüten ajanlar: brief okur, araç kullanır, çıktısını denetler, sonucu kayda geçirir." },
         { name: "Çok ajanlı sistemler", desc: "Üretimi tek modele yüklemek yerine rollere bölmek: stratejist, art direktör, üretim ve kalite kontrol ayrı ajanlar olarak çalışır." },
@@ -106,10 +106,10 @@ const tr: Services = {
       key: "ai-art",
       slug: "yapay-zeka-artist",
       name: "Yapay Zeka Artist",
-      title: "Yapay Zeka Reklam Filmi & AI Video | İstanbul",
+      title: "Yapay Zekâ Reklam Filmi ve Gayrimenkul Tanıtım Filmi | İstanbul",
       description:
         "İstanbul'da yapay zeka artist: yapay zekâ destekli reklam filmleri, AI video prodüksiyon, sinematik kampanya görselleri ve üretken sanat.",
-      h1: "Yapay zeka artist: AI video, reklam filmi ve görsel",
+      h1: "Markalar için yapay zekâ reklam filmi ve tanıtım videosu",
       lead: "Yapay zekâyı bir efekt olarak değil, bir yönetmenlik aracı olarak kullanıyorum. Konseptten son kareye, markanın hikâyesini anlatan filmler ve kampanya görselleri.",
       offers: [
         { name: "Yapay zeka reklam filmi", desc: "Senaryo, storyboard, görsel dil ve kurgu ile baştan sona yapay zekâ destekli sinematik reklam filmleri." },
@@ -125,6 +125,7 @@ const tr: Services = {
       ],
       work: ["oneavex-ai-studio", "ecombox"],
       faq: [
+        { q: "Konut projem için yapay zekâ tanıtım filmi yaptırabilir miyim?", a: "Evet. Konut projeleri için lansmanda ve sosyal medyada kullanılacak tanıtım filmleri hazırlıyorum. Bu sayfadaki Piyes Levent ve Elega Güneşli filmlerini izleyerek görsel dili karşılaştırabilirsin. Projeni anlatırken elindeki renderları, filmin nerede gösterileceğini ve lansman tarihini paylaşman kapsamı belirlememize yardımcı olur." },
         { q: "Yapay zeka artist ne yapar?", a: "Yapay zekâ araçlarını bir yönetmen ve tasarımcı gözüyle kullanarak film, kampanya görseli ve sanat işi üretir. Benim işim fikri, görsel dili ve kurguyu kurmak; yapay zekâ bu dilin üretim aracı." },
         { q: "Yapay zekâ ile reklam filmi çekmek mümkün mü?", a: "Evet. Oneavex'te yapay zekâ destekli video, motion design ve sinematik reklam işleri üretiyorum; set kurmadan kampanya filmi üretmek mümkün." },
         { q: "Üretilen görseller markama uygun olur mu?", a: "Her üretim markanın paleti, tonu ve kurallarıyla sınırlanır; uymayan kareler teslim edilmez." },
@@ -150,8 +151,8 @@ const tr: Services = {
       title: "Web Sitesi Yaptırmak: Kurumsal Web Tasarım | İstanbul",
       description:
         "İstanbul'da web tasarımcısı: kurumsal web sitesi, gayrimenkul ve proje lansman siteleri, sinematik ve interaktif web tasarımı. Tasarım ve geliştirme tek elden.",
-      h1: "Web tasarımcısı: markanı taşıyan siteler",
-      lead: "Bir sitenin ilk saniyede markanın kalitesini anlatması gerekir. Tasarımı da kodu da ben yapıyorum; çizdiğim şey, yayına giden şeyle aynı.",
+      h1: "İstanbul’da kurumsal web tasarım ve geliştirme",
+      lead: "İstanbul merkezli freelance web tasarımcı olarak şirketler için kurumsal web siteleri tasarlıyor ve geliştiriyorum. DBH Group için altı faaliyet alanını tek sitede anlattım. Üçay 360 ve konut lansmanları için hazırladığım siteleri de aşağıda inceleyebilirsin.",
       offers: [
         { name: "Kurumsal web sitesi", desc: "Şirketin ne yaptığını, kime yaptığını ve neden ona güvenilmesi gerektiğini net anlatan, hızlı ve bakımı kolay siteler." },
         { name: "Gayrimenkul ve proje lansman siteleri", desc: "Konut ve ticari projeler için kaydırdıkça anlatan, lead formu ve galeriyle satışa çalışan siteler." },
@@ -318,7 +319,7 @@ const tr: Services = {
       description:
         "Konut ve ticari projeler için lansman sitesi: kaydırdıkça anlatan proje sitesi, lead formu, e-katalog, yabancı alıcıya çok dilli portföy ve AI tanıtım filmi.",
       h1: "Gayrimenkul ve konut projesi web siteleri",
-      lead: "Bir konut projesini alıcı daha şantiyeyi görmeden sitede görür. Projeyi bir film gibi anlatan, rakamlarını net veren ve her ekranda bilgi formunu elinin altında tutan siteler kuruyorum.",
+      lead: "İnşaat firmaları için konut projesi lansman siteleri hazırlıyorum. A’lâ Çekmeköy Nefes ve The Lock Adres Barbarossa için yaptığım sitelerde alıcılar projenin konumunu, konut tiplerini ve yaşam alanlarını inceleyip satış ofisine ulaşabiliyor. Yabancı alıcılara birden fazla proje sunacaksan Fidan Property portföyünü inceleyebilirsin.",
       offers: [
         { name: "Proje lansman sitesi", desc: "Tek bir proje için kaydırdıkça ilerleyen video, blok ve daire bilgileri, konum ve yaşam alanları; satış ofisine giden bilgi formu her an görünür." },
         { name: "Kurumsal gayrimenkul sitesi", desc: "Geliştirici firmanın projelerini, mimari dilini, tanıtım filmlerini ve e-kataloğunu tek akışta toplayan site." },
