@@ -3,7 +3,7 @@
   "d": {
    "w": 1440,
    "h": 900,
-   "docH": 28737,
+   "docH": 30512,
    "frames": [
     0,
     900,
@@ -36,9 +36,11 @@
     25200,
     26100,
     27000,
-    27837
+    27900,
+    28800,
+    29612
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/tr",
@@ -46,7 +48,7 @@
      "text": "Ataberk",
      "x": 0.3102,
      "fixed": true,
-     "py": 0.00153
+     "py": 0.00144
     },
     {
      "href": "/tr#services",
@@ -54,7 +56,7 @@
      "text": "Hizmetler",
      "x": 0.3762,
      "fixed": true,
-     "py": 0.00153
+     "py": 0.00144
     },
     {
      "href": "/tr#about",
@@ -62,7 +64,7 @@
      "text": "Hakkında",
      "x": 0.4355,
      "fixed": true,
-     "py": 0.00153
+     "py": 0.00144
     },
     {
      "href": "/tr#work",
@@ -70,7 +72,7 @@
      "text": "İşler",
      "x": 0.4833,
      "fixed": true,
-     "py": 0.00153
+     "py": 0.00144
     },
     {
      "href": "/tr#ai-systems",
@@ -78,7 +80,7 @@
      "text": "AI Sistemleri",
      "x": 0.5378,
      "fixed": true,
-     "py": 0.00153
+     "py": 0.00144
     },
     {
      "href": "/tr/lab",
@@ -86,7 +88,7 @@
      "text": "Lab",
      "x": 0.5912,
      "fixed": true,
-     "py": 0.00153
+     "py": 0.00144
     },
     {
      "href": "/tr/iletisim",
@@ -94,7 +96,7 @@
      "text": "Projeni anlat",
      "x": 0.6499,
      "fixed": true,
-     "py": 0.00153
+     "py": 0.00144
     },
     {
      "href": "/en",
@@ -102,15 +104,15 @@
      "text": "EN",
      "x": 0.7051,
      "fixed": true,
-     "py": 0.00153
+     "py": 0.00144
     },
     {
      "href": "/tr/iletisim",
      "track": "cta_contact",
-     "text": "Projeni anlat↗",
+     "text": "Projeni anlatFikrini anlat↗",
      "x": 0.8545,
      "fixed": false,
-     "py": 0.00811
+     "py": 0.00764
     },
     {
      "href": "/tr#work",
@@ -118,7 +120,7 @@
      "text": "Seçili işler",
      "x": 0.9483,
      "fixed": false,
-     "py": 0.00811
+     "py": 0.00764
     },
     {
      "href": "/tr/iletisim",
@@ -126,7 +128,7 @@
      "text": "Projeni anlat ↗",
      "x": 0.9142,
      "fixed": true,
-     "py": 0.06065
+     "py": 0.05713
     },
     {
      "href": "/tr/hizmetler",
@@ -134,63 +136,95 @@
      "text": "Tüm hizmetler →",
      "x": 0.7458,
      "fixed": false,
-     "py": 0.52316
+     "py": 0.55762
     },
     {
-     "href": "/tr/iletisim",
-     "track": "cta_contact",
-     "text": "Projeni anlat ↗",
-     "x": 0.7469,
+     "href": "/tr/hizmetler/web-tasarim",
+     "track": null,
+     "text": "Kurumsal Web Tasarım ve Proje Siteleri",
+     "x": 0.1538,
      "fixed": false,
-     "py": 0.55162
+     "py": 0.56647
     },
     {
-     "href": "/api/wa?l=tr",
-     "track": "whatsapp",
-     "text": "WhatsApp'tan yaz↗",
-     "x": 0.8913,
+     "href": "/tr/hizmetler/web-gelistirme",
+     "track": null,
+     "text": "Mobil & Web Uygulamaları",
+     "x": 0.5163,
      "fixed": false,
-     "py": 0.55162
+     "py": 0.56647
+    },
+    {
+     "href": "/tr/hizmetler/yapay-zeka-uzmani",
+     "track": null,
+     "text": "İş Akışı Otomasyonları",
+     "x": 0.8236,
+     "fixed": false,
+     "py": 0.56647
+    },
+    {
+     "href": "/tr/hizmetler/yapay-zeka-uzmani",
+     "track": null,
+     "text": "Özel AI Agent Geliştirme",
+     "x": 0.1136,
+     "fixed": false,
+     "py": 0.57735
+    },
+    {
+     "href": "/tr/hizmetler/yapay-zeka-artist",
+     "track": null,
+     "text": "Yapay Zekâ Reklam ve Tanıtım Filmleri",
+     "x": 0.3898,
+     "fixed": false,
+     "py": 0.57735
+    },
+    {
+     "href": "/tr/hizmetler/grafik-tasarim",
+     "track": null,
+     "text": "AI Destekli Tasarım & Marka Stratejisi",
+     "x": 0.7844,
+     "fixed": false,
+     "py": 0.57735
     },
     {
      "href": "/tr/work/dbh-group",
      "track": null,
      "text": "DBH Group",
-     "x": -0.0201,
+     "x": 0.0791,
      "fixed": false,
-     "py": 0.56046
+     "py": 0.61553
     },
     {
      "href": "/tr/work/ala-cekmekoy",
      "track": null,
      "text": "A'lâ Çekmeköy Nefes",
-     "x": 0.1231,
+     "x": 0.2223,
      "fixed": false,
-     "py": 0.56046
+     "py": 0.61553
     },
     {
      "href": "/tr/work/fidan-property",
      "track": null,
      "text": "Fidan Property",
-     "x": 0.2707,
+     "x": 0.3699,
      "fixed": false,
-     "py": 0.56046
+     "py": 0.61553
     },
     {
      "href": "/tr/work/ucay-360",
      "track": null,
      "text": "Üçay 360",
-     "x": 0.4223,
+     "x": 0.5214,
      "fixed": false,
-     "py": 0.56046
+     "py": 0.61553
     },
     {
      "href": "/tr/work/the-lock",
      "track": null,
      "text": "The Lock Adres Barbarossa",
-     "x": 0.5533,
+     "x": 0.6524,
      "fixed": false,
-     "py": 0.56046
+     "py": 0.61553
     },
     {
      "href": "/tr/about",
@@ -198,7 +232,23 @@
      "text": "Hakkında →",
      "x": 0.0576,
      "fixed": false,
-     "py": 0.59714
+     "py": 0.64991
+    },
+    {
+     "href": "/tr/iletisim",
+     "track": "cta_contact",
+     "text": "Projeni anlat ↗",
+     "x": 0.7469,
+     "fixed": false,
+     "py": 0.82017
+    },
+    {
+     "href": "/api/wa?l=tr",
+     "track": "whatsapp",
+     "text": "WhatsApp'tan yaz↗",
+     "x": 0.8913,
+     "fixed": false,
+     "py": 0.82017
     },
     {
      "href": "/tr/gizlilik",
@@ -206,7 +256,7 @@
      "text": "Aydınlatma metni",
      "x": 0.8861,
      "fixed": false,
-     "py": 0.79326
+     "py": 0.83479
     },
     {
      "href": "/api/wa?l=tr&t=Web%20sitesi",
@@ -214,7 +264,7 @@
      "text": "WhatsApp'tan yaz",
      "x": 0.5148,
      "fixed": false,
-     "py": 0.94923
+     "py": 0.98168
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -222,7 +272,7 @@
      "text": "ataberk@ataberksoylu.com↗",
      "x": 0.5,
      "fixed": false,
-     "py": 0.95567
+     "py": 0.98774
     },
     {
      "href": "/tr/hizmetler",
@@ -230,7 +280,7 @@
      "text": "Tüm hizmetler",
      "x": 0.0596,
      "fixed": false,
-     "py": 0.99374
+     "py": 0.9941
     },
     {
      "href": "/tr/rehber",
@@ -238,7 +288,7 @@
      "text": "Rehber",
      "x": 0.1241,
      "fixed": false,
-     "py": 0.99374
+     "py": 0.9941
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-uzmani",
@@ -246,7 +296,7 @@
      "text": "Yapay Zeka Uzmanı",
      "x": 0.2007,
      "fixed": false,
-     "py": 0.99374
+     "py": 0.9941
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-artist",
@@ -254,7 +304,7 @@
      "text": "Yapay Zeka Artist",
      "x": 0.3003,
      "fixed": false,
-     "py": 0.99374
+     "py": 0.9941
     },
     {
      "href": "/tr/hizmetler/web-tasarim",
@@ -262,7 +312,7 @@
      "text": "Web Tasarımcısı",
      "x": 0.3924,
      "fixed": false,
-     "py": 0.99374
+     "py": 0.9941
     },
     {
      "href": "/tr/hizmetler/web-gelistirme",
@@ -270,7 +320,7 @@
      "text": "Web Geliştiricisi",
      "x": 0.481,
      "fixed": false,
-     "py": 0.99374
+     "py": 0.9941
     },
     {
      "href": "/tr/hizmetler/grafik-tasarim",
@@ -278,7 +328,7 @@
      "text": "Grafik Tasarımcı",
      "x": 0.5695,
      "fixed": false,
-     "py": 0.99374
+     "py": 0.9941
     },
     {
      "href": "/tr/hizmetler/ui-ux-tasarim",
@@ -286,7 +336,7 @@
      "text": "UI/UX Tasarımcı",
      "x": 0.6577,
      "fixed": false,
-     "py": 0.99374
+     "py": 0.9941
     },
     {
      "href": "/tr/hizmetler/motion-tasarim",
@@ -294,7 +344,7 @@
      "text": "Motion Tasarımcı",
      "x": 0.7479,
      "fixed": false,
-     "py": 0.99374
+     "py": 0.9941
     },
     {
      "href": "/tr/hizmetler/gayrimenkul-web-sitesi",
@@ -302,7 +352,7 @@
      "text": "Gayrimenkul Web Sitesi",
      "x": 0.8554,
      "fixed": false,
-     "py": 0.99374
+     "py": 0.9941
     },
     {
      "href": "https://www.linkedin.com/in/ataberksoylu",
@@ -310,7 +360,7 @@
      "text": "LinkedIn",
      "x": 0.1755,
      "fixed": false,
-     "py": 0.99676
+     "py": 0.99695
     },
     {
      "href": "https://www.instagram.com/theataberx/",
@@ -318,7 +368,7 @@
      "text": "Instagram",
      "x": 0.2278,
      "fixed": false,
-     "py": 0.99676
+     "py": 0.99695
     },
     {
      "href": "https://www.youtube.com/@AtaberkSoylu",
@@ -326,7 +376,7 @@
      "text": "YouTube",
      "x": 0.2803,
      "fixed": false,
-     "py": 0.99676
+     "py": 0.99695
     },
     {
      "href": "https://www.behance.net/ataberksoylu",
@@ -334,7 +384,7 @@
      "text": "Behance",
      "x": 0.33,
      "fixed": false,
-     "py": 0.99676
+     "py": 0.99695
     },
     {
      "href": "https://github.com/ata-314",
@@ -342,7 +392,7 @@
      "text": "GitHub",
      "x": 0.3763,
      "fixed": false,
-     "py": 0.99676
+     "py": 0.99695
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -350,7 +400,7 @@
      "text": "ataberk@ataberksoylu.com",
      "x": 0.2223,
      "fixed": false,
-     "py": 0.99829
+     "py": 0.99839
     },
     {
      "href": "/tr/gizlilik",
@@ -358,14 +408,14 @@
      "text": "Gizlilik ve KVKK",
      "x": 0.3176,
      "fixed": false,
-     "py": 0.99829
+     "py": 0.99839
     }
    ]
   },
   "m": {
    "w": 390,
    "h": 844,
-   "docH": 28649,
+   "docH": 30534,
    "frames": [
     0,
     844,
@@ -400,9 +450,12 @@
     25320,
     26164,
     27008,
-    27805
+    27852,
+    28696,
+    29540,
+    29690
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/tr",
@@ -410,7 +463,7 @@
      "text": "Ataberk",
      "x": 0.1538,
      "fixed": true,
-     "py": 0.00126
+     "py": 0.00118
     },
     {
      "href": "/tr/iletisim",
@@ -418,15 +471,15 @@
      "text": "Projeni anlat",
      "x": 0.6281,
      "fixed": true,
-     "py": 0.00126
+     "py": 0.00118
     },
     {
      "href": "/tr/iletisim",
      "track": "cta_contact",
-     "text": "Projeni anlat↗",
+     "text": "Projeni anlatFikrini anlat↗",
      "x": 0.2405,
      "fixed": false,
-     "py": 0.0111
+     "py": 0.01572
     },
     {
      "href": "/tr#work",
@@ -434,7 +487,7 @@
      "text": "Seçili işler",
      "x": 0.5746,
      "fixed": false,
-     "py": 0.0111
+     "py": 0.01572
     },
     {
      "href": "/tr/iletisim",
@@ -442,7 +495,7 @@
      "text": "Projeni anlat ↗",
      "x": 0.7141,
      "fixed": true,
-     "py": 0.05735
+     "py": 0.05381
     },
     {
      "href": "/tr/hizmetler",
@@ -450,55 +503,87 @@
      "text": "Tüm hizmetler →",
      "x": 0.1998,
      "fixed": false,
-     "py": 0.48386
+     "py": 0.5148
     },
     {
-     "href": "/tr/iletisim",
-     "track": "cta_contact",
-     "text": "Projeni anlat ↗",
-     "x": 0.2553,
+     "href": "/tr/hizmetler/web-tasarim",
+     "track": null,
+     "text": "Kurumsal Web Tasarım ve Proje Siteleri",
+     "x": 0.454,
      "fixed": false,
-     "py": 0.55555
+     "py": 0.52279
     },
     {
-     "href": "/api/wa?l=tr",
-     "track": "whatsapp",
-     "text": "WhatsApp'tan yaz↗",
-     "x": 0.3499,
+     "href": "/tr/hizmetler/web-gelistirme",
+     "track": null,
+     "text": "Mobil & Web Uygulamaları",
+     "x": 0.3957,
      "fixed": false,
-     "py": 0.55772
+     "py": 0.53265
+    },
+    {
+     "href": "/tr/hizmetler/yapay-zeka-uzmani",
+     "track": null,
+     "text": "İş Akışı Otomasyonları",
+     "x": 0.3536,
+     "fixed": false,
+     "py": 0.54212
+    },
+    {
+     "href": "/tr/hizmetler/yapay-zeka-uzmani",
+     "track": null,
+     "text": "Özel AI Agent Geliştirme",
+     "x": 0.3751,
+     "fixed": false,
+     "py": 0.55158
+    },
+    {
+     "href": "/tr/hizmetler/yapay-zeka-artist",
+     "track": null,
+     "text": "Yapay Zekâ Reklam ve Tanıtım Filmleri",
+     "x": 0.4394,
+     "fixed": false,
+     "py": 0.56144
+    },
+    {
+     "href": "/tr/hizmetler/grafik-tasarim",
+     "track": null,
+     "text": "AI Destekli Tasarım & Marka Stratejisi",
+     "x": 0.4133,
+     "fixed": false,
+     "py": 0.57166
     },
     {
      "href": "/tr/work/ucay-360",
      "track": null,
      "text": "Üçay 360",
-     "x": 0.03,
+     "x": 0.0413,
      "fixed": false,
-     "py": 0.56417
+     "py": 0.61872
     },
     {
      "href": "/tr/work/the-lock",
      "track": null,
      "text": "The Lock Adres Barbarossa",
-     "x": 0.3084,
+     "x": 0.3197,
      "fixed": false,
-     "py": 0.56417
+     "py": 0.61872
     },
     {
      "href": "/tr/work/dbh-group",
      "track": null,
      "text": "DBH Group",
-     "x": 0.5862,
+     "x": 0.5975,
      "fixed": false,
-     "py": 0.56417
+     "py": 0.61872
     },
     {
      "href": "/tr/work/ala-cekmekoy",
      "track": null,
      "text": "A'lâ Çekmeköy Nefes",
-     "x": 0.8957,
+     "x": 0.907,
      "fixed": false,
-     "py": 0.56417
+     "py": 0.61872
     },
     {
      "href": "/tr/about",
@@ -506,7 +591,23 @@
      "text": "Hakkında →",
      "x": 0.1614,
      "fixed": false,
-     "py": 0.60257
+     "py": 0.65475
+    },
+    {
+     "href": "/tr/iletisim",
+     "track": "cta_contact",
+     "text": "Projeni anlat ↗",
+     "x": 0.2553,
+     "fixed": false,
+     "py": 0.80887
+    },
+    {
+     "href": "/api/wa?l=tr",
+     "track": "whatsapp",
+     "text": "WhatsApp'tan yaz↗",
+     "x": 0.3499,
+     "fixed": false,
+     "py": 0.8109
     },
     {
      "href": "/tr/gizlilik",
@@ -514,7 +615,7 @@
      "text": "Aydınlatma metni",
      "x": 0.5,
      "fixed": false,
-     "py": 0.80069
+     "py": 0.84064
     },
     {
      "href": "/api/wa?l=tr&t=Web%20sitesi",
@@ -522,7 +623,7 @@
      "text": "WhatsApp'tan yaz",
      "x": 0.5545,
      "fixed": false,
-     "py": 0.94157
+     "py": 0.97259
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -530,7 +631,7 @@
      "text": "ataberk@ataberksoylu.com↗",
      "x": 0.5,
      "fixed": false,
-     "py": 0.94771
+     "py": 0.97858
     },
     {
      "href": "/tr/hizmetler",
@@ -538,7 +639,7 @@
      "text": "Tüm hizmetler",
      "x": 0.1687,
      "fixed": false,
-     "py": 0.98359
+     "py": 0.98461
     },
     {
      "href": "/tr/rehber",
@@ -546,7 +647,7 @@
      "text": "Rehber",
      "x": 0.4069,
      "fixed": false,
-     "py": 0.98359
+     "py": 0.98461
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-uzmani",
@@ -554,7 +655,7 @@
      "text": "Yapay Zeka Uzmanı",
      "x": 0.6896,
      "fixed": false,
-     "py": 0.98359
+     "py": 0.98461
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-artist",
@@ -562,7 +663,7 @@
      "text": "Yapay Zeka Artist",
      "x": 0.1958,
      "fixed": false,
-     "py": 0.98464
+     "py": 0.98559
     },
     {
      "href": "/tr/hizmetler/web-tasarim",
@@ -570,7 +671,7 @@
      "text": "Web Tasarımcısı",
      "x": 0.5357,
      "fixed": false,
-     "py": 0.98464
+     "py": 0.98559
     },
     {
      "href": "/tr/hizmetler/web-gelistirme",
@@ -578,7 +679,7 @@
      "text": "Web Geliştiricisi",
      "x": 0.1833,
      "fixed": false,
-     "py": 0.98569
+     "py": 0.98657
     },
     {
      "href": "/tr/hizmetler/grafik-tasarim",
@@ -586,7 +687,7 @@
      "text": "Grafik Tasarımcı",
      "x": 0.5098,
      "fixed": false,
-     "py": 0.98569
+     "py": 0.98657
     },
     {
      "href": "/tr/hizmetler/ui-ux-tasarim",
@@ -594,7 +695,7 @@
      "text": "UI/UX Tasarımcı",
      "x": 0.1825,
      "fixed": false,
-     "py": 0.98674
+     "py": 0.98755
     },
     {
      "href": "/tr/hizmetler/motion-tasarim",
@@ -602,7 +703,7 @@
      "text": "Motion Tasarımcı",
      "x": 0.5156,
      "fixed": false,
-     "py": 0.98674
+     "py": 0.98755
     },
     {
      "href": "/tr/hizmetler/gayrimenkul-web-sitesi",
@@ -610,7 +711,7 @@
      "text": "Gayrimenkul Web Sitesi",
      "x": 0.2463,
      "fixed": false,
-     "py": 0.98778
+     "py": 0.98854
     },
     {
      "href": "https://www.linkedin.com/in/ataberksoylu",
@@ -618,7 +719,7 @@
      "text": "LinkedIn",
      "x": 0.1207,
      "fixed": false,
-     "py": 0.99208
+     "py": 0.99257
     },
     {
      "href": "https://www.instagram.com/theataberx/",
@@ -626,7 +727,7 @@
      "text": "Instagram",
      "x": 0.3137,
      "fixed": false,
-     "py": 0.99208
+     "py": 0.99257
     },
     {
      "href": "https://www.youtube.com/@AtaberkSoylu",
@@ -634,7 +735,7 @@
      "text": "YouTube",
      "x": 0.5078,
      "fixed": false,
-     "py": 0.99208
+     "py": 0.99257
     },
     {
      "href": "https://www.behance.net/ataberksoylu",
@@ -642,7 +743,7 @@
      "text": "Behance",
      "x": 0.6911,
      "fixed": false,
-     "py": 0.99208
+     "py": 0.99257
     },
     {
      "href": "https://github.com/ata-314",
@@ -650,7 +751,7 @@
      "text": "GitHub",
      "x": 0.8621,
      "fixed": false,
-     "py": 0.99208
+     "py": 0.99257
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -658,7 +759,7 @@
      "text": "ataberk@ataberksoylu.com",
      "x": 0.2486,
      "fixed": false,
-     "py": 0.99752
+     "py": 0.99767
     },
     {
      "href": "/tr/gizlilik",
@@ -666,7 +767,7 @@
      "text": "Gizlilik ve KVKK",
      "x": 0.6004,
      "fixed": false,
-     "py": 0.99752
+     "py": 0.99767
     }
    ]
   }
@@ -675,7 +776,7 @@
   "d": {
    "w": 1440,
    "h": 900,
-   "docH": 28644,
+   "docH": 30502,
    "frames": [
     0,
     900,
@@ -708,9 +809,11 @@
     25200,
     26100,
     27000,
-    27744
+    27900,
+    28800,
+    29602
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/en",
@@ -718,7 +821,7 @@
      "text": "Ataberk",
      "x": 0.3162,
      "fixed": true,
-     "py": 0.00154
+     "py": 0.00144
     },
     {
      "href": "/en#services",
@@ -726,7 +829,7 @@
      "text": "Services",
      "x": 0.3801,
      "fixed": true,
-     "py": 0.00154
+     "py": 0.00144
     },
     {
      "href": "/en#about",
@@ -734,7 +837,7 @@
      "text": "About",
      "x": 0.4302,
      "fixed": true,
-     "py": 0.00154
+     "py": 0.00144
     },
     {
      "href": "/en#work",
@@ -742,7 +845,7 @@
      "text": "Work",
      "x": 0.4731,
      "fixed": true,
-     "py": 0.00154
+     "py": 0.00144
     },
     {
      "href": "/en#ai-systems",
@@ -750,7 +853,7 @@
      "text": "AI Systems",
      "x": 0.5268,
      "fixed": true,
-     "py": 0.00154
+     "py": 0.00144
     },
     {
      "href": "/en/lab",
@@ -758,7 +861,7 @@
      "text": "Lab",
      "x": 0.5773,
      "fixed": true,
-     "py": 0.00154
+     "py": 0.00144
     },
     {
      "href": "/en/contact",
@@ -766,7 +869,7 @@
      "text": "Start a project",
      "x": 0.6401,
      "fixed": true,
-     "py": 0.00154
+     "py": 0.00144
     },
     {
      "href": "/tr",
@@ -774,15 +877,15 @@
      "text": "TR",
      "x": 0.6992,
      "fixed": true,
-     "py": 0.00154
+     "py": 0.00144
     },
     {
      "href": "/en/contact",
      "track": "cta_contact",
-     "text": "Start a project↗",
+     "text": "Start a projectTell me your idea↗",
      "x": 0.83,
      "fixed": false,
-     "py": 0.00813
+     "py": 0.00764
     },
     {
      "href": "/en#work",
@@ -790,7 +893,7 @@
      "text": "Selected work",
      "x": 0.9384,
      "fixed": false,
-     "py": 0.00813
+     "py": 0.00764
     },
     {
      "href": "/en/contact",
@@ -798,7 +901,7 @@
      "text": "Start a project ↗",
      "x": 0.9096,
      "fixed": true,
-     "py": 0.06085
+     "py": 0.05714
     },
     {
      "href": "/en/services",
@@ -806,63 +909,95 @@
      "text": "All services →",
      "x": 0.739,
      "fixed": false,
-     "py": 0.52486
+     "py": 0.5578
     },
     {
-     "href": "/en/contact",
-     "track": "cta_contact",
-     "text": "Start a project ↗",
-     "x": 0.7175,
-     "fixed": false,
-     "py": 0.55341
-    },
-    {
-     "href": "/api/wa?l=en",
-     "track": "whatsapp",
-     "text": "Message on WhatsApp↗",
-     "x": 0.8791,
-     "fixed": false,
-     "py": 0.55341
-    },
-    {
-     "href": "/en/work/ala-cekmekoy",
+     "href": "/en/services/web-design",
      "track": null,
-     "text": "A'lâ Çekmeköy Nefes",
-     "x": 0.0889,
+     "text": "Websites & Digital Platforms",
+     "x": 0.1243,
      "fixed": false,
-     "py": 0.56228
+     "py": 0.56665
     },
     {
-     "href": "/en/work/fidan-property",
+     "href": "/en/services/web-development",
      "track": null,
-     "text": "Fidan Property",
-     "x": 0.2364,
+     "text": "Mobile & Web Apps",
+     "x": 0.4978,
      "fixed": false,
-     "py": 0.56228
+     "py": 0.56665
     },
     {
-     "href": "/en/work/ucay-360",
+     "href": "/en/services/ai-specialist",
      "track": null,
-     "text": "Üçay 360",
-     "x": 0.388,
+     "text": "Workflow Automation",
+     "x": 0.8214,
      "fixed": false,
-     "py": 0.56228
+     "py": 0.56665
     },
     {
-     "href": "/en/work/the-lock",
+     "href": "/en/services/ai-specialist",
      "track": null,
-     "text": "The Lock Adres Barbarossa",
-     "x": 0.519,
+     "text": "Custom AI Agents",
+     "x": 0.0967,
      "fixed": false,
-     "py": 0.56228
+     "py": 0.57754
+    },
+    {
+     "href": "/en/services/ai-artist",
+     "track": null,
+     "text": "AI Films & Video",
+     "x": 0.3299,
+     "fixed": false,
+     "py": 0.57754
+    },
+    {
+     "href": "/en/services/graphic-design",
+     "track": null,
+     "text": "AI-Assisted Design & Brand Strategy",
+     "x": 0.7837,
+     "fixed": false,
+     "py": 0.57754
     },
     {
      "href": "/en/work/dbh-group",
      "track": null,
      "text": "DBH Group",
-     "x": 0.6498,
+     "x": 0.0482,
      "fixed": false,
-     "py": 0.56228
+     "py": 0.61845
+    },
+    {
+     "href": "/en/work/ala-cekmekoy",
+     "track": null,
+     "text": "A'lâ Çekmeköy Nefes",
+     "x": 0.1914,
+     "fixed": false,
+     "py": 0.61845
+    },
+    {
+     "href": "/en/work/fidan-property",
+     "track": null,
+     "text": "Fidan Property",
+     "x": 0.339,
+     "fixed": false,
+     "py": 0.61845
+    },
+    {
+     "href": "/en/work/ucay-360",
+     "track": null,
+     "text": "Üçay 360",
+     "x": 0.4905,
+     "fixed": false,
+     "py": 0.61845
+    },
+    {
+     "href": "/en/work/the-lock",
+     "track": null,
+     "text": "The Lock Adres Barbarossa",
+     "x": 0.6215,
+     "fixed": false,
+     "py": 0.61845
     },
     {
      "href": "/en/about",
@@ -870,7 +1005,23 @@
      "text": "About →",
      "x": 0.0493,
      "fixed": false,
-     "py": 0.59779
+     "py": 0.65206
+    },
+    {
+     "href": "/en/contact",
+     "track": "cta_contact",
+     "text": "Start a project ↗",
+     "x": 0.7175,
+     "fixed": false,
+     "py": 0.82368
+    },
+    {
+     "href": "/api/wa?l=en",
+     "track": "whatsapp",
+     "text": "Message on WhatsApp↗",
+     "x": 0.8791,
+     "fixed": false,
+     "py": 0.82368
     },
     {
      "href": "/en/privacy",
@@ -878,7 +1029,7 @@
      "text": "Privacy notice",
      "x": 0.8671,
      "fixed": false,
-     "py": 0.79584
+     "py": 0.83778
     },
     {
      "href": "/api/wa?l=en&t=A%20website",
@@ -886,7 +1037,7 @@
      "text": "Message on WhatsApp",
      "x": 0.5074,
      "fixed": false,
-     "py": 0.94906
+     "py": 0.98167
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -894,7 +1045,7 @@
      "text": "ataberk@ataberksoylu.com↗",
      "x": 0.5,
      "fixed": false,
-     "py": 0.95552
+     "py": 0.98774
     },
     {
      "href": "/en/services",
@@ -902,7 +1053,7 @@
      "text": "All services",
      "x": 0.0533,
      "fixed": false,
-     "py": 0.99372
+     "py": 0.9941
     },
     {
      "href": "/en/guides",
@@ -910,7 +1061,7 @@
      "text": "Guides",
      "x": 0.1112,
      "fixed": false,
-     "py": 0.99372
+     "py": 0.9941
     },
     {
      "href": "/en/services/ai-specialist",
@@ -918,7 +1069,7 @@
      "text": "AI Specialist",
      "x": 0.171,
      "fixed": false,
-     "py": 0.99372
+     "py": 0.9941
     },
     {
      "href": "/en/services/ai-artist",
@@ -926,7 +1077,7 @@
      "text": "AI Artist",
      "x": 0.233,
      "fixed": false,
-     "py": 0.99372
+     "py": 0.9941
     },
     {
      "href": "/en/services/web-design",
@@ -934,7 +1085,7 @@
      "text": "Web Designer",
      "x": 0.299,
      "fixed": false,
-     "py": 0.99372
+     "py": 0.9941
     },
     {
      "href": "/en/services/web-development",
@@ -942,7 +1093,7 @@
      "text": "Web Developer",
      "x": 0.3813,
      "fixed": false,
-     "py": 0.99372
+     "py": 0.9941
     },
     {
      "href": "/en/services/graphic-design",
@@ -950,7 +1101,7 @@
      "text": "Graphic Designer",
      "x": 0.4711,
      "fixed": false,
-     "py": 0.99372
+     "py": 0.9941
     },
     {
      "href": "/en/services/ui-ux-design",
@@ -958,7 +1109,7 @@
      "text": "UI/UX Designer",
      "x": 0.5611,
      "fixed": false,
-     "py": 0.99372
+     "py": 0.9941
     },
     {
      "href": "/en/services/motion-design",
@@ -966,7 +1117,7 @@
      "text": "Motion Designer",
      "x": 0.649,
      "fixed": false,
-     "py": 0.99372
+     "py": 0.9941
     },
     {
      "href": "/en/services/real-estate-website-design",
@@ -974,7 +1125,7 @@
      "text": "Real Estate Website",
      "x": 0.7469,
      "fixed": false,
-     "py": 0.99372
+     "py": 0.9941
     },
     {
      "href": "https://www.linkedin.com/in/ataberksoylu",
@@ -982,7 +1133,7 @@
      "text": "LinkedIn",
      "x": 0.195,
      "fixed": false,
-     "py": 0.99675
+     "py": 0.99695
     },
     {
      "href": "https://www.instagram.com/theataberx/",
@@ -990,7 +1141,7 @@
      "text": "Instagram",
      "x": 0.2473,
      "fixed": false,
-     "py": 0.99675
+     "py": 0.99695
     },
     {
      "href": "https://www.youtube.com/@AtaberkSoylu",
@@ -998,7 +1149,7 @@
      "text": "YouTube",
      "x": 0.2998,
      "fixed": false,
-     "py": 0.99675
+     "py": 0.99695
     },
     {
      "href": "https://www.behance.net/ataberksoylu",
@@ -1006,7 +1157,7 @@
      "text": "Behance",
      "x": 0.3495,
      "fixed": false,
-     "py": 0.99675
+     "py": 0.99695
     },
     {
      "href": "https://github.com/ata-314",
@@ -1014,7 +1165,7 @@
      "text": "GitHub",
      "x": 0.3958,
      "fixed": false,
-     "py": 0.99675
+     "py": 0.99695
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -1022,7 +1173,7 @@
      "text": "ataberk@ataberksoylu.com",
      "x": 0.2223,
      "fixed": false,
-     "py": 0.99829
+     "py": 0.99839
     },
     {
      "href": "/en/privacy",
@@ -1030,14 +1181,14 @@
      "text": "Privacy",
      "x": 0.3012,
      "fixed": false,
-     "py": 0.99829
+     "py": 0.99839
     }
    ]
   },
   "m": {
    "w": 390,
    "h": 844,
-   "docH": 28587,
+   "docH": 30381,
    "frames": [
     0,
     844,
@@ -1072,9 +1223,11 @@
     25320,
     26164,
     27008,
-    27743
+    27852,
+    28696,
+    29537
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/en",
@@ -1082,7 +1235,7 @@
      "text": "Ataberk",
      "x": 0.1538,
      "fixed": true,
-     "py": 0.00126
+     "py": 0.00118
     },
     {
      "href": "/en/contact",
@@ -1090,15 +1243,15 @@
      "text": "Start a project",
      "x": 0.6128,
      "fixed": true,
-     "py": 0.00126
+     "py": 0.00118
     },
     {
      "href": "/en/contact",
      "track": "cta_contact",
-     "text": "Start a project↗",
+     "text": "Start a projectTell me your idea↗",
      "x": 0.2568,
      "fixed": false,
-     "py": 0.01112
+     "py": 0.0158
     },
     {
      "href": "/en#work",
@@ -1106,7 +1259,7 @@
      "text": "Selected work",
      "x": 0.6414,
      "fixed": false,
-     "py": 0.01112
+     "py": 0.0158
     },
     {
      "href": "/en/contact",
@@ -1114,7 +1267,7 @@
      "text": "Start a project ↗",
      "x": 0.6971,
      "fixed": true,
-     "py": 0.05747
+     "py": 0.05408
     },
     {
      "href": "/en/services",
@@ -1122,55 +1275,87 @@
      "text": "All services →",
      "x": 0.1749,
      "fixed": false,
-     "py": 0.48543
+     "py": 0.51789
     },
     {
-     "href": "/en/contact",
-     "track": "cta_contact",
-     "text": "Start a project ↗",
-     "x": 0.2736,
+     "href": "/en/services/web-design",
+     "track": null,
+     "text": "Websites & Digital Platforms",
+     "x": 0.4175,
      "fixed": false,
-     "py": 0.55627
+     "py": 0.52553
     },
     {
-     "href": "/api/wa?l=en",
-     "track": "whatsapp",
-     "text": "Message on WhatsApp↗",
-     "x": 0.395,
+     "href": "/en/services/web-development",
+     "track": null,
+     "text": "Mobile & Web Apps",
+     "x": 0.3228,
      "fixed": false,
-     "py": 0.55847
+     "py": 0.53504
+    },
+    {
+     "href": "/en/services/ai-specialist",
+     "track": null,
+     "text": "Workflow Automation",
+     "x": 0.3451,
+     "fixed": false,
+     "py": 0.54455
+    },
+    {
+     "href": "/en/services/ai-specialist",
+     "track": null,
+     "text": "Custom AI Agents",
+     "x": 0.3082,
+     "fixed": false,
+     "py": 0.55406
+    },
+    {
+     "href": "/en/services/ai-artist",
+     "track": null,
+     "text": "AI Films & Video",
+     "x": 0.2878,
+     "fixed": false,
+     "py": 0.56358
+    },
+    {
+     "href": "/en/services/graphic-design",
+     "track": null,
+     "text": "AI-Assisted Design & Brand Strategy",
+     "x": 0.413,
+     "fixed": false,
+     "py": 0.57345
     },
     {
      "href": "/en/work/ucay-360",
      "track": null,
      "text": "Üçay 360",
-     "x": -0.0318,
+     "x": 0.052,
      "fixed": false,
-     "py": 0.56487
+     "py": 0.61835
     },
     {
      "href": "/en/work/the-lock",
      "track": null,
      "text": "The Lock Adres Barbarossa",
-     "x": 0.2466,
+     "x": 0.3304,
      "fixed": false,
-     "py": 0.56487
+     "py": 0.61835
     },
     {
      "href": "/en/work/dbh-group",
      "track": null,
      "text": "DBH Group",
-     "x": 0.5244,
+     "x": 0.6082,
      "fixed": false,
-     "py": 0.56487
+     "py": 0.61835
     },
     {
      "href": "/en/work/ala-cekmekoy",
      "track": null,
      "text": "A'lâ Çekmeköy Nefes",
-     "x": 0.8339,
+     "x": 0.9177,
      "fixed": false,
-     "py": 0.56487
+     "py": 0.61835
     },
     {
      "href": "/en/about",
@@ -1178,7 +1363,23 @@
      "text": "About →",
      "x": 0.1308,
      "fixed": false,
-     "py": 0.60335
+     "py": 0.65455
+    },
+    {
+     "href": "/en/contact",
+     "track": "cta_contact",
+     "text": "Start a project ↗",
+     "x": 0.2736,
+     "fixed": false,
+     "py": 0.80945
+    },
+    {
+     "href": "/api/wa?l=en",
+     "track": "whatsapp",
+     "text": "Message on WhatsApp↗",
+     "x": 0.395,
+     "fixed": false,
+     "py": 0.81149
     },
     {
      "href": "/en/privacy",
@@ -1186,7 +1387,7 @@
      "text": "Privacy notice",
      "x": 0.6561,
      "fixed": false,
-     "py": 0.80169
+     "py": 0.84118
     },
     {
      "href": "/api/wa?l=en&t=A%20website",
@@ -1194,7 +1395,7 @@
      "text": "Message on WhatsApp",
      "x": 0.5273,
      "fixed": false,
-     "py": 0.94389
+     "py": 0.97482
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -1202,7 +1403,7 @@
      "text": "ataberk@ataberksoylu.com↗",
      "x": 0.5,
      "fixed": false,
-     "py": 0.95008
+     "py": 0.98084
     },
     {
      "href": "/en/services",
@@ -1210,7 +1411,7 @@
      "text": "All services",
      "x": 0.1456,
      "fixed": false,
-     "py": 0.98608
+     "py": 0.9869
     },
     {
      "href": "/en/guides",
@@ -1218,7 +1419,7 @@
      "text": "Guides",
      "x": 0.3594,
      "fixed": false,
-     "py": 0.98608
+     "py": 0.9869
     },
     {
      "href": "/en/services/ai-specialist",
@@ -1226,7 +1427,7 @@
      "text": "AI Specialist",
      "x": 0.58,
      "fixed": false,
-     "py": 0.98608
+     "py": 0.9869
     },
     {
      "href": "/en/services/ai-artist",
@@ -1234,7 +1435,7 @@
      "text": "AI Artist",
      "x": 0.8089,
      "fixed": false,
-     "py": 0.98608
+     "py": 0.9869
     },
     {
      "href": "/en/services/web-design",
@@ -1242,7 +1443,7 @@
      "text": "Web Designer",
      "x": 0.1674,
      "fixed": false,
-     "py": 0.98713
+     "py": 0.98789
     },
     {
      "href": "/en/services/web-development",
@@ -1250,7 +1451,7 @@
      "text": "Web Developer",
      "x": 0.4714,
      "fixed": false,
-     "py": 0.98713
+     "py": 0.98789
     },
     {
      "href": "/en/services/graphic-design",
@@ -1258,7 +1459,7 @@
      "text": "Graphic Designer",
      "x": 0.8029,
      "fixed": false,
-     "py": 0.98713
+     "py": 0.98789
     },
     {
      "href": "/en/services/ui-ux-design",
@@ -1266,7 +1467,7 @@
      "text": "UI/UX Designer",
      "x": 0.1782,
      "fixed": false,
-     "py": 0.98818
+     "py": 0.98887
     },
     {
      "href": "/en/services/motion-design",
@@ -1274,7 +1475,7 @@
      "text": "Motion Designer",
      "x": 0.5027,
      "fixed": false,
-     "py": 0.98818
+     "py": 0.98887
     },
     {
      "href": "/en/services/real-estate-website-design",
@@ -1282,7 +1483,7 @@
      "text": "Real Estate Website",
      "x": 0.2152,
      "fixed": false,
-     "py": 0.98923
+     "py": 0.98986
     },
     {
      "href": "https://www.linkedin.com/in/ataberksoylu",
@@ -1290,7 +1491,7 @@
      "text": "LinkedIn",
      "x": 0.1207,
      "fixed": false,
-     "py": 0.99353
+     "py": 0.99391
     },
     {
      "href": "https://www.instagram.com/theataberx/",
@@ -1298,7 +1499,7 @@
      "text": "Instagram",
      "x": 0.3137,
      "fixed": false,
-     "py": 0.99353
+     "py": 0.99391
     },
     {
      "href": "https://www.youtube.com/@AtaberkSoylu",
@@ -1306,7 +1507,7 @@
      "text": "YouTube",
      "x": 0.5078,
      "fixed": false,
-     "py": 0.99353
+     "py": 0.99391
     },
     {
      "href": "https://www.behance.net/ataberksoylu",
@@ -1314,7 +1515,7 @@
      "text": "Behance",
      "x": 0.6911,
      "fixed": false,
-     "py": 0.99353
+     "py": 0.99391
     },
     {
      "href": "https://github.com/ata-314",
@@ -1322,7 +1523,7 @@
      "text": "GitHub",
      "x": 0.8621,
      "fixed": false,
-     "py": 0.99353
+     "py": 0.99391
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -1330,7 +1531,7 @@
      "text": "ataberk@ataberksoylu.com",
      "x": 0.2486,
      "fixed": false,
-     "py": 0.99829
+     "py": 0.99839
     },
     {
      "href": "/en/privacy",
@@ -1338,7 +1539,7 @@
      "text": "Privacy",
      "x": 0.5398,
      "fixed": false,
-     "py": 0.99829
+     "py": 0.99839
     }
    ]
   }
@@ -1356,7 +1557,7 @@
     3600,
     3806
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/tr",
@@ -1597,7 +1798,7 @@
     4220,
     4865
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/tr",
@@ -1789,7 +1990,7 @@
     1800,
     2099
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/tr",
@@ -1888,10 +2089,18 @@
      "py": 0.21841
     },
     {
+     "href": "/tr/work/the-lock",
+     "track": null,
+     "text": "The Lock Adres Barbarossa",
+     "x": -0.0143,
+     "fixed": false,
+     "py": 0.56452
+    },
+    {
      "href": "/tr/work/dbh-group",
      "track": null,
      "text": "DBH Group",
-     "x": 0.096,
+     "x": 0.1164,
      "fixed": false,
      "py": 0.56452
     },
@@ -1899,7 +2108,7 @@
      "href": "/tr/work/ala-cekmekoy",
      "track": null,
      "text": "A'lâ Çekmeköy Nefes",
-     "x": 0.2392,
+     "x": 0.2596,
      "fixed": false,
      "py": 0.56452
     },
@@ -1907,7 +2116,7 @@
      "href": "/tr/work/fidan-property",
      "track": null,
      "text": "Fidan Property",
-     "x": 0.3868,
+     "x": 0.4072,
      "fixed": false,
      "py": 0.56452
     },
@@ -1915,15 +2124,7 @@
      "href": "/tr/work/ucay-360",
      "track": null,
      "text": "Üçay 360",
-     "x": 0.5384,
-     "fixed": false,
-     "py": 0.56452
-    },
-    {
-     "href": "/tr/work/the-lock",
-     "track": null,
-     "text": "The Lock Adres Barbarossa",
-     "x": 0.6694,
+     "x": 0.5588,
      "fixed": false,
      "py": 0.56452
     },
@@ -2085,7 +2286,7 @@
     3376,
     3899
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/tr",
@@ -2139,7 +2340,7 @@
      "href": "/tr/work/dbh-group",
      "track": null,
      "text": "DBH Group",
-     "x": 0.1937,
+     "x": 0.1983,
      "fixed": false,
      "py": 0.61396
     },
@@ -2147,7 +2348,7 @@
      "href": "/tr/work/ala-cekmekoy",
      "track": null,
      "text": "A'lâ Çekmeköy Nefes",
-     "x": 0.5032,
+     "x": 0.5078,
      "fixed": false,
      "py": 0.61396
     },
@@ -2155,7 +2356,7 @@
      "href": "/tr/work/fidan-property",
      "track": null,
      "text": "Fidan Property",
-     "x": 0.8238,
+     "x": 0.8285,
      "fixed": false,
      "py": 0.61396
     },
@@ -2333,7 +2534,7 @@
     1800,
     2159
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/en",
@@ -2435,7 +2636,7 @@
      "href": "/en/work/the-lock",
      "track": null,
      "text": "The Lock Adres Barbarossa",
-     "x": -0.015,
+     "x": -0.0128,
      "fixed": false,
      "py": 0.58189
     },
@@ -2443,7 +2644,7 @@
      "href": "/en/work/dbh-group",
      "track": null,
      "text": "DBH Group",
-     "x": 0.1158,
+     "x": 0.118,
      "fixed": false,
      "py": 0.58189
     },
@@ -2451,7 +2652,7 @@
      "href": "/en/work/ala-cekmekoy",
      "track": null,
      "text": "A'lâ Çekmeköy Nefes",
-     "x": 0.259,
+     "x": 0.2612,
      "fixed": false,
      "py": 0.58189
     },
@@ -2459,7 +2660,7 @@
      "href": "/en/work/fidan-property",
      "track": null,
      "text": "Fidan Property",
-     "x": 0.4066,
+     "x": 0.4088,
      "fixed": false,
      "py": 0.58189
     },
@@ -2467,7 +2668,7 @@
      "href": "/en/work/ucay-360",
      "track": null,
      "text": "Üçay 360",
-     "x": 0.5582,
+     "x": 0.5603,
      "fixed": false,
      "py": 0.58189
     },
@@ -2629,7 +2830,7 @@
     3376,
     3848
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/en",
@@ -2683,7 +2884,7 @@
      "href": "/en/work/dbh-group",
      "track": null,
      "text": "DBH Group",
-     "x": 0.1943,
+     "x": 0.1963,
      "fixed": false,
      "py": 0.62596
     },
@@ -2691,7 +2892,7 @@
      "href": "/en/work/ala-cekmekoy",
      "track": null,
      "text": "A'lâ Çekmeköy Nefes",
-     "x": 0.5038,
+     "x": 0.5058,
      "fixed": false,
      "py": 0.62596
     },
@@ -2699,7 +2900,7 @@
      "href": "/en/work/fidan-property",
      "track": null,
      "text": "Fidan Property",
-     "x": 0.8245,
+     "x": 0.8265,
      "fixed": false,
      "py": 0.62596
     },
@@ -2870,16 +3071,16 @@
   "d": {
    "w": 1440,
    "h": 900,
-   "docH": 4593,
+   "docH": 5176,
    "frames": [
     0,
     900,
     1800,
     2700,
     3600,
-    3693
+    4276
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/tr",
@@ -2887,7 +3088,7 @@
      "text": "Ataberk",
      "x": 0.3102,
      "fixed": true,
-     "py": 0.00958
+     "py": 0.0085
     },
     {
      "href": "/tr#services",
@@ -2895,7 +3096,7 @@
      "text": "Hizmetler",
      "x": 0.3762,
      "fixed": true,
-     "py": 0.00958
+     "py": 0.0085
     },
     {
      "href": "/tr#about",
@@ -2903,7 +3104,7 @@
      "text": "Hakkında",
      "x": 0.4355,
      "fixed": true,
-     "py": 0.00958
+     "py": 0.0085
     },
     {
      "href": "/tr#work",
@@ -2911,7 +3112,7 @@
      "text": "İşler",
      "x": 0.4833,
      "fixed": true,
-     "py": 0.00958
+     "py": 0.0085
     },
     {
      "href": "/tr#ai-systems",
@@ -2919,7 +3120,7 @@
      "text": "AI Sistemleri",
      "x": 0.5378,
      "fixed": true,
-     "py": 0.00958
+     "py": 0.0085
     },
     {
      "href": "/tr/lab",
@@ -2927,7 +3128,7 @@
      "text": "Lab",
      "x": 0.5912,
      "fixed": true,
-     "py": 0.00958
+     "py": 0.0085
     },
     {
      "href": "/tr/iletisim",
@@ -2935,7 +3136,7 @@
      "text": "Projeni anlat",
      "x": 0.6499,
      "fixed": true,
-     "py": 0.00958
+     "py": 0.0085
     },
     {
      "href": "/en/about",
@@ -2943,7 +3144,7 @@
      "text": "EN",
      "x": 0.7051,
      "fixed": true,
-     "py": 0.00958
+     "py": 0.0085
     },
     {
      "href": "/tr",
@@ -2951,7 +3152,7 @@
      "text": "Ana sayfa",
      "x": 0.0607,
      "fixed": false,
-     "py": 0.03396
+     "py": 0.03014
     },
     {
      "href": "/tr/iletisim",
@@ -2959,7 +3160,7 @@
      "text": "Projeni anlat ↗",
      "x": 0.0942,
      "fixed": false,
-     "py": 0.23536
+     "py": 0.20885
     },
     {
      "href": "/tr#work",
@@ -2967,7 +3168,7 @@
      "text": "İşleri gör",
      "x": 0.1906,
      "fixed": false,
-     "py": 0.23536
+     "py": 0.20885
     },
     {
      "href": "/tr/work/modd-ai",
@@ -2975,7 +3176,7 @@
      "text": "Vakayı incele →",
      "x": 0.7279,
      "fixed": false,
-     "py": 0.35402
+     "py": 0.31414
     },
     {
      "href": "/tr/iletisim",
@@ -2983,7 +3184,47 @@
      "text": "Projeni anlat ↗",
      "x": 0.9142,
      "fixed": true,
-     "py": 0.37949
+     "py": 0.33675
+    },
+    {
+     "href": "https://www.linkedin.com/in/ataberksoylu",
+     "track": null,
+     "text": "LinkedIn↗",
+     "x": 0.6648,
+     "fixed": false,
+     "py": 0.52743
+    },
+    {
+     "href": "https://www.instagram.com/theataberx/",
+     "track": null,
+     "text": "Instagram↗",
+     "x": 0.6648,
+     "fixed": false,
+     "py": 0.54134
+    },
+    {
+     "href": "https://www.youtube.com/@AtaberkSoylu",
+     "track": null,
+     "text": "YouTube↗",
+     "x": 0.6648,
+     "fixed": false,
+     "py": 0.55545
+    },
+    {
+     "href": "https://www.behance.net/ataberksoylu",
+     "track": null,
+     "text": "Behance↗",
+     "x": 0.6648,
+     "fixed": false,
+     "py": 0.56955
+    },
+    {
+     "href": "https://github.com/ata-314",
+     "track": null,
+     "text": "GitHub↗",
+     "x": 0.6648,
+     "fixed": false,
+     "py": 0.58346
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-uzmani",
@@ -2991,7 +3232,7 @@
      "text": "Yapay Zeka Uzmanı→",
      "x": 0.6648,
      "fixed": false,
-     "py": 0.57
+     "py": 0.61843
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-artist",
@@ -2999,7 +3240,7 @@
      "text": "Yapay Zeka Artist→",
      "x": 0.6648,
      "fixed": false,
-     "py": 0.58589
+     "py": 0.63234
     },
     {
      "href": "/tr/hizmetler/web-tasarim",
@@ -3007,7 +3248,7 @@
      "text": "Web Tasarımcısı→",
      "x": 0.6648,
      "fixed": false,
-     "py": 0.60157
+     "py": 0.64645
     },
     {
      "href": "/tr/hizmetler/web-gelistirme",
@@ -3015,7 +3256,7 @@
      "text": "Web Geliştiricisi→",
      "x": 0.6648,
      "fixed": false,
-     "py": 0.61746
+     "py": 0.66036
     },
     {
      "href": "/tr/hizmetler/grafik-tasarim",
@@ -3023,7 +3264,7 @@
      "text": "Grafik Tasarımcı→",
      "x": 0.6648,
      "fixed": false,
-     "py": 0.63314
+     "py": 0.67446
     },
     {
      "href": "/tr/hizmetler/ui-ux-tasarim",
@@ -3031,7 +3272,7 @@
      "text": "UI/UX Tasarımcı→",
      "x": 0.6648,
      "fixed": false,
-     "py": 0.64903
+     "py": 0.68856
     },
     {
      "href": "/tr/hizmetler/motion-tasarim",
@@ -3039,7 +3280,7 @@
      "text": "Motion Tasarımcı→",
      "x": 0.6648,
      "fixed": false,
-     "py": 0.66471
+     "py": 0.70247
     },
     {
      "href": "/tr/hizmetler/gayrimenkul-web-sitesi",
@@ -3047,47 +3288,47 @@
      "text": "Gayrimenkul Web Sitesi→",
      "x": 0.6648,
      "fixed": false,
-     "py": 0.6806
+     "py": 0.71658
     },
     {
      "href": "/tr/work/dbh-group",
      "track": null,
      "text": "DBH Group",
-     "x": 0.0719,
+     "x": 0.0482,
      "fixed": false,
-     "py": 0.74526
+     "py": 0.77396
     },
     {
      "href": "/tr/work/ala-cekmekoy",
      "track": null,
      "text": "A'lâ Çekmeköy Nefes",
-     "x": 0.2152,
+     "x": 0.1914,
      "fixed": false,
-     "py": 0.74526
+     "py": 0.77396
     },
     {
      "href": "/tr/work/fidan-property",
      "track": null,
      "text": "Fidan Property",
-     "x": 0.3627,
+     "x": 0.339,
      "fixed": false,
-     "py": 0.74526
+     "py": 0.77396
     },
     {
      "href": "/tr/work/ucay-360",
      "track": null,
      "text": "Üçay 360",
-     "x": 0.5143,
+     "x": 0.4905,
      "fixed": false,
-     "py": 0.74526
+     "py": 0.77396
     },
     {
      "href": "/tr/work/the-lock",
      "track": null,
      "text": "The Lock Adres Barbarossa",
-     "x": 0.6453,
+     "x": 0.6215,
      "fixed": false,
-     "py": 0.74526
+     "py": 0.77396
     },
     {
      "href": "/api/wa?l=tr",
@@ -3095,7 +3336,7 @@
      "text": "WhatsApp'tan yaz↗",
      "x": 0.1087,
      "fixed": false,
-     "py": 0.87089
+     "py": 0.88543
     },
     {
      "href": "/api/wa?l=tr&t=Web%20sitesi",
@@ -3103,7 +3344,7 @@
      "text": "WhatsApp'tan yaz",
      "x": 0.7245,
      "fixed": false,
-     "py": 0.91117
+     "py": 0.92079
     },
     {
      "href": "/tr/gizlilik",
@@ -3111,7 +3352,7 @@
      "text": "Aydınlatma metni",
      "x": 0.8111,
      "fixed": false,
-     "py": 0.91966
+     "py": 0.92832
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -3119,7 +3360,7 @@
      "text": "ataberk@ataberksoylu.com ↗",
      "x": 0.102,
      "fixed": false,
-     "py": 0.92314
+     "py": 0.9318
     },
     {
      "href": "/tr/hizmetler",
@@ -3127,7 +3368,7 @@
      "text": "Tüm hizmetler",
      "x": 0.0596,
      "fixed": false,
-     "py": 0.96081
+     "py": 0.96522
     },
     {
      "href": "/tr/rehber",
@@ -3135,7 +3376,7 @@
      "text": "Rehber",
      "x": 0.1241,
      "fixed": false,
-     "py": 0.96081
+     "py": 0.96522
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-uzmani",
@@ -3143,7 +3384,7 @@
      "text": "Yapay Zeka Uzmanı",
      "x": 0.2007,
      "fixed": false,
-     "py": 0.96081
+     "py": 0.96522
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-artist",
@@ -3151,7 +3392,7 @@
      "text": "Yapay Zeka Artist",
      "x": 0.3003,
      "fixed": false,
-     "py": 0.96081
+     "py": 0.96522
     },
     {
      "href": "/tr/hizmetler/web-tasarim",
@@ -3159,7 +3400,7 @@
      "text": "Web Tasarımcısı",
      "x": 0.3924,
      "fixed": false,
-     "py": 0.96081
+     "py": 0.96522
     },
     {
      "href": "/tr/hizmetler/web-gelistirme",
@@ -3167,7 +3408,7 @@
      "text": "Web Geliştiricisi",
      "x": 0.481,
      "fixed": false,
-     "py": 0.96081
+     "py": 0.96522
     },
     {
      "href": "/tr/hizmetler/grafik-tasarim",
@@ -3175,7 +3416,7 @@
      "text": "Grafik Tasarımcı",
      "x": 0.5695,
      "fixed": false,
-     "py": 0.96081
+     "py": 0.96522
     },
     {
      "href": "/tr/hizmetler/ui-ux-tasarim",
@@ -3183,7 +3424,7 @@
      "text": "UI/UX Tasarımcı",
      "x": 0.6577,
      "fixed": false,
-     "py": 0.96081
+     "py": 0.96522
     },
     {
      "href": "/tr/hizmetler/motion-tasarim",
@@ -3191,7 +3432,7 @@
      "text": "Motion Tasarımcı",
      "x": 0.7479,
      "fixed": false,
-     "py": 0.96081
+     "py": 0.96522
     },
     {
      "href": "/tr/hizmetler/gayrimenkul-web-sitesi",
@@ -3199,7 +3440,7 @@
      "text": "Gayrimenkul Web Sitesi",
      "x": 0.8554,
      "fixed": false,
-     "py": 0.96081
+     "py": 0.96522
     },
     {
      "href": "https://www.linkedin.com/in/ataberksoylu",
@@ -3207,7 +3448,7 @@
      "text": "LinkedIn",
      "x": 0.1755,
      "fixed": false,
-     "py": 0.97975
+     "py": 0.98203
     },
     {
      "href": "https://www.instagram.com/theataberx/",
@@ -3215,7 +3456,7 @@
      "text": "Instagram",
      "x": 0.2278,
      "fixed": false,
-     "py": 0.97975
+     "py": 0.98203
     },
     {
      "href": "https://www.youtube.com/@AtaberkSoylu",
@@ -3223,7 +3464,7 @@
      "text": "YouTube",
      "x": 0.2803,
      "fixed": false,
-     "py": 0.97975
+     "py": 0.98203
     },
     {
      "href": "https://www.behance.net/ataberksoylu",
@@ -3231,7 +3472,7 @@
      "text": "Behance",
      "x": 0.33,
      "fixed": false,
-     "py": 0.97975
+     "py": 0.98203
     },
     {
      "href": "https://github.com/ata-314",
@@ -3239,7 +3480,7 @@
      "text": "GitHub",
      "x": 0.3763,
      "fixed": false,
-     "py": 0.97975
+     "py": 0.98203
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -3247,7 +3488,7 @@
      "text": "ataberk@ataberksoylu.com",
      "x": 0.2223,
      "fixed": false,
-     "py": 0.98933
+     "py": 0.99053
     },
     {
      "href": "/tr/gizlilik",
@@ -3255,14 +3496,14 @@
      "text": "Gizlilik ve KVKK",
      "x": 0.3176,
      "fixed": false,
-     "py": 0.98933
+     "py": 0.99053
     }
    ]
   },
   "m": {
    "w": 390,
    "h": 844,
-   "docH": 6617,
+   "docH": 7300,
    "frames": [
     0,
     844,
@@ -3271,9 +3512,10 @@
     3376,
     4220,
     5064,
-    5773
+    5908,
+    6456
    ],
-   "at": "2026-11-28",
+   "at": "2026-12-11",
    "anchors": [
     {
      "href": "/tr",
@@ -3281,7 +3523,7 @@
      "text": "Ataberk",
      "x": 0.1538,
      "fixed": true,
-     "py": 0.00544
+     "py": 0.00493
     },
     {
      "href": "/tr/iletisim",
@@ -3289,7 +3531,7 @@
      "text": "Projeni anlat",
      "x": 0.6281,
      "fixed": true,
-     "py": 0.00544
+     "py": 0.00493
     },
     {
      "href": "/tr",
@@ -3297,7 +3539,7 @@
      "text": "Ana sayfa",
      "x": 0.1319,
      "fixed": false,
-     "py": 0.08962
+     "py": 0.08123
     },
     {
      "href": "/tr/iletisim",
@@ -3305,7 +3547,7 @@
      "text": "Projeni anlat ↗",
      "x": 0.2553,
      "fixed": false,
-     "py": 0.17153
+     "py": 0.15548
     },
     {
      "href": "/tr#work",
@@ -3313,7 +3555,7 @@
      "text": "İşleri gör",
      "x": 0.6114,
      "fixed": false,
-     "py": 0.17153
+     "py": 0.15548
     },
     {
      "href": "/tr/iletisim",
@@ -3321,7 +3563,7 @@
      "text": "Projeni anlat ↗",
      "x": 0.7141,
      "fixed": true,
-     "py": 0.2483
+     "py": 0.22507
     },
     {
      "href": "/tr/work/modd-ai",
@@ -3329,7 +3571,47 @@
      "text": "Vakayı incele →",
      "x": 0.2432,
      "fixed": false,
-     "py": 0.2947
+     "py": 0.26712
+    },
+    {
+     "href": "https://www.linkedin.com/in/ataberksoylu",
+     "track": null,
+     "text": "LinkedIn↗",
+     "x": 0.5,
+     "fixed": false,
+     "py": 0.53342
+    },
+    {
+     "href": "https://www.instagram.com/theataberx/",
+     "track": null,
+     "text": "Instagram↗",
+     "x": 0.5,
+     "fixed": false,
+     "py": 0.54219
+    },
+    {
+     "href": "https://www.youtube.com/@AtaberkSoylu",
+     "track": null,
+     "text": "YouTube↗",
+     "x": 0.5,
+     "fixed": false,
+     "py": 0.55096
+    },
+    {
+     "href": "https://www.behance.net/ataberksoylu",
+     "track": null,
+     "text": "Behance↗",
+     "x": 0.5,
+     "fixed": false,
+     "py": 0.55973
+    },
+    {
+     "href": "https://github.com/ata-314",
+     "track": null,
+     "text": "GitHub↗",
+     "x": 0.5,
+     "fixed": false,
+     "py": 0.56863
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-uzmani",
@@ -3337,7 +3619,7 @@
      "text": "Yapay Zeka Uzmanı→",
      "x": 0.5,
      "fixed": false,
-     "py": 0.55826
+     "py": 0.59959
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-artist",
@@ -3345,7 +3627,7 @@
      "text": "Yapay Zeka Artist→",
      "x": 0.5,
      "fixed": false,
-     "py": 0.56808
+     "py": 0.60836
     },
     {
      "href": "/tr/hizmetler/web-tasarim",
@@ -3353,7 +3635,7 @@
      "text": "Web Tasarımcısı→",
      "x": 0.5,
      "fixed": false,
-     "py": 0.57775
+     "py": 0.61712
     },
     {
      "href": "/tr/hizmetler/web-gelistirme",
@@ -3361,7 +3643,7 @@
      "text": "Web Geliştiricisi→",
      "x": 0.5,
      "fixed": false,
-     "py": 0.58743
+     "py": 0.62589
     },
     {
      "href": "/tr/hizmetler/grafik-tasarim",
@@ -3369,7 +3651,7 @@
      "text": "Grafik Tasarımcı→",
      "x": 0.5,
      "fixed": false,
-     "py": 0.5971
+     "py": 0.63466
     },
     {
      "href": "/tr/hizmetler/ui-ux-tasarim",
@@ -3377,7 +3659,7 @@
      "text": "UI/UX Tasarımcı→",
      "x": 0.5,
      "fixed": false,
-     "py": 0.60677
+     "py": 0.64356
     },
     {
      "href": "/tr/hizmetler/motion-tasarim",
@@ -3385,7 +3667,7 @@
      "text": "Motion Tasarımcı→",
      "x": 0.5,
      "fixed": false,
-     "py": 0.61659
+     "py": 0.65233
     },
     {
      "href": "/tr/hizmetler/gayrimenkul-web-sitesi",
@@ -3393,39 +3675,39 @@
      "text": "Gayrimenkul Web Sitesi→",
      "x": 0.5,
      "fixed": false,
-     "py": 0.62627
+     "py": 0.6611
     },
     {
      "href": "/tr/work/dbh-group",
      "track": null,
      "text": "DBH Group",
-     "x": 0.0985,
+     "x": 0.0612,
      "fixed": false,
-     "py": 0.66314
+     "py": 0.69452
     },
     {
      "href": "/tr/work/ala-cekmekoy",
      "track": null,
      "text": "A'lâ Çekmeköy Nefes",
-     "x": 0.408,
+     "x": 0.3707,
      "fixed": false,
-     "py": 0.66314
+     "py": 0.69452
     },
     {
      "href": "/tr/work/fidan-property",
      "track": null,
      "text": "Fidan Property",
-     "x": 0.7287,
+     "x": 0.6914,
      "fixed": false,
-     "py": 0.66314
+     "py": 0.69452
     },
     {
      "href": "/tr/work/ucay-360",
      "track": null,
      "text": "Üçay 360",
-     "x": 1.0594,
+     "x": 1.0221,
      "fixed": false,
-     "py": 0.66314
+     "py": 0.69452
     },
     {
      "href": "/api/wa?l=tr",
@@ -3433,7 +3715,7 @@
      "text": "WhatsApp'tan yaz↗",
      "x": 0.3499,
      "fixed": false,
-     "py": 0.73372
+     "py": 0.75849
     },
     {
      "href": "/api/wa?l=tr&t=Web%20sitesi",
@@ -3441,7 +3723,7 @@
      "text": "WhatsApp'tan yaz",
      "x": 0.5545,
      "fixed": false,
-     "py": 0.84253
+     "py": 0.85507
     },
     {
      "href": "/tr/gizlilik",
@@ -3449,7 +3731,7 @@
      "text": "Aydınlatma metni",
      "x": 0.5,
      "fixed": false,
-     "py": 0.85084
+     "py": 0.86274
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -3457,7 +3739,7 @@
      "text": "ataberk@ataberksoylu.com ↗",
      "x": 0.3254,
      "fixed": false,
-     "py": 0.90645
+     "py": 0.91507
     },
     {
      "href": "/tr/hizmetler",
@@ -3465,7 +3747,7 @@
      "text": "Tüm hizmetler",
      "x": 0.1687,
      "fixed": false,
-     "py": 0.92897
+     "py": 0.93562
     },
     {
      "href": "/tr/rehber",
@@ -3473,7 +3755,7 @@
      "text": "Rehber",
      "x": 0.4069,
      "fixed": false,
-     "py": 0.92897
+     "py": 0.93562
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-uzmani",
@@ -3481,7 +3763,7 @@
      "text": "Yapay Zeka Uzmanı",
      "x": 0.6896,
      "fixed": false,
-     "py": 0.92897
+     "py": 0.93562
     },
     {
      "href": "/tr/hizmetler/yapay-zeka-artist",
@@ -3489,7 +3771,7 @@
      "text": "Yapay Zeka Artist",
      "x": 0.1958,
      "fixed": false,
-     "py": 0.9335
+     "py": 0.93973
     },
     {
      "href": "/tr/hizmetler/web-tasarim",
@@ -3497,7 +3779,7 @@
      "text": "Web Tasarımcısı",
      "x": 0.5357,
      "fixed": false,
-     "py": 0.9335
+     "py": 0.93973
     },
     {
      "href": "/tr/hizmetler/web-gelistirme",
@@ -3505,7 +3787,7 @@
      "text": "Web Geliştiricisi",
      "x": 0.1833,
      "fixed": false,
-     "py": 0.93804
+     "py": 0.94384
     },
     {
      "href": "/tr/hizmetler/grafik-tasarim",
@@ -3513,7 +3795,7 @@
      "text": "Grafik Tasarımcı",
      "x": 0.5098,
      "fixed": false,
-     "py": 0.93804
+     "py": 0.94384
     },
     {
      "href": "/tr/hizmetler/ui-ux-tasarim",
@@ -3521,7 +3803,7 @@
      "text": "UI/UX Tasarımcı",
      "x": 0.1825,
      "fixed": false,
-     "py": 0.94257
+     "py": 0.94795
     },
     {
      "href": "/tr/hizmetler/motion-tasarim",
@@ -3529,7 +3811,7 @@
      "text": "Motion Tasarımcı",
      "x": 0.5156,
      "fixed": false,
-     "py": 0.94257
+     "py": 0.94795
     },
     {
      "href": "/tr/hizmetler/gayrimenkul-web-sitesi",
@@ -3537,7 +3819,7 @@
      "text": "Gayrimenkul Web Sitesi",
      "x": 0.2463,
      "fixed": false,
-     "py": 0.94711
+     "py": 0.95205
     },
     {
      "href": "https://www.linkedin.com/in/ataberksoylu",
@@ -3545,7 +3827,7 @@
      "text": "LinkedIn",
      "x": 0.1207,
      "fixed": false,
-     "py": 0.96569
+     "py": 0.9689
     },
     {
      "href": "https://www.instagram.com/theataberx/",
@@ -3553,7 +3835,7 @@
      "text": "Instagram",
      "x": 0.3137,
      "fixed": false,
-     "py": 0.96569
+     "py": 0.9689
     },
     {
      "href": "https://www.youtube.com/@AtaberkSoylu",
@@ -3561,7 +3843,7 @@
      "text": "YouTube",
      "x": 0.5078,
      "fixed": false,
-     "py": 0.96569
+     "py": 0.9689
     },
     {
      "href": "https://www.behance.net/ataberksoylu",
@@ -3569,7 +3851,7 @@
      "text": "Behance",
      "x": 0.6911,
      "fixed": false,
-     "py": 0.96569
+     "py": 0.9689
     },
     {
      "href": "https://github.com/ata-314",
@@ -3577,7 +3859,7 @@
      "text": "GitHub",
      "x": 0.8621,
      "fixed": false,
-     "py": 0.96569
+     "py": 0.9689
     },
     {
      "href": "mailto:ataberk@ataberksoylu.com",
@@ -3585,7 +3867,7 @@
      "text": "ataberk@ataberksoylu.com",
      "x": 0.2486,
      "fixed": false,
-     "py": 0.98927
+     "py": 0.99027
     },
     {
      "href": "/tr/gizlilik",
@@ -3593,7 +3875,7 @@
      "text": "Gizlilik ve KVKK",
      "x": 0.6004,
      "fixed": false,
-     "py": 0.98927
+     "py": 0.99027
     }
    ]
   }
