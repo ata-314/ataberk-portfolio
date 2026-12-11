@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { readConsent, useConsent } from "@/lib/track/consent";
+import { abTag } from "@/lib/track/ab";
 
 // Off only for a visitor who turned statistics off (lib/track/consent.ts).
 //
@@ -54,7 +55,9 @@ type EventData = Record<string, string | number | boolean>;
 export function trackEvent(name: string, data?: EventData) {
   const visitor = read("ab_visitor");
   if (!visitor || readConsent() === "denied" || read("ab_notrack") || navigator.webdriver) return;
-  send({ event: name, visitor, ref: read("ab_ref"), path: window.location.pathname, data });
+  // The hero A/B variant rides along with every action (content/ab.ts).
+  const ab = abTag();
+  send({ event: name, visitor, ref: read("ab_ref"), path: window.location.pathname, data: ab ? { ...data, ab } : data });
 }
 
 // Campaign tags, or the click id an ad or a social app appends, as one short label.
@@ -189,6 +192,7 @@ export function Tracker() {
       screen: `${screen.width}x${screen.height}`,
       tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
       session: sessionNumber(known),
+      ab: abTag(),
       ...signals(),
       ...(first ? timing() : {}),
     });
@@ -249,7 +253,7 @@ export function Tracker() {
         : t?.closest?.("img, video, canvas, picture") ? "media" : t?.closest?.("p, h1, h2, h3, h4, li, span") ? "text" : "other";
       const h = docH();
       send({
-        id, visitor, path: pathname,
+        id, visitor, path: pathname, ab: abTag(),
         click: {
           x: e.clientX / innerWidth,
           py: (scrollY + e.clientY) / h,
@@ -319,7 +323,9 @@ export function Tracker() {
       const el = target?.closest?.("[data-track]");
       const a = target?.closest?.("a[href]") as HTMLAnchorElement | null;
       const name = el?.getAttribute("data-track");
-      if (name) trackEvent(name, a ? { href: a.href.slice(0, 300) } : undefined);
+      // data-track-from="hero" tells apart the same button in different places.
+      const from = el?.getAttribute("data-track-from");
+      if (name) trackEvent(name, a || from ? { ...(a ? { href: a.href.slice(0, 300) } : {}), ...(from ? { from } : {}) } : undefined);
       if (!a || !/^https?:$/.test(a.protocol)) return;
       if (a.host !== window.location.host) trackEvent("outbound", { host: a.host.replace(/^www\./, ""), href: a.href.slice(0, 300) });
       else if (!name) trackEvent("nav_click", { href: (a.pathname + a.hash).slice(0, 300), text: label(a) });

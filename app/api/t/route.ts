@@ -5,12 +5,14 @@ import { networkOf } from "@/lib/track/network";
 // Page-view beacon from components/track/Tracker.tsx.
 // { id, visitor, ref, path, referrer, …signals } records a view; { id, duration, scroll }
 // closes it (with { attention } seconds per twentieth of the page); { id, visitor, path,
-// click } records a click for the click map; { event, visitor, path, data } an action.
+// click } records a click for the click map (views and clicks carry the A/B variant, ab); { event, visitor, path, data } an action.
 // Bots (lib/track/ua.ts) never count: link previews and scanners would drown the
 // people. The raw IP is never stored, only its salted hash (lib/track/network.ts).
 
 const UUID = /^[0-9a-f-]{36}$/i;
 const REF = /^[a-z0-9-]{1,64}$/;
+const AB = /^[a-z0-9]{1,16}:[ab]$/; // A/B variant tag, "hero1:b" (content/ab.ts)
+const abOf = (v: unknown) => (typeof v === "string" && AB.test(v) ? v : null);
 
 const clip = (v: unknown, n: number) => (typeof v === "string" && v ? v.slice(0, n) : null);
 const num = (v: unknown, min: number, max: number) =>
@@ -75,10 +77,11 @@ export async function POST(request: Request) {
     const x = num(c.x, 0, 1);
     const py = num(c.py, 0, 1);
     if (!visitor || !path?.startsWith("/") || x == null || py == null) return new Response(null, { status: 400 });
-    await sql()`insert into clicks (visit, visitor, path, layout, x, py, vy, doc_h, vw, label, kind, href, dead)
+    await sql()`insert into clicks (visit, visitor, path, layout, x, py, vy, doc_h, vw, label, kind, href, dead, ab)
       values (${id}, ${visitor}, ${path}, ${pick(c.layout, ["d", "m"]) ?? "d"}, ${x}, ${py}, ${num(c.vy, 0, 1)},
         ${int(c.docH, 0, 200000)}, ${int(c.vw, 0, 10000)}, ${clip(c.label, 80)},
-        ${pick(c.kind, ["link", "button", "field", "media", "text", "other"])}, ${clip(c.href, 300)}, ${c.dead === true})`;
+        ${pick(c.kind, ["link", "button", "field", "media", "text", "other"])}, ${clip(c.href, 300)}, ${c.dead === true},
+        ${abOf(body.ab)})`;
     return new Response(null, { status: 204 });
   }
 
@@ -132,10 +135,10 @@ export async function POST(request: Request) {
 
   await sql()`insert into visits (id, visitor, ref, path, referrer, country, city, device, browser, os, network,
       region, lang, screen, tz, utm, viewport, dpr, scheme, reduced_motion, pointer, connection, memory_gb, cores,
-      ttfb_ms, dom_ms, session_n, latitude, longitude, postal)
+      ttfb_ms, dom_ms, session_n, latitude, longitude, postal, ab)
     values (${id}, ${visitor}, ${ref}, ${path}, ${referrer}, ${country}, ${city}, ${device}, ${browser}, ${os}, ${network},
       ${region}, ${lang}, ${screen}, ${tz}, ${utm}, ${viewport}, ${dpr}, ${scheme}, ${reducedMotion}, ${pointer},
-      ${connection}, ${memory}, ${cores}, ${ttfb}, ${dom}, ${session}, ${latitude}, ${longitude}, ${postal})
+      ${connection}, ${memory}, ${cores}, ${ttfb}, ${dom}, ${session}, ${latitude}, ${longitude}, ${postal}, ${abOf(body.ab)})
     on conflict (id) do nothing`;
   return new Response(null, { status: 204 });
 }

@@ -200,6 +200,12 @@ header {
   transform: translateY(-1px);
 }
 
+/* Hero A/B test (content/ab.ts): A shows unless the head script picked B. */
+html[data-ab-hero="b"] [data-ab="a"],
+html:not([data-ab-hero="b"]) [data-ab="b"] {
+  display: none;
+}
+
 .hero-tagline {
   font-family: var(--font-space), sans-serif;
   font-weight: 500;

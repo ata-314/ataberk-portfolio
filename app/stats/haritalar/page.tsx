@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { isSignedIn } from "@/lib/track/auth";
 import { sql } from "@/lib/track/db";
+import { heroTest } from "@/content/ab";
 import shots from "../shots.json";
 import { type Search, periodText, readRange } from "../lib/range";
 import { count } from "../model";
@@ -52,7 +53,11 @@ export default async function Maps({ searchParams }: { searchParams: Promise<Sea
   const mode = (MODES.find(([k]) => k === sp.mod)?.[0] ?? "tik") as Mode;
   const shot = path ? all[path]?.[layout] : undefined;
 
-  const withPast = sp.gecmis !== "0";
+  // Home page A/B split (content/ab.ts): only that variant's clicks and visits.
+  const isHome = path === "/tr" || path === "/en";
+  const abv = isHome && (sp.ab === "a" || sp.ab === "b") ? sp.ab : null;
+  const abTag = abv ? `${heroTest.id}:${abv}` : null;
+  const withPast = sp.gecmis !== "0" && !abv;
   let clicks: ClickRow[] = [];
   let visits: VisitRow[] = [];
   let past: PastRow[] = [];
@@ -61,9 +66,11 @@ export default async function Maps({ searchParams }: { searchParams: Promise<Sea
     const wide = layout === "d";
     [clicks, visits, past] = (await Promise.all([
       sql()`select x, py, dead, label, kind, href, visitor from clicks
-        where path = ${path} and layout = ${layout} and created_at >= ${since} order by created_at desc limit 8000`,
+        where path = ${path} and layout = ${layout} and created_at >= ${since}
+          and (${abTag}::text is null or ab = ${abTag}) order by created_at desc limit 8000`,
       sql()`select attention, viewport, visitor from visits
         where path = ${path} and created_at >= ${since} and attention is not null
+          and (${abTag}::text is null or ab = ${abTag})
           and (split_part(viewport, 'x', 1)::int >= 900) = ${wide} limit 8000`,
       withPast && since < POSITIONS_SINCE
         ? sql()`select e.name, e.data, e.visitor, (select v.viewport from visits v where v.visitor = e.visitor and v.path = e.path
@@ -137,7 +144,8 @@ export default async function Maps({ searchParams }: { searchParams: Promise<Sea
             </form>
             {seg("duzen", LAYOUTS, layout)}
             {seg("mod", MODES, mode)}
-            {seg("gecmis", [["1", "Geçmiş dahil"], ["0", "Yalnız tam konum"]], withPast ? "1" : "0")}
+            {isHome && seg("ab", [["", "A + B"], ["a", "Varyant A"], ["b", "Varyant B"]], abv ?? "")}
+            {!abv && seg("gecmis", [["1", "Geçmiş dahil"], ["0", "Yalnız tam konum"]], withPast ? "1" : "0")}
           </div>
 
           <div className="grid g-kpi">
@@ -148,7 +156,7 @@ export default async function Maps({ searchParams }: { searchParams: Promise<Sea
           </div>
 
           <div className="pm mt">
-            <Card title={path} hint={`${layout === "d" ? "Masaüstü 1440 px" : "Mobil 390 px"} · görüntü ${shot.at} · ${shot.frames.length} ekran`}>
+            <Card title={abv ? `${path} · varyant ${abv.toUpperCase()}` : path} hint={`${layout === "d" ? "Masaüstü 1440 px" : "Mobil 390 px"} · görüntü ${shot.at} · ${shot.frames.length} ekran${abv ? ` · A/B ${new Date(heroTest.since).toLocaleDateString("tr-TR")} sonrası; görüntüde A metni` : ""}`}>
               {(mode === "kaydirma" || mode === "dikkat") && !visits.length ? (
                 <Empty>Kaydırma ve dikkat ölçümü 28 Kasım 2026&apos;da başladı; yeni ziyaretlerle dolacak.</Empty>
               ) : (mode === "tik" || mode === "nokta") && !clicks.length ? (

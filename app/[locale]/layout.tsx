@@ -15,6 +15,7 @@ import { QuickContact } from "@/components/contact/QuickContact";
 import { GameDialog } from "@/components/builder/GameDialog";
 import "../globals.css";
 import { ldJson } from "@/lib/ld";
+import { abScript } from "@/lib/track/ab";
 
 // The width axis gives the film strip its condensed titles.
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin", "latin-ext"], axes: ["wdth"] });
@@ -154,10 +155,11 @@ export default async function LocaleLayout({
         {/* Windows takes the lite glass before first paint (see components/gl/perf.ts).
             Pages without the home stage have no opening to wait for: marking the
             intro done before first paint keeps their <header> (nav, page hero with
-            the h1) visible from the first frame, so search engines and LCP see it. */}
+            the h1) visible from the first frame, so search engines and LCP see it.
+            The hero A/B variant is picked here too, so the copy never swaps (lib/track/ab.ts). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `if(/Windows/i.test(navigator.userAgent))document.documentElement.dataset.perf="lite";if(location.pathname.split("/").filter(Boolean).length>1)document.documentElement.dataset.stageIntro="done"`,
+            __html: `if(/Windows/i.test(navigator.userAgent))document.documentElement.dataset.perf="lite";if(location.pathname.split("/").filter(Boolean).length>1)document.documentElement.dataset.stageIntro="done";${abScript}`,
           }}
         />
       </head>

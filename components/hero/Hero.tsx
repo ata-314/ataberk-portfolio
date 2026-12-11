@@ -24,6 +24,10 @@ export type HeroStrings = {
   title: string;
   tagline: string;
   ctaContact: string;
+  // A/B test variant B (content/ab.ts); both are in the HTML, CSS shows the
+  // one the head script picked (html[data-ab-hero]).
+  taglineB: string;
+  ctaContactB: string;
   contactHref: string;
   ctaWork: string;
   ctaAbout: string;
@@ -104,7 +108,8 @@ export function Hero({ t }: { t: HeroStrings }) {
               className="hero-enter hero-tagline max-w-[22ch] text-[1.65rem] leading-[1.12] text-bone text-balance md:col-span-6 md:text-[2.4rem] lg:col-span-5"
               style={{ ["--d" as string]: "0.1s" }}
             >
-              {t.tagline}
+              <span data-ab="a">{t.tagline}</span>
+              <span data-ab="b">{t.taglineB}</span>
             </p>
             <button
               type="button"
@@ -129,8 +134,9 @@ export function Hero({ t }: { t: HeroStrings }) {
                 ) : null}
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4 text-sm md:justify-end md:text-[15px]">
-                <a href={t.contactHref} data-track="cta_contact" className="hero-cta group">
-                  {t.ctaContact}
+                <a href={t.contactHref} data-track="cta_contact" data-track-from="hero" className="hero-cta group">
+                  <span data-ab="a">{t.ctaContact}</span>
+                  <span data-ab="b">{t.ctaContactB}</span>
                   <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                 </a>
                 <a href="#work" data-cursor="view" className="link-draw text-bone">

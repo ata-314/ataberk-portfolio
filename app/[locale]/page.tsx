@@ -3,6 +3,7 @@ import { preload } from "react-dom";
 import { isLocale } from "@/lib/i18n";
 import { site } from "@/content/site";
 import { contactPage, contactPath } from "@/content/contact";
+import { heroTest } from "@/content/ab";
 import StageLoader from "@/components/gl/StageLoader";
 import { Hero } from "@/components/hero/Hero";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -51,6 +52,9 @@ export default async function Home({
             title: t.roles,
             tagline: t.tagline,
             ctaContact: contactPage[locale].cta,
+            // A/B test B copy (content/ab.ts); A is the two lines above.
+            taglineB: heroTest.variants[locale].b.tagline,
+            ctaContactB: heroTest.variants[locale].b.cta,
             contactHref: contactPath(locale),
             ctaWork: locale === "tr" ? "Seçili işler" : "Selected work",
             ctaAbout: t.nav.about,

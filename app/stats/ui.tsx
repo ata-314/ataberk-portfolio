@@ -25,6 +25,7 @@ const I = {
   inbox: <path d="M4 13h4l1.5 2.5h5L16 13h4M4 13l2-7.5h12L20 13v6H4z" />,
   link: <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />,
   game: <><rect x="6" y="3.5" width="12" height="17" rx="2" transform="rotate(-8 12 12)" /><path d="M10 9.5h4M10 13h4M10 16.5h2" transform="rotate(-8 12 12)" /></>,
+  ab: <><rect x="3.5" y="5" width="7.5" height="14" rx="1.5" /><rect x="13" y="5" width="7.5" height="14" rx="1.5" /><path d="M5.8 15l1.45-5.5L8.7 15M6.3 13.3h1.9M15.3 9.5h1.7a1.3 1.3 0 0 1 0 2.6h-1.7zM15.3 12.1h2a1.4 1.4 0 0 1 0 2.9h-2z" /></>,
   heat: <><rect x="4" y="3.5" width="16" height="17" rx="2" /><circle cx="10" cy="10" r="2.6" /><circle cx="15" cy="15.5" r="1.6" /></>,
 };
 export type Icon = keyof typeof I;
@@ -43,6 +44,7 @@ export const NAV: { group: string; items: { href: string; label: string; icon: I
   { group: "Davranış", items: [
     { href: "/stats/sayfalar", label: "Sayfalar", icon: "pages" },
     { href: "/stats/haritalar", label: "Tıklama ve kaydırma", icon: "heat" },
+    { href: "/stats/ab", label: "A/B testi", icon: "ab" },
     { href: "/stats/etkilesim", label: "Etkileşim", icon: "touch" },
     { href: "/stats/performans", label: "Hız ve cihaz", icon: "speed" },
   ] },
