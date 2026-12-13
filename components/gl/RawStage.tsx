@@ -1260,6 +1260,7 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
         if (xSampled !== key && xLayer.sample(stageW, stageH)) xSampled = key;
       }
       xGather = damp(xGather, smoothstep(xPath, 0, 0.35), 14, delta);
+      const xToBird = smoothstep(hero, 0.14, 0.62) * (1 - smoothstep(stripFrame.leave, 0.3, 0.5));
       const pull = portalThrough * portalThrough;
       xCentre[0] = 0;
       xCentre[1] = mix(0.2, mobile ? 0.1 : 0.12, voyageHold);
@@ -1268,7 +1269,11 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
         centre: xCentre,
         scale: (mobile ? 1.15 : 1.9) * (0.9 + xDense * 0.2) * (1 + xOpen * 0.35),
         yaw: Math.sin(time * 0.3) * 0.3 * (1 - xOpen),
-        dissolve: smoothstep(hero, 0.04, 0.45),
+        dissolve: smoothstep(hero, 0.04, 0.3),
+        // The X becomes the bird: its grains land on the bird's skin as the
+        // bird forms, and leave it again for the X once the strip has passed.
+        toBird: xToBird,
+        bird: readyMix > 0.5 && positionTexture ? { positions: positionTexture, matrix: birdMatrix, frame: flap * 16 } : null,
         gather: xGather,
         open: xOpen,
         rush: smoothstep(portalThrough, 0.05, 0.3),
@@ -1299,7 +1304,7 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
       // While the film strip holds the screen the code swarm stays out of
       // it; it comes back as the strip's ring breaks into grains and gathers
       // into the X in its place.
-      xLayer.render(time, canvas.height, projection, smoothstep(hero, 0.035, 0.06) * (1 - smoothstep(portalThrough, 0.8, 1)) * (1 - swarmBack) * (1 - stripHold));
+      xLayer.render(time, canvas.height, projection, smoothstep(hero, 0.035, 0.06) * (1 - smoothstep(portalThrough, 0.8, 1)) * (1 - swarmBack) * (1 - stripHold) * (1 - 0.92 * smoothstep(xToBird, 0.86, 1)));
       // The corridor rushes toward us on its own clock, and scrolling pushes
       // the flight on or back on top of it; its light cycles teal → pink →
       // blue and back over the ride.

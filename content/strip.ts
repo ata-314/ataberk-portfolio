@@ -57,7 +57,7 @@ export const stripFilmSrc = (slug: string) => `/strip/films/${slug}.mp4`;
 
 // Scroll given to each film (svh), and the lead-in before the first one.
 export const STRIP_STEP_SVH = 50;
-export const STRIP_LEAD_SVH = 75;
+export const STRIP_LEAD_SVH = 40;
 
 // Progress along the strip's pinned runway (0..1) to a position in films:
 // after the lead-in each film holds for the first part of its share of the

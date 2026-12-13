@@ -89,7 +89,7 @@ export function Hero({ t }: { t: HeroStrings }) {
   return (
     <div
       ref={wrapper}
-      className="relative h-[220svh] md:h-[260svh] motion-reduce:h-auto"
+      className="relative h-[190svh] md:h-[200svh] motion-reduce:h-auto"
     >
       <section
         aria-label={t.name}

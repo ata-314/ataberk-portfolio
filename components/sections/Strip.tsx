@@ -41,8 +41,7 @@ export function Strip({ locale }: { locale: Locale }) {
       if (r.bottom < 0 || r.top > h) return;
       const position = stripPosition(Math.max(0, Math.min(1, -r.top / Math.max(r.height - h, 1))));
       // The titles come up with the band, and leave as it breaks into the X.
-      // (after the globe has opened: the stage's enter runs over h + lead).
-      const enter = Math.max(0, Math.min(1, ((h - r.top) / h - 1.15) / 0.35));
+      const enter = Math.max(0, Math.min(1, ((h - r.top) / h - 0.55) / 0.4));
       const stay = 1 - Math.max(0, Math.min(1, (h - r.bottom) / (h * 0.3)));
       const key = `${enter.toFixed(3)}:${stay.toFixed(3)}`;
       if (key !== last && block) {

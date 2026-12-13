@@ -67,6 +67,10 @@ uniform float rush;
 uniform float time;
 uniform float dt;
 uniform float reset;
+uniform sampler2D birdPositions; // the baked bird: 16 flap frames, 5 rows each
+uniform mat4 birdMatrix;
+uniform float birdFrame;
+uniform float toBird; // 0 → 1: the swarm lands on the bird's skin
 layout(location=0) out vec4 outPos;
 layout(location=1) out vec4 outVel;
 ${common}
@@ -104,15 +108,28 @@ void main() {
   float di=smoothstep(seed.x*.35,seed.x*.35+.65,dissolve);
   float gi=smoothstep(seed.y*.2,seed.y*.2+.45,gather);
   float oi=smoothstep(seed.w*.12+seed.x*.18,seed.w*.12+seed.x*.18+.7,open);
-  vec3 target=mix(mix(mix(letter,swarm,di),onX,gi),onRing,oi);
+  // The X becomes the bird: every grain has its own point on the bird's
+  // skin (flapping with it) and lands there at its own moment.
+  vec3 onBird=swarm;
+  float bi=0.0;
+  if(toBird>.001){
+    int bn=int(fract(seed.x*7.31+seed.y*3.17+seed.w*1.93)*9000.0);
+    ivec2 bc=ivec2(bn%2048,bn/2048);
+    int bf=int(floor(birdFrame))%16;
+    vec3 ba=texelFetch(birdPositions,ivec2(bc.x,bf*5+bc.y),0).xyz;
+    vec3 bb=texelFetch(birdPositions,ivec2(bc.x,((bf+1)%16)*5+bc.y),0).xyz;
+    onBird=(birdMatrix*vec4(mix(ba,bb,fract(birdFrame)),1.0)).xyz;
+    bi=smoothstep(seed.z*.4,seed.z*.4+.6,toBird);
+  }
+  vec3 target=mix(mix(mix(mix(letter,swarm,di),onBird,bi),onX,gi),onRing,oi);
   if(reset>.5) {outPos=vec4(target,1.0);outVel=vec4(0.0);return;}
   vec4 state=texelFetch(posTex,px,0);
   vec3 p=state.xyz;
   vec3 v=texelFetch(velTex,px,0).xyz;
   // Springs: locked on the letter, loose in the swarm, firm but wobbly in
   // the X, locked again while the ring rushes the camera.
-  float free=di*(1.0-gi);
-  float k=mix(mix(mix(90.0,2.6,di),40.0,gi),90.0,rush);
+  float free=di*(1.0-gi)*(1.0-bi*.9);
+  float k=mix(mix(mix(mix(90.0,2.6,di),26.0,bi),40.0,gi),90.0,rush);
   float damping=2.0*sqrt(k)*mix(mix(.95,.55,di),.95,rush);
   vec3 acc=(target-p)*k-v*damping;
   acc+=flow(p*.8/scale+vec3(0.0,time*.3,time*.1))*scale*(free*3.2+gi*.5)*(1.0-rush);
@@ -255,6 +272,10 @@ export type XStep = {
   cursor: [number, number];
   cursorOn: number;
   aspect: number;
+  // The swarm landing on the bird (0..1), and the bird's bake, pose and
+  // flap frame (0..16); null until the bake has loaded.
+  toBird: number;
+  bird: { positions: WebGLTexture; matrix: Float32Array; frame: number } | null;
 };
 
 export async function createXLayer(gl: WebGL2RenderingContext, mobile: boolean, atlas: WebGLTexture | null) {
@@ -265,7 +286,7 @@ export async function createXLayer(gl: WebGL2RenderingContext, mobile: boolean, 
     buildProgram(gl, quad, simFragment, "X sim"),
     buildProgram(gl, vertex, fragment, "X"),
   ]);
-  const su = uniforms(simProgram, ["posTex", "velTex", "dataA", "dataB", "dataC", "viewProj", "invViewProj", "centre", "camRight", "camUp", "cursor", "cursorVel", "cursorOn", "aspect", "tanHalf", "letterZ", "scale", "yaw", "radius", "dissolve", "gather", "open", "rush", "time", "dt", "reset"]);
+  const su = uniforms(simProgram, ["posTex", "velTex", "dataA", "dataB", "dataC", "viewProj", "invViewProj", "centre", "camRight", "camUp", "cursor", "cursorVel", "cursorOn", "aspect", "tanHalf", "letterZ", "scale", "yaw", "radius", "dissolve", "gather", "open", "rush", "time", "dt", "reset", "birdPositions", "birdMatrix", "birdFrame", "toBird"]);
   const ru = uniforms(renderProgram, ["posTex", "velTex", "dataA", "dataB", "dataC", "viewProj", "p11", "scale", "open", "presence", "time", "viewH", "bead", "cols", "atlas"]);
 
   // The structure: two crossed bars (length L, width W, thickness T) with
@@ -423,6 +444,15 @@ export async function createXLayer(gl: WebGL2RenderingContext, mobile: boolean, 
       bindData(su);
       gl.uniformMatrix4fv(su.viewProj, false, viewProj);
       gl.uniformMatrix4fv(su.invViewProj, false, invViewProj);
+      // The bird's bake stays on unit 0, where the bird layer reads it too.
+      gl.uniform1f(su.toBird, o.bird ? o.toBird : 0);
+      gl.uniform1i(su.birdPositions, 0);
+      if (o.bird) {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, o.bird.positions);
+        gl.uniformMatrix4fv(su.birdMatrix, false, o.bird.matrix);
+        gl.uniform1f(su.birdFrame, o.bird.frame);
+      }
       gl.uniform3f(su.centre, ...o.centre);
       gl.uniform3f(su.camRight, view[0], view[4], view[8]);
       gl.uniform3f(su.camUp, view[1], view[5], view[9]);
