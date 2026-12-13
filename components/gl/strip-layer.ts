@@ -6,7 +6,9 @@
 // The bird and the code swarm build it: as it slides in, both come apart
 // grain by grain, each grain leaving its own point on the bird's skin or its
 // own place in the swarm for its place on the band, at its own moment, so
-// the band fills evenly; only then does the picture settle under them. The scroll turns the drum film by film
+// they first gather into a turning globe (the band wrapped into a ball, the
+// films' colours already on it), which opens into the band everywhere at
+// once; only then does the picture settle under them. The scroll turns the drum film by film
 // (three shots each). At its end the picture breaks back into grains, which
 // pour into the shape of the X where the X then gathers.
 // A click on a shot (see stripState) straightens it out of the band and
@@ -132,6 +134,7 @@ uniform sampler2D swarmPositions; // the code swarm's grains (world xyz)
 uniform ivec2 swarmSize;
 uniform float swarmShape;
 uniform float fade; // the band sinking back while a film is open
+uniform float reach; // how far round the drum panels are drawn: the globe wraps exactly that
 uniform vec2 xCentre; // NDC, and the X's unit axes in NDC
 uniform vec2 xAxisX;
 uniform vec2 xAxisY;
@@ -176,11 +179,27 @@ void main(){
     float r=sqrt(seed.z)*.16, ang=seed.w*6.2832;
     from=bird+vec2(cos(ang)*r/aspect,sin(ang)*r);
   }
-  // Each grain leaves at its own moment, spread evenly over the first part
-  // of the slide-in, so the band fills evenly everywhere at once.
-  vec2 path=home-from;
-  k=ease((enter-.01-fract(seed.x*13.7+seed.w*5.1)*.26)/.24);
-  vec2 pos=from+path*k+vec2(-path.y,path.x)*sin(k*3.1416)*.06*(seed.z-.5);
+  // In between, a globe: the band itself wrapped into a ball (a shot's
+  // angle on the drum is its longitude, its height its latitude), so the
+  // films' colours already sit on it. Every grain leaves its start for its
+  // place on the globe at its own moment, the globe turns with the scroll,
+  // then opens from everywhere at once into the band.
+  float along=start+uv.x*arc;
+  float open=ease((enter-.40)/.24);
+  float lon=along*3.1416/reach+(1.0-open)*((.42-min(enter,.42))*9.0+sin(time*.5)*.22);
+  float lat=(uv.y-.5)*2.85;
+  vec3 g3=vec3(cos(lat)*sin(lon),sin(lat),cos(lat)*cos(lon));
+  g3=vec3(g3.x,g3.y*.94-g3.z*.34,g3.y*.34+g3.z*.94);
+  float ballR=min(.46,.78*aspect);
+  vec2 ball=vec2(0.0,.04)+vec2(g3.x/aspect,g3.y)*ballR/(1.0-g3.z*.2);
+  float ka=ease((enter-.01-fract(seed.x*13.7+seed.w*5.1)*.14)/.14);
+  k=ease((enter-.42-fract(seed.y*9.3+seed.z*4.7)*.1)/.2);
+  vec2 toBall=ball-from;
+  vec2 onBall=from+toBall*ka+vec2(-toBall.y,toBall.x)*sin(ka*3.1416)*.1*(seed.z-.5);
+  vec2 path=home-onBall;
+  vec2 pos=onBall+path*k+vec2(-path.y,path.x)*sin(k*3.1416)*.05*(seed.z-.5);
+  // The far side of the globe shows through, fainter.
+  float facing=mix(mix(.22,1.0,smoothstep(-.5,.5,g3.z)),1.0,max(k,1.0-ka));
   // Out: into the X, a grain on one of its two bars.
   float q=ease((leave-.03-seed.x*.3)/.42);
   float bar=seed.y<.5?-1.0:1.0;
@@ -196,16 +215,17 @@ void main(){
   float alpha=mix(1.0,steady,settle*k);
   alpha=max(alpha,smoothstep(0.0,.12,leave));
   alpha*=(1.0-smoothstep(.55,.85,leave))*step(.001,enter);
-  alpha*=mix(smoothstep(.1,.4,-p.z),1.0,q)*(1.0-smoothstep(1.25,1.6,abs(start+uv.x*arc)));
+  alpha*=mix(1.0,mix(smoothstep(.1,.4,-p.z),1.0,q)*(1.0-smoothstep(1.25,1.6,abs(along))),k);
+  alpha*=facing*(1.0-smoothstep(reach-.05,reach,abs(along)));
   alpha*=fade;
   // Bird or code colours where they start, the films' once on the band.
   vec3 plumage=fromSwarm
     ? mix(vec3(.92,.94,.9),vec3(.7,1.0,.55),seed.z*.5)*(.55+seed.w*.35)
     : mix(mix(vec3(.3,.9,.78),vec3(.62,.95,.45),seed.z),vec3(.66,.52,1.0),smoothstep(.55,1.0,seed.w));
-  vColor=mix(mix(plumage,pic,smoothstep(.15,.85,k)),vec3(.62,.64,.68),q*.75);
+  vColor=mix(mix(plumage,pic*(1.0+.6*(1.0-k)),smoothstep(.25,.95,ka)),vec3(.62,.64,.68),q*.75);
   vAlpha=alpha;
   gl_Position=vec4(pos,0.0,1.0);
-  gl_PointSize=pointScale*(.7+seed.w*.8)*(1.0+side*.6);
+  gl_PointSize=pointScale*(.7+seed.w*.8)*(1.0+side*.6*k)*mix(.75+.35*g3.z,1.0,max(k,1.0-ka));
 }`;
 
 const pointFragment = `#version 300 es
@@ -223,7 +243,7 @@ void main(){
 const UNIFORMS = ["projection", "centre", "radius", "height", "start", "arc", "tilt", "picture", "resolution", "time", "solid",
   "enter", "settle", "leave", "bird", "xCentre", "xAxisX", "xAxisY", "aspect", "pointScale",
   "birdPositions", "birdMatrix", "stageViewProj", "birdFrame", "birdShape", "swarmPositions", "swarmSize", "swarmShape",
-  "dim", "lift", "part", "morph", "fade", "openRect"];
+  "dim", "lift", "part", "morph", "fade", "openRect", "reach"];
 
 export type StripFrame = {
   time: number;
@@ -464,7 +484,7 @@ export async function createStripLayer(gl: WebGL2RenderingContext, mobile: boole
         a -= Math.round(a / PERIOD) * PERIOD;
         return a;
       });
-      lastAngles = present && f.enter > 0.7 && f.leave < 0.02 ? angles : [];
+      lastAngles = present && f.enter > 0.82 && f.leave < 0.02 ? angles : [];
       lastOpenAngles = angles;
       // The shot under the cursor eases forward; the others settle back.
       const ease6 = Math.min(1, delta * 6);
@@ -496,7 +516,7 @@ export async function createStripLayer(gl: WebGL2RenderingContext, mobile: boole
       if (!present) return;
 
       // The picture settles once the grains are in, and breaks as they leave.
-      const settle = ease(clamp((f.enter - 0.42) / 0.26));
+      const settle = ease(clamp((f.enter - 0.6) / 0.22));
       const solid = settle * (1 - ease(clamp((f.leave - 0.02) / 0.16)));
       // Far to near: the panels across the drum first; only those in view.
       const order = panels.map((_, i) => i)
@@ -531,6 +551,7 @@ export async function createStripLayer(gl: WebGL2RenderingContext, mobile: boole
       gl.bindVertexArray(pointVao);
       shared(up, f, narrow);
       gl.uniform1f(up.enter, f.enter);
+      gl.uniform1f(up.reach, narrow ? 1.0 : 1.6);
       gl.uniform1f(up.settle, settle);
       gl.uniform1f(up.leave, f.leave);
       gl.uniform2f(up.bird, f.bird[0], f.bird[1]);
