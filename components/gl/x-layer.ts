@@ -146,6 +146,11 @@ void main() {
   float speed=length(v);
   if(speed>14.0) v*=14.0/speed;
   p+=v*dt;
+  // Landed on the bird a grain is pinned to its point, not sprung toward
+  // it: a spring trails a flapping, turning bird and leaves a ghost of it.
+  float pin=smoothstep(.45,1.0,bi)*(1.0-gi)*(1.0-oi)*(1.0-rush);
+  p=mix(p,target,pin);
+  v*=1.0-pin;
   // Code while in flight, beads once settled on the X or the ring.
   float settled=max(gi,bi)*(1.0-smoothstep(.06,.45,length(target-p)/scale));
   float code=state.w+((1.0-settled)-state.w)*min(1.0,dt*3.5);
