@@ -695,6 +695,13 @@ void renderGrain(float id) {
   icy=mix(icy,mix(hueRgb(mix(hueHead,hueTail,birdAlong)),vec3(1.0),.45)*sparkle*1.3,.5);
   tint=mix(tint,icy,airborne*.9);
   alpha*=mix(1.0,trailFade,assembly);
+  // Sea → bird: grains still on their way are kept to a round glow that
+  // closes on the bird, so the gathering never shows the screen's corners.
+  {
+    float r=length((position-center)*vec2(aspect,1.0));
+    float reach=mix(1.5,.3,smoothstep(.05,.8,gather));
+    alpha*=mix(1.0,1.0-smoothstep(reach*.45,reach,r),smoothstep(0.0,.2,assembly)*(1.0-settle));
+  }
   // Services: grain by grain (staggered by seed, like the intro) the sea
   // takes on the section's violet / blue / magenta light, so the glass
   // cards read as lit by the same matter behind them.
