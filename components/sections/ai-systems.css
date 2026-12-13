@@ -78,6 +78,7 @@
 }
 @media (max-width: 639px) {
   .ais-stage { border-radius: 22px; min-height: 0; }
+  .ais-visual { height: 23.5rem; padding-inline: 1rem; }
   .ais-caption { flex-direction: column; align-items: start; gap: .8rem; }
   .ais-caption p { font-size: .95rem; min-height: 6.4em; }
   .ais-count { order: -1; font-size: 1.2rem; }

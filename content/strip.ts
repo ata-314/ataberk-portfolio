@@ -33,7 +33,6 @@ export const stripFilms: StripFilm[] = [
   { slug: "sega-metropark", title: "Sega Metropark", shots: [0.5, 6.5, 12] },
   { slug: "ala-cekmekoy-eylul", title: "ALA Çekmeköy Eylül", shots: [2.8, 10.4, 18.1] },
   { slug: "intaya-inox", title: "İntaya Inox", shots: [1.8, 6.8, 10] },
-  { slug: "sega-yapi", title: "Sega Yapı", shots: [1.6, 3.5, 8] },
 ];
 
 export const STRIP_SHOTS = 3;

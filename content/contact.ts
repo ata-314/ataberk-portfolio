@@ -89,7 +89,7 @@ export const contactPage: Record<Locale, ContactPage> = {
 // The free site review offer (components/contact/AuditOffer.tsx): one link and one
 // way back. What it looks at is what the owner reviews by hand; no promised turnaround.
 export const auditOffer: Record<Locale, {
-  intent: string; title: string; body: string; points: string[]; site: string; siteHint: string;
+  intent: string; badge: string; title: string; body: string; points: { title: string; text: string }[]; site: string; siteHint: string;
   reach: string; reachHint: string; send: string; sending: string; sentTitle: string; sentBody: string;
   badSite: string; badReach: string; error: string;
 }> = {
@@ -97,7 +97,13 @@ export const auditOffer: Record<Locale, {
     intent: "Ücretsiz site ön değerlendirmesi",
     title: "Siten müşteri getiriyor mu? Ücretsiz bakayım.",
     body: "Mevcut sitenin linkini bırak; telefonda nasıl göründüğüne, hızına, ilk ekranın ne anlattığına ve ziyaretçinin sana ulaşmasının ne kadar kolay olduğuna bakıp kısa bir değerlendirme göndereyim. Bağlayıcı değil, satış görüşmesi değil.",
-    points: ["Telefonda görünüm ve hız", "İlk ekran ve mesaj", "Form ve iletişim yolları", "Arama motoru temelleri"],
+    badge: "Ücretsiz · Bağlayıcı değil",
+    points: [
+      { title: "Telefonda görünüm ve hız", text: "Sayfa telefonda kaç saniyede açılıyor, düzen bozuluyor mu?" },
+      { title: "İlk ekran ve mesaj", text: "Ne yaptığın ve neden seni seçmeleri gerektiği ilk bakışta anlaşılıyor mu?" },
+      { title: "Form ve iletişim yolları", text: "Arama, WhatsApp ya da form: sana ulaşmak kaç adım sürüyor?" },
+      { title: "Arama motoru temelleri", text: "Başlıklar, açıklamalar ve sayfa yapısı Google'da bulunmana izin veriyor mu?" },
+    ],
     site: "Sitenin adresi",
     siteHint: "firman.com",
     reach: "Telefon (WhatsApp) ya da e-posta",
@@ -114,7 +120,13 @@ export const auditOffer: Record<Locale, {
     intent: "Free website review",
     title: "Is your website bringing in clients? I'll take a look, free.",
     body: "Leave your current site's link; I'll look at how it works on a phone, its speed, what the first screen says and how easy it is for a visitor to reach you, and send you a short review. No strings, no sales call.",
-    points: ["Phone layout and speed", "First screen and message", "Forms and ways to reach you", "Search basics"],
+    badge: "Free · No strings",
+    points: [
+      { title: "Phone layout and speed", text: "How fast does the page open on a phone, and does the layout hold?" },
+      { title: "First screen and message", text: "Is it clear at a glance what you do and why someone should pick you?" },
+      { title: "Forms and ways to reach you", text: "Call, WhatsApp or form: how many steps does it take to reach you?" },
+      { title: "Search basics", text: "Do the titles, descriptions and page structure let Google find you?" },
+    ],
     site: "Your website",
     siteHint: "yourcompany.com",
     reach: "Phone (WhatsApp) or email",

@@ -579,9 +579,9 @@ const tr: Guides = {
           h2: "WebGL ve Three.js: tarayıcıda gerçek zamanlı sahneler",
           body: [
             "WebGL, tarayıcının ekran kartını kullanarak 3B grafik çizmesini sağlar; Three.js bunun üstünde en yaygın kullanılan kütüphanedir. Bu sayede partikül sistemleri, shader efektleri ve ziyaretçinin çevirebildiği 3B modeller doğrudan sitenin içinde çalışır.",
-            "MODD-AI Web Experience'ta üretken sistemler sayfanın dokusunu oluşturuyor, kaydırma anlatının zamanlamasını yönetiyor; landing bir broşür değil, ürünün kendisinin bir kanıtı. Bu sitenin ana sayfasındaki partikül büst ve Lab sayfasındaki altı canlı deney de aynı teknolojiyle, Three.js ve React Three Fiber ile kuruldu.",
+            "MODD-AI Web Experience'ta üretken sistemler sayfanın dokusunu oluşturuyor, kaydırma anlatının zamanlamasını yönetiyor; landing bir broşür değil, ürünün kendisinin bir kanıtı. Bu sitenin ana sayfasındaki partikül sahneler de aynı teknolojiyle, Three.js ve React Three Fiber ile kuruldu.",
           ],
-          links: [{ label: "Lab: tarayıcıda canlı WebGL denemeleri", href: "/tr/lab" }, { label: "MODD-AI Web Experience", href: "/tr/work/modd-ai-web-experience" }],
+          links: [{ label: "MODD-AI Web Experience", href: "/tr/work/modd-ai-web-experience" }],
         },
         {
           h2: "3D modeller ve dijital ikiz",
@@ -1184,9 +1184,9 @@ const en: Guides = {
           h2: "WebGL and Three.js: real-time scenes in the browser",
           body: [
             "WebGL lets the browser draw 3D graphics on the graphics card; Three.js is the most widely used library on top of it. With them, particle systems, shader effects and 3D models the visitor can turn run right inside the site.",
-            "In MODD-AI Web Experience generative systems form the texture of the page and the scroll sets the timing of the story; the landing is not a brochure but proof of the product itself. The particle bust on this site's home page and the six live experiments on the Lab page are built with the same technology, Three.js and React Three Fiber.",
+            "In MODD-AI Web Experience generative systems form the texture of the page and the scroll sets the timing of the story; the landing is not a brochure but proof of the product itself. The particle scenes on this site's home page are built with the same technology, Three.js and React Three Fiber.",
           ],
-          links: [{ label: "Lab: live WebGL experiments in the browser", href: "/en/lab" }, { label: "MODD-AI Web Experience", href: "/en/work/modd-ai-web-experience" }],
+          links: [{ label: "MODD-AI Web Experience", href: "/en/work/modd-ai-web-experience" }],
         },
         {
           h2: "3D models and digital twins",

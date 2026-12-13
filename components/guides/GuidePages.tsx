@@ -124,6 +124,15 @@ export async function GuideHub({ locale }: { locale: Locale }) {
   const long = videos.filter((v) => !v.short);
   const shorts = videos.filter((v) => v.short);
   const topicCounts = [...new Set(articles.map((a) => a.service))].map((key) => ({ key, label: topicOf(key), count: articles.filter((a) => a.service === key).length }));
+  // The masthead's wall: the channel's Shorts and the brand films' first
+  // frames, all vertical, in three columns drifting in turn up and down.
+  const films = ["piyes-levent", "elega-gunesli", "eska-edition", "en-bostanci", "ala-cekmekoy", "dbh-group", "ucay-360"];
+  const tiles = shorts.slice(0, 14).flatMap((v, i) => {
+    const out: { kind: "short" | "film"; src: string }[] = [{ kind: "short", src: `https://i.ytimg.com/vi/${v.id}/oardefault.jpg` }];
+    if (i % 2 === 1 && films[(i - 1) / 2]) out.push({ kind: "film", src: `/reel/${films[(i - 1) / 2]}.jpg` });
+    return out;
+  });
+  const wall = [0, 1, 2].map((c) => tiles.filter((_, i) => i % 3 === c));
   const anchors = { articles: tr ? "yazilar" : "articles", videos: tr ? "videolar" : "videos" };
   const schema = {
     "@context": "https://schema.org",
@@ -148,14 +157,26 @@ export async function GuideHub({ locale }: { locale: Locale }) {
       <header className="mx-mast">
         <CodeRain className="mx-rain" />
         <div className="mx-mast-inner">
-          <h1>{g.hub.h1}</h1>
-          <div className="mx-mast-foot">
+          <div className="mx-mast-copy">
+            <h1>{g.hub.h1}</h1>
             <p className="mx-lead">{g.hub.lead}</p>
             <nav className="mx-counts" aria-label={tr ? "Bölümler" : "Sections"}>
               <a href={`#${anchors.articles}`}><b>{articles.length}</b>{tr ? "yazı" : "articles"}</a>
               <a href={`#${anchors.videos}`}><b>{long.length}</b>{tr ? "video" : "videos"}</a>
               <a href="#shorts"><b>{shorts.length}</b>Shorts</a>
             </nav>
+          </div>
+          <div className="mx-wall" aria-hidden="true">
+            {wall.map((column, c) => (
+              <div key={c} className="mx-wall-col" style={{ "--dur": `${46 + c * 9}s` } as React.CSSProperties}>
+                {[...column, ...column].map((item, i) => (
+                  <div key={i} className="mx-wall-card" data-kind={item.kind}>
+                    <Image src={item.src} alt="" fill sizes="11rem" unoptimized={item.src.startsWith("https://")} />
+                    {item.kind === "short" && <span className="mx-wall-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg></span>}
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </header>

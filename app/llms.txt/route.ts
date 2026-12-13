@@ -45,7 +45,6 @@ export function GET() {
     "",
     `- [About (TR)](${BASE_URL}/tr/about): ${site.tr.about.bio[0]}`,
     `- [About (EN)](${BASE_URL}/en/about): ${site.en.about.bio[0]}`,
-    `- [Lab](${BASE_URL}/en/lab): ${site.en.lab.lead}`,
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

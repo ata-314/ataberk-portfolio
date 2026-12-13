@@ -37,7 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: { languages: abs({ tr: contactPath("tr"), en: contactPath("en"), "x-default": contactPath("tr") }) },
     })),
-    ...pair("/lab", 0.6),
     ...(["tr", "en"] as const).map((l) => ({
       url: `${BASE}${privacyPath(l)}`,
       changeFrequency: "yearly" as const,

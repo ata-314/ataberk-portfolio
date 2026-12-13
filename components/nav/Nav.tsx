@@ -27,7 +27,6 @@ export function Nav({ locale, t }: { locale: Locale; t: SiteContent["nav"] }) {
     { href: `/${locale}#about`, id: "about", label: t.about },
     { href: `/${locale}#work`, id: "work", label: t.work },
     { href: `/${locale}#ai-systems`, id: "ai-systems", label: locale === "tr" ? "AI Sistemleri" : "AI Systems" },
-    { href: `/${locale}/lab`, id: "lab", label: t.lab },
     { href: guidePath(locale), id: "media", label: locale === "tr" ? "Medya" : "Media" },
   ];
   // The contact page, the one action, set apart from the section links.
@@ -69,7 +68,7 @@ export function Nav({ locale, t }: { locale: Locale; t: SiteContent["nav"] }) {
   const pill = useRef<HTMLSpanElement>(null);
   const [onScreen, setOnScreen] = useState<string | null>(null);
   const home = pathname === `/${locale}`;
-  const current = home ? onScreen : pathname.startsWith(`/${locale}/lab`) ? "lab" : pathname === guidePath(locale) || /^\/(tr\/rehber|en\/guides)\//.test(pathname) ? "media" : null;
+  const current = home ? onScreen : pathname === guidePath(locale) || /^\/(tr\/rehber|en\/guides)\//.test(pathname) ? "media" : null;
   const [hovered, setHovered] = useState<string | null>(null);
   // Site chrome waits for the home stage's opening (data-stage-intro); pages
   // without a stage have no opening, so the nav marks it done itself or the

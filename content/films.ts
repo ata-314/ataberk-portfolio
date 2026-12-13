@@ -27,7 +27,6 @@ const meta: Record<string, { seconds: number; published: string }> = {
   "sega-metropark": { seconds: 23, published: "2026-12-07" },
   "ala-cekmekoy-eylul": { seconds: 23, published: "2026-12-07" },
   "intaya-inox": { seconds: 15, published: "2026-12-07" },
-  "sega-yapi": { seconds: 13, published: "2026-12-07" },
 };
 
 export type Film = { slug: string; title: string; seconds: number; published: string; src: string; poster: string; description: string };
