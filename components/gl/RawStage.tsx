@@ -1311,7 +1311,7 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
       // While the film strip holds the screen the code swarm stays out of
       // it; it comes back as the strip's ring breaks into grains and gathers
       // into the X in its place.
-      xLayer.render(time, canvas.height, projection, smoothstep(hero, 0.035, 0.06) * (1 - smoothstep(portalThrough, 0.8, 1)) * (1 - swarmBack) * (1 - stripHold) * (1 - 0.96 * smoothstep(hero, 0.6, 0.72) * xToBird), xToBird * (1 - xGather));
+      xLayer.render(time, canvas.height, projection, smoothstep(hero, 0.035, 0.06) * (1 - smoothstep(portalThrough, 0.8, 1)) * (1 - swarmBack) * (1 - stripHold) * (1 - smoothstep(hero, 0.6, 0.72) * xToBird), xToBird * (1 - xGather));
       // The corridor rushes toward us on its own clock, and scrolling pushes
       // the flight on or back on top of it; its light cycles teal → pink →
       // blue and back over the ride.

@@ -511,7 +511,10 @@ export async function createXLayer(gl: WebGL2RenderingContext, mobile: boolean, 
       gl.uniform1i(ru.cols, cols);
       gl.enable(gl.DEPTH_TEST);
       gl.depthFunc(gl.LEQUAL);
-      gl.depthMask(true);
+      // On the bird the grains fade out over its skin: they stop writing
+      // depth there, or a faded grain would still hide the bird's own
+      // grains behind it and leave black specks.
+      gl.depthMask(onBird < 0.5);
       // Premultiplied, so grains fade in and out without dark discs.
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
