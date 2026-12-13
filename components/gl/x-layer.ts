@@ -119,7 +119,7 @@ void main() {
     vec3 ba=texelFetch(birdPositions,ivec2(bc.x,bf*5+bc.y),0).xyz;
     vec3 bb=texelFetch(birdPositions,ivec2(bc.x,((bf+1)%16)*5+bc.y),0).xyz;
     onBird=(birdMatrix*vec4(mix(ba,bb,fract(birdFrame)),1.0)).xyz;
-    bi=smoothstep(seed.z*.4,seed.z*.4+.6,toBird);
+    bi=smoothstep(seed.z*.5,seed.z*.5+.5,toBird);
   }
   vec3 target=mix(mix(mix(mix(letter,swarm,di),onBird,bi),onX,gi),onRing,oi);
   if(reset>.5) {outPos=vec4(target,1.0);outVel=vec4(0.0);return;}
@@ -128,8 +128,8 @@ void main() {
   vec3 v=texelFetch(velTex,px,0).xyz;
   // Springs: locked on the letter, loose in the swarm, firm but wobbly in
   // the X, locked again while the ring rushes the camera.
-  float free=di*(1.0-gi)*(1.0-bi*.9);
-  float k=mix(mix(mix(mix(90.0,2.6,di),26.0,bi),40.0,gi),90.0,rush);
+  float free=di*(1.0-gi)*(1.0-bi);
+  float k=mix(mix(mix(mix(90.0,2.6,di),70.0,bi),40.0,gi),90.0,rush);
   float damping=2.0*sqrt(k)*mix(mix(.95,.55,di),.95,rush);
   vec3 acc=(target-p)*k-v*damping;
   acc+=flow(p*.8/scale+vec3(0.0,time*.3,time*.1))*scale*(free*3.2+gi*.5)*(1.0-rush);
@@ -147,7 +147,7 @@ void main() {
   if(speed>14.0) v*=14.0/speed;
   p+=v*dt;
   // Code while in flight, beads once settled on the X or the ring.
-  float settled=gi*(1.0-smoothstep(.06,.45,length(target-p)/scale));
+  float settled=max(gi,bi)*(1.0-smoothstep(.06,.45,length(target-p)/scale));
   float code=state.w+((1.0-settled)-state.w)*min(1.0,dt*3.5);
   outPos=vec4(p,code);
   outVel=vec4(v,length(v));
@@ -168,6 +168,7 @@ uniform float presence;
 uniform float time;
 uniform float viewH;
 uniform float bead;
+uniform float onBird; // the swarm on the bird: beads take its plumage and shrink
 uniform int cols;
 out vec3 vBead;
 out vec3 vCodeColor;
@@ -197,6 +198,8 @@ void main() {
   vec3 lit=vec3(base)*vec3(.95,.98,1.02)+vec3(.55,.6,.62)*sheen;
   vec3 teal=vec3(.2,1.0,.85);
   vBead=mix(lit,lit*.6+teal*(.35+seed.w*.5),open*.6)+vec3(1.6)*glint*(.6+open)+vec3(.9,.95,1.0)*moving*.9;
+  vec3 plumage=mix(mix(vec3(.3,.9,.78),vec3(.62,.95,.45),seed.z),vec3(.66,.52,1.0),smoothstep(.55,1.0,seed.w));
+  vBead=mix(vBead,plumage*(.75+sheen*.6)+vec3(1.2)*glint,onBird);
   vCodeColor=mix(vec3(.92,.94,.9),vec3(.7,1.0,.55),seed.y*.5)*(.4+seed.z*.35)*(1.0+moving*.8);
   vGlint=glint;
   float depth=max(clip.w,.3);
@@ -204,7 +207,7 @@ void main() {
   vAlpha=presence*smoothstep(.35,1.4,depth);
   float beadPx=bead*scale*size*mix(1.0,1.2,open)*p11*viewH*.5/depth;
   float glyphPx=viewH/900.0*(9.0+seed.z*4.0);
-  gl_PointSize=clamp(mix(beadPx,glyphPx,vCode),1.5,64.0);
+  gl_PointSize=clamp(mix(beadPx*mix(1.0,.55,onBird),glyphPx,vCode),1.5,64.0);
 }`;
 
 const fragment = `#version 300 es
@@ -287,7 +290,7 @@ export async function createXLayer(gl: WebGL2RenderingContext, mobile: boolean, 
     buildProgram(gl, vertex, fragment, "X"),
   ]);
   const su = uniforms(simProgram, ["posTex", "velTex", "dataA", "dataB", "dataC", "viewProj", "invViewProj", "centre", "camRight", "camUp", "cursor", "cursorVel", "cursorOn", "aspect", "tanHalf", "letterZ", "scale", "yaw", "radius", "dissolve", "gather", "open", "rush", "time", "dt", "reset", "birdPositions", "birdMatrix", "birdFrame", "toBird"]);
-  const ru = uniforms(renderProgram, ["posTex", "velTex", "dataA", "dataB", "dataC", "viewProj", "p11", "scale", "open", "presence", "time", "viewH", "bead", "cols", "atlas"]);
+  const ru = uniforms(renderProgram, ["posTex", "velTex", "dataA", "dataB", "dataC", "viewProj", "p11", "scale", "open", "presence", "time", "viewH", "bead", "cols", "atlas", "onBird"]);
 
   // The structure: two crossed bars (length L, width W, thickness T) with
   // every grain on a face or edge, so the packed beads read as a solid.
@@ -484,7 +487,7 @@ export async function createXLayer(gl: WebGL2RenderingContext, mobile: boolean, 
     grains() {
       return live && sampled ? { texture: targets[read].pos, cols, rows } : null;
     },
-    render(time: number, viewH: number, projection: Float32Array, presence: number) {
+    render(time: number, viewH: number, projection: Float32Array, presence: number, onBird = 0) {
       if (!live || !sampled || presence < 0.005) return;
       gl.useProgram(renderProgram);
       bindData(ru);
@@ -496,6 +499,7 @@ export async function createXLayer(gl: WebGL2RenderingContext, mobile: boolean, 
       gl.uniform1f(ru.scale, lastScale);
       gl.uniform1f(ru.open, lastOpen);
       gl.uniform1f(ru.presence, presence);
+      gl.uniform1f(ru.onBird, onBird);
       gl.uniform1f(ru.time, time);
       gl.uniform1f(ru.viewH, viewH);
       gl.uniform1f(ru.bead, bead);

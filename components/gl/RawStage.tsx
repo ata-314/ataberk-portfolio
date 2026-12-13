@@ -1143,7 +1143,14 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
       // wings into spikes across the whole screen; sideways it stays within
       // ±0.1 so a drift never carries it off the narrow edge.
       // Phones pin the bird near the middle; only a reel screen moves it aside.
-      compose(birdMatrix, mobile ? [Math.max(-0.1, Math.min(0.1, flight.position[0] * 0.28)) + reelDodge * 0.6 * voyageHold, flight.position[1] * 0.75, Math.min(flight.position[2], 0.35)] : flight.position, flight.scale * (mobile ? 0.55 : 1), yaw, birdRoll, birdPitch);
+      // Into the film strip the bird turns to face us and flies at the
+      // camera, growing, while its grains leave for the band.
+      const approach = smoothstep(stripFrame.enter, 0, 0.26) * (1 - smoothstep(stripFrame.leave, 0.5, 0.8));
+      const birdAt: Vec3 = mobile ? [Math.max(-0.1, Math.min(0.1, flight.position[0] * 0.28)) + reelDodge * 0.6 * voyageHold, flight.position[1] * 0.75, Math.min(flight.position[2], 0.35)] : flight.position;
+      compose(birdMatrix,
+        [mix(birdAt[0], 0, approach), mix(birdAt[1], mobile ? 0.72 : 0.95, approach), mix(birdAt[2], mobile ? 1.6 : 2.4, approach)],
+        mix(flight.scale * (mobile ? 0.55 : 1), mobile ? 0.7 : 0.95, approach),
+        mix(yaw, Math.sin(time * 0.8) * 0.06, approach), mix(birdRoll, 0, approach), mix(birdPitch, -0.1, approach));
       // Folded wings hang below the body in the bake; in the dive they are
       // swept back along it instead (a shear of the wing axis toward the
       // tail) so the bird reads as one closed, falling dart.
@@ -1260,7 +1267,7 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
         if (xSampled !== key && xLayer.sample(stageW, stageH)) xSampled = key;
       }
       xGather = damp(xGather, smoothstep(xPath, 0, 0.35), 14, delta);
-      const xToBird = smoothstep(hero, 0.14, 0.62) * (1 - smoothstep(stripFrame.leave, 0.3, 0.5));
+      const xToBird = smoothstep(hero, 0.1, 0.44) * (1 - smoothstep(stripFrame.leave, 0.3, 0.5));
       const pull = portalThrough * portalThrough;
       xCentre[0] = 0;
       xCentre[1] = mix(0.2, mobile ? 0.1 : 0.12, voyageHold);
@@ -1269,7 +1276,7 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
         centre: xCentre,
         scale: (mobile ? 1.15 : 1.9) * (0.9 + xDense * 0.2) * (1 + xOpen * 0.35),
         yaw: Math.sin(time * 0.3) * 0.3 * (1 - xOpen),
-        dissolve: smoothstep(hero, 0.04, 0.3),
+        dissolve: smoothstep(hero, 0.04, 0.22),
         // The X becomes the bird: its grains land on the bird's skin as the
         // bird forms, and leave it again for the X once the strip has passed.
         toBird: xToBird,
@@ -1304,7 +1311,7 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
       // While the film strip holds the screen the code swarm stays out of
       // it; it comes back as the strip's ring breaks into grains and gathers
       // into the X in its place.
-      xLayer.render(time, canvas.height, projection, smoothstep(hero, 0.035, 0.06) * (1 - smoothstep(portalThrough, 0.8, 1)) * (1 - swarmBack) * (1 - stripHold) * (1 - 0.92 * smoothstep(xToBird, 0.86, 1)));
+      xLayer.render(time, canvas.height, projection, smoothstep(hero, 0.035, 0.06) * (1 - smoothstep(portalThrough, 0.8, 1)) * (1 - swarmBack) * (1 - stripHold) * (1 - 0.96 * smoothstep(hero, 0.52, 0.66) * xToBird), xToBird * (1 - xGather));
       // The corridor rushes toward us on its own clock, and scrolling pushes
       // the flight on or back on top of it; its light cycles teal → pink →
       // blue and back over the ride.
@@ -1321,7 +1328,7 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
       // The bird hands over to the film strip's grains, which start on its
       // skin, and is gone while the strip holds the screen; it comes back
       // under the X.
-      const birdAway = smoothstep(stripFrame.enter, 0.005, 0.03) * (1 - smoothstep(stripFrame.leave, 0.75, 1));
+      const birdAway = smoothstep(stripFrame.enter, 0.2, 0.36) * (1 - smoothstep(stripFrame.leave, 0.75, 1));
       const sculptureAlpha = smoothstep(intro, 0, 0.04) * (1 - birdAway);
       sculpture.render(canvas.width, canvas.height, time, sculptureAlpha,
         scanSmooth[0] / (8.2 * Math.tan(Math.PI / 8) * (stageW / stageH)),

@@ -179,7 +179,7 @@ void main(){
   // Each grain leaves at its own moment, spread evenly over the first part
   // of the slide-in, so the band fills evenly everywhere at once.
   vec2 path=home-from;
-  k=ease((enter-.01-fract(seed.x*13.7+seed.w*5.1)*.26)/.24);
+  k=ease((enter-.12-fract(seed.x*13.7+seed.w*5.1)*.26)/.24);
   vec2 pos=from+path*k+vec2(-path.y,path.x)*sin(k*3.1416)*.06*(seed.z-.5);
   // Out: into the X, a grain on one of its two bars.
   float q=ease((leave-.03-seed.x*.3)/.42);
@@ -195,7 +195,7 @@ void main(){
   float steady=smoothstep(.4,.85,abs(home.x))*.65;
   float alpha=mix(1.0,steady,settle*k);
   alpha=max(alpha,smoothstep(0.0,.12,leave));
-  alpha*=(1.0-smoothstep(.55,.85,leave))*step(.001,enter);
+  alpha*=(1.0-smoothstep(.55,.85,leave))*smoothstep(.05,.14,enter);
   alpha*=mix(smoothstep(.1,.4,-p.z),1.0,q)*(1.0-smoothstep(1.25,1.6,abs(start+uv.x*arc)));
   alpha*=fade;
   // Bird or code colours where they start, the films' once on the band.
@@ -464,7 +464,7 @@ export async function createStripLayer(gl: WebGL2RenderingContext, mobile: boole
         a -= Math.round(a / PERIOD) * PERIOD;
         return a;
       });
-      lastAngles = present && f.enter > 0.7 && f.leave < 0.02 ? angles : [];
+      lastAngles = present && f.enter > 0.78 && f.leave < 0.02 ? angles : [];
       lastOpenAngles = angles;
       // The shot under the cursor eases forward; the others settle back.
       const ease6 = Math.min(1, delta * 6);
@@ -496,7 +496,7 @@ export async function createStripLayer(gl: WebGL2RenderingContext, mobile: boole
       if (!present) return;
 
       // The picture settles once the grains are in, and breaks as they leave.
-      const settle = ease(clamp((f.enter - 0.42) / 0.26));
+      const settle = ease(clamp((f.enter - 0.52) / 0.24));
       const solid = settle * (1 - ease(clamp((f.leave - 0.02) / 0.16)));
       // Far to near: the panels across the drum first; only those in view.
       const order = panels.map((_, i) => i)
