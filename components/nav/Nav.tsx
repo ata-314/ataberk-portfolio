@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/lib/i18n";
 import type { SiteContent } from "@/content/site";
+import { guidePath } from "@/content/guides";
 import { translatePath } from "@/content/services";
 import { contactPage, contactPath } from "@/content/contact";
 import { scrollState } from "../three/scroll-state";
@@ -27,6 +28,7 @@ export function Nav({ locale, t }: { locale: Locale; t: SiteContent["nav"] }) {
     { href: `/${locale}#work`, id: "work", label: t.work },
     { href: `/${locale}#ai-systems`, id: "ai-systems", label: locale === "tr" ? "AI Sistemleri" : "AI Systems" },
     { href: `/${locale}/lab`, id: "lab", label: t.lab },
+    { href: guidePath(locale), id: "media", label: locale === "tr" ? "Medya" : "Media" },
   ];
   // The contact page, the one action, set apart from the section links.
   const cta = { href: contactPath(locale), label: contactPage[locale].cta };
@@ -67,7 +69,7 @@ export function Nav({ locale, t }: { locale: Locale; t: SiteContent["nav"] }) {
   const pill = useRef<HTMLSpanElement>(null);
   const [onScreen, setOnScreen] = useState<string | null>(null);
   const home = pathname === `/${locale}`;
-  const current = home ? onScreen : pathname.startsWith(`/${locale}/lab`) ? "lab" : null;
+  const current = home ? onScreen : pathname.startsWith(`/${locale}/lab`) ? "lab" : pathname === guidePath(locale) || /^\/(tr\/rehber|en\/guides)\//.test(pathname) ? "media" : null;
   const [hovered, setHovered] = useState<string | null>(null);
   // Site chrome waits for the home stage's opening (data-stage-intro); pages
   // without a stage have no opening, so the nav marks it done itself or the

@@ -44,10 +44,10 @@ type Guides = {
 const tr: Guides = {
   base: "rehber",
   hub: {
-    title: "Rehber: Web Sitesi, Yapay Zeka ve Tasarım",
+    title: "Medya | Web Tasarımı, Gayrimenkul Lansmanı ve Yapay Zekâ",
     description: "Konut projesi lansman sitesinden özel AI agent'lara: proje başlatmadan önce sorulan sorulara, gerçek işlerden örneklerle cevaplar.",
-    h1: "Rehber",
-    lead: "Bir projeye başlamadan önce sorulan sorulara uzun ve net cevaplar. Örnekler, yaptığım gerçek işlerden.",
+    h1: "Medya",
+    lead: "Bir web sitesi kaça mal olur? Bir tanıtım filmi için hangi görseller gerekir? Projeni planlarken aklına gelen soruları, yaptığım işlerden örneklerle yanıtlıyorum.",
   },
   labels: {
     all: "Tüm yazılar", read: "Oku", updated: "Güncellendi", published: "Yayınlandı", sources: "Kaynaklar", related: "Yazıda geçen işler", service: "İlgili hizmet",
@@ -651,10 +651,10 @@ const tr: Guides = {
 const en: Guides = {
   base: "guides",
   hub: {
-    title: "Guides: Websites, AI and Design",
+    title: "Media | Web Design, Property Launches and AI",
     description: "From real estate launch websites to custom AI agents: long answers to the questions asked before a project starts, with examples from real work.",
-    h1: "Guides",
-    lead: "Long, plain answers to the questions people ask before starting a project. The examples come from work I have shipped.",
+    h1: "Media",
+    lead: "What does a website cost? Which images do you need for a launch film? Explore the questions that come up before a project, with examples from my work.",
   },
   labels: {
     all: "All guides", read: "Read", updated: "Updated", published: "Published", sources: "Sources", related: "Work cited", service: "Related service",
@@ -1257,9 +1257,102 @@ const en: Guides = {
 tr.items.push(...hiringGuides.tr, ...realEstateGuides.tr);
 en.items.push(...hiringGuides.en, ...realEstateGuides.en);
 
+tr.items.push({
+  "key": "property-film-assets",
+  "slug": "gayrimenkul-tanitim-filmi-icin-gerekli-gorseller",
+  "title": "Gayrimenkul tanıtım filmi için hangi görseller gerekir?",
+  "h1": "Gayrimenkul tanıtım filmi için hangi görseller gerekir?",
+  "description": "Mimari render, kat planı ve marka dosyalarını bir konut projesinin AI tanıtım filmi için nasıl hazırlarsın? Örnek brief ve teslim listesi.",
+  "lead": "Başlangıç için projenin onaylı dış cephe görselini, filmde göstermek istediğin alanların renderlarını ve logonu bir araya getir. Her görselin yanına neyi gösterdiğini ve hangi detayların aynen korunacağını yaz.",
+  "published": "2026-12-13",
+  "updated": "2026-12-13",
+  "service": "ai-art",
+  "work": [
+    "oneavex-ai-studio"
+  ],
+  "keywords": [
+    "gayrimenkul tanıtım filmi",
+    "mimari renderdan video",
+    "konut projesi film briefi"
+  ],
+  "faq": [
+    {
+      "q": "Dosyaları nasıl onaya hazırlamalıyım?",
+      "a": "Güncel renderları tek klasörde topla. Dosya adlarına blok, açı ve sürümü yaz. Satış ekibinden biriyle görüntüleri ve son karedeki iletişim bilgisini birlikte onayla."
+    }
+  ],
+  "sections": [
+    {
+      "h2": "Renderları sahneye göre nasıl seçerim?",
+      "body": [
+        "Önce izleyicinin neyi hatırlamasını istediğini seç. Örneğin avlu öne çıkacaksa bir genel yerleşim ve avluyu insan ölçeğinde gösteren bir açı gönder. İki açı aynı tasarım sürümünden gelsin. Kat planını da ekle ki avlunun hangi blokların arasında olduğu anlaşılabilsin."
+      ]
+    },
+    {
+      "h2": "Henüz çekim yoksa ne gönderebilirim?",
+      "body": [
+        "Onaylı renderları başlangıç noktası olarak kullan. Referans fotoğraflarını ayrı bir klasöre koy ve her birine neden seçildiğini yaz. Örneğin başka bir projenin akşam fotoğrafı ışık için referans olabilir. O fotoğraftaki deniz manzarasının senin projene ait olmadığı açık olsun."
+      ]
+    },
+    {
+      "h2": "Dikey ve yatay film için brief nasıl değişir?",
+      "body": [
+        "Filmin gösterileceği yerleri ilk gün belirt. Telefon ekranındaki dikey kadraj, geniş bir cephede iki yan bloğu kesebilir. Önemli iki cephe varsa, bunları iki ayrı planda göstermeyi storyboard aşamasında kararlaştır. Son kare için logo, proje adı ve iletişim adresini gönder."
+      ]
+    }
+  ]
+});
+
+en.items.push({
+  "key": "property-film-assets",
+  "slug": "images-for-a-property-launch-film",
+  "title": "Which images do I need for a property launch film?",
+  "h1": "Which images do I need for a property launch film?",
+  "description": "Prepare architectural renders, floor plans and brand files for an AI property film, with a practical brief for horizontal and vertical edits.",
+  "lead": "Start with an approved exterior view, renders of the spaces the film will feature and the project logo. Label each view with its location and the architectural details the film must preserve.",
+  "published": "2026-12-13",
+  "updated": "2026-12-13",
+  "service": "ai-art",
+  "work": [
+    "oneavex-ai-studio"
+  ],
+  "keywords": [
+    "property launch film",
+    "architectural renders to video",
+    "property video brief"
+  ],
+  "faq": [
+    {
+      "q": "How should I prepare files for approval?",
+      "a": "Gather the current renders in one folder. Name each file by building, view and revision. Have the sales team confirm the visuals and contact details for the closing frame."
+    }
+  ],
+  "sections": [
+    {
+      "h2": "Which renders should I choose?",
+      "body": [
+        "Choose what viewers should remember. For a courtyard-led story, send a site overview and a view of the courtyard at eye level. Use the same design revision for both. Include a plan so the editor can locate the courtyard between the right buildings."
+      ]
+    },
+    {
+      "h2": "What if there is no footage yet?",
+      "body": [
+        "Use approved architectural renders as the starting material. Put mood references in a separate folder and explain what each illustrates. A dusk photograph from another development can guide lighting. Mark its sea view as belonging to the reference location."
+      ]
+    },
+    {
+      "h2": "What changes for a vertical cut?",
+      "body": [
+        "List the screens where the film will play before approving the storyboard. A vertical crop of a wide elevation may lose a building on each side. If both elevations matter, plan a separate shot for each. Supply the logo, project name and contact destination for the closing frame."
+      ]
+    }
+  ]
+});
+
 export const guides: Record<Locale, Guides> = { tr, en };
 
-export const guidePath = (locale: Locale, slug?: string) => `/${locale}/${guides[locale].base}${slug ? `/${slug}` : ""}`;
+export const guidePath = (locale: Locale, slug?: string) =>
+  slug ? `/${locale}/${guides[locale].base}/${slug}` : locale === "tr" ? "/tr/medya" : "/en/media";
 
 // Words in the article body, and reading time at a steady 200 words a minute.
 export const wordCount = (g: Guide) =>

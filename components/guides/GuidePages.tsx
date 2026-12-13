@@ -10,13 +10,18 @@ import { Footer } from "@/components/sections/HomeSections";
 import { ContactBlock } from "@/components/contact/ContactPage";
 import { PageHero, SubSection, Faq } from "@/components/page/PageHero";
 import { PageMotion } from "@/components/page/PageMotion";
+import Image from "next/image";
+import { channelVideos } from "@/lib/channel-videos";
+import { VideoStage, ShortsRail } from "./ChannelGallery";
+import { MediaArchive, type MediaStory } from "./MediaArchive";
 import { CodeRain } from "@/components/sections/CodeRain";
+import "./media.css";
 import { ReadingProgress } from "./ReadingProgress";
 import "@/components/page/subpage.css";
 import "./guides.css";
 import { ldJson } from "@/lib/ld";
 
-// The guides hub (/tr/rehber, /en/guides) and one page per article: plain,
+// The media hub (/tr/medya, /en/media) and one page per article: plain,
 // server-rendered reading pages for people and answer engines alike, each with
 // its contents, short answers (FAQPage) and the work it cites.
 
@@ -68,7 +73,7 @@ function GuideCard({ locale, item, i }: { locale: Locale; item: Guide; i: number
         <span className="text-sm text-bone-dim">
           {readingMinutes(item)} {g.labels.minutes}
         </span>
-        <h2 className="font-display mt-4 text-2xl font-semibold tracking-[-0.03em] text-balance md:text-3xl">{item.h1}</h2>
+        <h3 className="font-display mt-4 text-2xl font-semibold tracking-[-0.03em] text-balance md:text-3xl">{item.h1}</h3>
         <p>{item.description}</p>
         <ul className="sub-chips mt-6">
           {item.keywords.slice(0, 3).map((k) => (
@@ -83,8 +88,43 @@ function GuideCard({ locale, item, i }: { locale: Locale; item: Guide; i: number
   );
 }
 
-export function GuideHub({ locale }: { locale: Locale }) {
+export async function GuideHub({ locale }: { locale: Locale }) {
   const g = guides[locale];
+  const tr = locale === "tr";
+  const topics: Record<string, string> = tr
+    ? { "real-estate": "Gayrimenkul lansmanı", "web-design": "Web tasarımı", "web-dev": "Web geliştirme", "ai-art": "AI film üretimi", ai: "AI agent ve otomasyon" }
+    : { "real-estate": "Property launches", "web-design": "Web design", "web-dev": "Web development", "ai-art": "AI film production", ai: "AI agents and automation" };
+  // One cover per article, each from the work the article cites, none repeated.
+  const covers: Record<string, string> = {
+    "property-film-assets": "/reel/piyes-levent.jpg",
+    "ai-commercial": "/reel/dbh-group.jpg",
+    "real-estate-launch": "/work/ala-cekmekoy/d3.jpg",
+    "construction-website": "/work/dbh-group/d1.jpg",
+    "foreign-buyer-website": "/work/fidan-property/d1.jpg",
+    "hiring-website": "/work/the-lock/d1.jpg",
+    "website-timeline": "/work/ucay-360/d3.jpg",
+    "website-cost": "/work/the-lock/d3.jpg",
+    "corporate-website": "/work/dbh-group/d3.jpg",
+    "interactive-website": "/work/ala-cekmekoy/d2.jpg",
+    "custom-ai-agent": "/work/moddteam-login.jpg",
+  };
+  const topicOf = (key: string) => topics[key] ?? services[locale].items.find((service) => service.key === key)?.name ?? key;
+  const articles = [...g.items].sort((a, b) => b.published.localeCompare(a.published));
+  const stories: MediaStory[] = articles.map((item) => ({
+    href: guidePath(locale, item.slug),
+    title: item.h1,
+    description: item.description,
+    topic: topicOf(item.service),
+    topicKey: item.service,
+    minutes: `${readingMinutes(item)} ${g.labels.minutes}`,
+    image: covers[item.key] ?? "/work/ala-cekmekoy.jpg",
+  }));
+  const featured = articles.find((item) => item.key === "property-film-assets") ?? articles[0];
+  const videos = await channelVideos();
+  const long = videos.filter((v) => !v.short);
+  const shorts = videos.filter((v) => v.short);
+  const topicCounts = [...new Set(articles.map((a) => a.service))].map((key) => ({ key, label: topicOf(key), count: articles.filter((a) => a.service === key).length }));
+  const anchors = { articles: tr ? "yazilar" : "articles", videos: tr ? "videolar" : "videos" };
   const schema = {
     "@context": "https://schema.org",
     "@type": "Blog",
@@ -104,22 +144,54 @@ export function GuideHub({ locale }: { locale: Locale }) {
     })),
   };
   return (
-    <main id="content" className="sub-page relative z-10">
-      <PageMotion />
-      <div className="guide-hub-head">
-        <CodeRain className="guide-hub-rain" />
-        <PageHero
-          crumbs={[{ label: services[locale].labels.home, href: `/${locale}` }, { label: g.hub.h1 }]}
-          title={g.hub.h1}
-          lead={g.hub.lead}
-        />
-      </div>
-      <div className="sub-body">
-        <ul className="guide-grid">
-          {g.items.map((item, i) => (
-            <GuideCard key={item.slug} locale={locale} item={item} i={i} />
-          ))}
-        </ul>
+    <main id="content" className="sub-page mx-page relative z-10">
+      <header className="mx-mast">
+        <CodeRain className="mx-rain" />
+        <div className="mx-mast-inner">
+          <h1>{g.hub.h1}</h1>
+          <div className="mx-mast-foot">
+            <p className="mx-lead">{g.hub.lead}</p>
+            <nav className="mx-counts" aria-label={tr ? "Bölümler" : "Sections"}>
+              <a href={`#${anchors.articles}`}><b>{articles.length}</b>{tr ? "yazı" : "articles"}</a>
+              <a href={`#${anchors.videos}`}><b>{long.length}</b>{tr ? "video" : "videos"}</a>
+              <a href="#shorts"><b>{shorts.length}</b>Shorts</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-shell">
+        {featured && (
+          <section className="mx-lead-grid" aria-label={tr ? "Öne çıkan" : "Featured"}>
+            <Link href={guidePath(locale, featured.slug)} className="mx-feature">
+              <div className="mx-feature-film" aria-hidden="true">
+                {["piyes-levent", "elega-gunesli", "eska-edition"].map((film) => (
+                  <div key={film}><Image src={`/reel/${film}.jpg`} alt="" fill preload sizes="(max-width: 900px) 34vw, 20vw" /></div>
+                ))}
+              </div>
+              <div className="mx-feature-copy">
+                <p className="mx-meta">{tr ? "Yeni yazı" : "New article"}<span>·</span>{date(featured.published, locale)}<span>·</span>{readingMinutes(featured)} {g.labels.minutes}</p>
+                <h2>{featured.h1}</h2>
+                <p className="mx-feature-lead">{featured.lead}</p>
+                <span className="mx-cta">{tr ? "Yazıyı oku" : "Read the article"} <span aria-hidden="true">↗</span></span>
+              </div>
+            </Link>
+            <aside className="mx-topics" aria-labelledby="mx-topics-title">
+              <h2 id="mx-topics-title">{tr ? "Konular" : "Topics"}</h2>
+              <ul>
+                {topicCounts.map((t) => (
+                  <li key={t.key}>
+                    <a href={`#${tr ? "konu-" : "topic-"}${t.key}`}><span>{t.label}</span><b>{t.count}</b></a>
+                  </li>
+                ))}
+              </ul>
+              <a className="mx-link" href={`#${anchors.videos}`}>{tr ? "Videolara geç" : "Jump to videos"} <span aria-hidden="true">↓</span></a>
+            </aside>
+          </section>
+        )}
+        <MediaArchive locale={locale} stories={stories} id={anchors.articles} />
+        <VideoStage videos={long} locale={locale} />
+        <ShortsRail videos={shorts} locale={locale} />
       </div>
       <Footer t={site[locale].footer} name={site[locale].name} locale={locale} />
       <JsonLd data={schema} />

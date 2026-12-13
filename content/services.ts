@@ -694,6 +694,7 @@ export function translatePath(pathname: string, from: Locale, to: Locale) {
   const [, , base, slug] = pathname.split("/");
   if (base === contactBase[from]) return contactPath(to);
   if (base === privacyBase[from]) return privacyPath(to);
+  if (pathname === guidePath(from)) return guidePath(to);
   if (base === guides[from].base) {
     const key = slug ? getGuide(from, slug)?.key : undefined;
     const target = key ? guides[to].items.find((g) => g.key === key) : undefined;
