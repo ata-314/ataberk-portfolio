@@ -81,6 +81,8 @@ uniform vec2 resolution;
 uniform vec3 grade;
 uniform float amount;
 uniform float ring;
+uniform float streak;
+uniform float letterbox;
 out vec4 color;
 float hash(vec2 p) {p=fract(p*vec2(443.897,441.423));p+=dot(p,p.yx+19.19);return fract((p.x+p.y)*p.x);}
 vec3 aces(vec3 x) {return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.0,1.0);}
@@ -95,6 +97,16 @@ void main() {
   c.g=texture(scene,uv).g;
   c.b=texture(scene,uv+shift).b;
   c+=texture(bloom,uv).rgb*bloomStrength;
+  // Anamorphic flare: the glow smeared along the horizon, cool-tinted.
+  if(streak>.001) {
+    vec3 flare=vec3(0.0);
+    for(int i=1;i<=20;i++) {
+      float o=(float(i)-.5+hash(uv*resolution+float(i)))*.011;
+      float w=1.0-float(i)/21.0;
+      flare+=(texture(bloom,uv+vec2(o,0.0)).rgb+texture(bloom,uv-vec2(o,0.0)).rgb)*w*w;
+    }
+    c+=flare*vec3(.45,.75,1.0)*.1*streak;
+  }
   c=aces(c*1.08);
   // Grade: shadows lean toward the chapter's tint, highlights stay clean.
   float luma=dot(c,vec3(.2126,.7152,.0722));
@@ -106,7 +118,9 @@ void main() {
   vec3 spectrum=clamp(abs(mod((rr-.41)*60.0+vec3(0.0,4.0,2.0),6.0)-3.0)-1.0,0.0,1.0);
   c+=spectrum*exp(-pow((rr-.46)/.05,2.0))*ring*.13;
   c+=(hash(uv*resolution+fract(time*61.0)*113.0)-.5)*grain;
-  color=vec4(max(mix(base,c,amount),0.0),1.0);
+  // Scope bars: the frame closes to a cinema ratio.
+  float bar=smoothstep(.5-letterbox,.5-letterbox+1.5/resolution.y,abs(centred.y));
+  color=vec4(max(mix(base,c,amount),0.0)*(1.0-bar),1.0);
 }`;
 
 type Target = { fbo: WebGLFramebuffer | null; tex: WebGLTexture | null; w: number; h: number };
@@ -120,7 +134,7 @@ export async function createPost(gl: WebGL2RenderingContext) {
   const bu = loc(bright, ["source", "threshold"]);
   const du = loc(down, ["source", "texel"]);
   const uu = loc(up, ["source", "texel"]);
-  const cu = loc(composite, ["scene", "bloom", "bloomStrength", "aberration", "grain", "time", "resolution", "grade", "amount", "ring"]);
+  const cu = loc(composite, ["scene", "bloom", "bloomStrength", "aberration", "grain", "time", "resolution", "grade", "amount", "ring", "streak", "letterbox"]);
   const vao = gl.createVertexArray();
 
   const makeTarget = (w: number, h: number, depth: boolean): Target & { depth: WebGLRenderbuffer | null } => {
@@ -180,7 +194,7 @@ export async function createPost(gl: WebGL2RenderingContext) {
       gl.viewport(0, 0, w, h);
       return scene.fbo;
     },
-    finish(time: number, look: { bloom: number; threshold: number; aberration: number; grain: number; grade: [number, number, number]; amount: number; ring: number }) {
+    finish(time: number, look: { bloom: number; threshold: number; aberration: number; grain: number; grade: [number, number, number]; amount: number; ring: number; streak?: number; letterbox?: number }) {
       if (!scene) return;
       gl.bindVertexArray(vao);
       gl.disable(gl.BLEND);
@@ -230,6 +244,8 @@ export async function createPost(gl: WebGL2RenderingContext) {
       gl.uniform3f(cu.grade, look.grade[0], look.grade[1], look.grade[2]);
       gl.uniform1f(cu.amount, look.amount);
       gl.uniform1f(cu.ring, look.ring);
+      gl.uniform1f(cu.streak, look.streak ?? 0);
+      gl.uniform1f(cu.letterbox, look.letterbox ?? 0);
       pass(composite, null, scene.w, scene.h);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     },

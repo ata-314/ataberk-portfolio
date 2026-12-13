@@ -1170,8 +1170,11 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
       flap = (flapPhase + toHold * holdAmount + 1) % 1;
 
       // A short dolly-in settles the camera as the field assembles.
+      // X → bird → films plays as one shot: the camera arcs round the
+      // gathering bird and comes back square for the film band.
+      const cineArc = Math.sin(smoothstep(hero, 0.1, 0.8) * Math.PI) * (1 - smoothstep(stripFrame.enter, 0, 0.2));
       const camera: Vec3 = [
-        Math.sin(hero * Math.PI) * 0.14,
+        Math.sin(hero * Math.PI) * 0.14 + cineArc * (mobile ? 0.5 : 1.3),
         -0.02 - hero * 0.03,
         mix(10.4, 8.2 - hero * 1.5 * (1 - finale), introEase),
       ];
@@ -1385,15 +1388,24 @@ export function RawStage({ onReady }: { onReady?: () => void }) {
       work.renderFront(sceneTarget);
       // A film in focus on the reel is kept clear: less bloom and fringing.
       const reelClear = reel.focus(reelPosition).focus * tunnelIn;
+      // The shot's film look: scope bars close as the X lets go, the glow
+      // swells as the bird completes and again as it bursts at the lens, and
+      // everything clears before the films are on screen.
+      const cine = smoothstep(hero, 0.08, 0.3) * (1 - smoothstep(stripFrame.enter, 0.4, 0.68));
+      const formBeat = smoothstep(hero, 0.42, 0.6) * (1 - smoothstep(hero, 0.62, 0.9));
+      const burstBeat = smoothstep(stripFrame.enter, 0.02, 0.2) * (1 - smoothstep(stripFrame.enter, 0.26, 0.5));
+      const beat = Math.max(formBeat * 0.7, burstBeat);
       post?.finish(time, {
-        bloom: (0.8 + warp * 0.35) * (1 - reelClear * 0.45),
-        threshold: 0.72 + reelClear * 0.2,
+        bloom: (0.8 + warp * 0.35) * (1 - reelClear * 0.45) + cine * (0.05 + beat * 0.4),
+        threshold: 0.72 + reelClear * 0.2 - cine * beat * 0.1,
+        streak: cine * (0.15 + beat * 0.85),
+        letterbox: cine * (mobile ? 0.06 : 0.095),
         // The work backdrop is fine grains: colour fringing and film grain
         // would smear them into static, so both ease off there.
         aberration: (0.02 + warp * 0.05) * (1 - workAmount * 0.85) * (1 - reelClear * 0.8),
         grain: 0.04 * (1 - workAmount * 0.75),
         grade: [0.0, 0.25, 0.3],
-        amount: Math.max(tunnelIn, xOpen * voyageHold, workAmount * 0.9),
+        amount: Math.max(tunnelIn, xOpen * voyageHold, workAmount * 0.9, cine),
         ring: tunnelIn * (1 - reelClear * 0.85),
       });
       prevBird.set(birdMatrix);
