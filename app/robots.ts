@@ -1,16 +1,22 @@
 import type { MetadataRoute } from "next";
 import { BASE_URL } from "@/lib/url";
 
-// AI crawlers in two named groups so each can be changed on its own: search
-// and answer bots fetch pages to show and cite them; training bots/tokens
-// decide whether content may train models. Both are allowed (the owner's
-// standing choice); changing one group must not touch the other. Private
-// stats and the API stay out for everyone.
-const AI_SEARCH_BOTS = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "PerplexityBot"];
-const AI_TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended"];
+// Crawlers in named groups so each can be changed on its own.
+// - Search engines index pages (Googlebot, Bingbot fall under "*").
+// - AI search and answer bots fetch pages to show and cite them.
+// - AI training bots and tokens decide whether content may train models.
+// All three are allowed: the owner's standing choice (2026-12-07). To stop
+// training use without touching search, change only AI_TRAINING_BOTS to
+// `disallow: "/"`.
+// robots.txt is a crawling hint, not protection: /stats is behind a password
+// and the API validates every request on its own.
+const AI_SEARCH_BOTS = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"];
+const AI_TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot"];
 
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/stats", "/api/"];
+  // Private statistics, the API, embeddable tool frames and the search index
+  // file are not pages to list.
+  const disallow = ["/stats", "/api/", "/embed/", "/search-index/"];
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow },

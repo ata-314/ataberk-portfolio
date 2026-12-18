@@ -1,0 +1,607 @@
+/* The free tools' workbench, in the site's matter: ink, bone and lime, glass
+   panels on hairlines, Archivo for titles and a code mono for results.
+   Controls on the left, the result held beside them on wide screens. */
+
+.tk {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .tk {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.5rem;
+  }
+  .tk-wide {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  }
+  .tk-out {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.tk-controls,
+.tk-result {
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015) 55%, rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 40px 90px -60px rgba(0, 0, 0, 0.95);
+}
+.tk-controls {
+  padding: clamp(1.1rem, 2.2vw, 1.75rem);
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Groups: a title on a hairline, the fields under it. */
+.tk-group {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.tk-group + .tk-group {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.tk-group > legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+}
+.tk-group-body {
+  margin-top: 1rem;
+  display: grid;
+  gap: 1.1rem;
+}
+.tk-group-body.tk-cols,
+.tk-cols {
+  display: grid;
+  gap: 1.1rem;
+}
+@media (min-width: 560px) {
+  .tk-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tk-field {
+  min-width: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.tk-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--bone);
+}
+.tk-optional {
+  font-weight: 400;
+  color: var(--bone-dim);
+}
+.tk-hint {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--bone-dim);
+}
+
+.tk-input,
+.tk-select select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--bone);
+  /* 16px keeps iOS from zooming the page on focus. */
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.tk-input::placeholder {
+  color: color-mix(in srgb, var(--bone-dim) 65%, transparent);
+}
+.tk-input:hover,
+.tk-select select:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.tk-input:focus-visible,
+.tk-select select:focus-visible {
+  outline: none;
+  border-color: var(--lime);
+  background: rgba(200, 255, 62, 0.04);
+}
+.tk-area {
+  resize: vertical;
+  min-height: 5.2rem;
+}
+.tk-select {
+  position: relative;
+}
+.tk-select select {
+  appearance: none;
+  padding-right: 2.4rem;
+  cursor: pointer;
+}
+.tk-select::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid var(--bone-dim);
+  border-bottom: 1.5px solid var(--bone-dim);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.tk-select option {
+  background: var(--coal);
+  color: var(--bone);
+}
+.tk-number {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.tk-number span {
+  flex: none;
+  font-size: 0.9rem;
+  color: var(--bone-dim);
+}
+
+/* Option pills: the chosen one takes the lime. */
+.tk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tk-chip {
+  min-height: 2.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--bone-dim);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.tk-chip:hover:not(:disabled) {
+  color: var(--bone);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.tk-chip:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.tk-chip[aria-checked="true"],
+.tk-chip[aria-pressed="true"] {
+  color: var(--lime);
+  border-color: rgba(200, 255, 62, 0.6);
+  background: rgba(200, 255, 62, 0.09);
+}
+.tk-chip:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Range */
+.tk-range {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.tk-range input {
+  flex: 1;
+  min-width: 0;
+  height: 1.6rem;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.tk-range input::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lime) var(--fill, 50%), rgba(255, 255, 255, 0.14) var(--fill, 50%));
+}
+.tk-range input::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.tk-range input::-moz-range-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--lime);
+}
+.tk-range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: -0.47rem;
+  border-radius: 999px;
+  background: var(--bone);
+  border: 0;
+  box-shadow: 0 0 0 4px rgba(200, 255, 62, 0.18);
+}
+.tk-range input::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  background: var(--bone);
+  border: 0;
+  box-shadow: 0 0 0 4px rgba(200, 255, 62, 0.18);
+}
+.tk-range output {
+  flex: none;
+  min-width: 3.2rem;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--bone);
+}
+.tk-marks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--bone-dim);
+}
+
+/* Switch */
+.tk-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  min-height: 2.4rem;
+  color: var(--bone);
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+.tk-switch-track {
+  flex: none;
+  width: 2.5rem;
+  height: 1.45rem;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background-color 0.3s ease;
+}
+.tk-switch-track span {
+  display: block;
+  width: calc(1.45rem - 4px);
+  height: calc(1.45rem - 4px);
+  border-radius: 999px;
+  background: var(--bone);
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.tk-switch[aria-checked="true"] .tk-switch-track {
+  background: var(--lime);
+}
+.tk-switch[aria-checked="true"] .tk-switch-track span {
+  transform: translateX(1.05rem);
+  background: var(--ink);
+}
+
+/* Tabs */
+.tk-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin: 0 clamp(1.1rem, 2.2vw, 1.75rem) 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tk-tabs::-webkit-scrollbar {
+  display: none;
+}
+.tk-tab {
+  flex: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  color: var(--bone-dim);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+.tk-tab:hover {
+  color: var(--bone);
+}
+.tk-tab[aria-selected="true"] {
+  background: var(--bone);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Result */
+.tk-result {
+  overflow: hidden;
+}
+.tk-result-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2.2vw, 1.5rem) clamp(1.1rem, 2.2vw, 1.75rem) 1rem;
+}
+.tk-result-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.tk-result-head span {
+  font-size: 0.8rem;
+  color: var(--bone-dim);
+  white-space: nowrap;
+}
+.tk-result-body {
+  margin: 0 clamp(0.6rem, 1.4vw, 1rem);
+  padding: clamp(1rem, 2vw, 1.4rem);
+  min-height: 11rem;
+  max-height: min(58svh, 34rem);
+  overflow: auto;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel) transparent;
+}
+.tk-result-body pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--bone);
+}
+.tk-result-body pre.tk-plain {
+  font-family: inherit;
+  font-size: 1.02rem;
+}
+.tk-empty {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--bone-dim);
+}
+.tk-note {
+  padding: 0.9rem clamp(1.1rem, 2.2vw, 1.75rem) 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--bone-dim);
+}
+.tk-note strong {
+  color: var(--bone);
+  font-weight: 600;
+}
+.tk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem clamp(1.1rem, 2.2vw, 1.75rem) clamp(1.1rem, 2.2vw, 1.5rem);
+}
+.tk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.6rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--bone);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+}
+.tk-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+}
+.tk-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.tk-btn-primary {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  box-shadow: 0 10px 28px -14px rgba(200, 255, 62, 0.7);
+}
+.tk-btn-primary:hover:not(:disabled) {
+  border-color: var(--lime);
+  background: var(--lime);
+  box-shadow: 0 14px 34px -14px rgba(200, 255, 62, 0.9);
+}
+
+/* A list of separate results */
+.tk-list {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 clamp(0.6rem, 1.4vw, 1rem);
+  max-height: min(64svh, 40rem);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel) transparent;
+}
+.tk-list li {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.tk-list p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--bone);
+}
+.tk-list li > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.tk-list li > div span {
+  font-size: 0.8rem;
+  color: var(--bone-dim);
+}
+.tk-list .tk-btn {
+  min-height: 2.1rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.82rem;
+}
+.tk-result > .tk-empty {
+  margin: 0 clamp(1.1rem, 2.2vw, 1.75rem);
+}
+
+/* Example starters */
+.tk-examples {
+  display: grid;
+  gap: 0.6rem;
+}
+.tk-examples > span {
+  font-size: 0.82rem;
+  color: var(--bone-dim);
+}
+.tk-examples > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tk-example {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  color: var(--bone);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.tk-example:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.tk-local {
+  font-size: 0.8rem;
+  color: var(--bone-dim);
+}
+
+/* Numbers a calculator reports */
+.tk-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 clamp(0.6rem, 1.4vw, 1rem);
+}
+.tk-stat {
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.tk-stat dt {
+  font-size: 0.8rem;
+  color: var(--bone-dim);
+}
+.tk-stat dd {
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.tk-stat-wide {
+  grid-column: 1 / -1;
+}
+.tk-stat[data-accent] dd {
+  color: var(--lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-chip,
+  .tk-btn,
+  .tk-switch-track span {
+    transition: none;
+  }
+}
+
+/* Aspect ratio calculator: the frame drawn to scale, and the size ladder. */
+.ar-frame {
+  display: grid;
+  place-items: center;
+  height: 11rem;
+  margin: 0.5rem clamp(0.6rem, 1.4vw, 1rem) 0;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.ar-frame > div {
+  display: grid;
+  place-items: center;
+  max-width: 82%;
+  max-height: 8.5rem;
+  height: 8.5rem;
+  border: 1px solid var(--lime);
+  border-radius: 0.35rem;
+  background: rgba(200, 255, 62, 0.07);
+  transition: aspect-ratio 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.ar-frame span {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--lime);
+}
+.ar-table {
+  width: calc(100% - 2 * clamp(1.1rem, 2.2vw, 1.75rem));
+  margin: 1rem clamp(1.1rem, 2.2vw, 1.75rem) 0;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.ar-table caption {
+  padding-bottom: 0.5rem;
+  text-align: left;
+  font-size: 0.82rem;
+  color: var(--bone-dim);
+}
+.ar-table th,
+.ar-table td {
+  padding: 0.55rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  font-weight: 500;
+}
+.ar-table th {
+  font-family: var(--font-mono);
+  color: var(--bone);
+}
+.ar-table td {
+  text-align: right;
+  color: var(--bone-dim);
+}

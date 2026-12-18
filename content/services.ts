@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n";
 import { contactBase, contactPath } from "@/content/contact";
 import { guides, guidePath, getGuide } from "@/content/guides";
 import { privacyBase, privacyPath } from "@/content/privacy";
+import type { Topic } from "@/content/hub/types";
 
 // Service pages: one per discipline people search for, each grounded in real
 // work from content/work.ts. Same rule as the rest of the site: no invented
@@ -26,6 +27,9 @@ export type Service = {
   problems?: { name: string; desc: string }[];
   guides?: string[]; // guide keys worth reading beyond those tied to this service
   updated?: string; // ISO date of the last real content change (sitemap lastmod)
+  topics?: Topic[]; // joins the page to articles, tools, prompts and cases (lib/hub/graph.ts)
+  tools?: string[]; // keys of free tools (content/hub/tools) shown on the page
+  costFactors?: { name: string; desc: string }[]; // what moves the price, never a price
 };
 
 type Services = {

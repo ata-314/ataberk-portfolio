@@ -1,0 +1,128 @@
+/* Link-in-bio page: one narrow column made for a phone held in one hand.
+   No stage, no blur, no web fonts beyond the site's own: it has to be up
+   before the in-app browser finishes sliding in. */
+.lk-page {
+  min-height: 100svh;
+  background:
+    radial-gradient(60% 40% at 80% 0%, rgb(200 255 62 / 0.12), transparent 70%),
+    radial-gradient(50% 35% at 0% 30%, rgb(138 230 255 / 0.06), transparent 70%),
+    var(--ink);
+}
+.lk-wrap {
+  margin-inline: auto;
+  max-width: 30rem;
+  padding: clamp(5.5rem, 14vh, 7.5rem) 1.1rem 3rem;
+  display: grid;
+  gap: 2rem;
+}
+.lk-head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.lk-mark {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1.25rem;
+  object-fit: contain;
+}
+.lk-head h1 {
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.lk-handle {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--lime);
+}
+.lk-lead {
+  margin-top: 0.9rem;
+  max-width: 22rem;
+  line-height: 1.5;
+  color: var(--bone-dim);
+}
+.lk-h2 {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--bone-dim);
+}
+.lk-list {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+}
+.lk-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.1rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.045);
+  transition: border-color 0.3s ease, transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.3s ease;
+}
+.lk-link > span:first-child {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.lk-link b {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.lk-link small {
+  font-size: 0.84rem;
+  color: var(--bone-dim);
+}
+.lk-link > span:last-child {
+  color: var(--lime);
+  transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.lk-link:hover {
+  border-color: rgba(200, 255, 62, 0.5);
+}
+.lk-link:hover > span:last-child {
+  transform: translateX(0.25rem);
+}
+.lk-link:active {
+  transform: scale(0.985);
+}
+.lk-link[data-accent] {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+.lk-link[data-accent] small,
+.lk-link[data-accent] > span:last-child {
+  color: rgba(10, 10, 11, 0.72);
+}
+.lk-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.lk-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--bone-dim);
+}
+.lk-foot {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--bone-dim);
+}

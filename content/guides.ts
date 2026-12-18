@@ -1,6 +1,13 @@
 import type { Locale } from "@/lib/i18n";
 import { hiringGuides } from "@/content/guides-hiring";
 import { realEstateGuides } from "@/content/guides-real-estate";
+import { trafficGuidesA } from "@/content/guides-traffic-a";
+import { trafficGuidesB } from "@/content/guides-traffic-b";
+import { clientGuidesA } from "@/content/guides-client-a";
+import { clientGuidesB } from "@/content/guides-client-b";
+import { expertGuidesA } from "@/content/guides-expert-a";
+import { expertGuidesB } from "@/content/guides-expert-b";
+import type { PromptCategory, Topic } from "@/content/hub/types";
 
 // Guides (/tr/rehber, /en/guides): long answers to the questions clients search
 // before they hire, each tied to a service and to real work. Same rule as the
@@ -15,6 +22,9 @@ export type GuideSection = {
   list?: string[];
   table?: { caption: string; rows: string[][] };
   links?: { label: string; href: string }[];
+  steps?: string[]; // a numbered procedure
+  code?: { lang: string; text: string }; // a block the reader copies (prompt, command, config)
+  video?: { id: string; title: string }; // a YouTube video from the owner's channel
 };
 
 export type Guide = {
@@ -32,6 +42,13 @@ export type Guide = {
   keywords: string[]; // the searches this guide answers (meta keywords, Article schema, topic chips)
   faq: { q: string; a: string }[]; // short answers, also as FAQPage data
   sources?: { label: string; url: string }[]; // primary sources for technical or legal claims
+  topics?: Topic[]; // joins the article to tools, prompts and cases (lib/hub/graph.ts); falls back to its service's topics
+  tools?: string[]; // keys of free tools (content/hub/tools) the article leads to
+  prompts?: PromptCategory[]; // prompt library categories worth reading next
+  category?: "traffic" | "client" | "expert"; // editorial line: how-to, buying decision, craft
+  // "draft": written but not verified against sources or real work yet. Drafts
+  // are never built, listed, linked or put in the sitemap.
+  status?: "published" | "draft";
 };
 
 type Guides = {
@@ -1349,6 +1366,23 @@ en.items.push({
   ]
 });
 
+
+// The platform's articles (how-to, buying decision and craft lines), one file per batch.
+for (const batch of [trafficGuidesA, trafficGuidesB, clientGuidesA, clientGuidesB, expertGuidesA, expertGuidesB]) {
+  tr.items.push(...batch.tr);
+  en.items.push(...batch.en);
+}
+
+// Drafts stay in the files and out of the site; an article only goes live with its pair.
+const liveKeys = (items: Guide[]) => new Set(items.filter((g) => g.status !== "draft").map((g) => g.key));
+const both = (() => {
+  const a = liveKeys(tr.items);
+  const b = liveKeys(en.items);
+  return new Set([...a].filter((k) => b.has(k)));
+})();
+tr.items = tr.items.filter((g) => both.has(g.key));
+en.items = en.items.filter((g) => both.has(g.key));
+
 export const guides: Record<Locale, Guides> = { tr, en };
 
 export const guidePath = (locale: Locale, slug?: string) =>
@@ -1356,7 +1390,7 @@ export const guidePath = (locale: Locale, slug?: string) =>
 
 // Words in the article body, and reading time at a steady 200 words a minute.
 export const wordCount = (g: Guide) =>
-  [g.lead, ...g.sections.flatMap((s) => [...s.body, ...(s.list ?? []), ...(s.table?.rows.flat() ?? [])])]
+  [g.lead, ...g.sections.flatMap((s) => [...s.body, ...(s.list ?? []), ...(s.steps ?? []), ...(s.table?.rows.flat() ?? [])])]
     .join(" ")
     .split(/\s+/)
     .filter(Boolean).length;
