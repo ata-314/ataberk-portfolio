@@ -90,9 +90,7 @@ Read `components/tools/kit.tsx` first, and the reference tool
   or `Date.now()` during render; use the seeded `rng`.
 - Results are produced by rules, templates and arithmetic in the browser. Say
   so in the entry's `engineNote`. Never present a template result as if a
-  model wrote it. A tool may offer an optional model-backed mode only through
-  a server route that keeps the key on the server (see `lib/ai/`), and must
-  keep working without it.
+  model wrote it. No tool calls a model API (owner decision, 2026-12-19).
 - Touch targets ≥ 40px, inputs 16px text, full keyboard use, visible focus,
   `aria-live` on results (the kit handles these).
 - Pure logic (parsers, calculators, prompt builders) is exported so tests can

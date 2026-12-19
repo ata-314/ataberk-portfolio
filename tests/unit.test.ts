@@ -4,7 +4,6 @@ import assert from "node:assert/strict";
 import { fold, matches, score } from "@/lib/hub/fold";
 import { nodes, related } from "@/lib/hub/graph";
 import { allPaths, indexXml, sitemapEntries, sitemapNames, urlsetXml } from "@/lib/seo/sitemaps";
-import { cleanField, parseBody, parseImage, toLines } from "@/lib/ai/validate";
 import { contrast, normalizeHex, oklchToHex, hexToOklch, buildPalette, ramp } from "@/components/tools/palette/logic";
 import { generation } from "@/components/tools/video-cost/logic";
 import { baseline, estimate } from "@/components/tools/website-cost/logic";
@@ -117,16 +116,6 @@ test("meta tool escapes what it prints and shows a readable address", () => {
   assert.ok(!headHtml('"><script>', "a").includes("<script>"));
   assert.match(displayUrl("https://www.site.com/a/b"), /^site\.com › a › b/);
   assert.equal(nearestRatio(1920, 1080).toString().includes("16"), true);
-});
-
-test("AI endpoint rejects what it should", () => {
-  assert.equal(parseBody({ task: "other", locale: "tr", input: {} }).ok, false);
-  assert.equal(parseBody({ task: "polish-prompt", locale: "tr", input: { prompt: "a" }, extra: 1 }).ok, false);
-  assert.equal(parseBody({ task: "polish-prompt", locale: "tr", input: { prompt: "a" } }).ok, true);
-  assert.equal(parseImage("data:image/svg+xml;base64,AAAA").ok, false);
-  assert.equal(parseImage(`data:image/png;base64,${Buffer.from("not a png").toString("base64")}`).ok, false);
-  assert.equal(cleanField("a\u202eb\u0000c", 10), "abc");
-  assert.equal(toLines('1. "One"\n- Two'), "One\nTwo");
 });
 
 test("sign-up tokens are random and stored hashed", () => {

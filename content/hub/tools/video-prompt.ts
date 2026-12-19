@@ -15,10 +15,10 @@ export const videoPrompt: ToolEntry = {
     tr: "Sahneyi, kamera hareketini ve ışığı tarif et. Türkçe veya İngilizce video promptunu metin ya da JSON olarak indir.",
     en: "Plan a shot with camera moves, lighting and continuity cues. Export a Turkish or English video prompt as text or JSON.",
   },
-  engine: "ai-optional",
+  engine: "rules",
   engineNote: {
-    tr: "Metin tarayıcıda kurallarla hazırlanır. İsteğe bağlı yapay zekâ düzenlemesi yalnızca seçildiğinde çalışır.",
-    en: "Rules compose the prompt in your browser. Optional AI editing runs only on request.",
+    tr: "Metin tarayıcıda kurallarla hazırlanır. Bir yapay zekâ modeli çalışmaz, yazdıkların gönderilmez.",
+    en: "Rules compose the prompt in your browser. No AI model runs and nothing you type is sent.",
   },
   steps: {
     tr: [

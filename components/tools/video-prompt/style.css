@@ -31,7 +31,7 @@
   cursor: pointer;
 }
 .vp-icon:disabled { opacity: .35; cursor: default; }
-.vp-icon:enabled:hover, .vp-icon[aria-pressed=true], .vp-scene-n, .vp-order-n, .vp-ai { color: var(--lime); }
+.vp-icon:enabled:hover, .vp-icon[aria-pressed=true], .vp-scene-n, .vp-order-n { color: var(--lime); }
 .vp-order-name, .vp-scene-time { flex: 1; }
 .vp-move-n { margin-inline-start: .5em; font-weight: 700; }
 .vp-move-help { min-height: 3em; }

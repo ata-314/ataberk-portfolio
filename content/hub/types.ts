@@ -44,10 +44,9 @@ export type CtaKind = "film" | "web" | "agent" | "brand" | "general";
 export type ToolEntry = Base & {
   category: ToolCategory;
   lead: L<string>; // one or two sentences under the h1
-  // How results are produced, said plainly on the page: "rules" tools run in
-  // the browser from templates and maths; "ai-optional" tools do the same and
-  // can call a model only when the server has a key.
-  engine: "rules" | "ai-optional";
+  // How results are produced, said plainly on the page: every tool runs in
+  // the browser from templates and maths, and none calls a model.
+  engine: "rules";
   engineNote: L<string>;
   steps: L<string[]>; // how to use it
   useCases: L<{ name: string; desc: string }[]>;

@@ -2,7 +2,7 @@
 
 import type { Locale } from "@/lib/i18n";
 import { Btn, Chips, CopyButton, Examples, Group, Output, ResultList, ShareButton, Switch, TextInput, Workbench, kitText, rng, useSeed, useToolState } from "@/components/tools/kit";
-import { langOptions, socialText, useSocialAi, type Lang } from "@/components/tools/social-shared";
+import { langOptions, socialText, type Lang } from "@/components/tools/social-shared";
 import { STYLES, type Style } from "./data";
 import { BIO_LIMIT, buildBios, buildNameFields, type Layout } from "./logic";
 
@@ -55,7 +55,6 @@ export default function BioTool({ locale }: { locale: Locale }) {
   const s = socialText[locale];
   const { state, set, replace, reset, shareUrl } = useToolState<State>(KEY, initial);
   const [seed, reroll] = useSeed();
-  const ai = useSocialAi(locale);
   const lang: Lang = state.lang || locale;
   const bios = buildBios(state, lang, rng(seed));
   const names = buildNameFields(state);
@@ -87,7 +86,7 @@ export default function BioTool({ locale }: { locale: Locale }) {
           <Group title={s.output}>
             <Chips label={s.outLang} value={lang} onChange={(v) => v && set({ lang: v })} options={langOptions(locale)} />
           </Group>
-          <p className="tk-local">{s.engine}{ai.can ? ` ${s.aiSends}` : ""}</p>
+          <p className="tk-local">{s.engine}</p>
         </>
       }
       output={
@@ -99,17 +98,9 @@ export default function BioTool({ locale }: { locale: Locale }) {
           actions={
             <>
               <Btn primary onClick={reroll} disabled={!bios.length}>{k.regenerate}</Btn>
-              {ai.can && (
-                <Btn
-                  disabled={ai.busy || !state.what.trim()}
-                  onClick={() => ai.run({ tool: KEY, topic: state.what, audience: state.who, tone: t.styles[state.style], language: lang, extra: [state.name && `name: ${state.name}`, state.proof && `proof typed by the user: ${state.proof}`, state.location && `location: ${state.location}`, state.cta && `call to action: ${state.cta}`, `emoji: ${state.emoji ? "allowed" : "none"}`].filter(Boolean).join("; ") })}
-                >
-                  {ai.busy ? s.aiBusy : s.ai}
-                </Btn>
-              )}
               <CopyButton text={bios.join("\n\n")} locale={locale} toolKey={KEY} primary={false} label={s.copyAll} />
               <ShareButton url={shareUrl} title={t.result} locale={locale} toolKey={KEY} />
-              <Btn onClick={() => { reset(); ai.clear(); }}>{k.clear}</Btn>
+              <Btn onClick={reset}>{k.clear}</Btn>
             </>
           }
         >
@@ -118,13 +109,6 @@ export default function BioTool({ locale }: { locale: Locale }) {
             <>
               <p className="tk-note" style={{ paddingBottom: "0.6rem" }}><strong>{t.nameField}</strong></p>
               <ResultList items={names} locale={locale} toolKey={KEY} meta={(item) => `${item.length} ${k.chars}`} />
-            </>
-          )}
-          {ai.error && <p className="tk-note" role="status">{ai.error}</p>}
-          {ai.lines.length > 0 && (
-            <>
-              <p className="tk-note" style={{ paddingBottom: "0.6rem" }}><strong>{s.aiLabel}</strong></p>
-              <ResultList items={ai.lines} locale={locale} toolKey={KEY} meta={meta} />
             </>
           )}
         </Output>

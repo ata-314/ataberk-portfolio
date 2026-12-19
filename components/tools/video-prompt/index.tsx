@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { videoModel, videoModels } from "@/content/hub/video-models";
-import { aiErrorText, runAi, useAiStatus } from "@/lib/ai/client";
 import { useSaved } from "@/lib/hub/store";
 import {
   Btn, Chips, CopyButton, DownloadButton, Group, LocalNote, MultiChips, Output, Select, ShareButton, Slider, Switch, Tabs, TextArea, TextInput, Workbench,
@@ -18,8 +17,7 @@ import "./style.css";
 
 // The AI video prompt generator. The prompt is composed in the browser by the
 // rules in builder.ts; the chosen model only changes what the data in
-// content/hub/video-models.ts says it supports. A language model is involved
-// only when the visitor presses "Polish with AI" and the server offers it.
+// content/hub/video-models.ts says it supports. No language model is involved.
 
 const RESOLUTIONS = ["720p", "1080p", "4K"];
 const RATES = ["24", "25", "30", "60"];
@@ -35,10 +33,7 @@ export default function VideoPromptTool({ locale, seedance = false }: { locale: 
   const { state: savedState, set, replace, reset, shareUrl } = useToolState<VideoPromptState>(KEY, initial);
   const state = seedance ? { ...savedState, model: "seedance" } : savedState;
   const [seed, reroll] = useSeed();
-  const ai = useAiStatus();
   const saved = useSaved(KEY);
-  const [polished, setPolished] = useState<{ source: string; text: string } | null>(null);
-  const [aiState, setAiState] = useState<{ busy: boolean; error: string }>({ busy: false, error: "" });
   const [outSeen, setOutSeen] = useState(false);
   const outRef = useRef<HTMLDivElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
@@ -48,13 +43,10 @@ export default function VideoPromptTool({ locale, seedance = false }: { locale: 
   const kind: OutputKind = (OUTPUTS as readonly string[]).includes(state.output) ? (state.output as OutputKind) : "detailed";
   const lang = promptLang(state);
   const fit = fitModel(state, model);
-  const rules = buildPrompt(state, model, kind);
-  const fromModel = polished !== null && polished.source === rules;
-  const shown = fromModel ? polished.text : rules;
+  const shown = buildPrompt(state, model, kind);
   const shots = shotList(state);
   const duration = durationOf(state);
   const tabName: Record<OutputKind, string> = { detailed: t.tDetailed, paragraph: t.tParagraph, short: t.tShort, multi: t.tMulti, json: t.tJson, negative: t.tNegative };
-  const canPolish = ai.available && ai.tasks.includes("polish-prompt") && kind !== "json" && kind !== "negative";
 
   // The phone bar offers "Preview" until the prompt panel is on screen.
   useEffect(() => {
@@ -67,14 +59,6 @@ export default function VideoPromptTool({ locale, seedance = false }: { locale: 
 
   const remember = () => saved.add(shown, [tabName[kind], modelName ?? t.generic].join(" · "));
   const jump = () => (outSeen ? topRef.current : outRef.current)?.scrollIntoView({ block: "start" });
-  const polish = async () => {
-    setAiState({ busy: true, error: "" });
-    const source = rules;
-    const res = await runAi("polish-prompt", locale, { prompt: source, language: lang });
-    if (res.ok && res.text.trim()) setPolished({ source, text: res.text.trim() });
-    setAiState({ busy: false, error: res.ok ? "" : aiErrorText[locale][res.error] });
-  };
-
   const opts = (ids: readonly string[], table: Record<string, { name: string; phrase?: string }>): Option[] =>
     ids.map((id) => ({ value: id, label: table[id] ? capitalize(table[id].name, locale) : id, note: table[id]?.phrase }));
   const withNone = (options: Option[]): Option[] => [{ value: "", label: t.none }, ...options];
@@ -245,12 +229,6 @@ export default function VideoPromptTool({ locale, seedance = false }: { locale: 
         tabs={<Tabs label={t.tabs} value={kind} onChange={(v) => set({ output: v })} options={OUTPUTS.map((o) => ({ value: o, label: tabName[o] }))} />}
         note={
           <>
-            {fromModel && <p className="vp-ai">{t.aiLabel}</p>}
-            {aiState.error && (
-              <p className="vp-ai" role="alert">
-                {aiState.error}
-              </p>
-            )}
             <details className="vp-notes" open>
               <summary>
                 {t.notes} · {notes.length}
@@ -285,16 +263,10 @@ export default function VideoPromptTool({ locale, seedance = false }: { locale: 
               )}
             </span>
             <ShareButton url={shareUrl} title={t.prompt} locale={locale} toolKey={KEY} />
-            {canPolish && !fromModel && (
-              <Btn onClick={polish} disabled={aiState.busy || !rules.trim()} title={t.polishTitle}>
-                {aiState.busy ? t.polishing : t.polish}
-              </Btn>
-            )}
-            {fromModel && <Btn onClick={() => setPolished(null)}>{t.back}</Btn>}
           </>
         }
       >
-        <div className="tk-result-body vp-body" aria-live="polite" tabIndex={0} data-ai={fromModel ? "" : undefined}>
+        <div className="tk-result-body vp-body" aria-live="polite" tabIndex={0}>
           {shown.trim() ? <pre>{shown}</pre> : <p className="tk-empty">{kind === "negative" ? t.emptyNegative : t.empty}</p>}
         </div>
       </Output>

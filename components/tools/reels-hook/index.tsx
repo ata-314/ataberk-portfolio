@@ -2,7 +2,7 @@
 
 import type { Locale } from "@/lib/i18n";
 import { Btn, Chips, CopyButton, Examples, Group, MultiChips, Output, ResultList, ShareButton, TextInput, Workbench, kitText, rng, useSeed, useToolState } from "@/components/tools/kit";
-import { langOptions, socialText, useSocialAi, type Lang } from "@/components/tools/social-shared";
+import { langOptions, socialText, type Lang } from "@/components/tools/social-shared";
 import { HOOK_TYPES, VIDEO_TYPES, type HookType, type VideoType } from "./data";
 import { PACE, buildHooks, formatHook, type Pace } from "./logic";
 
@@ -61,7 +61,6 @@ export default function ReelsHookTool({ locale }: { locale: Locale }) {
   const s = socialText[locale];
   const { state, set, replace, reset, shareUrl } = useToolState<State>(KEY, initial);
   const [seed, reroll] = useSeed();
-  const ai = useSocialAi(locale);
   const lang: Lang = state.lang || locale;
   // Labels inside the results follow the result language, not the page.
   const labels = { say: text[lang].say, text: text[lang].onScreen, visual: text[lang].visual };
@@ -91,7 +90,7 @@ export default function ReelsHookTool({ locale }: { locale: Locale }) {
           <Group title={s.output}>
             <Chips label={s.outLang} value={lang} onChange={(v) => v && set({ lang: v })} options={langOptions(locale)} />
           </Group>
-          <p className="tk-local">{s.engine}{ai.can ? ` ${s.aiSends}` : ""}</p>
+          <p className="tk-local">{s.engine}</p>
         </>
       }
       output={
@@ -103,28 +102,13 @@ export default function ReelsHookTool({ locale }: { locale: Locale }) {
           actions={
             <>
               <Btn primary onClick={reroll} disabled={!items.length}>{k.regenerate}</Btn>
-              {ai.can && (
-                <Btn
-                  disabled={ai.busy || !state.topic.trim()}
-                  onClick={() => ai.run({ tool: KEY, topic: state.topic, audience: state.audience, tone: state.types.join(", "), language: lang, extra: [`video type: ${state.videoType}`, state.niche && `niche: ${state.niche}`, state.proof && `claim typed by the user: ${state.proof}`].filter(Boolean).join("; ") })}
-                >
-                  {ai.busy ? s.aiBusy : s.ai}
-                </Btn>
-              )}
               <CopyButton text={items.join("\n\n")} locale={locale} toolKey={KEY} primary={false} label={s.copyAll} />
               <ShareButton url={shareUrl} title={t.result} locale={locale} toolKey={KEY} />
-              <Btn onClick={() => { reset(); ai.clear(); }}>{k.clear}</Btn>
+              <Btn onClick={reset}>{k.clear}</Btn>
             </>
           }
         >
           <ResultList items={items} locale={locale} toolKey={KEY} meta={(item) => metaOf.get(item) ?? ""} />
-          {ai.error && <p className="tk-note" role="status">{ai.error}</p>}
-          {ai.lines.length > 0 && (
-            <>
-              <p className="tk-note" style={{ paddingBottom: "0.6rem" }}><strong>{s.aiLabel}</strong></p>
-              <ResultList items={ai.lines} locale={locale} toolKey={KEY} />
-            </>
-          )}
         </Output>
       }
     />

@@ -1,11 +1,8 @@
-import { useCallback, useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import { aiErrorText, runAi, useAiStatus } from "@/lib/ai/client";
 
 // Shared by the rule-based writing tools (caption, reels-hook, youtube-title,
-// bio, seo-meta): safe slot filling for user text, seeded picking, hashtag
-// normalisation and the optional model-backed mode. Everything except the
-// hook at the bottom is pure, so each tool's logic.ts can be unit tested.
+// bio, seo-meta): safe slot filling for user text, seeded picking and hashtag
+// normalisation. Everything is pure, so each tool's logic.ts can be unit tested.
 
 export type Lang = "tr" | "en";
 export type Slots = Record<string, string>;
@@ -155,14 +152,12 @@ export function buildHashtags(topic: string, keywords: string[], count: number, 
 export const socialText = {
   tr: {
     output: "Çıktı", outLang: "Sonuç dili", langTr: "Türkçe", langEn: "İngilizce", copyAll: "Tümünü kopyala",
-    engine: "Sonuçlar kural tabanlıdır: denenmiş metin yazarlığı kalıpları senin yazdıklarınla doldurulur, bir yapay zekâ modeli yazmaz. Bu kısım tarayıcında çalışır, yazdıkların gönderilmez. Sonuçları taslak olarak gör ve kendi sesine göre düzelt.",
-    ai: "Yapay zekâ ile yaz", aiBusy: "Yazılıyor…", aiLabel: "Model tarafından yazıldı", aiSends: "Bu düğme, doldurduğun alanları modele iletmek için sunucuya gönderir.",
+    engine: "Sonuçlar kural tabanlıdır: denenmiş metin yazarlığı kalıpları senin yazdıklarınla doldurulur, bir yapay zekâ modeli yazmaz. Araç tarayıcında çalışır, yazdıkların gönderilmez. Sonuçları taslak olarak gör ve kendi sesine göre düzelt.",
     need: "Başlamak için ilk alanı doldur.", more: "Daha fazla alan doldurdukça daha çok kalıp kullanılabilir.",
   },
   en: {
     output: "Output", outLang: "Result language", langTr: "Turkish", langEn: "English", copyAll: "Copy all",
-    engine: "Results are rule-based: proven copywriting structures are filled with what you type. No AI model writes them. This part runs in your browser and nothing you type is sent. Treat the results as drafts and edit them into your own voice.",
-    ai: "Write with AI", aiBusy: "Writing…", aiLabel: "Written by the model", aiSends: "This button sends the fields you filled to the server so the model can read them.",
+    engine: "Results are rule-based: proven copywriting structures are filled with what you type. No AI model writes them. The tool runs in your browser and nothing you type is sent. Treat the results as drafts and edit them into your own voice.",
     need: "Fill the first field to start.", more: "The more fields you fill, the more structures can be used.",
   },
 } as const;
@@ -171,37 +166,3 @@ export const langOptions = (locale: Locale) => [
   { value: "tr" as const, label: socialText[locale].langTr },
   { value: "en" as const, label: socialText[locale].langEn },
 ];
-
-// ── Optional model-backed mode ────────────────────────────────────────────
-
-// Offered only when the server reports a configured model with the
-// "social-copy" task. A failure leaves the rule-based results untouched.
-export function useSocialAi(locale: Locale) {
-  const status = useAiStatus();
-  const [busy, setBusy] = useState(false);
-  const [lines, setLines] = useState<string[]>([]);
-  const [error, setError] = useState("");
-  const can = status.available && status.tasks.includes("social-copy");
-
-  const run = useCallback(
-    async (input: Record<string, string>) => {
-      setBusy(true);
-      setError("");
-      const fields = Object.fromEntries(Object.entries(input).filter(([, v]) => v.trim()));
-      const out = await runAi("social-copy", locale, fields);
-      setBusy(false);
-      if (out.ok) {
-        setLines(out.text.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 12));
-      } else {
-        setError(aiErrorText[locale][out.error]);
-      }
-    },
-    [locale],
-  );
-  const clear = useCallback(() => {
-    setLines([]);
-    setError("");
-  }, []);
-
-  return { can, busy, lines, error, run, clear };
-}

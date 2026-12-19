@@ -14,10 +14,10 @@ export const seedancePrompt: ToolEntry = {
     tr: "Seedance için başlangıç karesini, hareketi ve ses tasarımını tek çekim planında birleştir. Sahneleri sırala ve promptu indir.",
     en: "Build a Seedance shot list with first-frame direction, camera cues and sound notes. Check the timing and download your prompt.",
   },
-  engine: "ai-optional",
+  engine: "rules",
   engineNote: {
-    tr: "Metin tarayıcıda kurallarla hazırlanır. İsteğe bağlı yapay zekâ düzenlemesi yalnızca seçildiğinde çalışır.",
-    en: "Rules compose the prompt in your browser. Optional AI editing runs only on request.",
+    tr: "Metin tarayıcıda kurallarla hazırlanır. Bir yapay zekâ modeli çalışmaz, yazdıkların gönderilmez.",
+    en: "Rules compose the prompt in your browser. No AI model runs and nothing you type is sent.",
   },
   steps: {
     tr: [

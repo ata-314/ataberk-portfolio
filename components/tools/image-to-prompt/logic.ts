@@ -229,7 +229,7 @@ export function toJson(a: Analysis, notes: Notes) {
   );
 }
 
-// Size a picture is scaled to before it is sent to a model: long edge ≤ max.
+// Size a picture is scaled to before it is measured: long edge ≤ max.
 export function fit(width: number, height: number, max: number) {
   const k = Math.min(1, max / Math.max(width, height));
   return { width: Math.max(1, Math.round(width * k)), height: Math.max(1, Math.round(height * k)) };
@@ -237,6 +237,3 @@ export function fit(width: number, height: number, max: number) {
 
 export const ACCEPT = ["image/jpeg", "image/png", "image/webp"];
 export const MAX_FILE = 20 * 1024 * 1024; // what the browser will open for local analysis
-// Characters of the data URL sent to the server: under its 4 MB decoded limit
-// and under the hosting platform's request size limit.
-export const MAX_SEND = 4_000_000;

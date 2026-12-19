@@ -8,7 +8,7 @@ Updated 19 December 2026. Live on www.ataberksoylu.com since 19 December (commit
 - [x] 2 Technical SEO: metadata, canonicals, redirects, Open Graph images, segmented sitemaps, robots
 - [x] 3 GEO and structured data: llms.txt, llms-full.txt, linked entities, breadcrumbs on every page type (new)
 - [x] 4 Content model: typed files, draft and published states, `content:validate` (new)
-- [x] 5 Fifteen tools in both languages
+- [x] 5 Fifteen tools in both languages, all rule-based in the browser; the unused model mode was removed on 19 December at the owner's request (table `tool_usage` stays, unused)
 - [x] 6 AI video prompt generator
 - [x] 7 Prompt library: 54 prompts
 - [x] 8 AI directory: 32 tools, 7 comparisons (4 new)
@@ -26,7 +26,6 @@ Updated 19 December 2026. Live on www.ataberksoylu.com since 19 December (commit
 - [x] Migrations 009 and 010 are applied in production
 - [ ] Submit the sitemap in Search Console (owner)
 - [ ] Home page lab performance below target: needs a decision on the hero scene
-- [ ] Model-backed tool features: need `ANTHROPIC_API_KEY`; tools work without it
 - [ ] GA4, Clarity, Bing and Vercel measurement: need the owner's ids
 - [ ] Shorten 8 titles over 70 characters (existing and new pages)
 - [ ] Heading order on list pages (H1 followed by H3)
@@ -35,7 +34,6 @@ Updated 19 December 2026. Live on www.ataberksoylu.com since 19 December (commit
 ## Not tested
 
 - Real e-mail delivery, sign-up confirmation and database writes: the local build ran without production credentials
-- Model answers in the tools: no key
 - Real phones, Safari and Firefox: browser tests ran in Chromium
 - Field Core Web Vitals, INP and search results
 
