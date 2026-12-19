@@ -84,6 +84,7 @@ const TYPE_LABELS: Record<NodeType, [string, string]> = {
   "ai-tool": ["Yapay zekâ aracı", "AI tool"],
   comparison: ["Karşılaştırma", "Comparison"],
   resource: ["Kaynak", "Resource"],
+  template: ["Site şablonu", "Website template"],
   service: ["Hizmet", "Service"],
   work: ["İş", "Work"],
   film: ["Film", "Film"],

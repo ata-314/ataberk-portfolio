@@ -14,6 +14,9 @@ import { buildPrompt, buildJson, fitModel, isEmpty, shotList, splitDuration } fr
 import { initialVideoPrompt, CAMERA_MOVES, OUTPUTS } from "@/components/tools/video-prompt/state";
 import { videoModel, videoModels } from "@/content/hub/video-models";
 import { prompts } from "@/content/hub/prompts";
+import { templates } from "@/content/hub/templates";
+import { templateFile, templatePrompt } from "@/lib/hub/template-file";
+import { readFileSync } from "node:fs";
 import { hashToken, newToken, TOKEN } from "@/lib/subscribe";
 
 test("search folds Turkish letters and forgives one typo", () => {
@@ -124,4 +127,23 @@ test("sign-up tokens are random and stored hashed", () => {
   assert.notEqual(t, newToken());
   assert.notEqual(hashToken(t), t);
   assert.equal(hashToken(t), hashToken(t));
+});
+
+test("a downloaded template carries the visitor's name and colour and needs nothing from this site", () => {
+  for (const t of templates) for (const locale of ["tr", "en"] as const) {
+    const html = readFileSync(`public/templates/${t.key}/${locale}.html`, "utf8");
+    const file = templateFile(html, { accent: "#12ab34", brand: `Ay & <b>$1 "Su"`, defaultBrand: t.brand, source: "example.com" });
+    assert.ok(file.includes("--accent: #12ab34;"), t.key);
+    assert.ok(file.includes("data-brand>Ay &amp; &lt;b&gt;$1 &quot;Su&quot;<"), t.key);
+    assert.ok(!file.includes(`data-brand>${t.brand}<`) && !file.includes("<b>$1"), t.key);
+    assert.match(file, /<title>Ay &amp; /);
+    assert.ok(!/\/templates\/|data-fonts/.test(file), `${t.key} still points at this site`);
+    assert.match(file, /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=/);
+    assert.ok(templateFile(html, { accent: "red", brand: " ", defaultBrand: t.brand, source: "x" }).includes(`--accent: ${t.accent};`));
+  }
+  assert.equal(templatePrompt("[BRAND NAME] in [ACCENT COLOR], [BRAND NAME]", { accent: "#000000", brand: "$&" }), "$& in #000000, $&");
+});
+
+test("every template prompt has the parts the page fills in", () => {
+  for (const t of templates) assert.ok(t.prompt.includes("[BRAND NAME]") && t.prompt.includes("[ACCENT COLOR]"), t.key);
 });

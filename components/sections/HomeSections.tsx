@@ -7,6 +7,7 @@ import { ContactForm } from "./ContactForm";
 import { services, servicePath } from "@/content/services";
 import { guides, guidePath } from "@/content/guides";
 import { PROFILES } from "@/lib/url";
+import { templates } from "@/content/hub/templates";
 import { sectionPath } from "@/lib/hub/sections";
 import { hubs } from "@/content/hub/copy";
 import { tools } from "@/content/hub/tools";
@@ -119,6 +120,7 @@ export function Discover({ locale }: { locale: Locale }) {
   const tr = locale === "tr";
   const rows = [
     { href: sectionPath("tools", locale), name: hubs.tools[locale].name, n: tools.length, unit: tr ? "ücretsiz araç" : "free tools", note: tr ? "Video promptu, kadraj oranı, renk paleti, maliyet kapsamı" : "Video prompts, aspect ratios, palettes, cost scoping" },
+    { href: sectionPath("templates", locale), name: tr ? "Site Şablonları" : "Website Templates", n: templates.length, unit: tr ? "şablon" : "templates", note: tr ? "Adını ve rengini gir, canlı dene, indir" : "Enter your name and colour, try it live, download" },
     { href: sectionPath("prompts", locale), name: hubs.prompts[locale].name, n: prompts.length, unit: tr ? "prompt" : "prompts", note: tr ? "Video, görsel, web ve ajanlar için kopyalanmaya hazır" : "Ready to copy, for video, images, web and agents" },
     { href: sectionPath("aiTools", locale), name: hubs.aiTools[locale].name, n: aiTools.length, unit: tr ? "araç" : "tools", note: tr ? "Resmî kaynaklardan doğrulanmış rehber" : "A directory checked against official sources" },
     { href: sectionPath("films", locale), name: tr ? "Filmler" : "Films", n: films(locale).length, unit: tr ? "film" : "films", note: tr ? "Yapay zekâ tanıtım filmlerinin tamamı" : "Every AI brand film, each on its own page" },
@@ -169,6 +171,7 @@ export function Footer({ t, name, locale }: { t: SiteContent["footer"]; name: st
       </nav>
       <nav aria-label={locale === "tr" ? "Araçlar ve kaynaklar" : "Tools and resources"} className="mx-auto mb-8 flex max-w-[88rem] flex-wrap gap-x-6 gap-y-2 border-b border-white/10 pb-8 text-sm text-bone-dim">
         <Link href={sectionPath("tools", locale)} className="link-draw text-bone">{hubs.tools[locale].name}</Link>
+        <Link href={sectionPath("templates", locale)} className="link-draw hover:text-bone">{locale === "tr" ? "Site Şablonları" : "Website Templates"}</Link>
         <Link href={sectionPath("prompts", locale)} className="link-draw hover:text-bone">{hubs.prompts[locale].name}</Link>
         <Link href={sectionPath("aiTools", locale)} className="link-draw hover:text-bone">{hubs.aiTools[locale].name}</Link>
         <Link href={sectionPath("resources", locale)} className="link-draw hover:text-bone">{hubs.resources[locale].name}</Link>

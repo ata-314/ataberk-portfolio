@@ -1,10 +1,11 @@
 // npm run content:validate. Checks every published entry of the typed content:
 // unique keys and slugs, metadata lengths, both languages filled, dates,
 // references between entries, download files on disk, official sources.
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { tools } from "@/content/hub/tools";
 import { prompts } from "@/content/hub/prompts";
 import { aiTools, comparisons } from "@/content/hub/ai-tools";
+import { templates } from "@/content/hub/templates";
 import { resources } from "@/content/hub/resources";
 import { guides } from "@/content/guides";
 import { services } from "@/content/services";
@@ -77,6 +78,15 @@ group("prompts", prompts);
 const aiKeys = group("ai-tools", aiTools);
 group("comparisons", comparisons);
 group("resources", resources);
+group("templates", templates);
+for (const t of templates) {
+  const source = `templates/${t.key}.html`;
+  if (!existsSync(source)) { bad(`templates/${t.key}`, `${source} is missing`); continue; }
+  const html = readFileSync(source, "utf8");
+  if (!html.includes(`--accent: ${t.accent};`)) bad(`templates/${t.key}`, "accent differs from the source file");
+  if (!html.includes(`data-brand>${t.brand}<`)) bad(`templates/${t.key}`, "brand differs from the source file");
+  for (const l of LOCALES) for (const ext of ["html", "jpg"]) if (!existsSync(`public/templates/${t.key}/${l}.${ext}`)) bad(`templates/${t.key}`, `${l}.${ext} is not built (npm run templates)`);
+}
 
 for (const t of tools) for (const r of t.related ?? []) if (!toolKeys.has(r)) bad(`tools/${t.key}`, `related tool ${r} does not exist`);
 for (const t of aiTools) {
@@ -129,7 +139,7 @@ for (const f of films("tr")) {
   if (!filmNotes[f.slug]) warn(`films/${f.slug}`, "no note");
 }
 
-console.log(`tools ${tools.length} · prompts ${prompts.length} · AI tools ${aiTools.length} · comparisons ${comparisons.length} · resources ${resources.length} · articles ${guides.tr.items.length} · services ${services.tr.items.length} · films ${films("tr").length}`);
+console.log(`templates ${templates.length} · tools ${tools.length} · prompts ${prompts.length} · AI tools ${aiTools.length} · comparisons ${comparisons.length} · resources ${resources.length} · articles ${guides.tr.items.length} · services ${services.tr.items.length} · films ${films("tr").length}`);
 if (warnings.length) console.log(`\n${warnings.length} warnings\n  ${warnings.join("\n  ")}`);
 if (errors.length) {
   console.error(`\n${errors.length} errors\n  ${errors.join("\n  ")}`);

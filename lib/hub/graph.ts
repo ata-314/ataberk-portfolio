@@ -7,6 +7,7 @@ import { films } from "@/content/films";
 import { tools, toolPath } from "@/content/hub/tools";
 import { prompts, promptPath } from "@/content/hub/prompts";
 import { aiTools, aiToolPath, comparisons, comparisonPath } from "@/content/hub/ai-tools";
+import { templates, templatePath, templateCategories } from "@/content/hub/templates";
 import { resources, resourcePath } from "@/content/hub/resources";
 import { promptCategories, toolCategories, aiCategories, resourceKinds } from "@/content/hub/copy";
 import { sectionPath } from "@/lib/hub/sections";
@@ -16,7 +17,7 @@ import { sectionPath } from "@/lib/hub/sections";
 // feed and the SEO checks all read this, so a new entry in any registry shows
 // up everywhere at once and no page is left without a way in.
 
-export type NodeType = "article" | "tool" | "prompt" | "ai-tool" | "comparison" | "resource" | "service" | "work" | "film";
+export type NodeType = "article" | "tool" | "prompt" | "ai-tool" | "comparison" | "resource" | "template" | "service" | "work" | "film";
 
 export type Node = {
   type: NodeType;
@@ -91,6 +92,11 @@ export function nodes(locale: Locale): Node[] {
     ...resources.map<Node>((r) => ({
       type: "resource", key: r.key, href: resourcePath(locale, r), title: r.title[locale], description: r.description[locale],
       topics: r.topics, category: resourceKinds[r.kind][locale], published: r.published, updated: r.updated,
+    })),
+    ...templates.map<Node>((t) => ({
+      type: "template", key: t.key, href: templatePath(locale, t), title: t.title[locale], description: t.description[locale],
+      topics: t.topics, category: `${locale === "tr" ? "Site şablonu" : "Website template"}, ${templateCategories[t.category][locale].toLocaleLowerCase(locale)}`,
+      keywords: ["html", ...(locale === "tr" ? ["şablon", "site", "tema"] : ["template", "theme", "landing page"])], published: t.published, updated: t.updated,
     })),
     ...services[locale].items.map<Node>((s) => ({
       type: "service", key: s.key, href: servicePath(locale, s.slug), title: s.name, description: s.description,

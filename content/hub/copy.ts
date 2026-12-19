@@ -6,7 +6,7 @@ import type { AiCategory, CtaKind, L, PromptCategory, ResourceKind, ToolCategory
 
 type Hub = { name: string; title: string; description: string; h1: string; lead: string };
 
-export const hubs: Record<"tools" | "prompts" | "aiTools" | "compare" | "resources" | "links", L<Hub>> = {
+export const hubs: Record<"tools" | "templates" | "prompts" | "aiTools" | "compare" | "resources" | "links", L<Hub>> = {
   tools: {
     tr: {
       name: "Araçlar",
@@ -21,6 +21,22 @@ export const hubs: Record<"tools" | "prompts" | "aiTools" | "compare" | "resourc
       description: "Free tools, no sign-up: AI video and image prompt generators, camera moves, Reels hooks, SEO titles, colour palettes, cost and aspect ratio calculators.",
       h1: "Tools",
       lead: "The calculations and prompt patterns I use every day for video, images, social and web work, turned into tools. All free, none asks you to sign up.",
+    },
+  },
+  templates: {
+    tr: {
+      name: "Web Sitesi Şablonları",
+      title: "Ücretsiz Web Sitesi Şablonları (HTML, Türkçe) | ATABERX",
+      description: "Gayrimenkul, restoran, portfolyo, klinik, e-ticaret ve daha fazlası için ücretsiz, Türkçe HTML site şablonları. Adını ve rengini gir, canlı dene, indir.",
+      h1: "Site şablonları",
+      lead: "Her biri tek bir fikir üzerine kurulu, çalışan web siteleri. Kendi adını ve rengini gir, sonucu canlı gör, tek dosya olarak indir.",
+    },
+    en: {
+      name: "Website Templates",
+      title: "Free Website Templates (HTML, No Sign-up) | ATABERX",
+      description: "Free HTML website templates for real estate, restaurants, portfolios, clinics, shops and more. Enter your name and colour, try it live, download it.",
+      h1: "Website templates",
+      lead: "Working websites, each built around a single idea. Enter your own name and colour, see the result live and download it as one file.",
     },
   },
   prompts: {

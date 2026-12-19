@@ -7,6 +7,7 @@ import { services, servicePath } from "@/content/services";
 import { tools, toolPath } from "@/content/hub/tools";
 import { prompts, promptPath } from "@/content/hub/prompts";
 import { aiTools, aiToolPath, aiToolByKey, comparisons, comparisonPath } from "@/content/hub/ai-tools";
+import { templates, templatePath } from "@/content/hub/templates";
 import { resources, resourcePath } from "@/content/hub/resources";
 import { promptCategories, aiCategories, hubs } from "@/content/hub/copy";
 
@@ -41,6 +42,12 @@ export function llmsTxt() {
     "",
     ...tools.map((t) => `- [${t.title.en}](${u(toolPath("en", t))}): ${t.description.en}`),
     `- Türkçe: ${u(toolPath("tr"))}`,
+    "",
+    "## Free website templates",
+    "",
+    `- [${hubs.templates.en.name}](${u(templatePath("en"))}): ${hubs.templates.en.description}`,
+    ...templates.map((t) => `- [${t.title.en}](${u(templatePath("en", t))}): ${t.description.en}`),
+    `- Türkçe: ${u(templatePath("tr"))}`,
     "",
     ...(prompts.length
       ? ["## Prompt library", "", `- [${hubs.prompts.en.name}](${u(promptPath("en"))}): ${prompts.length} annotated prompts. ${hubs.prompts.en.description}`, `- [${hubs.prompts.tr.name}](${u(promptPath("tr"))}) (TR)`, ""]
@@ -120,6 +127,8 @@ export function llmsFullTxt() {
   }
   lines.push("# Free tools", "");
   for (const t of tools) lines.push(`## ${t.title.en}`, "", `URL: ${u(toolPath("en", t))}`, "", t.lead.en, "", t.engineNote.en, "", ...t.faq.en.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]));
+  lines.push("# Free website templates", "");
+  for (const t of templates) lines.push(`## ${t.title.en}`, "", `URL: ${u(templatePath("en", t))} · Updated: ${t.updated}`, "", t.lead.en, "", ...t.highlights.en.map((h) => `- ${h.name}: ${h.desc}`), "", "Prompt that rebuilds it:", "", "```", t.prompt, "```", "", ...t.faq.en.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]));
   lines.push("# Services", "");
   for (const s of services.en.items) lines.push(`## ${s.name}`, "", `URL: ${u(servicePath("en", s.slug))}`, "", s.lead, "", ...s.offers.map((o) => `- ${o.name}: ${o.desc}`), "", ...s.faq.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]));
   lines.push("# Work", "");

@@ -25,7 +25,7 @@ const csp = (frameAncestors: string) =>
     "media-src 'self' blob:",
     "font-src 'self' data:",
     `connect-src 'self' blob: data: ${ANALYTICS_CONNECT}`,
-    "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
+    "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com",
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",
@@ -50,6 +50,10 @@ const nextConfig: NextConfig = {
       // Section names typed in the other language's word land on the right page.
       { source: "/tr/tools", destination: "/tr/araclar", permanent: true },
       { source: "/en/araclar", destination: "/en/tools", permanent: true },
+      { source: "/tr/website-templates", destination: "/tr/web-sitesi-sablonlari", permanent: true },
+      { source: "/en/web-sitesi-sablonlari", destination: "/en/website-templates", permanent: true },
+      { source: "/templates", destination: "/en/website-templates", permanent: true },
+      { source: "/sablonlar", destination: "/tr/web-sitesi-sablonlari", permanent: true },
       { source: "/tr/prompts", destination: "/tr/promptlar", permanent: true },
       { source: "/en/promptlar", destination: "/en/prompts", permanent: true },
       { source: "/tr/ai-tools", destination: "/tr/yapay-zeka-araclari", permanent: true },
@@ -67,8 +71,11 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      ...["/models/:path*", "/work/:path*", "/reel/:path*", "/media/:path*", "/strip/:path*"].map((source) => ({ source, headers: mediaCache })),
+      ...["/models/:path*", "/work/:path*", "/reel/:path*", "/media/:path*", "/strip/:path*", "/templates/fonts/:path*"].map((source) => ({ source, headers: mediaCache })),
       { source: "/downloads/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }, { key: "X-Content-Type-Options", value: "nosniff" }] },
+      // The sample pages behind the template previews: made-up businesses, so
+      // only the page about each template belongs in search results.
+      { source: "/templates/:key/:lang(tr|en).html", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       // Every page may only be framed by the site itself; the embeddable tool
       // frames (listed after, so they win) may be framed anywhere.
       { source: "/:path*", headers: security("'self'") },

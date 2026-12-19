@@ -29,7 +29,7 @@ const sitemap = async (name) => [...(await (await fetch(`${BASE}/sitemap-${name}
 const toolPages = (await sitemap("tools")).filter((p) => p.split("/").length === 4);
 
 await test("every page type fits every screen width without errors", async () => {
-  const paths = ["/tr", "/en", "/tr/araclar", toolPages.find((p) => p.startsWith("/tr")), "/tr/promptlar", (await sitemap("prompts"))[2], "/tr/yapay-zeka-araclari", "/en/ai-tools/compare", (await sitemap("ai-tools"))[2], "/tr/kaynaklar", "/tr/links", "/tr/filmler", "/en/films/piyes-levent", "/tr/medya", (await sitemap("blog"))[2], "/tr/hizmetler/web-tasarim", "/tr/about", "/tr/iletisim", "/tr/work/ala-cekmekoy"];
+  const paths = ["/tr", "/en", "/tr/araclar", toolPages.find((p) => p.startsWith("/tr")), "/tr/web-sitesi-sablonlari", "/en/website-templates", (await sitemap("templates"))[2], "/tr/promptlar", (await sitemap("prompts"))[2], "/tr/yapay-zeka-araclari", "/en/ai-tools/compare", (await sitemap("ai-tools"))[2], "/tr/kaynaklar", "/tr/links", "/tr/filmler", "/en/films/piyes-levent", "/tr/medya", (await sitemap("blog"))[2], "/tr/hizmetler/web-tasarim", "/tr/about", "/tr/iletisim", "/tr/work/ala-cekmekoy"];
   const wrong = [];
   for (const width of [375, 390, 430, 768, 1024, 1440, 1920]) {
     const { context, page, errors } = await open(width);
@@ -44,6 +44,38 @@ await test("every page type fits every screen width without errors", async () =>
     await context.close();
   }
   assert.deepEqual(wrong, []);
+});
+
+await test("templates: filters, live name and colour, device sizes, download and prompt", async () => {
+  const { context, page, errors } = await open(1440, { acceptDownloads: true });
+  await page.goto("/tr/web-sitesi-sablonlari");
+  const cards = page.locator("a.tp-card");
+  const all = await cards.count();
+  assert.equal(all, 8);
+  await page.locator(".tp-filters button", { hasText: "Koyu" }).click();
+  assert.ok((await cards.count()) < all);
+  const details = (await sitemap("templates")).filter((p) => p.split("/").length === 4);
+  assert.equal(details.length, all * 2);
+  for (const path of details) {
+    await page.goto(path, { waitUntil: "load" });
+    const frame = page.frameLocator(".tp-screen iframe");
+    await page.locator(".tp-screen iframe[data-ready]").waitFor();
+    await page.locator(".tp-name input").fill("Ay & Su");
+    await page.locator(".tp-colours button").nth(2).click();
+    const accent = await page.locator(".tp-colours button").nth(2).evaluate((b) => b.getAttribute("aria-label").split(" ").at(-1));
+    await page.waitForTimeout(60);
+    assert.equal(await frame.locator("[data-brand]").first().textContent(), "Ay & Su", path);
+    assert.equal(await frame.locator("html").evaluate((h) => h.style.getPropertyValue("--accent")), accent, path);
+    await page.locator(".tp-devices button").nth(2).click();
+    const [file] = await Promise.all([page.waitForEvent("download"), page.locator(".tp-go .tk-btn-primary").click()]);
+    const html = (await import("node:fs")).readFileSync(await file.path(), "utf8");
+    assert.ok(html.includes(`--accent: ${accent};`) && html.includes("data-brand>Ay &amp; Su<") && !html.includes("data-fonts"), path);
+    await page.locator(".tp-go .tk-btn").nth(1).click();
+    assert.ok((await clip(page)).includes("Ay & Su"), path);
+    assert.ok(!page.url().includes("Ay"), "the typed name must not reach the address");
+    assert.deepEqual(errors.splice(0), [], path);
+  }
+  await context.close();
 });
 
 await test("every tool opens, fills from an example or input and keeps its state", async () => {

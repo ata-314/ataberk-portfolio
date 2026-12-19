@@ -85,6 +85,29 @@ export type PromptEntry = Base & {
   featured?: number; // editor's pick order; not a usage figure
 };
 
+// ── Website templates ─────────────────────────────────────────────────────
+export const TEMPLATE_CATEGORIES = ["real-estate", "architecture", "food", "music", "software", "portfolio", "shop", "health"] as const;
+export type TemplateCategory = (typeof TEMPLATE_CATEGORIES)[number];
+
+// The page itself is templates/<key>.html, built by `npm run templates` into
+// public/templates/<key>/{tr,en}.html with a poster beside each.
+export type TemplateEntry = Base & {
+  category: TemplateCategory;
+  tone: "dark" | "light" | "colour";
+  brand: string; // the sample name written on the page (its data-brand parts)
+  accent: string; // the source file's --accent
+  swatches: string[]; // other accents that suit the page
+  name: L<string>; // short name on the card
+  lead: L<string>;
+  highlights: L<{ name: string; desc: string }[]>; // what moves and reacts on the page
+  adapt: L<string[]>; // where to change what, in the file's own words
+  fonts: string[];
+  prompt: string; // English; rebuilds a page of this kind. [BRAND NAME] and [ACCENT COLOR] are filled from the page
+  faq: L<Faq[]>;
+  cta: CtaKind;
+  featured?: number;
+};
+
 // ── AI tools directory ────────────────────────────────────────────────────
 export const AI_CATEGORIES = [
   "video", "image", "coding", "agents", "automation", "design", "writing", "research", "productivity",

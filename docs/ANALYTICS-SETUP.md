@@ -6,6 +6,7 @@ The first-party tracker sends events to /api/t. The client wrappers live in lib/
 | --- | --- |
 | tool_view, tool_start | Opening a tool and editing or applying a preset. The tool key is used for deduplication within a page load. |
 | tool_complete | A result action such as copying output. A visitor can read a generated result without triggering this event. |
+| template_view, template_download, template_prompt_copy, template_fullscreen, template_share | Website templates. `template` names which one; `customised` says whether the name or colour was changed. The typed name is never sent. |
 | prompt_view, prompt_copy, prompt_download, prompt_share | Library activity. Some tools also use these actions, so separate by tool or page. |
 | resource_view, resource_download | Resource page view and download click. Verify successful file delivery separately. |
 | ai_tool_view, comparison_view, outbound_click | Directory visits and clicks through to the referenced service. |

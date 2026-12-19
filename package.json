@@ -12,6 +12,7 @@
     "bake:model": "node scripts/bake-model.mjs",
     "qa": "node scripts/qa.mjs /private/tmp/ataberk-portfolio-qa",
     "shoot:live": "node scripts/shoot-live.mjs",
+    "templates": "node scripts/templates/build.mjs --shots",
     "indexnow": "node scripts/indexnow.mjs",
     "shots:stats": "node scripts/heatmap-shots.mjs",
     "test": "node --import ./scripts/seo/ts-loader.mjs --test tests/unit.test.ts",

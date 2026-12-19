@@ -342,6 +342,7 @@ export function ServiceDetail({ locale, item }: { locale: Locale; item: Service 
           self={{ type: "service", key: item.key, topics: serviceTopics(item) }}
           specs={[
             { types: ["tool"], heading: hubLabels[locale].relatedTools, limit: 3, prefer: item.tools },
+            ...(serviceTopics(item).some((x) => x === "web-design" || x === "web-dev") ? [{ types: ["template" as const], heading: locale === "tr" ? "Hazır site şablonları" : "Ready website templates", limit: 3 }] : []),
             { types: ["prompt"], heading: hubLabels[locale].relatedPrompts, limit: 3 },
           ]}
         />

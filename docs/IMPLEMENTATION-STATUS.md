@@ -40,3 +40,11 @@ Updated 19 December 2026. Live on www.ataberksoylu.com since 19 December (commit
 ## Continue from here
 
 Run `npm run build`, start it on a free port, then `BASE=http://localhost:PORT npm run seo:audit` and `npm run test:e2e`.
+
+## Website templates (2026-12-19)
+
+`/tr/web-sitesi-sablonlari` and `/en/website-templates`: 8 original one-file
+templates in both languages, a gallery that runs each page on hover, and a page
+per template where the visitor's name and colour are applied live and written
+into the downloaded HTML. Sources in `templates/`, build in
+`scripts/templates/`, how to add one in `docs/CONTENT-GUIDE.md`.

@@ -449,6 +449,7 @@ export function GuideArticle({ locale, guide }: { locale: Locale; guide: Guide }
         self={{ type: "article", key: guide.key, topics: guideTopics(guide) }}
         specs={[
           { types: ["tool"], heading: hubLabels[locale].relatedTools, limit: 3, prefer: guide.tools },
+          ...(guideTopics(guide).some((x) => x === "web-design" || x === "web-dev") ? [{ types: ["template" as const], heading: locale === "tr" ? "Hazır site şablonları" : "Ready website templates", limit: 3 }] : []),
           { types: ["prompt"], heading: hubLabels[locale].relatedPrompts, limit: 3 },
         ]}
       />

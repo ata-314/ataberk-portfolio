@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ada | Dental clinic</title>
+<style data-fonts="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&amp;display=swap">
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/templates/fonts/onest-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/templates/fonts/onest-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
+<style>
+:root { --accent: #0b7a75; --on-accent: #fff; --bg: #f3f8f7; --ink: #0f2b2c; --soft: #557071; --mint: #cfeae2; --sun: #ffd9a0; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 18px/1.55 "Onest", system-ui, sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: clamp(2.2rem, 4.8vw, 4.4rem); }
+.pad { padding-inline: clamp(18px, 4vw, 64px); }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; }
+.brand { font-size: 26px; font-weight: 750; letter-spacing: -.06em; }
+header nav { display: flex; gap: 28px; align-items: center; font-size: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-weight: 600; transition: filter .2s, scale .2s; }
+.btn:hover { filter: brightness(1.1); } .btn:active { scale: .97; } .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.hero { display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: clamp(30px, 5vw, 90px); align-items: center; min-height: calc(100svh - 92px); padding-block: 10px 50px; }
+.hero h1 { font-size: clamp(2.9rem, 6.6vw, 6.8rem); line-height: .96; }
+.hero p { margin-top: 24px; max-width: 32em; color: var(--soft); font-size: 20px; }
+.calm { display: block; width: min(100%, 520px); margin-top: 34px; }
+.calm path { fill: none; stroke: var(--accent); stroke-width: 16; stroke-linecap: round; }
+
+/* Booking card */
+.book { background: #fff; border-radius: 34px; padding: clamp(20px, 2.4vw, 34px); box-shadow: 0 30px 80px rgb(15 60 60 / .12); min-height: 570px; display: flex; flex-direction: column; }
+.bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 26px; }
+.bar i { height: 6px; border-radius: 9px; background: linear-gradient(var(--accent), var(--accent)) 0 / var(--f, 0%) 100% no-repeat var(--mint); transition: background-size .5s cubic-bezier(.2, .8, .2, 1); }
+.book h2 { font-size: 30px; margin-bottom: 18px; }
+.opts { display: grid; gap: 10px; }
+.opts button { display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 64px; padding: 10px 20px; border-radius: 18px; background: var(--bg); text-align: left; font-weight: 600; transition: background .2s, translate .25s; }
+.opts button:hover { background: var(--mint); translate: 4px 0; }
+.opts small { font-weight: 400; color: var(--soft); font-size: 15px; white-space: nowrap; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cal span { font-size: 14px; color: var(--soft); padding-bottom: 6px; }
+.cal button { aspect-ratio: 1; border-radius: 14px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .15s; min-width: 0; }
+.cal button:not(:disabled) { background: var(--bg); } .cal button:hover:not(:disabled) { background: var(--mint); } .cal button:disabled { color: #b9c9c8; cursor: default; font-weight: 400; }
+.cal button[aria-pressed=true], .times button[aria-pressed=true] { background: var(--accent) !important; color: var(--on-accent); }
+.times { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; min-height: 48px; }
+.times button { min-height: 48px; padding: 0 18px; border-radius: 14px; background: var(--bg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.times button:hover { background: var(--mint); }
+.done { margin: auto 0; } .done strong { display: block; font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -.05em; line-height: 1.05; font-weight: 600; } .done p { color: var(--soft); margin-top: 16px; }
+.nav { margin-top: auto; padding-top: 20px; display: flex; justify-content: space-between; align-items: center; } .nav .back { min-height: 48px; padding: 0 6px; color: var(--soft); }
+
+.care { background: var(--accent); color: var(--on-accent); padding-block: clamp(70px, 10vw, 150px); border-radius: 44px; margin-inline: clamp(8px, 1.2vw, 18px); }
+.care ul { list-style: none; padding: 0; margin-top: 44px; }
+.care details { border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.care summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: clamp(1.4rem, 3vw, 2.6rem); letter-spacing: -.04em; font-weight: 550; cursor: pointer; list-style: none; }
+.care summary::-webkit-details-marker { display: none; }
+.care summary::after { content: ""; width: 24px; height: 24px; flex: none; background: linear-gradient(currentColor, currentColor) center / 100% 2.5px no-repeat, linear-gradient(currentColor, currentColor) center / 2.5px 100% no-repeat; transition: rotate .4s; }
+.care details[open] summary::after { rotate: 45deg; }
+.care details p { max-width: 40em; padding-bottom: 28px; font-size: 19px; opacity: .9; }
+
+.first { padding-block: clamp(80px, 11vw, 160px); }
+.first ol { list-style: none; padding: 0; margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.first li { padding: 28px; border-radius: 28px; background: var(--mint); min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.first li:nth-child(2) { background: var(--sun); translate: 0 34px; } .first li:nth-child(3) { background: #d5e3f7; }
+.first h3 { font-size: 30px; margin-bottom: 8px; } .first time { font-weight: 600; }
+footer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-block: 60px 34px; border-top: 1px solid #d3e2e0; } footer p { color: var(--soft); }
+
+@media (max-width: 900px) {
+  header nav a:not(.btn) { display: none; } .hero { grid-template-columns: 1fr; padding-top: 20px; } .calm { display: none; }
+  .first ol, footer { grid-template-columns: 1fr; } .first li:nth-child(2) { translate: none; } .first li { min-height: 200px; } .care { border-radius: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="pad" id="top"><a class="brand" href="#top" data-brand>Ada</a><nav><a href="#care">Treatments</a><a href="#first">First visit</a><a class="btn" href="#book">Book</a></nav></header>
+<section class="hero pad">
+  <div>
+    <h1>Take a breath. We have the rest.</h1>
+    <p>Book in three steps, and know what will happen and how long it takes before you arrive.</p>
+    <svg class="calm" viewBox="0 0 520 130" aria-hidden="true"><path id="smile"/></svg>
+  </div>
+  <div class="book" id="book" aria-live="polite"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div id="step" style="display:contents"></div></div>
+</section>
+
+<section class="care pad" id="care">
+  <h2>What brings you in?</h2>
+  <ul>
+    <li><details open><summary>Check-up and cleaning</summary><p>We look at your teeth together on a screen. Cleaning happens the same day.</p></details></li>
+    <li><details><summary>Fillings</summary><p>Numbing first, then the work. Raise your hand and we stop.</p></details></li>
+    <li><details><summary>Clear aligners</summary><p>Your teeth are scanned digitally. Treatment starts only after you approve the plan.</p></details></li>
+    <li><details><summary>Children's teeth</summary><p>The first visit is for getting to know each other: a ride in the chair, a look at the tools, no treatment.</p></details></li>
+  </ul>
+</section>
+
+<section class="first pad" id="first">
+  <h2>How your first visit goes</h2>
+  <ol>
+    <li><time>First 10 minutes</time><div><h3>We talk</h3><p>If something worries you, we start there.</p></div></li>
+    <li><time>Next 20 minutes</time><div><h3>We look</h3><p>Images are taken if needed, and shown to you.</p></div></li>
+    <li><time>Last 10 minutes</time><div><h3>We plan</h3><p>You take the options home in writing and think it over.</p></div></li>
+  </ol>
+</section>
+<footer class="pad"><div><span class="brand" data-brand>Ada</span><p>Dental clinic</p></div><p>0 Linden Avenue, ground floor</p><p>0 (000) 000 00 00</p></footer>
+
+<script>
+  // Keeps text on the accent colour readable and tells canvases to re-read it.
+  function readAccent() {
+    const root = document.documentElement;
+    const hex = getComputedStyle(root).getPropertyValue("--accent").trim().replace("#", "");
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    root.style.setProperty("--on-accent", 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19 ? "#0c0c0c" : "#ffffff");
+    dispatchEvent(new Event("accent"));
+  }
+  readAccent();
+</script>
+<script>
+const $ = (s) => document.querySelector(s), LANG = document.documentElement.lang;
+// ---- Booking: service → day and time → summary ------------------------------------------
+const SERVICES = [["Check-up and cleaning", 40], ["I'm in pain", 30], ["Filling", 45], ["Aligner consultation", 30], ["Child's visit", 30]];
+const TIMES = ["09:00", "09:45", "10:30", "11:15", "13:30", "14:15", "15:00", "16:30", "17:15"];
+const state = { step: 0, service: null, day: null, time: null };
+const free = (d) => TIMES.filter((_, i) => (d.getDate() * 7 + i * 5 + d.getMonth()) % 4 !== 0); // replace with your calendar
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+function nav(label, ok, go) { return el("div", { className: "nav" }, state.step ? el("button", { className: "back", textContent: "Back", onclick: () => { state.step--; draw(); } }) : "", label ? el("button", { className: "btn", textContent: label, disabled: !ok, onclick: go }) : ""); }
+function draw() {
+  const box = $("#step"); box.replaceChildren(); document.querySelectorAll(".bar i").forEach((b, i) => b.style.setProperty("--f", i <= state.step ? "100%" : "0%"));
+  if (state.step === 0) {
+    const opts = el("div", { className: "opts" }); SERVICES.forEach(([n, m]) => opts.append(el("button", { onclick: () => { state.service = [n, m]; state.step = 1; draw(); } }, n, el("small", { textContent: `${m} min` }))));
+    box.append(el("h2", { textContent: "How can we help?" }), opts);
+  }
+  if (state.step === 1) {
+    const cal = el("div", { className: "cal" }), today = new Date(); today.setHours(0, 0, 0, 0);
+    const start = new Date(today); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+    for (let i = 0; i < 7; i++) { const d = new Date(start); d.setDate(d.getDate() + i); cal.append(el("span", { textContent: d.toLocaleDateString(LANG, { weekday: "short" }) })); }
+    for (let i = 0; i < 21; i++) { const d = new Date(start); d.setDate(d.getDate() + i); const b = el("button", { textContent: d.getDate(), disabled: d <= today || d.getDay() === 0, onclick: () => { state.day = d; state.time = null; draw(); } }); b.setAttribute("aria-label", d.toLocaleDateString(LANG, { day: "numeric", month: "long" })); b.setAttribute("aria-pressed", +state.day === +d); cal.append(b); }
+    const times = el("div", { className: "times" }); if (state.day) free(state.day).forEach((t) => { const b = el("button", { textContent: t, onclick: () => { state.time = t; draw(); } }); b.setAttribute("aria-pressed", state.time === t); times.append(b); });
+    box.append(el("h2", { textContent: "Which day suits you?" }), cal, times, nav("Continue", state.day && state.time, () => { state.step = 2; draw(); }));
+  }
+  if (state.step === 2) {
+    const day = state.day.toLocaleDateString(LANG, { weekday: "long", day: "numeric", month: "long" });
+    box.append(el("div", { className: "done" }, el("strong", { textContent: `${day}, ${state.time}` }), el("p", { textContent: `${state.service[0]}, ${state.service[1]} minutes` }), el("p", { id: "said" })), nav("Confirm", true, () => ($("#said").textContent = "The calendar is not connected yet. Send the choice to your own system here.")));
+  }
+}
+draw();
+// ---- The breathing line: in for four, out for six ---------------------------------------------
+const smile = $("#smile"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function breathe(now) { const s = (now / 1000) % 10, b = s < 4 ? .5 - Math.cos((s / 4) * Math.PI) / 2 : .5 + Math.cos(((s - 4) / 6) * Math.PI) / 2; smile.setAttribute("d", `M14 ${40 - b * 18}Q260 ${50 + b * 150} 506 ${40 - b * 18}`); if (!still) requestAnimationFrame(breathe); })(2600);
+</script>
+</body>
+</html>

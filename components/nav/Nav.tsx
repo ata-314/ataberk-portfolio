@@ -60,6 +60,7 @@ export function Nav({ locale, t, resourceKinds = [] }: { locale: Locale; t: Site
   ];
   // What opens under Resources.
   const resources = [
+    { href: sectionPath("templates", locale), label: tr ? "Site Şablonları" : "Website Templates", note: tr ? "Canlı dene, HTML olarak indir" : "Try them live, download the HTML" },
     { href: sectionPath("prompts", locale), label: tr ? "Prompt Library" : "Prompt Library", note: tr ? "Kopyalanmaya hazır promptlar" : "Prompts ready to copy" },
     { href: sectionPath("aiTools", locale), label: tr ? "Yapay Zekâ Araçları" : "AI Tools", note: tr ? "Resmî kaynaklardan doğrulanmış rehber" : "A directory checked against official sources" },
     { href: comparePath(locale), label: tr ? "Karşılaştırmalar" : "Comparisons", note: tr ? "Hangi araç hangi iş için" : "Which tool for which job" },

@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/i18n";
 // the language switch and the search index.
 export const SECTIONS = {
   tools: { tr: "araclar", en: "tools" },
+  templates: { tr: "web-sitesi-sablonlari", en: "website-templates" },
   prompts: { tr: "promptlar", en: "prompts" },
   aiTools: { tr: "yapay-zeka-araclari", en: "ai-tools" },
   resources: { tr: "kaynaklar", en: "resources" },

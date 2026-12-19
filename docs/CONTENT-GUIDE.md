@@ -96,6 +96,24 @@ Read `components/tools/kit.tsx` first, and the reference tool
 - Pure logic (parsers, calculators, prompt builders) is exported so tests can
   import it.
 
+## Adding a website template
+
+1. Write `templates/<key>.html`: one self-contained page, `{{Türkçe||English}}`
+   for every text, `<!--fonts: id-->` (ids in `scripts/templates/fonts.data.mjs`)
+   and `<!--kit-->` before its script. `:root` starts with `--accent: #rrggbb;`,
+   every place the brand name appears is an element with `data-brand`, and
+   canvases redraw on the window's `accent` event. No images, no trackers; a
+   form says that it is not connected.
+2. `npm run templates -- <key>` builds both languages and their posters into
+   `public/templates/<key>/`. Commit the output: the site serves it as is.
+3. Add the entry to `content/hub/templates.ts`. `accent` and `brand` must match
+   the source file (`npm run content:validate` checks). Describe only what the
+   page really does. The prompt contains `[BRAND NAME]` and `[ACCENT COLOR]`.
+
+Each template is built around one idea of its own. A recoloured copy of an
+existing one is not a new template. The sample pages are `noindex`; the page
+about the template is what search engines list.
+
 ## Writing a prompt entry
 
 - `prompt` is in English and ready to paste; parts the user must change are

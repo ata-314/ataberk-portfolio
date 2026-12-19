@@ -17,10 +17,10 @@ type Row = { t: string; h: string; n: string; d: string; c: string; a: string; b
 
 const TYPES: Record<string, [string, string]> = {
   tool: ["Araç", "Tool"], prompt: ["Prompt", "Prompt"], "ai-tool": ["Yapay zekâ aracı", "AI tool"], comparison: ["Karşılaştırma", "Comparison"],
-  resource: ["Kaynak", "Resource"], article: ["Yazı", "Article"], service: ["Hizmet", "Service"], work: ["Proje", "Project"], film: ["Film", "Film"],
+  resource: ["Kaynak", "Resource"], template: ["Site şablonu", "Website template"], article: ["Yazı", "Article"], service: ["Hizmet", "Service"], work: ["Proje", "Project"], film: ["Film", "Film"],
 };
 // Order of the groups when nothing is typed yet, and the tie-break after score.
-const ORDER = ["tool", "service", "work", "prompt", "article", "ai-tool", "comparison", "film", "resource"];
+const ORDER = ["tool", "template", "service", "work", "prompt", "article", "ai-tool", "comparison", "film", "resource"];
 
 const copy = {
   tr: {

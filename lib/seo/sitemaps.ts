@@ -10,6 +10,7 @@ import { films, FILMS_SERVICE, type Film } from "@/content/films";
 import { tools, toolPath, toolAlternates } from "@/content/hub/tools";
 import { prompts, promptPath, promptAlternates } from "@/content/hub/prompts";
 import { aiTools, aiToolPath, aiToolAlternates, comparisons, comparisonPath, comparisonAlternates } from "@/content/hub/ai-tools";
+import { templates, templatePath, templateAlternates, templatePoster } from "@/content/hub/templates";
 import { resources, resourcePath, resourceAlternates } from "@/content/hub/resources";
 import { sectionPath, pairAlternates } from "@/lib/hub/sections";
 
@@ -67,6 +68,10 @@ const groups: Record<string, () => Entry[]> = {
     ...(comparisons.length ? paired((l) => comparisonPath(l), latest(comparisons.map((c) => c.updated))) : []),
     ...L.flatMap((l) => comparisons.map<Entry>((c) => ({ path: comparisonPath(l, c), lastmod: c.updated, alternates: comparisonAlternates(c) }))),
   ] : []),
+  templates: () => [
+    ...paired((l) => templatePath(l), latest(templates.map((t) => t.updated))),
+    ...L.flatMap((l) => templates.map<Entry>((t) => ({ path: templatePath(l, t), lastmod: t.updated, alternates: templateAlternates(t), images: [{ loc: templatePoster(l, t), title: t.title[l] }] }))),
+  ],
   resources: () => [
     ...paired((l) => resourcePath(l), latest(resources.map((r) => r.updated))),
     ...L.flatMap((l) => resources.map<Entry>((r) => ({ path: resourcePath(l, r), lastmod: r.updated, alternates: resourceAlternates(r) }))),
