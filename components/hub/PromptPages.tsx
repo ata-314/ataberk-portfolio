@@ -127,9 +127,9 @@ export function PromptPage({ locale, prompt: p }: { locale: Locale; prompt: Prom
   const h = hubs.prompts[locale];
   const path = promptPath(locale, p);
   const url = `${BASE_URL}${path}`;
-  const generator = toolByKey(p.kind === "image" ? "image-prompt" : "video-prompt");
+  const generator = toolByKey("video-prompt");
   // The generator reads its fields from #s= (components/tools/kit.tsx).
-  const preset = p.generator && generator && p.kind !== "text"
+  const preset = p.generator && generator && p.kind === "video"
     ? `${toolPath(locale, generator)}#s=${Buffer.from(JSON.stringify(p.generator)).toString("base64url")}`
     : null;
   const same = prompts.filter((x) => x.category === p.category && x.key !== p.key).map((x) => x.key);

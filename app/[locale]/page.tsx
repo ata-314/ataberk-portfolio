@@ -22,6 +22,7 @@ import { ProjectBuilder } from "@/components/builder/ProjectBuilder";
 import {
   AboutPreview,
   ContactFinale,
+  Discover,
   Footer,
 } from "@/components/sections/HomeSections";
 
@@ -76,6 +77,7 @@ export default async function Home({
         <Manifesto line={t.manifesto.line} sub={t.manifesto.sub} />
         <FlightGap size="lg" />
         <AISystems locale={locale} t={t.aiSystems} />
+        <Discover locale={locale} />
         <FlightGap size="lg" />
         <ContactFinale locale={locale} t={t.contact} />
         <Footer t={t.footer} name={t.name} locale={locale} />

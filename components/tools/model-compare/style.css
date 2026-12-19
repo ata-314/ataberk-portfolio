@@ -1,0 +1,121 @@
+/* Model comparison: the side-by-side table, the fit list and the sources. */
+.mc-scroll {
+  margin: 0 clamp(0.6rem, 1.4vw, 1rem);
+  overflow-x: auto;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel) transparent;
+}
+.mc-table {
+  width: 100%;
+  min-width: 26rem;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.mc-table th,
+.mc-table td {
+  padding: 0.6rem 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+  color: var(--bone-dim);
+}
+.mc-table thead th {
+  border-top: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+}
+.mc-table tbody th {
+  white-space: nowrap;
+  color: var(--bone);
+  font-weight: 500;
+}
+.mc-table tr[data-differs="true"] td {
+  color: var(--bone);
+}
+.mc-table tr[data-differs="true"] th::after {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-left: 0.45rem;
+  border-radius: 50%;
+  background: var(--lime);
+  vertical-align: middle;
+}
+.mc-table td[data-v="yes"] {
+  color: var(--lime);
+}
+.mc-table td[data-v="none"] {
+  color: var(--bone-dim);
+  font-style: italic;
+}
+.mc-block {
+  margin: 1.1rem clamp(1.1rem, 2.2vw, 1.75rem) 0;
+}
+.mc-block h3 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+}
+.mc-block > p,
+.mc-legend {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--bone-dim);
+}
+.mc-legend {
+  margin: 0.7rem clamp(1.1rem, 2.2vw, 1.75rem) 0;
+}
+.mc-legend i {
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--lime);
+  vertical-align: middle;
+}
+.mc-list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mc-list li {
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--bone-dim);
+}
+.mc-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.mc-list b {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--bone);
+}
+.mc-list a {
+  color: var(--bone);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 0.2em;
+}
+.mc-list a:hover {
+  color: var(--lime);
+}

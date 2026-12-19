@@ -10,7 +10,7 @@ export const privacyBase: Record<Locale, string> = { tr: "gizlilik", en: "privac
 export const privacyPath = (locale: Locale) => `/${locale}/${privacyBase[locale]}`;
 
 export const OWNER = { name: "Ataberk Soylu", city: { tr: "İstanbul, Türkiye", en: "Istanbul, Türkiye" } };
-export const UPDATED = "2026-11-28";
+export const UPDATED = "2026-12-18";
 
 type Section = { heading: string; body?: string[]; items?: string[] };
 type Row = { key: string; what: string; kind: string; keep: string };
@@ -35,11 +35,18 @@ const tr: PrivacyContent = {
   h1: "Gizlilik ve KVKK Aydınlatma Metni",
   lead:
     "Bu site bir şirketin değil, benim, Ataberk Soylu'nun kişisel sitesi. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m.10 uyarınca hangi verini neden işlediğimi aşağıda açıkça yazıyorum. Avrupa Birliği'nden ziyaret ediyorsan aynı bilgiler GDPR m.13 için de geçerli.",
-  updated: "Son güncelleme: 28 Kasım 2026",
+  updated: "Son güncelleme: 18 Aralık 2026",
   sections: [
     {
       heading: "Veri sorumlusu",
       body: ["Ataberk Soylu (gerçek kişi), İstanbul, Türkiye. İletişim: ataberk@ataberksoylu.com"],
+    },
+    {
+      heading: "Araçlar ve e-posta aboneliği",
+      body: [
+        "Araç alanları, favoriler ve kayıtlı sonuçlar bu tarayıcıda tutulur. Bir sonuç bağlantısını paylaşırsan bağlantıyı alan kişi içindeki alanları okuyabilir.",
+        "Abonelik istediğinde e-posta adresin, dil, kayıt kaynağı, işlem tarihleri, doğrulama kodunun özeti ve kötüye kullanımı sınırlamak için ağ adresinin tuzlanmış özeti kaydedilir. E-posta bağlantısını açınca aboneliğin başlar. Aboneliği sonlandırmak veya kaydını sildirmek için ataberk@ataberksoylu.com adresine yazabilirsin.",
+      ],
     },
     {
       heading: "İletişim formu",
@@ -120,6 +127,7 @@ const tr: PrivacyContent = {
     heading: "Tarayıcında sakladıklarım",
     cols: ["Anahtar", "Ne için", "Tür", "Süre"],
     rows: [
+      { key: "ax:*", what: "Araç alanları, favoriler ve geçmiş", kind: "İşlevsel", keep: "Sen silene kadar" },
       { key: "ab_consent", what: "İstatistikleri kapattıysan bu tercihin", kind: "Zorunlu", keep: "Sen silene kadar" },
       { key: "ab_fab", what: "Köşedeki iletişim butonunun açıklamasını bir kez göstermek", kind: "İşlevsel", keep: "Sekme kapanınca" },
       { key: "ab_visitor, ab_session, ab_seen", what: "Rastgele ziyaretçi kimliği ve oturum sayımı", kind: "İstatistik", keep: "Kapatana kadar" },
@@ -152,11 +160,18 @@ const en: PrivacyContent = {
   h1: "Privacy Notice",
   lead:
     "This is my personal site, Ataberk Soylu's, not a company's. Below is what personal data I process and why, as Türkiye's data protection law (KVKK, Law No. 6698, Art. 10) and, for visitors from the EU, the GDPR (Art. 13) require.",
-  updated: "Last updated: 28 November 2026",
+  updated: "Last updated: 18 December 2026",
   sections: [
     {
       heading: "Controller",
       body: ["Ataberk Soylu (a private individual), Istanbul, Türkiye. Contact: ataberk@ataberksoylu.com"],
+    },
+    {
+      heading: "Tools and email updates",
+      body: [
+        "Tool inputs, favourites and saved results stay in this browser. Anyone who receives a shared result link can read the fields encoded in the link.",
+        "When you sign up, I store your email, language, signup source, timestamps, a hash of the confirmation token and a salted network address hash to limit abuse. Your subscription starts when you open the confirmation link. To unsubscribe or request deletion, email ataberk@ataberksoylu.com.",
+      ],
     },
     {
       heading: "Contact form",
@@ -231,6 +246,7 @@ const en: PrivacyContent = {
     heading: "What I store in your browser",
     cols: ["Key", "Purpose", "Type", "Kept"],
     rows: [
+      { key: "ax:*", what: "Tool fields, favourites and history", kind: "Functional", keep: "Until cleared" },
       { key: "ab_consent", what: "Your choice, if you turned statistics off", kind: "Necessary", keep: "Until you clear it" },
       { key: "ab_fab", what: "Showing the corner contact button's label once", kind: "Functional", keep: "Until the tab closes" },
       { key: "ab_visitor, ab_session, ab_seen", what: "Random visitor ID and session count", kind: "Statistics", keep: "Until you turn it off" },

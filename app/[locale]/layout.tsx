@@ -8,7 +8,11 @@ import { services } from "@/content/services";
 import { PERSON_ID, PROFILES } from "@/lib/url";
 
 import { Nav } from "@/components/nav/Nav";
+import { resources as resourceList } from "@/content/hub/resources";
+import { resourceKinds } from "@/content/hub/copy";
+import { RESOURCE_KINDS } from "@/content/hub/types";
 import { Tracker } from "@/components/track/Tracker";
+import { Analytics } from "@/components/track/Analytics";
 import { ConsentBanner } from "@/components/track/ConsentBanner";
 import { ContactFab } from "@/components/contact/ContactFab";
 import { QuickContact } from "@/components/contact/QuickContact";
@@ -81,6 +85,12 @@ export async function generateMetadata({
       languages: { tr: "/tr", en: "/en", "x-default": "/tr" },
     },
     applicationName: "Ataberk",
+    // Search console ownership tags, set only where their values are configured.
+    verification: {
+      google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || undefined,
+      yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
+      other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } : undefined,
+    },
     authors: [{ name: "Ataberk Soylu", url: BASE_URL }],
     creator: "Ataberk Soylu",
     openGraph: {
@@ -172,12 +182,17 @@ export default async function LocaleLayout({
         <a href="#content" className="skip-link">
           {t.a11y.skip}
         </a>
-        <Nav locale={locale} t={t.nav} />
+        <Nav
+          locale={locale}
+          t={t.nav}
+          resourceKinds={RESOURCE_KINDS.filter((k) => resourceList.some((r) => r.kind === k)).slice(0, 3).map((k) => ({ id: k, label: resourceKinds[k][locale] }))}
+        />
         {children}
         <ContactFab locale={locale} />
         <QuickContact locale={locale} />
         <GameDialog locale={locale} />
         <Tracker />
+        <Analytics />
         <ConsentBanner locale={locale} />
         <script
           type="application/ld+json"

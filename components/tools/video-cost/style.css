@@ -1,0 +1,106 @@
+/* AI video cost calculator: the sensitivity table, the effort bars and the
+   pricing links. */
+.vc-block {
+  margin: 1.1rem clamp(1.1rem, 2.2vw, 1.75rem) 0;
+}
+.vc-block h3 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+}
+.vc-block > p {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--bone-dim);
+}
+.vc-table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.vc-table th,
+.vc-table td {
+  padding: 0.5rem 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: right;
+  font-weight: 500;
+  color: var(--bone-dim);
+  font-variant-numeric: tabular-nums;
+}
+.vc-table th:first-child,
+.vc-table td:first-child {
+  text-align: left;
+}
+.vc-table thead th {
+  border-top: 0;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.vc-table tr[data-current="true"] td {
+  color: var(--lime);
+}
+.vc-bars {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vc-bars li {
+  display: grid;
+  gap: 0.3rem;
+}
+.vc-bars header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+  color: var(--bone);
+}
+.vc-bars header span:last-child {
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-dim);
+}
+.vc-bars i {
+  display: block;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.vc-bars i b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lime);
+}
+.vc-bars p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--bone-dim);
+}
+.vc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+.vc-links a {
+  color: var(--bone);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 0.2em;
+}
+.vc-links a:hover {
+  color: var(--lime);
+}
+.vc-scroll {
+  overflow-x: auto;
+}

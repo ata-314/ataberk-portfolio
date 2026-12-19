@@ -20,6 +20,13 @@ import { ReadingProgress } from "./ReadingProgress";
 import "@/components/page/subpage.css";
 import "./guides.css";
 import { ldJson } from "@/lib/ld";
+import { ogPath } from "@/lib/hub/meta";
+import { guideTopics } from "@/lib/hub/graph";
+import { labels as hubLabels } from "@/content/hub/copy";
+import { Related } from "@/components/hub/parts";
+import { CopyText, SharePage, ViewBeacon } from "@/components/hub/Actions";
+import { ReadBeacon } from "@/components/hub/ReadBeacon";
+import "@/components/tools/tools.css";
 
 // The media hub (/tr/medya, /en/media) and one page per article: plain,
 // server-rendered reading pages for people and answer engines alike, each with
@@ -60,8 +67,9 @@ export function guideMetadata(locale: Locale, slug: string): Metadata {
       modifiedTime: g.updated,
       authors: ["Ataberk Soylu"],
       tags: g.keywords,
-      images: [`/${locale}/opengraph-image`],
+      images: [{ url: ogPath(locale, "article", g.key), width: 1200, height: 630, alt: g.h1 }],
     },
+    twitter: { card: "summary_large_image", title: g.title, description: g.description, images: [ogPath(locale, "article", g.key)] },
   };
 }
 
@@ -254,7 +262,7 @@ export function GuideArticle({ locale, guide }: { locale: Locale; guide: Guide }
       author: { "@id": PERSON_ID },
       publisher: { "@id": PERSON_ID },
       mainEntityOfPage: url,
-      image: `${BASE_URL}/${locale}/opengraph-image`,
+      image: `${BASE_URL}${ogPath(locale, "article", guide.key)}`,
       articleSection: g.hub.h1,
       ...(service ? { about: { "@type": "Service", name: service.name, url: `${BASE_URL}${servicePath(locale, service.slug)}` } } : {}),
       mentions: cited.map((w) => ({ "@type": "CreativeWork", name: w.title, url: `${BASE_URL}/${locale}/work/${w.slug}` })),
@@ -302,7 +310,9 @@ export function GuideArticle({ locale, guide }: { locale: Locale; guide: Guide }
             </>
           }
           lead={guide.lead}
+          actions={<SharePage locale={locale} title={guide.h1} event="article_share" params={{ article: guide.key }} />}
         />
+        <ViewBeacon event="article_view" params={{ article: guide.key }} />
 
         <div id="guide-body" className="guide-layout">
           <aside className="guide-aside">
@@ -334,6 +344,31 @@ export function GuideArticle({ locale, guide }: { locale: Locale; guide: Guide }
                       <li key={li}>{li}</li>
                     ))}
                   </ul>
+                )}
+                {s.steps && (
+                  <ol className="guide-steps">
+                    {s.steps.map((li) => (
+                      <li key={li}>{li}</li>
+                    ))}
+                  </ol>
+                )}
+                {s.code && (
+                  <figure className="guide-code">
+                    <pre tabIndex={0}><code>{s.code.text}</code></pre>
+                    <CopyText text={s.code.text} locale={locale} className="tk-btn" event="article_copy" params={{ article: guide.key }} />
+                  </figure>
+                )}
+                {s.video && (
+                  <div className="guide-video">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${s.video.id}`}
+                      title={s.video.title}
+                      loading="lazy"
+                      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  </div>
                 )}
                 {s.table && (
                   <div className="guide-table">
@@ -385,6 +420,7 @@ export function GuideArticle({ locale, guide }: { locale: Locale; guide: Guide }
               <h2>{g.labels.faq}</h2>
               <Faq items={guide.faq} />
             </section>
+            <ReadBeacon event="article_read" params={{ article: guide.key }} />
 
             <div className="guide-topics">
               <p className="text-sm text-bone-dim">{g.labels.topics}</p>
@@ -406,6 +442,14 @@ export function GuideArticle({ locale, guide }: { locale: Locale; guide: Guide }
         </div>
       </article>
 
+      <Related
+        locale={locale}
+        self={{ type: "article", key: guide.key, topics: guideTopics(guide) }}
+        specs={[
+          { types: ["tool"], heading: hubLabels[locale].relatedTools, limit: 3, prefer: guide.tools },
+          { types: ["prompt"], heading: hubLabels[locale].relatedPrompts, limit: 3 },
+        ]}
+      />
       <div className="sub-body">
         {cited.length > 0 && (
           <section>

@@ -7,6 +7,12 @@ import { ContactForm } from "./ContactForm";
 import { services, servicePath } from "@/content/services";
 import { guides, guidePath } from "@/content/guides";
 import { PROFILES } from "@/lib/url";
+import { sectionPath } from "@/lib/hub/sections";
+import { hubs } from "@/content/hub/copy";
+import { tools } from "@/content/hub/tools";
+import { prompts } from "@/content/hub/prompts";
+import { aiTools } from "@/content/hub/ai-tools";
+import { films } from "@/content/films";
 import { OWNER, privacy, privacyPath } from "@/content/privacy";
 import { ConsentSettings } from "@/components/track/ConsentBanner";
 
@@ -107,6 +113,46 @@ export function ContactFinale({ locale, t }: { locale: Locale; t: SiteContent["c
   );
 }
 
+// The free side of the site, in a few lines before the contact scene: tools,
+// prompts, the AI tools directory and the films, each with what is really in it.
+export function Discover({ locale }: { locale: Locale }) {
+  const tr = locale === "tr";
+  const rows = [
+    { href: sectionPath("tools", locale), name: hubs.tools[locale].name, n: tools.length, unit: tr ? "ücretsiz araç" : "free tools", note: tr ? "Video promptu, kadraj oranı, renk paleti, maliyet kapsamı" : "Video prompts, aspect ratios, palettes, cost scoping" },
+    { href: sectionPath("prompts", locale), name: hubs.prompts[locale].name, n: prompts.length, unit: tr ? "prompt" : "prompts", note: tr ? "Video, görsel, web ve ajanlar için kopyalanmaya hazır" : "Ready to copy, for video, images, web and agents" },
+    { href: sectionPath("aiTools", locale), name: hubs.aiTools[locale].name, n: aiTools.length, unit: tr ? "araç" : "tools", note: tr ? "Resmî kaynaklardan doğrulanmış rehber" : "A directory checked against official sources" },
+    { href: sectionPath("films", locale), name: tr ? "Filmler" : "Films", n: films(locale).length, unit: tr ? "film" : "films", note: tr ? "Yapay zekâ tanıtım filmlerinin tamamı" : "Every AI brand film, each on its own page" },
+  ].filter((r) => r.n > 0);
+  if (!rows.length) return null;
+  return (
+    <section id="resources" aria-labelledby="discover-title" className="relative z-20 px-5 md:px-10" style={{ paddingBlock: "calc(var(--space-section) * 0.6)" }}>
+      <div className="mx-auto grid max-w-[88rem] gap-8 md:grid-cols-12 md:gap-6">
+        <div data-reveal className="hero-copy md:col-span-4">
+          <h2 id="discover-title" className="font-display leading-[1.02] font-semibold tracking-[-0.04em] text-balance" style={{ fontSize: "clamp(1.9rem, 3.2vw, 3.2rem)" }}>
+            {tr ? "Ücretsiz araçlar ve kaynaklar" : "Free tools and resources"}
+          </h2>
+          <p className="mt-5 max-w-sm text-base leading-relaxed text-bone-dim">
+            {tr ? "Kendi işlerimde kullandığım hesapları, prompt kalıplarını ve notları açık tutuyorum. Üyelik yok." : "The calculations, prompt patterns and notes I use in my own work, kept open. No sign-up."}
+          </p>
+        </div>
+        <ul data-reveal className="hero-copy md:col-span-8">
+          {rows.map((r) => (
+            <li key={r.href} className="border-t border-white/10 last:border-b">
+              <Link href={r.href} data-track="home_discover" className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 md:grid-cols-[minmax(0,14rem)_1fr_auto]">
+                <span className="font-display text-2xl font-semibold tracking-[-0.03em] text-bone md:text-[1.75rem]">{r.name}</span>
+                <span className="order-3 col-span-2 text-sm text-bone-dim md:order-none md:col-span-1 md:text-base">{r.note}</span>
+                <span className="text-sm whitespace-nowrap text-bone-dim">
+                  {r.n} {r.unit} <span aria-hidden className="inline-block text-lime transition-transform duration-500 group-hover:translate-x-1">→</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function Footer({ t, name, locale }: { t: SiteContent["footer"]; name: string; locale: Locale }) {
   const s = services[locale];
   const legal = privacy[locale].footer;
@@ -120,6 +166,16 @@ export function Footer({ t, name, locale }: { t: SiteContent["footer"]; name: st
             {item.name}
           </Link>
         ))}
+      </nav>
+      <nav aria-label={locale === "tr" ? "Araçlar ve kaynaklar" : "Tools and resources"} className="mx-auto mb-8 flex max-w-[88rem] flex-wrap gap-x-6 gap-y-2 border-b border-white/10 pb-8 text-sm text-bone-dim">
+        <Link href={sectionPath("tools", locale)} className="link-draw text-bone">{hubs.tools[locale].name}</Link>
+        <Link href={sectionPath("prompts", locale)} className="link-draw hover:text-bone">{hubs.prompts[locale].name}</Link>
+        <Link href={sectionPath("aiTools", locale)} className="link-draw hover:text-bone">{hubs.aiTools[locale].name}</Link>
+        <Link href={sectionPath("resources", locale)} className="link-draw hover:text-bone">{hubs.resources[locale].name}</Link>
+        <Link href={sectionPath("films", locale)} className="link-draw hover:text-bone">{locale === "tr" ? "Filmler" : "Films"}</Link>
+        <Link href={`/${locale}/about`} className="link-draw hover:text-bone">{locale === "tr" ? "Hakkımda" : "About"}</Link>
+        <Link href={sectionPath("links", locale)} className="link-draw hover:text-bone">{locale === "tr" ? "Bağlantılar" : "Links"}</Link>
+        <a href={`/${locale}/rss.xml`} className="link-draw hover:text-bone">RSS</a>
       </nav>
       <div className="mx-auto flex max-w-[88rem] flex-wrap items-baseline justify-between gap-4 text-sm text-bone-dim">
         <p className="font-display font-semibold text-bone">{name}</p>

@@ -207,3 +207,69 @@
 .guide-body #sources a {
   color: var(--bone);
 }
+
+/* Numbered procedures, copyable blocks and videos inside an article. */
+.guide-steps {
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  counter-reset: step;
+}
+.guide-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.75rem;
+  line-height: 1.6;
+}
+.guide-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--lime);
+}
+.guide-code {
+  margin-top: 1.4rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  padding: 1.1rem 1.25rem 1rem;
+}
+.guide-code pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--bone);
+  max-height: 28rem;
+}
+.guide-code pre:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+.guide-code .tk-btn {
+  margin-top: 0.9rem;
+}
+.guide-video {
+  margin-top: 1.4rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.guide-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

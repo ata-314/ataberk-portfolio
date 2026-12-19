@@ -42,3 +42,4 @@ next-env.d.ts
 
 # original client films (large, not deployed)
 /media-source/
+!.env.example

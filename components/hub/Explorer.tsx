@@ -85,6 +85,17 @@ export function Explorer({
     return [...list].sort((a, b) => (a.featured ?? 999) - (b.featured ?? 999) || b.published.localeCompare(a.published) || a.title.localeCompare(b.title, locale));
   }, [index, category, facet, onlyFav, fav.list, deferred, sort, locale]);
 
+  // A link may open the list on one category (#c=<category>), e.g. from the menu.
+  useEffect(() => {
+    const read = () => {
+      const c = new URLSearchParams(location.hash.slice(1)).get("c");
+      if (c && items.some((i) => i.category === c)) setCategory(c);
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, [items]);
+
   // One search event per settled query, never the text of long or personal input.
   const sent = useRef("");
   useEffect(() => {

@@ -25,7 +25,8 @@ import { WhatsAppButton } from "@/components/contact/WhatsAppButton";
 import "@/components/tools/tools.css";
 import { Explorer, type ExplorerItem } from "./Explorer";
 import { CopyText, SharePage, TrackLink, ViewBeacon } from "./Actions";
-import { Newsletter } from "./Newsletter";
+import { Suspense } from "react";
+import { Newsletter, SubscriptionNotice } from "./Newsletter";
 import { HubMast, JsonLd, Related, homeCrumb } from "./parts";
 import "./links.css";
 
@@ -83,6 +84,7 @@ export function ResourcesHub({ locale }: { locale: Locale }) {
         counts={shelves.map((s) => ({ n: s.n, label: s.name.toLocaleLowerCase(locale), href: s.href }))}
       />
       <div className="hx-shell">
+        <Suspense fallback={null}><SubscriptionNotice locale={locale} /></Suspense>
         <section aria-labelledby="shelves">
           <h2 id="shelves" className="sr-only">{tr ? "Kütüphaneler" : "Libraries"}</h2>
           <ul className="dx-list" style={{ marginTop: 0 }}>

@@ -19,6 +19,9 @@ import { ldJson } from "@/lib/ld";
 import { films, filmLd, FILMS_SERVICE } from "@/content/films";
 import { stripCopy } from "@/content/strip";
 import { FilmGrid } from "./FilmGrid";
+import { Related } from "@/components/hub/parts";
+import { serviceTopics } from "@/lib/hub/graph";
+import { labels as hubLabels } from "@/content/hub/copy";
 
 // The service hub (/tr/hizmetler, /en/services) and one page per service.
 // Server-rendered text first: these pages exist to be read by search engines
@@ -296,6 +299,19 @@ export function ServiceDetail({ locale, item }: { locale: Locale; item: Service 
           </section>
         )}
 
+        {item.costFactors && item.costFactors.length > 0 && (
+          <SubSection heading={locale === "tr" ? "Maliyeti ne belirler" : "What shapes the cost"} id="cost">
+            <dl className="sub-factors">
+              {item.costFactors.map((f) => (
+                <div key={f.name} data-rise>
+                  <dt>{f.name}</dt>
+                  <dd>{f.desc}</dd>
+                </div>
+              ))}
+            </dl>
+          </SubSection>
+        )}
+
         <SubSection heading={s.labels.faq}>
           <Faq items={item.faq} />
         </SubSection>
@@ -319,6 +335,14 @@ export function ServiceDetail({ locale, item }: { locale: Locale; item: Service 
           <ClientStrip locale={locale} />
         </div>
 
+        <Related
+          locale={locale}
+          self={{ type: "service", key: item.key, topics: serviceTopics(item) }}
+          specs={[
+            { types: ["tool"], heading: hubLabels[locale].relatedTools, limit: 3, prefer: item.tools },
+            { types: ["prompt"], heading: hubLabels[locale].relatedPrompts, limit: 3 },
+          ]}
+        />
         <SubSection heading={s.labels.all}>
           <OtherServices locale={locale} except={item.slug} />
         </SubSection>

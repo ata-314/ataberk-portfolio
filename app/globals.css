@@ -300,6 +300,24 @@ header[data-menu-open] .nav-capsule { visibility: hidden; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px -6px rgba(0, 0, 0, 0.6);
   transition: transform 0.55s var(--spring), width 0.55s var(--spring), opacity 0.3s ease;
 }
+/* Desktop: what opens under Resources, in the sheet's glass. */
+.nav-menu {
+  width: 21rem; margin-top: 0.5rem; transform-origin: 50% 0;
+  animation: navSheetIn 0.45s var(--spring) both;
+}
+.nav-menu-item {
+  display: grid; gap: 0.1rem; padding: 0.6rem 0.85rem; border-radius: 1rem; font-size: 13px; line-height: 1.35;
+  transition: background-color 0.3s ease;
+}
+.nav-menu-item:hover, .nav-menu-item:focus-visible { background-color: rgba(255, 255, 255, 0.1); outline: none; }
+.nav-menu-item > span:first-child { font-size: 14px; font-weight: 600; }
+.nav-caret {
+  display: inline-block; width: 0.38rem; height: 0.38rem; margin: 0 0 0.16rem 0.4rem;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform 0.4s var(--spring);
+}
+.nav-caret[data-open] { transform: translateY(0.18rem) rotate(225deg); }
+.nav-search { display: inline-flex; align-items: center; cursor: pointer; }
 /* Phones: the glass sheet drops in from the capsule's place, growing out of
    its top edge, and its links rise in turn; it folds back up on close. Only
    transform and opacity animate, and the stage draws at half rate while the
@@ -331,7 +349,8 @@ header[data-menu-open] .nav-capsule { visibility: hidden; }
 }
 @keyframes navFadeOut { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .nav-capsule, .nav-link, .nav-capsule > a, .nav-capsule > button, .nav-sheet, .nav-sheet-item { animation: none !important; }
+  .nav-capsule, .nav-link, .nav-capsule > a, .nav-capsule > button, .nav-sheet, .nav-sheet-item, .nav-menu { animation: none !important; }
+  .nav-caret { transition: none; }
   .nav-pill { transition: none; }
 }
 

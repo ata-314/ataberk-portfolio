@@ -15,6 +15,9 @@ import { ContactBlock } from "@/components/contact/ContactPage";
 import { ldJson } from "@/lib/ld";
 import { services, servicePath } from "@/content/services";
 import { guides, guidePath } from "@/content/guides";
+import { Related } from "@/components/hub/parts";
+import { workTopics } from "@/lib/hub/graph";
+import { labels as hubLabels } from "@/content/hub/copy";
 
 const labels = {
   tr: {
@@ -59,7 +62,8 @@ export async function generateMetadata({
       canonical: `/${l}/work/${slug}`,
       languages: { tr: `/tr/work/${slug}`, en: `/en/work/${slug}`, "x-default": `/tr/work/${slug}` },
     },
-    openGraph: { title, description: item.idea, type: "article", url: `/${l}/work/${slug}`, ...(image ? { images: [image] } : {}) },
+    openGraph: { title, description: item.idea, type: "article", url: `/${l}/work/${slug}`, images: [image || `/og/${l}/work/${slug}`] },
+    twitter: { card: "summary_large_image", title, description: item.idea, images: [image || `/og/${l}/work/${slug}`] },
   };
 }
 
@@ -275,6 +279,15 @@ export default async function CasePage({
           )}
         </div>
       </div>
+
+      <Related
+        locale={locale}
+        self={{ type: "work", key: item.slug, topics: workTopics(item) }}
+        specs={[
+          { types: ["tool", "prompt"], heading: hubLabels[locale].relatedTools, limit: 3 },
+          { types: ["article"], heading: hubLabels[locale].relatedArticles, limit: 3, rows: true },
+        ]}
+      />
 
       {/* The offer: a brief for the visitor's own project */}
       <div style={{ paddingTop: "var(--space-section)" }}>

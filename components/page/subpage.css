@@ -599,3 +599,29 @@ html[data-rise="ready"] [data-rise]:not([data-in]) {
   margin-top: 0.75rem;
   font-size: 0.95rem;
 }
+
+/* What moves a cost, as named factors (service pages). */
+.sub-factors {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sub-factors > div {
+  display: grid;
+  gap: 0.35rem 2rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+@media (min-width: 768px) {
+  .sub-factors > div {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  }
+}
+.sub-factors dt {
+  font-weight: 600;
+  color: var(--bone);
+}
+.sub-factors dd {
+  line-height: 1.6;
+  color: var(--bone-dim);
+}

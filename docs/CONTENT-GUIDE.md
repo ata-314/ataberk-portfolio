@@ -75,8 +75,9 @@ Read `components/tools/kit.tsx` first, and the reference tool
   `TextInput`, `TextArea`, `Select`, `Chips`, `MultiChips`, `Slider`,
   `NumberInput`, `Switch`, `Tabs`, `Output`, `ResultList`, `CopyButton`,
   `DownloadButton`, `ShareButton`, `Btn`, `Examples`, `LocalNote`) and the
-  classes in `components/tools/tools.css`. Tool-specific styles go at the end
-  of that file under a prefix of your own (`.ar-…` for the aspect ratio tool).
+  classes in `components/tools/tools.css`. Tool-specific styles go in a
+  `style.css` next to the component, imported by it, under a prefix of your
+  own (`.vp-…`). Do not edit `tools.css` or `kit.tsx`.
   Colours only from the tokens (`--ink`, `--coal`, `--bone`, `--bone-dim`,
   `--lime`, `--cyan`); no new gradients, glows or icon sets.
 - State comes from `useToolState(KEY, initial)`: it restores a shared link

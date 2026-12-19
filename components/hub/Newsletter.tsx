@@ -2,13 +2,14 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import type { Locale } from "@/lib/i18n";
 import { privacyPath } from "@/content/privacy";
 import { track } from "@/lib/analytics";
 
 // Optional sign-up for news of new prompts, tools and resources. The address
-// goes to /api/subscribe, which stores it only after the confirmation link in
-// the mail is opened. The success line is shown only when the server says the
+// goes to /api/subscribe, which stores a pending request until the
+// visitor confirms by email. The success line is shown only when the server says the
 // confirmation mail really went out.
 
 const text = {
@@ -43,7 +44,8 @@ export function Newsletter({ locale, source }: { locale: Locale; source: string 
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const email = String(data.get("email") ?? "").trim();
     if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(email)) return setState("invalid");
     setState("sending");
@@ -57,7 +59,7 @@ export function Newsletter({ locale, source }: { locale: Locale; source: string 
       if (res.ok && out.ok) {
         setState("ok");
         track("newsletter_signup", { source });
-        e.currentTarget?.reset?.();
+        form.reset();
       } else setState(out.error === "invalid" ? "invalid" : out.error === "limit" || out.error === "fast" ? "limit" : out.error === "off" ? "off" : "error");
     } catch {
       setState("error");
@@ -89,4 +91,14 @@ export function Newsletter({ locale, source }: { locale: Locale; source: string 
       </form>
     </section>
   );
+}
+
+export function SubscriptionNotice({ locale }: { locale: Locale }) {
+  const status = useSearchParams().get("sub");
+  const tr = locale === "tr";
+  const message =
+    status === "confirm" ? (tr ? "E-posta adresin doğrulandı. Aboneliğin başladı." : "Email confirmed. Your subscription is active.") :
+    status === "unsubscribe" ? (tr ? "Aboneliğin sona erdi." : "You have unsubscribed.") :
+    status === "invalid" ? (tr ? "Bu bağlantı geçersiz. Yeni bir bağlantı için tekrar kaydolabilirsin." : "This link is invalid. Sign up again to request a new link.") : null;
+  return message ? <p role="status" className="mb-8 text-bone">{message}</p> : null;
 }
