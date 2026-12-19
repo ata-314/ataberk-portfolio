@@ -70,6 +70,8 @@ export function Nav({ locale, t, resourceKinds = [] }: { locale: Locale; t: Site
   ];
   const [menu, setMenu] = useState(false);
   const menuTimer = useRef(0);
+  // Escape hands focus back to the link without opening the menu again.
+  const quiet = useRef(false);
   const openMenu = () => { window.clearTimeout(menuTimer.current); setMenu(true); };
   const closeMenu = (delay = 160) => { window.clearTimeout(menuTimer.current); menuTimer.current = window.setTimeout(() => setMenu(false), delay); };
   const [search, setSearch] = useState(false);
@@ -243,7 +245,8 @@ export function Nav({ locale, t, resourceKinds = [] }: { locale: Locale; t: Site
               aria-current={current === l.id ? "true" : undefined}
               {...(l.id === "resources" ? { "aria-haspopup": "true" as const, "aria-expanded": menu, "aria-controls": "nav-resources" } : {})}
               onMouseEnter={() => { setHovered(l.id); if (l.id === "resources") openMenu(); else closeMenu(); }}
-              onFocus={() => { setHovered(l.id); if (l.id === "resources") openMenu(); else closeMenu(0); }}
+              onMouseLeave={l.id === "resources" ? () => closeMenu() : undefined}
+              onFocus={() => { setHovered(l.id); if (l.id === "resources") { if (!quiet.current) openMenu(); quiet.current = false; } else closeMenu(0); }}
               onBlur={() => setHovered(null)}
               onKeyDown={l.id === "resources" ? (e) => {
                 if (e.key === "ArrowDown") { e.preventDefault(); openMenu(); document.querySelector<HTMLElement>("#nav-resources a")?.focus(); }
@@ -328,7 +331,7 @@ export function Nav({ locale, t, resourceKinds = [] }: { locale: Locale; t: Site
             const at = items.indexOf(document.activeElement as HTMLElement);
             if (e.key === "ArrowDown") { e.preventDefault(); items[(at + 1) % items.length]?.focus(); }
             if (e.key === "ArrowUp") { e.preventDefault(); items[(at - 1 + items.length) % items.length]?.focus(); }
-            if (e.key === "Escape") { closeMenu(0); navRef.current?.querySelector<HTMLElement>('[data-nav-id="resources"]')?.focus(); }
+            if (e.key === "Escape") { quiet.current = true; closeMenu(0); navRef.current?.querySelector<HTMLElement>('[data-nav-id="resources"]')?.focus(); }
           }}
           onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) closeMenu(); }}
         >

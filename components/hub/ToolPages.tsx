@@ -181,7 +181,7 @@ export function ToolPage({ locale, tool }: { locale: Locale; tool: ToolEntry }) 
                 <ul className="sub-chips mt-4">
                   {promptLinks.map((c) => (
                     <li key={c.id}>
-                      <Link href={`${promptPath(locale)}#${c.id}`}>{c.label} · {c.n}</Link>
+                      <Link href={`${promptPath(locale)}#c=${c.id}`}>{c.label} · {c.n}</Link>
                     </li>
                   ))}
                 </ul>

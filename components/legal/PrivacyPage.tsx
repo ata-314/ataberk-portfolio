@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/page/BreadcrumbLd";
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/content/site";
@@ -30,6 +31,7 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
   const p = privacy[locale];
   return (
     <main id="content" className="sub-page relative z-10">
+      <BreadcrumbLd locale={locale} name={locale === "tr" ? "Gizlilik" : "Privacy"} path={privacyPath(locale)} />
       <PageMotion />
       <PageHero
         compact

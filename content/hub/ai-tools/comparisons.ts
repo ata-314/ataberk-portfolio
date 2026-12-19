@@ -1,4 +1,5 @@
 import type { ComparisonEntry } from "@/content/hub/types";
+import { creativeComparisons } from "./comparisons-creative";
 
 export const comparisonList: ComparisonEntry[] = [
   {
@@ -321,4 +322,5 @@ export const comparisonList: ComparisonEntry[] = [
     updated: "2026-12-18",
     status: "published",
   },
+  ...creativeComparisons,
 ];

@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/page/BreadcrumbLd";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import { BASE_URL, PERSON_ID } from "@/lib/url";
@@ -159,6 +160,7 @@ export function ServiceHub({ locale }: { locale: Locale }) {
       </div>
       <Cta locale={locale} />
       <Footer t={site[locale].footer} name={site[locale].name} locale={locale} />
+      <BreadcrumbLd locale={locale} name={s.labels.all} path={servicePath(locale)} />
       <JsonLd data={schema} />
     </main>
   );

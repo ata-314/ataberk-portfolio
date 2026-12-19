@@ -8,3 +8,7 @@
 6. Run `vercel deploy --prod --skip-domain` from the release snapshot. Check READY, the expected project, tool pages, downloads and the sitemap before promotion. Promote the verified deployment with `vercel promote <deployment-url> --yes`.
 7. Verify both locales, canonical URLs, apex redirect, robots.txt, sitemap index and child maps, downloads, a generated OG image and a deliberate 404. A successful deployment does not establish search indexing.
 8. For a regression, promote the recorded previous deployment. Keep additive database tables intact. Check the public aliases again.
+
+## Checks added on 19 December 2026
+
+Before publishing, also run `npm test`, `npm run content:validate`, and against the running build `npm run seo:audit` and `npm run test:e2e` with `BASE` set to its address. After publishing, run `npm run indexnow` and submit the sitemap index in Search Console.

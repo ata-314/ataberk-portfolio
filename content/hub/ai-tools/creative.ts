@@ -411,7 +411,7 @@ export const creativeTools: AiToolEntry[] = [
         "The model runs in the cloud; access is through ByteDance's products and BytePlus.",
       ],
     },
-    alternatives: ["kling", "veo", "runway", "higgsfield"],
+    alternatives: ["kling", "veo", "runway"],
     guide: {
       tr: [
         "Dreamina'da hesap aç; hesabının ve bölgenin Seedance 2.5 erişimi olup olmadığını kontrol et.",
@@ -524,7 +524,7 @@ export const creativeTools: AiToolEntry[] = [
         "Generation is credit-based.",
       ],
     },
-    alternatives: ["kling", "veo", "seedance", "higgsfield"],
+    alternatives: ["kling", "veo", "seedance"],
     guide: {
       tr: [
         "runway.com üzerinden hesap aç; Free planla başlayabilirsin.",
@@ -859,7 +859,7 @@ export const creativeTools: AiToolEntry[] = [
         "The docs welcome page lists the web app, an iOS app and the API, and does not mention an Android app.",
       ],
     },
-    alternatives: ["midjourney", "flux", "firefly", "canva"],
+    alternatives: ["midjourney", "flux", "firefly"],
     guide: {
       tr: [
         "ideogram.ai'de hesap aç; hesap gezinme erişimiyle başlar.",
@@ -971,7 +971,7 @@ export const creativeTools: AiToolEntry[] = [
         "Generation is credit-based; credit add-on plans are offered once credits run out.",
       ],
     },
-    alternatives: ["midjourney", "flux", "ideogram", "canva"],
+    alternatives: ["midjourney", "flux", "ideogram"],
     guide: {
       tr: [
         "Adobe hesabınla Firefly'a web'den ya da mobil uygulamadan giriş yap.",

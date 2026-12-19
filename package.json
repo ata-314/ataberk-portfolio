@@ -13,7 +13,18 @@
     "qa": "node scripts/qa.mjs /private/tmp/ataberk-portfolio-qa",
     "shoot:live": "node scripts/shoot-live.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "shots:stats": "node scripts/heatmap-shots.mjs"
+    "shots:stats": "node scripts/heatmap-shots.mjs",
+    "test": "node --import ./scripts/seo/ts-loader.mjs --test tests/unit.test.ts",
+    "test:e2e": "node scripts/e2e.mjs",
+    "content:validate": "node --import ./scripts/seo/ts-loader.mjs scripts/seo/validate-content.mjs",
+    "seo:audit": "node scripts/seo/audit.mjs",
+    "seo:check-links": "node scripts/seo/audit.mjs links",
+    "seo:check-meta": "node scripts/seo/audit.mjs meta",
+    "seo:check-schema": "node scripts/seo/audit.mjs schema",
+    "seo:check-sitemap": "node scripts/seo/audit.mjs sitemap",
+    "seo:check-hreflang": "node scripts/seo/audit.mjs hreflang",
+    "seo:check-images": "node scripts/seo/audit.mjs images",
+    "seo:performance": "node scripts/seo/performance.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

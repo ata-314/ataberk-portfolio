@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/page/BreadcrumbLd";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n";
@@ -179,7 +180,7 @@ export async function GuideHub({ locale }: { locale: Locale }) {
               <div key={c} className="mx-wall-col" style={{ "--dur": `${46 + c * 9}s` } as React.CSSProperties}>
                 {[...column, ...column].map((item, i) => (
                   <div key={i} className="mx-wall-card" data-kind={item.kind}>
-                    <Image src={item.src} alt="" fill sizes="11rem" unoptimized={item.src.startsWith("https://")} />
+                    <Image src={item.src} alt="" fill sizes="11rem" loading={i < 2 ? "eager" : "lazy"} fetchPriority={i < 1 ? "high" : undefined} unoptimized={item.src.startsWith("https://")} />
                     {item.kind === "short" && <span className="mx-wall-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg></span>}
                   </div>
                 ))}
@@ -223,6 +224,7 @@ export async function GuideHub({ locale }: { locale: Locale }) {
         <ShortsRail videos={shorts} locale={locale} />
       </div>
       <Footer t={site[locale].footer} name={site[locale].name} locale={locale} />
+      <BreadcrumbLd locale={locale} name={g.hub.h1} path={guidePath(locale)} />
       <JsonLd data={schema} />
     </main>
   );

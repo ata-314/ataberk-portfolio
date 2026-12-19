@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/page/BreadcrumbLd";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
@@ -198,6 +199,7 @@ export default async function AboutPage({
       </div>
       <ContactBlock locale={locale} heading={m.cta} />
       <Footer t={site[locale].footer} name={site[locale].name} locale={locale} />
+      <BreadcrumbLd locale={locale} name={locale === "tr" ? "Hakkımda" : "About"} path={`/${locale}/about`} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

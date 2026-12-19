@@ -48,6 +48,41 @@ let errors = 0;
 
 type EventData = Record<string, string | number | boolean>;
 
+// The site's own names and the ones Google Analytics gets for the same action,
+// so nothing is counted twice in /stats. Only when GA4 was loaded with consent.
+const GOOGLE: Record<string, string> = {
+  case_open: "project_view",
+  service_open: "service_view",
+  cta_contact: "contact_click",
+  whatsapp: "whatsapp_click",
+  email: "email_click",
+  lang_switch: "language_change",
+  return_visit: "return_visit",
+  form_start: "form_start",
+  quick_open: "form_start",
+  audit_start: "form_start",
+  builder_start: "form_start",
+  checklist_start: "form_start",
+  form_sent: "generate_lead",
+  quick_sent: "generate_lead",
+  audit_sent: "generate_lead",
+  builder_sent: "generate_lead",
+  checklist_sent: "generate_lead",
+};
+function toGoogle(name: string, data?: EventData) {
+  const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtag !== "function" || !GOOGLE[name]) return;
+  // Link targets stay out: a mail or WhatsApp address is personal data.
+  const { case: project, service, from } = data ?? {};
+  gtag("event", GOOGLE[name], {
+    source: name,
+    page: window.location.pathname,
+    ...(project ? { project } : {}),
+    ...(service ? { service } : {}),
+    ...(from ? { from } : {}),
+  });
+}
+
 // Every action goes to the same beacon as { event, visitor, path, data }: conversion
 // steps (contact buttons, form start and send, WhatsApp, email) and the rest below.
 // Links carry data-track="<name>"; code calls trackEvent directly. `data` is a small
@@ -58,11 +93,12 @@ export function trackEvent(name: string, data?: EventData) {
   // The hero A/B variant rides along with every action (content/ab.ts).
   const ab = abTag();
   send({ event: name, visitor, ref: read("ab_ref"), path: window.location.pathname, data: ab ? { ...data, ab } : data });
+  toGoogle(name, data);
 }
 
 // Campaign tags, or the click id an ad or a social app appends, as one short label.
 function campaign(params: URLSearchParams) {
-  const utm = ["utm_source", "utm_medium", "utm_campaign"].map((k) => params.get(k)).filter(Boolean);
+  const utm = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].map((k) => params.get(k)).filter(Boolean);
   if (utm.length) return utm.join(" / ");
   if (params.has("gclid") || params.has("gbraid") || params.has("wbraid")) return "Google Ads";
   if (params.has("fbclid")) return "Facebook / Instagram";
@@ -181,6 +217,8 @@ export function Tracker() {
       firstId = id;
       watchLcp();
     }
+    const before = Number(read("ab_session") ?? 0);
+    const session = sessionNumber(known);
     send({
       id,
       visitor,
@@ -191,7 +229,7 @@ export function Tracker() {
       lang: navigator.language,
       screen: `${screen.width}x${screen.height}`,
       tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      session: sessionNumber(known),
+      session,
       ab: abTag(),
       ...signals(),
       ...(first ? timing() : {}),
@@ -199,6 +237,9 @@ export function Tracker() {
 
     const work = pathname.match(/^\/(?:tr|en)\/work\/([^/]+)/);
     if (work) trackEvent("case_open", { case: work[1] });
+    const service = pathname.match(/^\/(?:tr\/hizmetler|en\/services)\/([^/]+)/);
+    if (service) trackEvent("service_open", { service: service[1] });
+    if (known && session > before) trackEvent("return_visit", { session });
 
     // How far down the page got, in quarters (0, 25, 50, 75, 100).
     let depth = 0;

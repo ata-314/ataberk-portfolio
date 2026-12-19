@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/page/BreadcrumbLd";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { existsSync, statSync } from "node:fs";
@@ -263,6 +264,7 @@ export function LinksPage({ locale }: { locale: Locale }) {
   ];
   return (
     <main id="content" className="lk-page relative z-10">
+      <BreadcrumbLd locale={locale} name={hubs.links[locale].name} path={sectionPath("links", locale)} />
       <div className="lk-wrap">
         <header className="lk-head">
           {/* eslint-disable-next-line @next/next/no-img-element */}

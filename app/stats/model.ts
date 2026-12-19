@@ -317,6 +317,8 @@ export function eventText(e: Pick<Event, "name" | "data">) {
     case "outbound": return `Dış linke gitti: ${d.host ?? "?"}`;
     case "nav_click": return `${d.text ? `“${d.text}” linkine tıkladı` : "Site içi linke tıkladı"} → ${d.href ?? ""}`;
     case "lang_switch": return "Dili değiştirdi";
+    case "service_open": return `Hizmet sayfasını açtı: ${d.service ?? ""}`;
+    case "return_visit": return `Tekrar geldi (${d.session ?? ""}. ziyaret)`;
     case "case_open": return `Proje sayfasını açtı: ${d.case ?? ""}`;
     case "film_play": return `Filmi oynattı: ${film(d.film)}`;
     case "film_close": return `Filmi kapattı: ${film(d.film)} · ${secs(Number(d.watched) || 0)}`;
@@ -351,6 +353,8 @@ export const EVENT_NAMES: Record<string, string> = {
   outbound: "Dış link",
   nav_click: "Site içi link",
   lang_switch: "Dil değiştirme",
+  service_open: "Hizmet sayfası",
+  return_visit: "Tekrar ziyaret",
   case_open: "Proje sayfası",
   film_play: "Film oynatma",
   film_close: "Film kapatma",

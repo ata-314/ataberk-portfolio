@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "@/components/page/BreadcrumbLd";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import { BASE_URL, PERSON_ID } from "@/lib/url";
@@ -165,6 +166,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
         </div>
       </div>
       <Footer t={site[locale].footer} name={site[locale].name} locale={locale} />
+      <BreadcrumbLd locale={locale} name={locale === "tr" ? "İletişim" : "Contact"} path={contactPath(locale)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </main>
   );
