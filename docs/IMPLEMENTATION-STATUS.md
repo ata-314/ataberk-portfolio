@@ -1,6 +1,6 @@
 # Implementation status
 
-Updated 19 December 2026. Branch `growth-platform`, local. A first version is live since 18 December; the items marked "new" are not.
+Updated 19 December 2026. Live on www.ataberksoylu.com since 19 December (commit fbb462c, deployment dpl_BuJga1X1hKWguJYQetVCujEfSNYG); "new" marks what that release added to the one of 18 December.
 
 ## Done
 
@@ -22,8 +22,9 @@ Updated 19 December 2026. Branch `growth-platform`, local. A first version is li
 
 ## Open
 
-- [ ] Publish the new work (needs the owner's approval)
-- [ ] Check that migrations 009 and 010 are applied in production
+- [x] Published; the live audit of 422 pages found 0 errors, IndexNow accepted 422 addresses
+- [x] Migrations 009 and 010 are applied in production
+- [ ] Submit the sitemap in Search Console (owner)
 - [ ] Home page lab performance below target: needs a decision on the hero scene
 - [ ] Model-backed tool features: need `ANTHROPIC_API_KEY`; tools work without it
 - [ ] GA4, Clarity, Bing and Vercel measurement: need the owner's ids
