@@ -30,6 +30,7 @@ export type ExplorerItem = {
   kind?: string; // prompts: video | image | text
   image?: string; // real media only
   size?: "lg";
+  file?: { href: string; name: string; format: string }; // resources: the download behind the card
 };
 
 type Variant = "cards" | "prompts" | "rows";
@@ -218,6 +219,18 @@ export function Explorer({
                 <p>{item.description}</p>
                 <span className="hx-card-go">{l.open} <span aria-hidden>→</span></span>
               </Link>
+              {item.file && (
+                <a
+                  href={item.file.href}
+                  download={item.file.name}
+                  className="hx-dl"
+                  aria-label={`${l.download}: ${item.title}`}
+                  onClick={() => track("resource_download", { resource: item.key, format: item.file!.format, where: "library" })}
+                >
+                  {l.download}
+                  <svg viewBox="0 0 24 24" aria-hidden><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </a>
+              )}
               {favButton(item, "hx-fav")}
             </li>
           ))}

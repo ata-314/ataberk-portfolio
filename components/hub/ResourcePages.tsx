@@ -1,7 +1,7 @@
 import { BreadcrumbLd } from "@/components/page/BreadcrumbLd";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { Locale } from "@/lib/i18n";
 import { BASE_URL, PERSON_ID, PROFILES } from "@/lib/url";
@@ -27,7 +27,7 @@ import { WhatsAppButton } from "@/components/contact/WhatsAppButton";
 import "@/components/tools/tools.css";
 import { Explorer, type ExplorerItem } from "./Explorer";
 import { CopyText, SharePage, TrackLink, ViewBeacon } from "./Actions";
-import { Suspense } from "react";
+import { Fragment, Suspense } from "react";
 import { Newsletter, SubscriptionNotice } from "./Newsletter";
 import { HubMast, JsonLd, Related, homeCrumb } from "./parts";
 import "./links.css";
@@ -45,6 +45,36 @@ function fileOf(r: ResourceEntry) {
   return { ...r.download, size };
 }
 
+// What the download holds, shown on its page. A CSV becomes a table (our files
+// have no quoted cells); everything else is shown as the text it is.
+function FilePreview({ resource: r, locale }: { resource: ResourceEntry; locale: Locale }) {
+  const file = fileOf(r);
+  if (!file) return null;
+  const text = readFileSync(join(process.cwd(), "public", file.file), "utf8").replace(/^\uFEFF/, "").trimEnd();
+  const label = locale === "tr" ? `${file.name} dosyasının içeriği` : `Contents of ${file.name}`;
+  const rows = file.format === "CSV" ? text.split(/\r?\n/).map((line) => line.split(",")) : null;
+  return (
+    <SubSection heading={locale === "tr" ? "Dosyanın içi" : "Inside the file"} id="file">
+      <div className="px-block">
+        <div className="px-block-head">
+          <h3 className="text-sm text-bone-dim">{file.name}</h3>
+          <CopyText text={text} locale={locale} className="tk-btn" event="resource_copy" params={{ resource: r.key }} />
+        </div>
+        {rows ? (
+          <div className="rs-file" tabIndex={0} role="region" aria-label={label}>
+            <table>
+              <thead><tr>{rows[0].map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+              <tbody>{rows.slice(1).map((row, i) => <tr key={i}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        ) : (
+          <pre className="rs-file" tabIndex={0} role="region" aria-label={label}>{text}</pre>
+        )}
+      </div>
+    </SubSection>
+  );
+}
+
 export function resourcesHubMetadata(locale: Locale): Metadata {
   const h = hubs.resources[locale];
   return pageMeta({
@@ -57,17 +87,23 @@ export function ResourcesHub({ locale }: { locale: Locale }) {
   const h = hubs.resources[locale];
   const l = labels[locale];
   const tr = locale === "tr";
-  const items: ExplorerItem[] = resources.map((r) => ({
-    key: r.key,
-    href: resourcePath(locale, r),
-    title: r.title[locale],
-    description: r.description[locale],
-    category: r.kind,
-    categoryLabel: resourceKinds[r.kind][locale],
-    meta: fileOf(r) ? `${r.download!.format} · ${fileOf(r)!.size}` : undefined,
-    text: r.topics.join(" "),
-    published: r.published,
-  }));
+  // Files of one kind sit together, in the order of the filter pills.
+  const items: ExplorerItem[] = resources.map((r) => {
+    const file = fileOf(r);
+    return {
+      key: r.key,
+      href: resourcePath(locale, r),
+      title: r.title[locale],
+      description: r.description[locale],
+      category: r.kind,
+      categoryLabel: resourceKinds[r.kind][locale],
+      meta: file ? `${file.format} · ${file.size}` : undefined,
+      text: r.topics.join(" "),
+      published: r.published,
+      featured: RESOURCE_KINDS.indexOf(r.kind),
+      file: file ? { href: file.file, name: file.name, format: file.format } : undefined,
+    };
+  });
   const path = resourcePath(locale);
   // The other libraries, as the hub's shelves.
   const shelves = [
@@ -80,17 +116,20 @@ export function ResourcesHub({ locale }: { locale: Locale }) {
   return (
     <main id="content" className="sub-page relative z-10">
       <PageMotion />
-      <HubMast
-        crumbs={[homeCrumb(locale), { label: h.name }]}
-        title={h.h1}
-        lead={h.lead}
-        counts={shelves.map((s) => ({ n: s.n, label: s.name.toLocaleLowerCase(locale), href: s.href }))}
-      />
+      <HubMast crumbs={[homeCrumb(locale), { label: h.name }]} title={h.h1} lead={h.lead} />
       <div className="hx-shell">
         <Suspense fallback={null}><SubscriptionNotice locale={locale} /></Suspense>
+        {resources.length > 0 && (
+          <section aria-labelledby="files">
+            <h2 id="files" className="hx-h2">{tr ? "Dosyalar ve şablonlar" : "Files and templates"}</h2>
+            <div className="mt-8">
+              <Explorer locale={locale} kind="resources" variant="cards" items={items} categories={RESOURCE_KINDS.map((k) => ({ id: k, label: resourceKinds[k][locale] }))} />
+            </div>
+          </section>
+        )}
         <section aria-labelledby="shelves">
-          <h2 id="shelves" className="sr-only">{tr ? "Kütüphaneler" : "Libraries"}</h2>
-          <ul className="dx-list" style={{ marginTop: 0 }}>
+          <h2 id="shelves" className="hx-h2">{tr ? "Diğer kütüphaneler" : "More libraries"}</h2>
+          <ul className="dx-list">
             {shelves.map((s) => (
               <li key={s.href}>
                 <Link href={s.href} className="dx-row">
@@ -102,14 +141,6 @@ export function ResourcesHub({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </section>
-        {resources.length > 0 && (
-          <section aria-labelledby="files">
-            <h2 id="files" className="hx-h2">{tr ? "Dosyalar ve şablonlar" : "Files and templates"}</h2>
-            <div className="mt-8">
-              <Explorer locale={locale} kind="resources" variant="cards" items={items} categories={RESOURCE_KINDS.map((k) => ({ id: k, label: resourceKinds[k][locale] }))} />
-            </div>
-          </section>
-        )}
         <Newsletter locale={locale} source="resources-hub" />
         <Related locale={locale} self={{ topics: ["prompting", "ai-agents", "claude-code", "ai-video"] }} specs={[{ types: ["article"], heading: l.relatedArticles, limit: 3 }]} />
       </div>
@@ -171,30 +202,33 @@ export function ResourcePage({ locale, resource: r }: { locale: Locale; resource
           }
         />
         <div className="sub-body">
-          {r.body[locale].map((s) => (
-            <SubSection key={s.h2} heading={s.h2}>
-              <div className="hx-prose">
-                {s.body.map((p) => (
-                  <p key={p.slice(0, 32)}>{p}</p>
-                ))}
-              </div>
-              {s.list && (
-                <ul className="hx-ul mt-6">
-                  {s.list.map((li) => (
-                    <li key={li.slice(0, 32)}>{li}</li>
+          {r.body[locale].map((s, i) => (
+            <Fragment key={s.h2}>
+              <SubSection heading={s.h2}>
+                <div className="hx-prose">
+                  {s.body.map((p) => (
+                    <p key={p.slice(0, 32)}>{p}</p>
                   ))}
-                </ul>
-              )}
-              {s.code && (
-                <div className="px-block mt-6">
-                  <div className="px-block-head">
-                    <h3 className="font-mono text-sm text-bone-dim">{s.code.lang}</h3>
-                    <CopyText text={s.code.text} locale={locale} className="tk-btn" event="prompt_copy" params={{ resource: r.key }} />
-                  </div>
-                  <pre style={{ marginBottom: "1rem" }}>{s.code.text}</pre>
                 </div>
-              )}
-            </SubSection>
+                {s.list && (
+                  <ul className="hx-ul mt-6">
+                    {s.list.map((li) => (
+                      <li key={li.slice(0, 32)}>{li}</li>
+                    ))}
+                  </ul>
+                )}
+                {s.code && (
+                  <div className="px-block mt-6">
+                    <div className="px-block-head">
+                      <h3 className="font-mono text-sm text-bone-dim">{s.code.lang}</h3>
+                      <CopyText text={s.code.text} locale={locale} className="tk-btn" event="prompt_copy" params={{ resource: r.key }} />
+                    </div>
+                    <pre style={{ marginBottom: "1rem" }}>{s.code.text}</pre>
+                  </div>
+                )}
+              </SubSection>
+              {i === 0 && <FilePreview resource={r} locale={locale} />}
+            </Fragment>
           ))}
           {r.faq && r.faq[locale].length > 0 && (
             <SubSection heading={l.faq} id="faq">
@@ -206,7 +240,7 @@ export function ResourcePage({ locale, resource: r }: { locale: Locale; resource
             self={{ type: "resource", key: r.key, topics: r.topics }}
             specs={[
               { types: ["resource"], heading: l.relatedResources, limit: 3 },
-              { types: ["tool", "prompt"], heading: l.relatedTools, limit: 3 },
+              { types: ["tool", "prompt"], heading: locale === "tr" ? "İlgili araç ve promptlar" : "Related tools and prompts", limit: 3 },
               { types: ["article"], heading: l.relatedArticles, limit: 3 },
             ]}
           />

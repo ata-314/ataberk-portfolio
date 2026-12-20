@@ -321,6 +321,68 @@ li[data-size="lg"] .hx-card h3 {
 .hx-card:hover .hx-card-go span {
   transform: translateX(0.25rem);
 }
+/* A resource card's own download, beside "Open" at the foot of the card. */
+.hx-dl {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1.35rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--bone);
+  font-size: 0.9rem;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.hx-dl:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #0a0a0a;
+}
+.hx-dl svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+/* A download shown on its own page: scrolls inside its frame. */
+.px-block .rs-file {
+  max-height: 30rem;
+  margin-bottom: 1rem;
+  overflow: auto;
+}
+.px-block pre.rs-file {
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+div.rs-file {
+  margin-inline: clamp(0.6rem, 1.4vw, 1rem);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.42);
+}
+.rs-file table {
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.rs-file :is(th, td) {
+  min-width: 8.5rem;
+  height: 2.75rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: left;
+  vertical-align: top;
+}
+.rs-file th {
+  font-weight: 600;
+  color: var(--bone-dim);
+}
 .hx-fav {
   position: absolute;
   top: 0.9rem;
