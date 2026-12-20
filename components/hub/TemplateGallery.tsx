@@ -44,19 +44,27 @@ function Preview({ item, first }: { item: GalleryItem; first: boolean }) {
     };
   }, []);
 
-  // After a moment on the opening, the page drifts down to its end and waits.
+  // Let each demo show its signature interaction before the scrolling preview.
   useEffect(() => {
     if (!ready) return;
     const win = frame.current?.contentWindow;
     let raf = 0;
-    let y = 0;
-    const start = performance.now() + 1600;
+    if (!win) return;
+    const preview = window.setTimeout(() => win.dispatchEvent(new Event("gallerypreview")), 1100);
+    const start = performance.now() + 3900;
     const step = (now: number) => {
-      if (win && now > start) win.scrollTo({ top: (y += 3.4), behavior: "instant" });
+      if (now > start) {
+        if (win.document.querySelector("dialog[open]")) return;
+        win.scrollTo({ top: (now - start) * 0.18, behavior: "instant" });
+        if (win.innerHeight + win.scrollY >= win.document.documentElement.scrollHeight - 1) return;
+      }
       raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      window.clearTimeout(preview);
+      cancelAnimationFrame(raf);
+    };
   }, [ready]);
 
   return (

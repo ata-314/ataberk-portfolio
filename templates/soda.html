@@ -67,6 +67,18 @@ h3{font:800 31px/1 Anybody;letter-spacing:-.05em}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth} }
 @media(prefers-reduced-motion:reduce){*{transition:none!important} }
+
+#model{position:absolute;top:20px;left:20px;background:#211307c9;color:white;border:1px solid #fff7;border-radius:44px;padding:12px 18px;font-size:14px;backdrop-filter:blur(12px)}
+#model[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#model[aria-pressed=true] .off,#model[aria-pressed=false] .on{display:none}
+#can{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(16px 32px 20px #18090044)}
+#can:active{cursor:grabbing}
+figure.model{background:radial-gradient(ellipse at 43% 37%,var(--chip),var(--tone) 78%)}
+figure.model img{opacity:0;transform:scale(1.16)}
+#hint{display:none;position:absolute;left:24px;bottom:40px;color:white;font-size:14px}
+.model #hint{display:block}
+@media(max-width:700px){#model{left:13px;top:13px;padding:10px 13px}#hint{bottom:26px;left:12px;font-size:11px}.model .actions span{display:none} }
+
 </style>
 </head>
 <body>
@@ -83,6 +95,9 @@ h3{font:800 31px/1 Anybody;letter-spacing:-.05em}
 <img class="active" src="art/soda.webp" alt="{{Kan portakallı soda||Blood orange soda}}" fetchpriority="high">
 <img src="art/lime.webp" alt="{{Misket limonlu soda||Lime soda}}">
 <img src="art/grape.webp" alt="{{Greyfurtlu soda||Grapefruit soda}}">
+<canvas id="can" hidden tabindex="0" aria-label="{{Kutuyu sürükleyerek veya ok tuşlarıyla döndür||Rotate the can by dragging or using arrow keys}}"></canvas>
+<button id="model" aria-pressed="false"><span class="off">⟳ {{3D incele||Explore 3D}}</span><span class="on">{{Fotoğrafa dön||Back to photo}}</span></button>
+<span id="hint">{{Sürükle ve döndür||Drag to rotate}} ↔</span>
 <div class="actions"><span>01 / 03</span><button aria-label="{{Önceki||Previous}}">←</button><button aria-label="{{Sonraki||Next}}">→</button></div>
 </figure>
 </main>
@@ -108,10 +123,17 @@ let active=0;
 const qty=[0,0,0],photos=[...document.querySelectorAll('figure img')];
 const nameOf=i=>flavours[i][0].replace('|',' ');
 function select(i){
+ const last=active;
  active=(i+3)%3;
  const [title,tone,,copy]=flavours[active];
  document.documentElement.style.setProperty('--tone',tone);
+ $('figure').style.setProperty('--chip',flavours[active][2]);
+ if(renderCan&&!can.hidden)renderCan(canLabel(active),active);
  $('h1').innerHTML=title.replace('|','<br>');$('.copy p').textContent=copy;
+ fitHeadline();
+ if(last!==active&&can.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   photos[active].animate([{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],{duration:680,easing:'cubic-bezier(.22,.7,.22,1)'});
+ }
  $('.actions span').textContent='0'+(active+1)+' / 03';
  photos.forEach((img,j)=>{img.classList.toggle('active',active===j);img.setAttribute('aria-hidden',active!==j);$('.tabs').children[j].setAttribute('aria-pressed',j===active)});
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('.copy div').animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],380);
@@ -143,6 +165,8 @@ $('#save').onclick=()=>{
  const list=$('[data-brand]').textContent+' — 6 × 330 ml\n'+qty.map((n,i)=>n+' × '+nameOf(i)).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([list],{type:'text/plain;charset=utf-8'}));a.download='mix.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
+<!--scene: viewer-->
+<!--scene: can-->
 select(0);refresh();
 </script>
 </body>

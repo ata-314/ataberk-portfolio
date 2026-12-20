@@ -62,6 +62,14 @@ footer{position:relative;z-index:2;background:#0b0d0f;min-height:160px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth} }
 @media(prefers-reduced-motion:reduce){*{transition:none!important} }
+
+#globe{width:100%;height:clamp(180px,53vw,305px);display:block;touch-action:none;cursor:grab;background:radial-gradient(ellipse,#28282a,#08090a);border-radius:6px}
+#globe:active{cursor:grabbing}
+#globe[hidden],#photo img[hidden],#globe[hidden]+small{display:none}
+#globe+small{display:block;text-align:center;margin:14px auto}
+.scenes{background:#060608}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+
 </style>
 </head>
 <body>
@@ -71,22 +79,24 @@ footer{position:relative;z-index:2;background:#0b0d0f;min-height:160px}
 <img class="active" src="art/orbit.webp" alt="" fetchpriority="high">
 <img src="art/mir.webp" alt="">
 <img src="art/oru.webp" alt="">
-</div>
+<canvas id="dust" aria-hidden="true"></canvas></div>
 <section id="vela"><small>01 / 03 &nbsp; — &nbsp; {{Buz halkaları||Ice rings}}</small><h1>Vela<em>.</em></h1>
 <p>{{Güneş, halkaların arkasında kayboldu. Kumun üzerinde bir süre daha yürüyebileceğimiz kadar ışık var.||The sun has slipped behind the rings. There’s still enough light on the sand to walk a little farther.}}</p>
-<button class="read"><span>↗</span>{{Saha günlüğünü oku||Read field log}}</button></section>
+<button class="read"><span>↗</span>{{3D gezegen ve günlük||3D planet and log}}</button></section>
 <section id="mir"><small>02 / 03 &nbsp; — &nbsp; {{Bazalt kıyısı||Basalt coast}}</small><h2>Mir<em>.</em></h2>
 <p>{{İki ay aynı anda yükselirken su çekildi. Bir saat önce açık denizde duran kayalara şimdi yürüyerek ulaşabiliyoruz.||As both moons rose, the tide went out. We can walk to rocks that stood in open water an hour ago.}}</p>
-<button class="read"><span>↗</span>{{Saha günlüğünü oku||Read field log}}</button></section>
+<button class="read"><span>↗</span>{{3D gezegen ve günlük||3D planet and log}}</button></section>
 <section id="oru"><small>03 / 03 &nbsp; — &nbsp; {{Kızıl geçit||Red passage}}</small><h2>Oru<em>.</em></h2>
 <p>{{Dönüş yolunda ayak izlerimizi bulamadık. Ufuktaki taş kemer hâlâ görünüyor. Şimdilik onu takip ediyoruz.||Our tracks were gone on the way back. We can still make out the stone arch on the horizon. For now, that’s our bearing.}}</p>
-<button class="read"><span>↗</span>{{Saha günlüğünü oku||Read field log}}</button></section>
+<button class="read"><span>↗</span>{{3D gezegen ve günlük||3D planet and log}}</button></section>
 </main>
 <nav aria-label="{{Bölümler||Chapters}}"><a href="#vela">01 <b>Vela</b><span>08° 42′ N</span></a><a href="#mir">02 <b>Mir</b><span>32° 16′ S</span></a><a href="#oru">03 <b>Oru</b><span>19° 37′ N</span></a></nav>
 <footer><span>{{Kurgusal bir sefer günlüğü||A fictional expedition log}}</span><a href="#vela">{{Başa dön||Back to top}} ↑</a></footer>
 <dialog aria-labelledby="title"><form method="dialog" class="controls"><small>{{Sefer 07 / Kurgu||Expedition 07 / Fiction}}</small><button aria-label="{{Kapat||Close}}">×</button></form><h2 id="title"></h2>
 <div class="index"></div>
-<article><div id="photo"></div><p></p><dl><div><dt>{{Yerel gün||Local day}}</dt><dd></dd></div><div><dt>{{Sıcaklık||Temperature}}</dt><dd></dd></div><div><dt>{{Yer çekimi||Gravity}}</dt><dd></dd></div></dl><button class="read"><span>→</span>{{Sonraki kayıt||Next log}}</button></article>
+<article><canvas tabindex="0" id="globe" aria-label="{{Gezegeni sürükleyerek veya ok tuşlarıyla döndür||Rotate the planet by dragging or using arrow keys}}"></canvas>
+<small>{{3D küre · sürükle ve döndür||3D globe · drag to turn}}</small>
+<div id="photo"></div><p></p><dl><div><dt>{{Yerel gün||Local day}}</dt><dd></dd></div><div><dt>{{Sıcaklık||Temperature}}</dt><dd></dd></div><div><dt>{{Yer çekimi||Gravity}}</dt><dd></dd></div></dl><button class="read"><span>→</span>{{Sonraki kayıt||Next log}}</button></article>
 </dialog>
 <!--kit-->
 <script>
@@ -112,7 +122,7 @@ function openPanel(title,index){
 function read(i){
  entry=i;const [name,day,temp,gravity,text]=data[i];
  $('#photo').replaceChildren(scenes[i].cloneNode());$('article p').textContent=text;
- all('dd').forEach((el,j)=>el.textContent=[day,temp,gravity][j]);openPanel(name,false);
+ all('dd').forEach((el,j)=>el.textContent=[day,temp,gravity][j]);openPanel(name,false);viewWorld(i);
 }
 chapters.forEach((section,i)=>{
  section.querySelector('button').onclick=()=>read(i);
@@ -133,6 +143,10 @@ $('#audio').onclick=async()=>{
  $('#audio').setAttribute('aria-pressed',on);$('#audio').textContent='{{Ses||Sound}} '+(on?'●':'○');
 };
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+
+<!--scene: viewer-->
+<!--scene: world-->
+<!--scene: dust-->
 </script>
 </body>
 </html>

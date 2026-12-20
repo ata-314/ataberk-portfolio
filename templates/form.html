@@ -13,8 +13,8 @@ button,a{font:inherit;letter-spacing:inherit;cursor:pointer;color:inherit;border
 header,nav,.tag,.rail,.controls,footer,.head,.caption,form{display:flex;align-items:center;justify-content:space-between;gap:18px}
 main{height:100svh;min-height:580px;background:#111;position:relative;color:white;isolation:isolate;overflow:hidden}
 img{display:block;width:100%;object-fit:cover}
-main img,main:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-position:62% 50%;opacity:0;transition:opacity .75s,scale 1.35s;scale:1.06}
-main img.active{opacity:1;scale:1}
+main>img,main:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-position:62% 50%;opacity:0;transition:opacity .75s,scale 1.35s;scale:1.06}
+main>img.active{opacity:1;scale:1}
 main:after{content:'';z-index:-1;opacity:1;scale:1;background:linear-gradient(#0006,transparent 32%,transparent 49%,#0009)}
 header{padding:28px 3.5vw}
 [data-brand]{font-weight:750;letter-spacing:-.083em;line-height:1;overflow-wrap:anywhere}
@@ -60,7 +60,7 @@ dialog img{max-height:50svh}
 article{padding:32px 4% 42px}
 article p{max-width:50ch;font-size:clamp(18px,2vw,26px);margin:22px 0 30px}
 @media(max-width:720px){
- main img:first-child{object-position:79% center}main img:nth-child(2){object-position:78% center}
+ main>img:first-child{object-position:79% center}main>img:nth-child(2){object-position:78% center}
  header{padding:20px 5vw}.logo{font-size:29px}nav{font-size:14px;gap:16px}nav a:nth-child(2){display:none}.pill{padding:11px 14px}
  .tag{top:15%;left:5vw;font-size:14px;max-width:130px;text-shadow:0 1px 8px #000}
  h1{font-size:15vw;bottom:148px;left:4vw}h1 sup{font-size:10px;padding-top:4px}
@@ -72,6 +72,16 @@ article p{max-width:50ch;font-size:clamp(18px,2vw,26px);margin:22px 0 30px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth} }
 @media(prefers-reduced-motion:reduce){*{transition:none!important} }
+
+#rack{position:absolute;inset:0;z-index:-2;pointer-events:none;perspective:2000px}
+#rack>div{position:absolute;height:100%;transform-style:preserve-3d}
+#rack>div>div{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
+#rack img{position:absolute;opacity:1;scale:1;z-index:auto;transition:none}
+#elapsed{position:absolute;left:0;top:-1px;height:2px;background:var(--accent);width:100%;transform-origin:left;transform:scaleX(0)}
+#play{display:grid;place-items:center;position:absolute;right:0;bottom:calc(100% + 24px);width:46px;height:46px;border-radius:50%;border:1px solid #fffa;background:#1115;font:16px Arial,sans-serif}
+#play:hover{background:var(--accent);color:var(--on-accent)}
+@media(max-width:720px){#play{bottom:calc(100% + 12px);width:40px;height:40px} }
+
 </style>
 </head>
 <body>
@@ -79,11 +89,12 @@ article p{max-width:50ch;font-size:clamp(18px,2vw,26px);margin:22px 0 30px}
 <img class="active" src="art/form.webp" alt="{{Kırmızı rüzgârlıklı koşucu||Runner in a red windbreaker}}" fetchpriority="high">
 <img src="art/stone.webp" alt="{{Volkanik taş üzerinde parfüm||Perfume on volcanic rock}}">
 <img src="art/sound.webp" alt="{{Mavi ışık altında dansçı||Dancer in blue light}}">
+<div id="rack" aria-hidden="true"></div>
 <header><a class="logo" href="#"><span data-brand>Forma</span></a>
 <nav><a href="#work">{{İşler||Work}} (3)</a><a href="#studio">{{Stüdyo||Studio}}</a><a class="pill" href="#contact">{{İletişim||Contact}} ↗</a></nav></header>
 <p class="tag">{{İstanbul merkezli bağımsız film ve tasarım stüdyosu.||Independent film and design studio based in Istanbul.}}</p>
 <h1 aria-live="polite"></h1>
-<div class="rail"><button id="open">{{Projeyi incele||View project}} <span>↗</span></button><a href="#work">{{Seçili işler||Selected work}} ↓</a><div class="controls"><span></span><button aria-label="{{Önceki proje||Previous project}}">←</button><button aria-label="{{Sonraki proje||Next project}}">→</button></div></div>
+<div class="rail"><div id="elapsed"></div><button id="play" data-play="{{Oynat||Play}}" data-pause="{{Duraklat||Pause}}">Ⅱ</button><button id="open">{{Projeyi incele||View project}} <span>↗</span></button><a href="#work">{{Seçili işler||Selected work}} ↓</a><div class="controls"><span></span><button aria-label="{{Önceki proje||Previous project}}">←</button><button aria-label="{{Sonraki proje||Next project}}">→</button></div></div>
 </main>
 <section id="work"><div class="head"><h2>{{Seçili işler||Selected work}}</h2><small>2024 — 2026</small></div><div id="grid"></div></section>
 <section id="studio"><small>01 / {{Stüdyo||Studio}} &nbsp; IST, TR</small>
@@ -104,8 +115,13 @@ const projects=[
  ['Afterimage','{{Dans filmi||Dance film}}','2024','{{Tek dansçı, tek mavi ışık. Uzun pozlama ile kaydedilen dönüşleri sert kesmelerle bölüp her hareketin izini bir sonraki plana taşıyoruz.||One dancer, one blue light. Hard cuts interrupt long-exposure turns so the trace of each gesture carries into the following shot.}}']
 ];
 let active=0;
-function select(index){
+<!--scene: shutters-->
+function select(index,automatic=false){
+ const last=active;
+ if(!automatic)playing=false;
  active=(index+projects.length)%projects.length;
+ shutters(photos[last],photos[active],index<last?-1:1);
+ schedule();
  photos.forEach((img,i)=>{img.classList.toggle('active',i===active);img.setAttribute('aria-hidden',i!==active)});
  $('h1').innerHTML=projects[active][0]+'<sup>(0'+(active+1)+')</sup>';
  $('.controls span').textContent='0'+(active+1)+' / 03';
@@ -138,7 +154,7 @@ $('main').ontouchend=e=>{
  const end=e.changedTouches[0],dx=end.clientX-start.clientX;
  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(end.clientY-start.clientY))select(active+(dx<0?1:-1));
 };
-select(0);
+select(0,true);
 </script>
 </body>
 </html>

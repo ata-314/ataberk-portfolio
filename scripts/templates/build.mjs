@@ -41,7 +41,9 @@ for (const key of todo) {
         return `src="data:image/webp;base64,${bytes.toString("base64")}"`;
       });
     if (/\{\{|\}\}|<!--(fonts|kit)/.test(html)) throw new Error(`${key}/${lang}: unresolved marker`);
-    writeFileSync(`public/templates/${key}/${lang}.html`, html);
+    const standalone = html.replace(/<!--scene: ([a-z-]+)-->/g, (_, file) =>
+      readFileSync(`templates/scenes/${file}.js`, "utf8"));
+    writeFileSync(`public/templates/${key}/${lang}.html`, standalone);
   }
 }
 console.log(`built ${todo.length} templates`);

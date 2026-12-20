@@ -43,7 +43,7 @@ Run `npm run build`, start it on a free port, then `BASE=http://localhost:PORT n
 
 ## Website templates (2026-12-19)
 
-`/tr/web-sitesi-sablonlari` and `/en/website-templates`: 8 original one-file
+`/tr/web-sitesi-sablonlari` and `/en/website-templates`: 3 original one-file
 templates in both languages, a gallery that runs each page on hover, and a page
 per template where the visitor's name and colour are applied live and written
 into the downloaded HTML. Sources in `templates/`, build in

@@ -46,12 +46,25 @@ await test("every page type fits every screen width without errors", async () =>
   assert.deepEqual(wrong, []);
 });
 
+await test("templates: retired pages and standalone links lead to the gallery", async () => {
+  for (const [url, target] of [
+    ["/tr/web-sitesi-sablonlari/klinik-web-sitesi-sablonu", "/tr/web-sitesi-sablonlari"],
+    ["/en/website-templates/portfolio-website-template", "/en/website-templates"],
+    ["/templates/coffee-shop/tr.html", "/tr/web-sitesi-sablonlari"],
+    ["/templates/real-estate/en.html", "/en/website-templates"],
+  ]) {
+    const response = await fetch(BASE + url, { redirect: "manual" });
+    assert.equal(response.status, 308, url);
+    assert.equal(new URL(response.headers.get("location"), BASE).pathname, target);
+  }
+});
+
 await test("templates: filters, live name and colour, device sizes, download and prompt", async () => {
   const { context, page, errors } = await open(1440, { acceptDownloads: true });
   await page.goto("/tr/web-sitesi-sablonlari");
   const cards = page.locator("a.tp-card");
   const all = await cards.count();
-  assert.equal(all, 11);
+  assert.equal(all, 3);
   await page.locator(".tp-filters button", { hasText: "Koyu" }).click();
   assert.ok((await cards.count()) < all);
   const details = (await sitemap("templates")).filter((p) => p.split("/").length === 4);
