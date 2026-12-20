@@ -102,7 +102,8 @@ Read `components/tools/kit.tsx` first, and the reference tool
    for every text, `<!--fonts: id-->` (ids in `scripts/templates/fonts.data.mjs`)
    and `<!--kit-->` before its script. `:root` starts with `--accent: #rrggbb;`,
    every place the brand name appears is an element with `data-brand`, and
-   canvases redraw on the window's `accent` event. No images, no trackers; a
+   canvases redraw on the window's `accent` event. For original visuals use compressed WebP files in
+   `templates/art/` with `src="art/name.webp"`; the builder embeds them. No remote images or trackers; a
    form says that it is not connected.
 2. `npm run templates -- <key>` builds both languages and their posters into
    `public/templates/<key>/`. Commit the output: the site serves it as is.

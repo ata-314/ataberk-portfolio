@@ -78,6 +78,46 @@ await test("templates: filters, live name and colour, device sizes, download and
   await context.close();
 });
 
+await test("templates: embedded scenes, pack list, project details and expedition log", async () => {
+  const { context, page, errors } = await open(390, { acceptDownloads: true });
+  try {
+    for (const lang of ["tr", "en"]) {
+      for (const key of ["soda", "form", "orbit"]) {
+        await page.goto(`/templates/${key}/${lang}.html`);
+        assert.equal(await page.locator("img").evaluateAll((images) =>
+          images.length >= 3 && images.every((im) => im.src.startsWith("data:image/webp") && im.naturalWidth > 0)), true);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        if (key === "soda") {
+          await page.click(".actions button:last-child");
+          assert.match(await page.textContent("h1"), /Misket|Fresh/);
+          await page.click("#balance");
+          assert.equal(await page.textContent("output"), "6 / 6");
+          const [file] = await Promise.all([page.waitForEvent("download"), page.click("#save")]);
+          const list = (await import("node:fs")).readFileSync(await file.path(), "utf8");
+          assert.equal(list.split("2 × ").length, 4);
+          await page.click("#reset");
+          assert.ok(await page.isDisabled("#save"));
+        } else if (key === "form") {
+          await page.keyboard.press("ArrowRight");
+          await page.click("#open");
+          assert.equal(await page.textContent("#project"), "Silex");
+          await page.click("article button");
+          assert.equal(await page.textContent("#project"), "Afterimage");
+        } else {
+          await page.click("#atlas");
+          await page.locator(".index button").nth(1).click();
+          await page.waitForSelector("nav a:nth-child(2)[aria-current=true]");
+          await page.click("#mir button");
+          assert.equal(await page.textContent("#title"), "Mir");
+          await page.click("article button");
+          assert.equal(await page.textContent("#title"), "Oru");
+        }
+        assert.deepEqual(errors.splice(0), [], key);
+      }
+    }
+  } finally { await context.close(); }
+});
+
 await test("every tool opens, fills from an example or input and keeps its state", async () => {
   const { context, page, errors } = await open();
   for (const path of toolPages) {

@@ -2,111 +2,148 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zesto | {{Meyveli soda||Fruit soda}}</title>
-<!--fonts: unbounded onest-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zesto — {{Meyveli soda||Fruit soda}}</title>
+<!--fonts: anybody onest-->
 <style>
-:root { --accent: #ff5a23; --fruit:#ff8a16; --on-accent:black; --paper:#fff6dc; --ink:#241608 }
+:root { --accent: #ff5a23; --ink:#251910; --paper:#fff8e9; --tone:#b2260c }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:600 17px Onest,sans-serif}
-a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
-button{border:none;padding:12px 20px;border-radius:40px;background:var(--paper)}
-header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-header,footer{padding:24px 4vw}
-header{position:absolute;inset:0 0 auto;z-index:5}
-[data-brand],h1,h2,strong{font-family:Unbounded,sans-serif;letter-spacing:-.065em;overflow-wrap:anywhere}
-[data-brand]{font-weight:900;font-size:clamp(20px,3vw,48px);max-width:60%;line-height:1}
-header a,section button{background:var(--ink);color:var(--paper);padding:15px 24px;border-radius:50px}
-main{position:relative;height:max(650px,100svh);overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#fff9c5,transparent 62%),linear-gradient(130deg,color-mix(in srgb,var(--fruit),white 35%),var(--fruit))}
-h1{font-size:13vw;color:#fffce9;text-transform:uppercase;text-align:center;transform:rotate(-8deg);line-height:.92;text-shadow:0 .04em #57260021}
-#stage{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.can{position:relative;width:min(25vh,21vw);aspect-ratio: .42;background:var(--accent);color:var(--on-accent);border-radius:12% 12% 13% 13% / 7%;box-shadow:inset 0 5px 6px #fff9,14px 32px 30px #68290055;animation:float 5s ease-in-out infinite alternate}
-@keyframes float{from{transform:rotate(-13deg) translateY(-3%)}to{transform:rotate(-7deg) translateY(3%)} }
-.can:before,.can:after{content:"";position:absolute;width:88%;left:6%;height:3%;background:linear-gradient(90deg,#888,#eee,#777,#fff,#bbb,#444,#ddd);border-radius:50% / 30%;box-shadow:0 2px 3px #0006;top:-1%}
-.can:after{top:98%}
-.shine{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#0005,transparent 7%,#fff6 19%,#fff1 33%,transparent 51%,#260d0044 84%,#fff4 96%,#0004),linear-gradient(#0008,#fff4 4%,transparent 7% 92%,#0004 97%,#fff9)}
-.label{position:absolute;inset:7% 0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;font-size:clamp(10px,1.2vw,18px);overflow:hidden}
-.label strong{writing-mode:vertical-rl;transform:rotate(180deg);font-size:min(7vh,6vw);max-width:none;height:60%}
-.slice{width:100%;height:100%;display:block;border-radius:50%;background:repeating-conic-gradient(#fff5ce 0deg 2deg,transparent 3deg 35deg,#fff5ce 36deg),radial-gradient(#fffcdd 6%,var(--fruit) 7%,#fffb 39%,var(--fruit) 42% 60%,#fff7ca 61% 66%,var(--fruit) 67%),var(--fruit);box-shadow:inset 0 0 10px #83290045,0 12px 0 color-mix(in srgb,var(--fruit),black 18%),0 20px 26px #511c0030}
-.label .slice{width:51%;height:auto;aspect-ratio:1;box-shadow:none}
-i{position:absolute;width:15vw;aspect-ratio:1;transform:rotate(-30deg) scaleY(.68)}
-i:nth-child(1){left:13%;top:15%}
-i:nth-child(2){right:14%;bottom:11%;transform:rotate(42deg) scaleY(.55)}
-i:nth-child(3){width:24vw;left:-7%;bottom:0;filter:blur(4px)}
-i:nth-child(4){right:-6%;top:2%;width:20vw;filter:blur(5px)}
-.drop{position:absolute;border-radius:100%;box-shadow:inset 1px 1px 2px white,inset -1px -2px 3px #0005,1px 2px 2px #0002}
-nav{position:absolute;bottom:5%;background:#fff5;padding:6px;border-radius:60px;backdrop-filter:blur(16px)}
-nav button{background:transparent}
-button[aria-pressed=true],button:hover{background:var(--ink);color:white}
-button:disabled{opacity:.4;cursor:default}
-section{padding:10vw 6vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw}
-h2{font-size:clamp(36px,5.6vw,110px);line-height:1.07}
-p{margin:25px 0;max-width:37ch;font-weight:450;line-height:1.5}
-.row{border-bottom:1px solid;padding:16px 0}
-output{font-size:23px}
-footer{background:var(--accent);color:var(--on-accent)}
-@media(max-width:720px){.can{width:min(44vw,19vh)}.label strong{font-size:min(11vw,5vh)}section{grid-template-columns:1fr;padding:70px 6vw}nav button{padding:13px 10px;font-size:14px}i{width:32vw}i:nth-child(1){left:-12%;top:36%}i:nth-child(2){right:1%;bottom:16%}header a{padding:12px;font-size:14px}h1{position:absolute;top:15%;font-size:14vw} }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.can{animation:none} }
+body{background:var(--paper);color:var(--ink);font:500 16px/1.45 Onest,sans-serif}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:0;background:none;padding:0}
+button:disabled{opacity:.38;cursor:default}
+header,footer,nav,.line,.actions,.steps,.total,.brand,.tabs{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header,footer{padding:20px 4vw}
+header{border-bottom:1px solid #25191030}
+.brand{font:950 40px/.95 Anybody,sans-serif;letter-spacing:-.085em;gap:5px;overflow-wrap:anywhere;max-width:47%;transform:skew(-9deg)}
+.brand:after{content:'®';font:14px Onest;align-self:flex-start}
+.pill{display:inline-flex;justify-content:center;align-items:center;gap:26px;border-radius:44px;background:var(--ink);color:var(--paper);padding:15px 24px;font-weight:650;transition:transform .25s}
+.pill:hover{transform:translateY(-3px)}
+nav{gap:3vw;font-size:15px}
+nav a:hover,.link:hover{text-decoration:underline}
+header .pill{padding:11px 19px;gap:12px;font-size:14px}
+.count{background:var(--accent);color:var(--on-accent);border-radius:50%;width:24px;line-height:24px;text-align:center}
+main{display:grid;grid-template-columns:44% 56%;min-height:max(630px,calc(100svh - 87px))}
+figure{overflow:hidden;position:relative;isolation:isolate;background:var(--tone)}
+img{width:100%;height:100%;object-fit:cover;display:block}
+figure img{position:absolute;inset:0;opacity:0;transition:opacity .6s,transform .9s cubic-bezier(.22,.65,.27,1);transform:scale(1.09)}
+figure img.active{opacity:1;transform:scale(1)}
+.actions{position:absolute;bottom:26px;right:26px;gap:8px;color:white}
+.actions span{margin-right:10px;font-size:14px;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
+.actions button,.steps button{background:var(--paper);color:var(--ink);width:48px;height:48px;border-radius:50%;font-size:22px}
+.actions button:hover,.steps button:enabled:hover{background:var(--ink);color:white}
+.copy{padding:5vw 3vw 4vw 4vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+small{font:700 12px/1.4 Onest,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+small:before{content:'';display:inline-block;width:.75em;height:.75em;background:var(--tone);border-radius:50%;margin-right:10px}
+h1,h2{font:820 clamp(58px,7.6vw,164px)/.86 Anybody,sans-serif;font-stretch:72%;letter-spacing:0em;text-transform:uppercase;color:var(--tone);margin:32px 0 20px}
+p{max-width:36ch;text-wrap:pretty}
+.tabs{margin:32px 0;gap:12px}
+.tabs button{padding:5px;border:1.5px solid transparent;border-radius:50%}
+.tabs span{display:block;width:36px;height:36px;background:var(--chip);border-radius:50%}
+.tabs button[aria-pressed=true]{border-color:var(--ink)}
+.link{font-size:14px;border-bottom:1px solid;margin-top:20px}
+#pack{padding:8vw 4vw;background:#f1e8d4;display:grid;grid-template-columns:1fr 1.16fr;gap:6vw}
+h2{font-size:6.9vw;color:inherit}
+.line{padding:18px 0;border-top:1px solid #25191044}
+.line img{width:80px;aspect-ratio:1;height:auto;border-radius:12px}
+.line b{margin-right:auto;line-height:1.12;font-size:20px}
+.steps{gap:12px;font-variant-numeric:tabular-nums}
+.steps button{width:44px;height:44px}
+.total{padding:26px 0;border-top:1px solid}
+.total .pill,dialog .pill{background:var(--accent);color:var(--on-accent)}
+#pack p{margin:16px 0}
+#pack .link{margin:0}
+dialog{background:var(--paper);color:inherit;border:0;padding:36px;margin:auto;width:min(92%,500px);border-radius:20px}
+dialog::backdrop{background:#170e0799}
+dialog p{white-space:pre-line;margin:24px 0;line-height:1.7}
+h3{font:800 31px/1 Anybody;letter-spacing:-.05em}
+@media(max-width:900px){nav{display:none}.copy{padding-right:4vw}#pack{grid-template-columns:1fr}h1{font-size:7.4vw}.total .pill{padding:14px} }
+@media(max-width:700px){
+ header{padding:14px 5vw}.brand{font-size:33px}header .pill{padding:9px 14px}
+ main{display:flex;flex-direction:column;min-height:0}figure{order:-1;height:clamp(270px,44svh,480px)}
+ .actions{bottom:14px;right:14px}.actions button{width:42px;height:42px}
+ .copy{padding:30px 5vw 48px}h1,h2{font-size:14.4vw;margin:20px 0 12px}
+ .tabs{margin:20px 0}.tabs span{width:32px;height:32px}
+ #pack{padding:56px 5vw}.line{gap:10px}.line img{width:17vw}.line b{font-size:15px}.steps{gap:6px}.total{gap:8px;font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth} }
+@media(prefers-reduced-motion:reduce){*{transition:none!important} }
 </style>
 </head>
 <body>
-<header><b data-brand>Zesto</b><a href="#pack">{{Paketini yap||Mix a pack}} ↘</a></header>
-<main>
-<h1></h1>
-<div id="stage" aria-hidden="true">
-<i><span class="slice"></span></i><i><span class="slice"></span></i><i><span class="slice"></span></i><i><span class="slice"></span></i>
-<div class="can"><div class="label"><b>330 ML</b><strong data-brand>Zesto</strong><span class="slice"></span><b id="taste"></b></div><div class="shine"></div></div>
+<header><a class="brand" href="#"><span data-brand>Zesto</span></a><nav><a href="#fruit">{{Aromalar||Flavours}}</a><a href="#pack">{{Karışık paket||Mix a pack}}</a></nav><a class="pill" href="#pack">{{Paketim||My pack}} <span class="count">0</span></a></header>
+<main id="fruit">
+<div class="copy">
+<small>{{Meyveli soda||Sparkling soda}} &nbsp; / &nbsp; 330 ml</small>
+<div aria-live="polite"><h1></h1><p></p></div>
+<div class="tabs" role="group" aria-label="{{Aromalar||Flavours}}"></div>
+<button class="pill" id="add">{{Pakete ekle||Add to pack}} <span>＋</span></button>
+<button class="link" id="note">{{İçindekiler||Ingredients}}</button>
 </div>
-<nav aria-label="{{Aroma||Flavour}}"></nav>
+<figure>
+<img class="active" src="art/soda.webp" alt="{{Kan portakallı soda||Blood orange soda}}" fetchpriority="high">
+<img src="art/lime.webp" alt="{{Misket limonlu soda||Lime soda}}">
+<img src="art/grape.webp" alt="{{Greyfurtlu soda||Grapefruit soda}}">
+<div class="actions"><span>01 / 03</span><button aria-label="{{Önceki||Previous}}">←</button><button aria-label="{{Sonraki||Next}}">→</button></div>
+</figure>
 </main>
 <section id="pack">
-<div><h2>{{Altı kutu.<br>Senin karışımın.||Six cans.<br>Your mix.}}</h2><p>{{Lolipop gibi tatlı portakal, keskin misket limonu ya da hafif acı greyfurt. Altılı pakete istediğinden başla.||Candy-sweet orange, sharp lime or bittersweet grapefruit. Pick your first can and build a six-pack.}}</p></div>
-<div id="builder"><div class="row"><output aria-live="polite"></output><button id="reset">{{Sıfırla||Reset}}</button></div>
-<p>{{Örnek paket oluşturucu. Sipariş alınmaz.||Sample pack builder. No orders are placed.}}</p></div>
+<div><small>6 × 330 ml</small><h2>{{Altısını da<br>sen seç.||Mix your<br>own six.}}</h2>
+<p>{{Tek aromadan altı kutu ya da her birinden ikişer tane. Karışımı tamamlayınca listeyi telefonuna kaydet.||All six of one flavour or two of each. Finish your mix and save the list to your phone.}}</p>
+<button class="link" id="balance">{{Her birinden iki tane||Two of each}}</button></div>
+<div><div id="items"></div>
+<div class="total"><output aria-live="polite"></output><button class="link" id="reset">{{Sıfırla||Reset}}</button><button class="pill" id="save">{{Listeyi kaydet||Save list}} ↓</button></div>
+<p>{{Örnek ürünler. Bu sayfadan sipariş alınmaz.||Sample products. This page does not take orders.}}</p></div>
 </section>
-<footer><b data-brand>Zesto</b><a href="#">{{Yukarı||Back to top}} ↑</a></footer>
+<footer><span class="brand"><span data-brand>Zesto</span></span><a href="#">{{Yukarı||Top}} ↑</a></footer>
+<dialog><h3></h3><p></p><form method="dialog"><button class="pill">{{Kapat||Close}}</button></form></dialog>
 <!--kit-->
 <script>
-const $=s=>document.querySelector(s), flavours=['{{Portakal||Orange}}','{{Lime||Lime}}','{{Greyfurt||Grapefruit}}'], colours=['#ff8a16','#a3d51a','#ff6781'], counts=[0,0,0];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const $=s=>document.querySelector(s);
+const flavours=[
+ ['{{Kan|portakalı||Blood|orange}}','#b2260c','#f45f23','{{İlk yudumda tatlı, bitişte hafif buruk. Kan portakalının kabuğundan gelen narenciye kokusu buzla açılıyor.||Sweet at first, with a bittersweet finish. Pour over ice to release the oils in the blood orange peel.}}','{{Kan portakalı suyu, portakal kabuğu yağı||Blood orange juice, orange peel oil}}'],
+ ['{{Misket|limonu||Fresh|lime}}','#265129','#9dc73f','{{Ekşi, ferah ve keskin. İnce bir dilim salatalık ve bol buzla uzun bir bardakta dene.||Clean, sharp and tart. Try it in a tall glass with plenty of ice and a ribbon of cucumber.}}','{{Misket limonu suyu, limon kabuğu yağı||Lime juice, lemon peel oil}}'],
+ ['{{Pembe|greyfurt||Pink|grapefruit}}','#a60c49','#ff8197','{{Çiçeksi bir koku, ardından greyfurtun kendine has acılığı. Bir tutam deniz tuzu ile servis et.||A floral nose followed by the distinctive bite of grapefruit. Serve with a pinch of sea salt.}}','{{Pembe greyfurt suyu, greyfurt kabuğu yağı||Pink grapefruit juice, grapefruit peel oil}}']
+];
+let active=0;
+const qty=[0,0,0],photos=[...document.querySelectorAll('figure img')];
+const nameOf=i=>flavours[i][0].replace('|',' ');
 function select(i){
- document.documentElement.style.setProperty('--fruit',colours[i]);
- $('h1').textContent=$('#taste').textContent=flavours[i];
- $('h1').style.fontSize=(flavours[i].length>8?10:flavours[i].length<6?21:13)+'vw';
- document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- if(!reduced.matches){
- $('#stage').animate([{transform:'scale(.6) rotate(-24deg)',opacity:0},{transform:'scale(1.04)'},{transform:'none'}],{duration:660,easing:'ease-out'});
- $('h1').animate([{translate:'30% 0',opacity:0},{translate:'0'}],500);
- }
+ active=(i+3)%3;
+ const [title,tone,,copy]=flavours[active];
+ document.documentElement.style.setProperty('--tone',tone);
+ $('h1').innerHTML=title.replace('|','<br>');$('.copy p').textContent=copy;
+ $('.actions span').textContent='0'+(active+1)+' / 03';
+ photos.forEach((img,j)=>{img.classList.toggle('active',active===j);img.setAttribute('aria-hidden',active!==j);$('.tabs').children[j].setAttribute('aria-pressed',j===active)});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('.copy div').animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],380);
 }
-function render(){
- const n=counts.reduce((a,b)=>a+b);
- document.querySelectorAll('#builder .item').forEach((row,j)=>{
- row.children[1].disabled=!counts[j];row.children[2].textContent=counts[j];row.children[3].disabled=n>=6;
+function total(){return qty.reduce((sum,n)=>sum+n,0)}
+function refresh(){
+ const n=total();$('.count').textContent=n;$('output').textContent=n+' / 6';$('#save').disabled=n!==6;
+ $('#add').innerHTML=n===6?'{{Paketi gör ↘||View pack ↘}}':'{{Pakete ekle||Add to pack}} <span>＋</span>';
+ document.querySelectorAll('.steps').forEach((row,i)=>{
+ row.children[0].disabled=qty[i]===0;row.children[1].textContent=qty[i];row.children[2].disabled=n===6;
  });
- $('output').textContent=n===6?'{{Paket hazır ✓||Pack ready ✓}}':n+' / 6';
 }
-flavours.forEach((name,i)=>{
- const b=document.createElement('button'); b.textContent=name;b.onclick=()=>select(i);$('nav').append(b);
- const row=document.createElement('div');row.className='row item';
- row.innerHTML='<b style="flex:1">'+name+'</b><button aria-label="'+name+' −">−</button><span></span><button aria-label="'+name+' +">+</button>';
- row.children[1].onclick=()=>{counts[i]--;render()};row.children[3].onclick=()=>{counts[i]++;render()};
- $('#builder').insertBefore(row,$('#builder .row:not(.item)'));
+flavours.forEach((f,i)=>{
+ const chip=document.createElement('button');chip.innerHTML='<span></span>';chip.style.setProperty('--chip',f[2]);
+ chip.title=nameOf(i);chip.setAttribute('aria-label',nameOf(i));chip.onclick=()=>select(i);$('.tabs').append(chip);
+ const row=document.createElement('div');row.className='line';
+ row.innerHTML='<b>'+nameOf(i)+'</b><div class="steps"><button>−</button><span></span><button>+</button></div>';
+ const thumb=photos[i].cloneNode();thumb.alt='';row.prepend(thumb);
+ row.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-label',nameOf(i)+' '+b.textContent);b.onclick=()=>{qty[i]+=j?1:-1;refresh()} });
+ $('#items').append(row);
 });
-$('#reset').onclick=()=>{counts.fill(0);render()};
-for(let j=0;j<85;j++){
- const d=document.createElement('span');d.className='drop';d.style.cssText='top:'+ (5+Math.random()*88)+'%;left:'+Math.random()*94+'%;width:'+(1+Math.random()*4)+'%;aspect-ratio:1';$('.shine').append(d);
-}
-const mark=$('.label strong');
-function fit(){
- mark.style.fontSize='';
- if(mark.textContent.length>5)mark.style.fontSize=parseFloat(getComputedStyle(mark).fontSize)*5/mark.textContent.length+'px';
-}
-new MutationObserver(fit).observe(mark,{childList:true});
-addEventListener('resize',fit);fit();
-select(0);render();
-addEventListener('scroll',()=>{if(!reduced.matches)$('#stage').style.transform='translateY('+scrollY*.24+'px) rotate('+scrollY*.05+'deg)'},{passive:true});
+$('.actions button').onclick=()=>select(active-1);$('.actions button:last-child').onclick=()=>select(active+1);
+$('#add').onclick=()=>{if(total()===6)return $('#pack').scrollIntoView();qty[active]++;refresh();if(total()<6)$('#add').textContent='{{Eklendi||Added}} ✓  '+total()+' / 6'};
+$('#balance').onclick=()=>{qty.fill(2);refresh()};$('#reset').onclick=()=>{qty.fill(0);refresh()};
+$('#note').onclick=()=>{
+ $('dialog h3').textContent=nameOf(active);$('dialog p').textContent=flavours[active][4]+', {{su, şeker, karbondioksit.\n\nÖrnek içerik listesi.||water, sugar, carbon dioxide.\n\nSample ingredients.}}';$('dialog').showModal();
+};
+$('#save').onclick=()=>{
+ const list=$('[data-brand]').textContent+' — 6 × 330 ml\n'+qty.map((n,i)=>n+' × '+nameOf(i)).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([list],{type:'text/plain;charset=utf-8'}));a.download='mix.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+select(0);refresh();
 </script>
 </body>
 </html>

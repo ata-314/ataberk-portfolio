@@ -27,18 +27,18 @@ const list: TemplateEntry[] = [
     title: { tr: "İçecek markası web sitesi şablonu", en: "Beverage website template" },
     seoTitle: { tr: "İçecek Markası Web Sitesi Şablonu ve Ücretsiz Prompt", en: "Beverage Website Template and Free Prompt" },
     description: { tr: "Aroma seçildikçe renk değiştiren, altılı paket oluşturuculu içecek sitesi. Ücretsiz HTML dosyasını indir veya tasarım promptunu kopyala.", en: "Try a soda website that changes colour with each flavour and lets you mix a six-pack. Download the free HTML file or copy the design prompt." },
-    lead: { tr: "Portakaldan greyfurda geçince meyve dilimleri kutunun çevresinde yeniden diziliyor. Aşağıda kendi altılı paketini oluşturabilirsin.", en: "Switch from orange to grapefruit to watch the slices swing around the can. Scroll down to mix your own six-pack." },
+    lead: { tr: "Kan portakalı, misket limonu ve pembe greyfurt için ayrı ürün çekimleri ve tadım notları. Altı kutuyu karıştırıp alışveriş listeni kaydet.", en: "Explore blood orange, lime and pink grapefruit through product imagery and tasting notes. Mix six cans and save your shopping list." },
     highlights: {
-      tr: [{ name: "Kutu", desc: "Metalik kenarlar ve su damlaları CSS ile çizilir." }, { name: "Aroma seçimi", desc: "Başlık, etiket ve meyve dilimleri birlikte değişir." }, { name: "Karışım", desc: "Altıncı kutuda ekleme durur. Birini çıkarıp başka bir aroma seçebilirsin." }],
-      en: [{ name: "Can", desc: "CSS draws the metal rims and condensation." }, { name: "Flavours", desc: "The headline, label and slices change together." }, { name: "Mix", desc: "Adding stops at six cans. Remove one to swap flavours." }],
+      tr: [{ name: "Ürün vitrini", desc: "Renk düğmeleri ve oklar ürün fotoğrafını, başlığı ve açıklamayı değiştirir." }, { name: "İçindekiler", desc: "Her aromanın içerik listesi ayrı açılır." }, { name: "Paket", desc: "Altı kutu seçtiğinde listeyi metin dosyası olarak indirebilirsin." }],
+      en: [{ name: "Product showcase", desc: "Use swatches or arrows to change the photo, title and tasting note." }, { name: "Ingredients", desc: "Each flavour has its own ingredient sheet." }, { name: "Pack", desc: "Select six cans to download a shopping list as a text file." }],
     },
-    adapt: { tr: ["flavours ve colours dizilerindeki adları ve renkleri birlikte düzenle.", "Kutu üzerindeki hacmi ve ürün açıklamasını değiştir."], en: ["Edit the names and colours together in flavours and colours.", "Replace the printed volume and product description."] },
-    fonts: ["Unbounded", "Onest"],
-    prompt: `Create a single responsive HTML file for [BRAND NAME], a citrus soda brand. Draw the entire product in CSS. Shape a tall [ACCENT COLOR] can with rolled silver rims, translucent condensation beads, vertical branding and a citrus seal. Float it above a huge cream flavour name tilted eight degrees. Use four foreshortened citrus wheels at different depths against a warm radial glow.
+    adapt: { tr: ["flavours dizisinde ürünleri, tadım notlarını ve örnek içerikleri düzenle.", "figure içindeki üç görseli kendi ürün fotoğraflarınla değiştir."], en: ["Edit products, tasting notes and sample ingredients in flavours.", "Replace the three images in figure with your own product photos."] },
+    fonts: ["Anybody", "Onest"],
+    prompt: `Design and implement a single HTML page for [BRAND NAME], a sparkling citrus drink. Use a warm ivory background, ink-black navigation and [ACCENT COLOR] for the pack count and save action. Place a tightly typeset italic wordmark at left and a live pack counter at right. Below the header split the viewport 44/56. Set each flavour in two lines of bold, condensed Anybody, with an Onest tasting note below. Keep the title and drink photography coordinated.
 
-Place a three-button flavour switcher near the bottom of the first viewport. Orange, lime and grapefruit each update the label, backdrop and wheels in one 660ms rotation and scale transition. Keep the can colour independent from the flavour. Link the header to a six-pack mixer with three quantity steppers, an announced total, a reset button and strict zero and six limits. State that no order is submitted.
+Create three distinct editorial product photographs: a cold slim can with an abstract ivory sun mark, water beads, flying fresh citrus and sharp flash shadows. Shoot blood orange against vermilion, lime against deep green and pink grapefruit against raspberry. Keep the can inside the central crop. Embed compressed WebP assets. Crossfade between shots using labelled swatches or arrows and update the ingredients dialog and copy together.
 
-Use Unbounded and Onest, keyboard-operable buttons and aria-pressed. Disable float and scroll effects for reduced motion. At 390px keep every flavour reachable without horizontal scrolling. Use vanilla JavaScript, no photos or external scripts.`,
+Let users add a can from the hero or use three quantity steppers below. Cap the total at six, provide reset and two-of-each actions and enable a plain text shopping list download only at six. This is a sample, with no checkout. Put the photo above the copy on phones. Use native buttons, live totals, visible focus and reduced motion. No dependencies.`,
     faq: {
       tr: [{ q: "Paket siparişe dönüşür mü?", a: "Hayır. Seçimler sayfada kalır. Satış için adetleri mağazanın sepetine bağla." }],
       en: [{ q: "Can visitors place an order?", a: "Selections stay on the page. Connect the quantities to your store cart to take orders." }],
@@ -48,25 +48,25 @@ Use Unbounded and Onest, keyboard-operable buttons and aria-pressed. Disable flo
   {
     key: "form", slug: { tr: "hareket-tasarimi-portfolyo-sablonu", en: "motion-design-portfolio-template" },
     category: "portfolio", tone: "light", brand: "Forma", accent: "#c0fa2e", swatches: ["#c0fa2e", "#ff6633", "#8371ff", "#ff9cce", "#75ddfa"],
-    name: { tr: "Hareket tasarımı", en: "Motion design" },
-    title: { tr: "Hareket tasarımı portfolyo şablonu", en: "Motion design portfolio template" },
-    seoTitle: { tr: "Hareket Tasarımı Portfolyo Şablonu ve Ücretsiz Prompt", en: "Motion Design Portfolio Template and Free Prompt" },
-    description: { tr: "Sürükleyerek döndürebildiğin üç metalik heykelle çalışan portfolyo şablonu. Rengini değiştir, ücretsiz HTML dosyasını indir ya da promptu kopyala.", en: "A motion portfolio with three rotating metallic sculptures. Drag to turn, customise the accent, download the free HTML or copy the prompt." },
-    lead: { tr: "Hareketli bir heykelin arkasında dev bir başlık var. Heykeli sürükleyerek döndür, durdur veya dizinden başka bir çalışma aç.", en: "A moving sculpture crosses a giant headline. Drag it to turn it, pause the motion or pick a different study from the index." },
+    name: { tr: "Film ve tasarım stüdyosu", en: "Film and design studio" },
+    title: { tr: "Film ve hareket tasarımı portfolyo şablonu", en: "Film and motion design portfolio template" },
+    seoTitle: { tr: "Film ve Tasarım Stüdyosu Şablonu ve Ücretsiz Prompt", en: "Film Studio Portfolio Template and Free Prompt" },
+    description: { tr: "Moda, parfüm ve dans projeleriyle tam ekran stüdyo portfolyosu. Proje detaylarını incele, ücretsiz HTML dosyasını indir veya promptu kopyala.", en: "A full-screen studio portfolio with fashion, fragrance and dance projects. Explore each treatment, download the free HTML or copy the prompt." },
+    lead: { tr: "Rüzgârda bir koşucu, taşın üzerinde bir parfüm şişesi, mavi ışıkta bir dansçı. Her görselin arkasındaki çekim fikrini proje detaylarında oku.", en: "A runner in the wind, a fragrance on stone and a dancer in blue light. Open each project to read the idea behind the shot." },
     highlights: {
-      tr: [{ name: "Üç biçim", desc: "Düğüm, yörünge ve dalga aynı çizim motorunu kullanır." }, { name: "Yansıma", desc: "Seçtiğin renk metal yüzeyin içinde görünür." }, { name: "Dizin", desc: "Çalışma adına dokununca sahneye dönersin." }],
-      en: [{ name: "Three forms", desc: "One renderer draws a knot, an orbit and a wave." }, { name: "Reflection", desc: "Your chosen colour appears in the metal." }, { name: "Index", desc: "Select a title to return to the stage." }],
+      tr: [{ name: "Tam ekran vitrin", desc: "Yön tuşlarıyla veya ekranda yana kaydırarak projeyi değiştir." }, { name: "Proje dosyası", desc: "Görsel, yıl, tür ve çekim fikri aynı pencerede açılır." }, { name: "Stüdyo", desc: "Sanat yönetiminden kurguya kadar hizmetleri ayrı ayrı incele." }],
+      en: [{ name: "Full-screen showcase", desc: "Use arrow keys or swipe to change projects." }, { name: "Project detail", desc: "See the still, year, category and treatment in one dialog." }, { name: "Studio", desc: "Expand each service from art direction to editing." }],
     },
-    adapt: { tr: ["Dizindeki çalışma adlarını ve yılları değiştir.", "Stüdyo metnini yaz ve örnek e-posta adresini iki yerde güncelle."], en: ["Change the project titles and years in the index.", "Write your studio bio and replace both instances of the sample email."] },
+    adapt: { tr: ["projects dizisini ve main içindeki görselleri aynı sırayla değiştir.", "Hizmetleri düzenle ve studio@example.com adresini hem bağlantıda hem metinde değiştir."], en: ["Replace projects and the images inside main in matching order.", "Edit the services and replace studio@example.com in both the link and text."] },
     fonts: ["Schibsted Grotesk"],
-    prompt: `Build a one-file motion design portfolio for [BRAND NAME]. Use Schibsted Grotesk, a narrow [ACCENT COLOR] masthead, grey paper, a huge tightly spaced black Motion headline and a metallic moving sculpture layered in front. Keep the bottom corners clear for the study number and circular previous, pause and next controls.
+    prompt: `Build a full-screen creative studio portfolio for [BRAND NAME] using one HTML document, vanilla JavaScript and Schibsted Grotesk. Let a different cinematic campaign still fill the first viewport for each project. Start with a runner in a red technical jacket and black sunglasses against a grey sky. Follow with fluted glass perfume on wet basalt in amber light, then a suspended dancer in a deep cobalt stage shot. Use original embedded WebP files and tune the focal point of each image for phone crops.
 
-In Canvas 2D, sample 320 points along a trefoil, figure eight or wavy loop. Rotate them in three dimensions, sort by depth and draw overlapping ribbed discs with alternating black, silver, white and accent reflections. Drag horizontally with pointer capture to turn the sculpture. Keep vertical touch scrolling available. Stop rendering offscreen and start paused when reduced motion is preferred.
+Overlay a white studio wordmark, work and studio anchors, a [ACCENT COLOR] contact pill and a short Istanbul studio description. Place a very large white project title low on the left above a fine rule. Include a view-project action, progress count and previous/next controls. Change the photo with a crossfade and reveal the title through a moving mask. Support touch swipes, arrow keys and reduced motion.
 
-Below, invert to black for three large numbered project rows. Each loads its geometry, updates the announced caption and returns to the stage. Finish with a two-column studio bio and an editable example email link. Stack on mobile. No libraries, video or model downloads.`,
+Follow with an editorial index of one wide and two half-width stills. Open a native accessible project dialog from either the hero or index. Include year, discipline, a concise director’s treatment and next-project action. Finish with a dark studio section, expandable services and editable contact email. Make no invented client or award claims.`,
     faq: {
-      tr: [{ q: "Model dosyası gerekiyor mu?", a: "Hayır. Üç biçim de draw fonksiyonundaki eğrilerden üretilir." }],
-      en: [{ q: "Do I need a model file?", a: "No. All three forms come from the curves in the draw function." }],
+      tr: [{ q: "Film dosyası gerekiyor mu?", a: "Hayır. Üç proje, HTML dosyasına gömülü yapay zekâ ile üretilmiş görseller ve çekim fikirleri içeriyor." }],
+      en: [{ q: "Do I need video files?", a: "No. The three projects use AI-generated stills embedded in the HTML and short treatments." }],
     },
     topics: ["web-design", "ui-ux", "web-dev"], cta: "web", featured: 0, published: "2026-12-20", updated: "2026-12-20", status: "published",
   },
@@ -76,19 +76,19 @@ Below, invert to black for three large numbered project rows. Each loads its geo
     name: { tr: "Gezegen atlası", en: "Planet atlas" },
     title: { tr: "Etkileşimli gezegen atlası şablonu", en: "Interactive planet atlas template" },
     seoTitle: { tr: "Etkileşimli Gezegen Atlası Şablonu ve Ücretsiz Prompt", en: "Interactive Planet Atlas Template and Free Prompt" },
-    description: { tr: "Kaydırdıkça halkalı bir gezegene yaklaş. Üç kurgusal dünyayı keşfet, sinematik web sitesi şablonunu ücretsiz indir veya promptunu kopyala.", en: "Scroll towards a ringed planet and explore three fictional worlds. Download a free cinematic storytelling website template or copy its prompt." },
-    lead: { tr: "Sayfayı kaydırınca gezegen büyüyerek kadrajın soluna geçiyor. Son bölümde üç dünyanın alan notları arasında geçiş yapabilirsin.", en: "Scroll to move the planet across the frame and bring its rings closer. Switch between field notes for three worlds in the final section." },
+    description: { tr: "Üç hayalî dünyaya uzanan etkileşimli bir sefer günlüğü. Sesli atmosferi dene, ücretsiz HTML dosyasını indir veya promptu kopyala.", en: "Explore three fictional worlds in a cinematic expedition log with optional ambient sound. Download the free HTML or copy the prompt." },
+    lead: { tr: "Buz halkalarından bazalt kıyılarına, oradan kızıl kum tepelerine ilerle. Her durakta keşif ekibinin günlüğü ve ölçümleri var.", en: "Travel from ice rings to basalt shores and rust-red dunes. Each stop includes an expedition log and field measurements." },
     highlights: {
-      tr: [{ name: "Atmosfer", desc: "Bulut kuşakları ve gölgeler piksel piksel çizilir." }, { name: "Kamera", desc: "Kaydırma mesafesi halkaların eğimini ve gezegenin büyüklüğünü belirler." }, { name: "Alan notları", desc: "Gezegen seçimi gün uzunluğunu ve yüzey anlatımını değiştirir." }],
-      en: [{ name: "Atmosphere", desc: "Cloud bands and shadows are drawn pixel by pixel." }, { name: "Camera", desc: "Scrolling sets ring tilt and planet size." }, { name: "Field notes", desc: "Select a planet to read its day length and landscape notes." }],
+      tr: [{ name: "Üç sahne", desc: "Kaydırdıkça manzara değişir. Alt menüden doğrudan bir bölüme geçebilirsin." }, { name: "Saha günlüğü", desc: "Gözlem notlarının yanında gün uzunluğu, sıcaklık ve yer çekimi değerleri bulunur." }, { name: "Ses", desc: "İsteğe bağlı ortam sesinin tonu gezegene göre değişir." }],
+      en: [{ name: "Three scenes", desc: "Scroll through the landscapes or jump directly using the lower navigation." }, { name: "Field log", desc: "Read observations, day length, temperature and gravity." }, { name: "Sound", desc: "Optional ambient tones change with each world." }],
     },
-    adapt: { tr: ["İlk iki bölümdeki anlatıyı kendi hikâyene göre yaz.", "Atlas düğmelerini ve notes dizisindeki karşılıklarını beraber değiştir."], en: ["Rewrite the opening two chapters for your story.", "Edit the atlas buttons and their matching notes array together."] },
+    adapt: { tr: ["Bölüm metinlerini, alt menüyü ve data dizisindeki kayıtları birlikte düzenle.", "scenes içindeki üç görseli kendi geniş açılı görsellerinle değiştir."], en: ["Edit chapter text, lower navigation and the data array together.", "Replace the three pictures inside scenes with your own widescreen images."] },
     fonts: ["Onest", "Georgia"],
-    prompt: `Design a cinematic fictional planet atlas for [BRAND NAME] as one HTML file with vanilla JavaScript. Open on near-black space with sparse stars, a huge ivory Georgia heading with an italic second line in [ACCENT COLOR], small monospace coordinates and a glowing ringed gas giant on the right. Use Onest for short field notes.
+    prompt: `Create a three-chapter fictional expedition journal called [BRAND NAME] in one responsive HTML file. Use three original widescreen photographs with consistent cinematic grain and a lone explorer for scale. Vela shows a giant ringed planet over black volcanic ridges in amber mist. Mir is an icy blue basalt shore under two moons. Oru is a red dune field near a stone arch and an incoming dust storm. Embed compressed WebPs, preserve the explorer in mobile crops and leave room for readable type.
 
-Generate a shaded spherical texture on an offscreen canvas with banded sine noise, a directional light and a thin rim. Draw hundreds of tilted elliptical arcs behind and in front of the sphere with gaps between the rings. Cache the texture. Tie a sticky canvas to two viewport-height chapters. Scroll from a distant view to a close-up on the left, moving the copy to the right. Use requestAnimationFrame only for changes. Stack text above the planet on phones and switch directly between compositions for reduced motion.
+Build a sticky full-viewport image stage behind three scrolling chapters. Crossfade when the viewport midpoint enters a new chapter. Alternate text alignment on desktop. Use large Georgia place names, a [ACCENT COLOR] full stop, monospace coordinates and concise first-person Onest observations. Keep a fixed chapter rail with active indicators and a thumbnail atlas for direct navigation.
 
-End with a keyboard-accessible three-planet selector. Each button shows a different miniature planet and replaces an aria-live paragraph about its rotation and terrain. Explicitly identify the worlds as fictional. Include chapter links and a return to the top. No external imagery.`,
+Provide a native field log dialog with a longer diary entry, day length, temperature, gravity and a next-entry control. Offer a muted-by-default Web Audio drone that changes pitch between worlds, activated only by the user. Respect reduced motion, support the keyboard and label the expedition as fiction. No external scripts.`,
     faq: {
       tr: [{ q: "Gezegenler gerçek mi?", a: "Vela, Mir ve Oru bu görsel hikâye için tasarlanmış hayalî dünyalar." }],
       en: [{ q: "Are the planets real?", a: "Vela, Mir and Oru are imaginary worlds created for this story." }],

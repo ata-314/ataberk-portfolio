@@ -3,105 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Perihelion | {{Gezegen atlası||Planet atlas}}</title>
+<title>Perihelion — {{Sefer günlüğü||Expedition log}}</title>
 <!--fonts: onest-->
 <style>
-:root { --accent: #efad71; --on-accent:black }
-*{box-sizing:border-box;margin:0}
-body{background:#06070b;color:#f8f3e9;font:400 17px/1.55 Onest,sans-serif}
-a,button{color:inherit;font:inherit;text-decoration:none}
-a:hover{color:var(--accent)}
-header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header,footer{padding:24px 5vw;position:relative;z-index:2}
-header{position:absolute;inset:0 0 auto}
-[data-brand]{font:italic 30px Georgia,serif;letter-spacing:-.055em;overflow-wrap:anywhere;max-width:65%}
-canvas{position:sticky;top:0;display:block;width:100%;height:100svh;margin-bottom:-100svh;pointer-events:none}
-section{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:10vh 7vw}
-h1,h2{font:400 clamp(68px,10vw,195px)/.9 Georgia,serif;letter-spacing:-.065em;margin:24px 0 32px}
-h2{font-size:clamp(55px,7vw,130px)}
-em,small{color:var(--accent)}
-small,nav,header a{font:12px/1.5 monospace;letter-spacing:.14em;text-transform:uppercase}
-section p{max-width:32ch;color:#dad8d6}
-nav{position:absolute;bottom:5vh;left:7vw;right:7vw;border-top:1px solid #fffa;padding-top:18px}
-nav a{display:flex;align-items:center;gap:13px}
-nav b{display:grid;place-items:center;background:var(--accent);color:var(--on-accent);width:45px;height:45px;border-radius:50%;font-size:21px}
-#surface{align-items:flex-end;text-align:right}
-#atlas{background:#0c0e14;padding-block:12vh;min-height:88vh}
-.map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;margin:40px 0}
-button{border:1px solid #fff4;background:none;cursor:pointer;padding:28px 10px;display:grid;justify-items:center;gap:18px}
-button[aria-pressed=true],button:hover{border-color:var(--accent);color:var(--accent)}
-i{width:min(10vw,130px);aspect-ratio:1;border-radius:100%;background:radial-gradient(circle at 20% 20%,#fff8,transparent 35%,#000d 68%),repeating-linear-gradient(15deg,var(--c),#222 7%,var(--c) 17%);box-shadow:0 0 38px #fff1}
-#atlas p{max-width:55ch;min-height:6em}
-@media(max-width:700px){section{justify-content:flex-start;padding-top:16svh}h1{font-size:16vw}h2{font-size:12vw}nav,header a,small{font-size:10px}section p{font-size:15px}.map{gap:5px}button{font-size:14px;padding:18px 4px}i{width:18vw}footer{font-size:12px}[data-brand]{font-size:24px} }
+:root { --accent: #efad71; --paper:#fff8eb }
+*{margin:0;box-sizing:border-box}
+body{background:#0b0d0f;color:var(--paper);font:400 17px/1.52 Onest,sans-serif}
+a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none;border:0;padding:0;background:none}
+header,nav,footer,.controls,.read,.tools,.index button{display:flex;align-items:center;justify-content:space-between;gap:22px}
+header,footer{padding:32px 5vw}
+header{position:fixed;inset:0 0 auto;z-index:2;background:linear-gradient(#0008,transparent)}
+[data-brand]{font:400 clamp(23px,2.6vw,48px)/1 Georgia,serif;letter-spacing:-.06em;max-width:50%;overflow-wrap:anywhere}
+[data-brand]:before{content:'◒';margin-right:8px;color:var(--accent)}
+.tools button,small,nav a,footer,.read{font:12px/1.4 monospace;letter-spacing:.09em;text-transform:uppercase}
+.tools button{min-height:44px}
+.tools button:last-child{padding:10px 20px;border:1px solid #fff7;border-radius:40px}
+a:hover,button:hover,button[aria-pressed=true],em{color:var(--accent)}
+main{position:relative}
+.scenes{height:100svh;position:sticky;top:0;overflow:hidden;margin-bottom:-100svh;background:#101112}
+.scenes img,.scenes:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% center}
+.scenes img{opacity:0;transition:opacity 1s,scale 1.6s;scale:1.08}
+.scenes img.active{opacity:1;scale:1}
+.scenes img:not(:first-child){object-position:28% center}
+.scenes:after{content:'';background:linear-gradient(90deg,#02040787,transparent 70%),linear-gradient(transparent 49%,#050608a6 86%,#050608ed)}
+section{position:relative;min-height:max(660px,100svh);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:115px 6vw 160px}
+section:not(:first-of-type){align-items:flex-end;text-align:right;background:linear-gradient(270deg,#0009,transparent 70%)}
+small{color:var(--accent);letter-spacing:.18em}
+h1,h2{font:normal clamp(92px,13.4vw,260px)/.95 Georgia,serif;letter-spacing:-.072em;margin:20px 0 25px}
+p{max-width:35ch;text-wrap:pretty;line-height:1.6;text-shadow:0 1px 9px #0008}
+.read{margin-top:32px;gap:15px}
+.read span{display:grid;place-items:center;border-radius:50%;width:47px;height:47px;background:var(--accent);color:var(--on-accent);font-size:23px;transition:transform .3s}
+.read:hover span{transform:rotate(45deg)}
+nav{position:fixed;bottom:0;left:0;right:0;padding:28px 5vw;background:linear-gradient(transparent,#000b);z-index:1}
+nav a{padding:18px 0;flex:1;border-top:1px solid #fff6;display:flex;align-items:center;gap:16px;position:relative}
+nav a:before{content:'';height:2px;position:absolute;top:-1px;left:0;background:var(--accent);width:0;transition:width .7s}
+nav a[aria-current=true]:before{width:100%}
+nav a[aria-current=true]{color:var(--accent)}
+nav b{font:normal 24px Georgia;letter-spacing:-.035em;text-transform:none}
+nav a span{margin-left:auto;font-size:10px}
+dialog{background:#131515;color:inherit;margin:auto 0 auto auto;width:min(540px,100%);height:100%;max-height:100%;border:0;padding:36px;overscroll-behavior:contain}
+dialog::backdrop{background:#020508aa}
+dialog h2{font-size:64px;margin:36px 0}
+.controls button{font-size:29px;width:46px;border:1px solid #fff5;border-radius:50%}
+dialog p{margin:20px 0 36px;max-width:100%}
+dialog img{display:block;width:100%;aspect-ratio:1.8;object-fit:cover}
+dl div{display:flex;justify-content:space-between;padding:17px 0;border-top:1px solid #fff3}
+dd{color:var(--accent)}
+.index button{width:100%;padding:18px 0;border-top:1px solid #fff5;font:32px Georgia}
+.index img{width:36%;aspect-ratio:1.6;object-fit:cover}
+footer{position:relative;z-index:2;background:#0b0d0f;min-height:160px}
+@media(max-width:720px){
+ header{padding:16px 5vw}.tools{gap:10px}.tools button{font-size:10px}.tools button:last-child{padding:8px 12px}
+ .scenes img{object-position:79% center}.scenes img:not(:first-child){object-position:15% center}.scenes:after{background:linear-gradient(#0006,transparent 30%,#0002 40%,#000c 78%,#000)}
+ section,section:not(:first-of-type){justify-content:flex-end;text-align:left;align-items:start;padding:90px 6vw 110px;background:none;min-height:max(640px,100svh)}
+ h1,h2{font-size:24vw;margin:12px 0}small{font-size:10px}p{font-size:15px;max-width:31ch}.read{margin-top:20px;font-size:11px}
+ nav{padding:16px 5vw;gap:12px}nav a{gap:6px;font-size:10px}nav b{font-size:20px}nav a span{display:none}
+ footer{font-size:10px}dialog{padding:24px}
+}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth} }
+@media(prefers-reduced-motion:reduce){*{transition:none!important} }
 </style>
 </head>
 <body>
-<header><span data-brand>Perihelion</span><a href="#atlas">{{Atlası aç||Open atlas}} ↗</a></header>
+<header><a href="#vela" data-brand>Perihelion</a><div class="tools"><button id="audio" aria-pressed="false">{{Ses||Sound}} ○</button><button id="atlas">{{Atlas||Atlas}} ☰</button></div></header>
 <main>
-<canvas aria-hidden="true"></canvas>
-<section><small>01 / 03 &nbsp; · &nbsp; {{Sanal keşif||Virtual expedition}}</small><h1>{{Uzak<br><em>dünyalar.</em>||Distant<br><em>worlds.</em>}}</h1><p>{{Bir yıldızın çevresinde üç hayalî gezegen. Yolculuk, Vela’nın buz halkalarında başlıyor.||Three imaginary planets around one star. Our journey begins in the ice rings of Vela.}}</p>
-<nav><a href="#surface"><b>↓</b>{{Yaklaş||Approach}}</a><span>VELA &nbsp; / &nbsp; 08° 42′</span></nav></section>
-<section id="surface"><small>02 / 03 &nbsp; · &nbsp; VELA</small><h2>{{Buzdan<br><em>bir kuşak.</em>||A belt<br><em>of ice.</em>}}</h2><p>{{Uzaktan tek bir çizgi gibi görünen halkalar, yakından bakınca her biri kendi yörüngesinde dönen binlerce buz parçasına ayrılıyor.||At a distance the rings look like a single line. Up close, thousands of shards of ice trace their own orbits.}}</p>
-<nav><a href="#atlas"><b>↓</b>{{Karşılaştır||Compare}}</a><span>03 / 03</span></nav></section>
+<div class="scenes" aria-hidden="true">
+<img class="active" src="art/orbit.webp" alt="" fetchpriority="high">
+<img src="art/mir.webp" alt="">
+<img src="art/oru.webp" alt="">
+</div>
+<section id="vela"><small>01 / 03 &nbsp; — &nbsp; {{Buz halkaları||Ice rings}}</small><h1>Vela<em>.</em></h1>
+<p>{{Güneş, halkaların arkasında kayboldu. Kumun üzerinde bir süre daha yürüyebileceğimiz kadar ışık var.||The sun has slipped behind the rings. There’s still enough light on the sand to walk a little farther.}}</p>
+<button class="read"><span>↗</span>{{Saha günlüğünü oku||Read field log}}</button></section>
+<section id="mir"><small>02 / 03 &nbsp; — &nbsp; {{Bazalt kıyısı||Basalt coast}}</small><h2>Mir<em>.</em></h2>
+<p>{{İki ay aynı anda yükselirken su çekildi. Bir saat önce açık denizde duran kayalara şimdi yürüyerek ulaşabiliyoruz.||As both moons rose, the tide went out. We can walk to rocks that stood in open water an hour ago.}}</p>
+<button class="read"><span>↗</span>{{Saha günlüğünü oku||Read field log}}</button></section>
+<section id="oru"><small>03 / 03 &nbsp; — &nbsp; {{Kızıl geçit||Red passage}}</small><h2>Oru<em>.</em></h2>
+<p>{{Dönüş yolunda ayak izlerimizi bulamadık. Ufuktaki taş kemer hâlâ görünüyor. Şimdilik onu takip ediyoruz.||Our tracks were gone on the way back. We can still make out the stone arch on the horizon. For now, that’s our bearing.}}</p>
+<button class="read"><span>↗</span>{{Saha günlüğünü oku||Read field log}}</button></section>
 </main>
-<section id="atlas"><small>03 / 03 &nbsp; · &nbsp; {{Alan notları||Field notes}}</small><h2>{{Gezegen atlası||Planet atlas}}</h2>
-<div class="map"><button><i style="--c:var(--accent)"></i>01 / Vela</button><button><i style="--c:#81bbec"></i>02 / Mir</button><button><i style="--c:#ce6441"></i>03 / Oru</button></div>
-<p aria-live="polite"></p></section>
-<footer><span data-brand>Perihelion</span><a href="#">{{Başa dön||Return to start}} ↑</a></footer>
+<nav aria-label="{{Bölümler||Chapters}}"><a href="#vela">01 <b>Vela</b><span>08° 42′ N</span></a><a href="#mir">02 <b>Mir</b><span>32° 16′ S</span></a><a href="#oru">03 <b>Oru</b><span>19° 37′ N</span></a></nav>
+<footer><span>{{Kurgusal bir sefer günlüğü||A fictional expedition log}}</span><a href="#vela">{{Başa dön||Back to top}} ↑</a></footer>
+<dialog aria-labelledby="title"><form method="dialog" class="controls"><small>{{Sefer 07 / Kurgu||Expedition 07 / Fiction}}</small><button aria-label="{{Kapat||Close}}">×</button></form><h2 id="title"></h2>
+<div class="index"></div>
+<article><div id="photo"></div><p></p><dl><div><dt>{{Yerel gün||Local day}}</dt><dd></dd></div><div><dt>{{Sıcaklık||Temperature}}</dt><dd></dd></div><div><dt>{{Yer çekimi||Gravity}}</dt><dd></dd></div></dl><button class="read"><span>→</span>{{Sonraki kayıt||Next log}}</button></article>
+</dialog>
 <!--kit-->
 <script>
-const c=document.querySelector('canvas'),g=c.getContext('2d'),planet=document.createElement('canvas'),p=planet.getContext('2d');
-const notes=['{{Vela · 16 saatlik gün. Atmosferin üst katındaki bal rengi bulutlar, ekvator çevresinde uzun şeritler oluşturuyor.||Vela · 16-hour day. Honey-coloured clouds in the upper atmosphere stretch into bands around the equator.}}','{{Mir · 42 saatlik gün. Mavi okyanusun üzerinde görünen tek kara, yanardağlardan oluşan dar bir ada zinciri.||Mir · 42-hour day. A narrow chain of volcanic islands is the only land above the blue ocean.}}','{{Oru · 9 saatlik gün. Kızıl toz fırtınaları, gece ile gündüz arasındaki çizgiyi takip ediyor.||Oru · 9-hour day. Rust-red dust storms follow the boundary between night and day.}}'];
-const buttons=document.querySelectorAll('button');
-buttons.forEach((b,i)=>b.onclick=()=>{
- buttons.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));document.querySelector('#atlas p').textContent=notes[i];
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const scenes=all('.scenes img'),chapters=all('section'),links=all('nav a'),dialog=$('dialog');
+const data=[
+ ['Vela','16 h','−38 °C','0.81 g','{{Konaklama noktasını sırtın batısında kurduk. Teleskopta tek parça gibi görünen parlak hat şimdi yüzlerce ince çizgiye ayrılıyor. En geniş boşluğun içinden geçen yıldızı kayda aldım.||We made camp west of the ridge. The bright band that looked solid through the telescope resolves into hundreds of fine lines. I recorded a star passing through the widest gap.}}'],
+ ['Mir','42 h','7 °C','1.04 g','{{Gelgit sensörünü üçüncü sütuna sabitledim. Her dalgada bazaltın çatlaklarına dolan hava pes bir ses çıkarıyor. İkinci ay batınca kaydı yeniden dinleyeceğiz.||I fixed the tide gauge to the third column. Each wave pushes air into cracks in the basalt, sounding a low note. We’ll listen to the recording again when the second moon sets.}}'],
+ ['Oru','9 h','31 °C','0.62 g','{{Kemerin altında rüzgâr durdu. Eldivenimdeki kum mıknatısın ucunda küçük iğneler gibi dikildi. Son örnek tüpünü doldurup fırtına gelmeden araca döndük.||The wind died under the arch. Sand on my glove stood up like needles near the magnet. We filled the last sample tube and reached the rover before the storm.}}']
+];
+let current=-1,entry=0,context,gain,voices=[];
+function update(){
+ const mid=innerHeight*.5;
+ const i=chapters.reduce((n,section,j)=>section.getBoundingClientRect().top<=mid?j:n,0);
+ if(i===current)return;
+ current=i;scenes.forEach((img,j)=>{img.classList.toggle('active',j===i);links[j].setAttribute('aria-current',j===i)});
+ voices.forEach((v,j)=>v.frequency.setTargetAtTime([55,73.42,49][i]*[1,1.502,2.003][j],context.currentTime,.6));
+}
+function openPanel(title,index){
+ $('#title').textContent=title;$('.index').hidden=!index;$('article').hidden=index;
+ if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+}
+function read(i){
+ entry=i;const [name,day,temp,gravity,text]=data[i];
+ $('#photo').replaceChildren(scenes[i].cloneNode());$('article p').textContent=text;
+ all('dd').forEach((el,j)=>el.textContent=[day,temp,gravity][j]);openPanel(name,false);
+}
+chapters.forEach((section,i)=>{
+ section.querySelector('button').onclick=()=>read(i);
+ const b=document.createElement('button');b.append(scenes[i].cloneNode(),data[i][0]+' ↗');
+ b.onclick=()=>{dialog.close();section.scrollIntoView()};$('.index').append(b);
 });
-buttons[0].click();
-let seed=715;
-function random(){seed=seed*16807%2147483647;return seed/2147483647}
-const stars=Array.from({length:1350},()=>[random(),random(),random()]),rings=Array.from({length:430},random);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let accent;
-function texture(){
- accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
- planet.width=planet.height=1000;
- const img=p.createImageData(1000,1000),rgb=accent.slice(1).match(/../g).map(v=>parseInt(v,16));
- for(let j=0;j<1000;j++)for(let i=0;i<1000;i++){
- const x=i/500-1,y=j/500-1,z2=1-x*x-y*y;
- if(z2<0)continue;
- const z=Math.sqrt(z2),t=y+.075*z+.008*Math.sin(x*17+y*9)+.004*Math.cos(34*x+22*y);
- const band=.78+.09*Math.sin(51*t)+.07*Math.sin(120*t)+.06*Math.sin(317*t)+.045*Math.sin(504*t)+.12*random();
- const light=Math.max(0,-.65*x-.72*y-.23*z),rim=Math.pow(1-z,5),k=4*(i+j*1000);
- for(let n=0;n<3;n++)img.data[k+n]=[6,7,11][n]+rgb[n]*(band*light*1.22+.55*rim)+95*light**4+4*random();
- img.data[k+3]=255;
+$('#atlas').onclick=()=>openPanel('Atlas',true);
+$('article button').onclick=()=>read((entry+1)%3);
+if(!window.AudioContext)$('#audio').hidden=true;
+$('#audio').onclick=async()=>{
+ if(!context){
+ context=new AudioContext();gain=context.createGain();gain.gain.value=0;gain.connect(context.destination);
+ voices=[1,1.502,2.003].map(r=>{const v=context.createOscillator();v.frequency.value=[55,73.42,49][current]*r;v.connect(gain);v.start();return v});
  }
- p.putImageData(img,0,0);paint();
-}
-function paint(){
- const w=c.width,h=c.height,small=w<h,progress=Math.max(0,Math.min(1,-document.querySelector('main').getBoundingClientRect().top/c.clientHeight));
- const q=reduced.matches?Math.round(progress):progress;
- g.fillStyle='#06070b';g.fillRect(0,0,w,h);
- g.fillStyle='white';
- for(const [x,y,v] of stars){g.globalAlpha=v*.8;g.fillRect(x*w,(y+1-q*.06*v)%1*h,1.7*v,1.7*v)}
- g.globalAlpha=1;g.save();g.translate(w*(small?.61-.26*q:.76-.68*q),h*(small?.706:.49));
- const r=Math.min(w*(small?.31:.215),h*(small?.173:.34))*(1+q*.52);
- g.scale(r,r);g.rotate(-.39+q*.28);
- const halo=g.createRadialGradient(0,0,.92,0,0,1.48);halo.addColorStop(0,accent+'55');halo.addColorStop(1,accent+'00');g.fillStyle=halo;g.fillRect(-2,-2,4,4);
- for(let side=0;side<2;side++){
- if(side){g.globalAlpha=1;g.drawImage(planet,-1,-1,2,2)}
- g.save();g.scale(1,.19+.14*q);g.strokeStyle=accent;g.lineWidth=.0035;
- rings.forEach((v,j)=>{
- if(j>242&&j<270||j>360&&j<374)return;
- g.globalAlpha=v*v*(j<80?.18:j>370?.35:.87);g.beginPath();g.arc(0,0,1.18+j*.0025,0,Math.PI,!side);g.stroke();
- });g.restore();
- }
- g.restore();
-}
-function resize(){const d=Math.min(devicePixelRatio,1.6);c.width=c.clientWidth*d;c.height=c.clientHeight*d;paint()}
-let pending=false;
-addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{paint();pending=false})} },{passive:true});
-addEventListener('resize',resize);addEventListener('accent',texture);texture();resize();
+ await context.resume();
+ const on=$('#audio').getAttribute('aria-pressed')!=='true';
+ gain.gain.setTargetAtTime(on ? .047 : 0,context.currentTime,.22);
+ $('#audio').setAttribute('aria-pressed',on);$('#audio').textContent='{{Ses||Sound}} '+(on?'●':'○');
+};
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
 </script>
 </body>
 </html>

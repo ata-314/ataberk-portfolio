@@ -3,105 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forma | {{Hareket tasarımı||Motion design}}</title>
+<title>Forma® — {{Yaratıcı stüdyo||Creative studio}}</title>
 <!--fonts: schibsted-->
 <style>
-:root { --accent: #c0fa2e; --on-accent:black }
-*{box-sizing:border-box;margin:0}
-body{background:#e5e5e2;color:#141414;font:550 17px 'Schibsted Grotesk',sans-serif;letter-spacing:-.04em}
-header,footer,.bar,button{display:flex;align-items:center;justify-content:space-between;gap:14px}
-header,footer{background:var(--accent);color:var(--on-accent);padding:14px 3vw}
-a,button{color:inherit;font:inherit;text-decoration:none}
-button{border:none;background:none;cursor:pointer;letter-spacing:inherit}
-[data-brand]{overflow-wrap:anywhere;max-width:60%;font-size:28px;font-weight:850;letter-spacing:-.08em}
-main{isolation:isolate;min-height:600px;height:calc(100svh - 62px);position:relative;overflow:hidden;background:radial-gradient(ellipse,#fff,#cececb)}
-h1{font-size:18vw;letter-spacing:-.105em;text-align:center;line-height:.81;position:absolute;top:45%;width:100%;transform:translateY(-50%);padding-right:1vw}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;filter:drop-shadow(0 25px 18px #1113)}
-canvas:active{cursor:grabbing}
-.bar{position:absolute;left:3vw;right:3vw;bottom:4vh}
-.bar div{display:flex;gap:6px}
-.bar button{background:white;border-radius:100px;min-width:50px;height:50px;justify-content:center;font-size:22px}
-button:hover,.bar button:hover,[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
-sup,small{font:13px monospace;letter-spacing:0}
-.info{position:absolute;top:4vh;left:3vw;right:3vw;display:flex;justify-content:space-between;pointer-events:none}
-section{padding:8vw 3vw;background:#151515;color:#f3f3f0}
-h2{font-size:clamp(48px,9vw,180px);line-height:.94;letter-spacing:-.085em;max-width:13ch;margin-bottom:65px}
-section button{width:100%;font-size:clamp(28px,5vw,98px);padding:2vw;border-top:1px solid #888;letter-spacing:-.07em;transition:padding .25s}
-section button:hover{padding-left:4vw}
-article{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:8vw 3vw}
-article p{font-size:clamp(24px,3.2vw,70px);line-height:1.13}
-@media(max-width:700px){h1{top:24%}.info,.bar{font-size:14px}.bar button{min-width:44px;height:44px}article{grid-template-columns:1fr}section,article{padding:65px 4vw}section button{padding:20px 8px} }
+:root { --accent: #c0fa2e; --ink:#161616; --paper:#f6f6f2 }
+*{margin:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:500 16px/1.35 'Schibsted Grotesk',Arial,sans-serif;letter-spacing:-.035em}
+button,a{font:inherit;letter-spacing:inherit;cursor:pointer;color:inherit;border:0;padding:0;background:transparent;text-decoration:none}
+header,nav,.tag,.rail,.controls,footer,.head,.caption,form{display:flex;align-items:center;justify-content:space-between;gap:18px}
+main{height:100svh;min-height:580px;background:#111;position:relative;color:white;isolation:isolate;overflow:hidden}
+img{display:block;width:100%;object-fit:cover}
+main img,main:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-position:62% 50%;opacity:0;transition:opacity .75s,scale 1.35s;scale:1.06}
+main img.active{opacity:1;scale:1}
+main:after{content:'';z-index:-1;opacity:1;scale:1;background:linear-gradient(#0006,transparent 32%,transparent 49%,#0009)}
+header{padding:28px 3.5vw}
+[data-brand]{font-weight:750;letter-spacing:-.083em;line-height:1;overflow-wrap:anywhere}
+.logo{font-size:37px;max-width:43%}
+.logo:after{content:'®';vertical-align:top;font-size:15px;margin-left:3px}
+nav{gap:3vw}
+nav a:hover,.rail a:hover,footer a:hover{text-decoration:underline}
+.pill{background:var(--accent);color:var(--on-accent);border-radius:99px;padding:13px 20px;font-weight:600}
+.tag{position:absolute;left:3.5vw;top:21%;max-width:260px;align-items:start;line-height:1.23;gap:10px}
+.tag:before{content:'';width:10px;height:10px;flex:none;border-radius:50%;background:var(--accent);margin-top:5px}
+.rail{position:absolute;bottom:4vh;left:3.5vw;right:3.5vw;padding-top:20px;border-top:1px solid #fff8}
+.controls{gap:8px}
+.controls button,form button{width:48px;height:48px;border:1px solid #fff9;border-radius:50%;font-size:23px}
+.controls button:hover,form button:hover{background:white;color:black}
+.controls span,small{font:12px/1.4 monospace;letter-spacing:.035em;text-transform:uppercase;margin-right:12px}
+#open{display:flex;gap:12px;align-items:center;font-size:20px}
+#open span{font-size:24px;color:var(--accent)}
+h1{position:absolute;left:3vw;bottom:calc(4vh + 107px);font-size:clamp(68px,13.6vw,290px);line-height:.88;letter-spacing:-.075em;font-weight:600}
+h1 sup{font:14px monospace;letter-spacing:0;vertical-align:top;margin-left:1vw;display:inline-block;padding-top:1.3em}
+section{padding:100px 3.5vw}
+h2{font-size:clamp(48px,7vw,145px);line-height:.99;letter-spacing:-.065em;font-weight:550}
+.head{align-items:end;margin-bottom:50px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:50px 18px}
+.card{text-align:left}
+.card:first-child{grid-column:1/-1}
+.card div{overflow:hidden}
+.card img{aspect-ratio:1.45;transition:transform .7s}
+.card:first-child img{aspect-ratio:2.25}
+.card:hover img{transform:scale(1.045)}
+.caption{padding-top:16px;font-size:24px;letter-spacing:-.045em}
+.caption small{text-align:right;margin:0}
+#studio,dialog{background:var(--ink);color:var(--paper)}
+#studio{display:grid;grid-template-columns:1fr 2fr;gap:36px}
+#studio p{font-size:clamp(27px,3.6vw,72px);line-height:1.12;letter-spacing:-.055em;margin-bottom:45px}
+details{border-top:1px solid #fff5;padding:20px 0;line-height:1.6}
+summary{cursor:pointer;font-size:22px;margin-bottom:4px}
+footer{background:var(--accent);color:var(--on-accent);padding:48px 3.5vw;flex-wrap:wrap}
+footer a:first-child{font-size:clamp(23px,4.5vw,88px);letter-spacing:-.065em}
+dialog{width:min(960px,94vw);border:0;margin:auto;max-height:92svh;overscroll-behavior:contain}
+dialog::backdrop{background:#000b}
+form{position:sticky;top:0;background:var(--ink);padding:14px 4%;z-index:1}
+dialog img{max-height:50svh}
+article{padding:32px 4% 42px}
+article p{max-width:50ch;font-size:clamp(18px,2vw,26px);margin:22px 0 30px}
+@media(max-width:720px){
+ main img:first-child{object-position:79% center}main img:nth-child(2){object-position:78% center}
+ header{padding:20px 5vw}.logo{font-size:29px}nav{font-size:14px;gap:16px}nav a:nth-child(2){display:none}.pill{padding:11px 14px}
+ .tag{top:15%;left:5vw;font-size:14px;max-width:130px;text-shadow:0 1px 8px #000}
+ h1{font-size:15vw;bottom:148px;left:4vw}h1 sup{font-size:10px;padding-top:4px}
+ .rail{left:5vw;right:5vw;bottom:26px;gap:8px}.rail a{display:none}.controls span{font-size:10px;margin:0}
+ #open{font-size:16px;gap:4px}.controls button{width:42px;height:42px}
+ section{padding:70px 5vw}.head{margin-bottom:28px}.head small{display:none}
+ #grid,#studio{grid-template-columns:1fr;gap:32px}.card:first-child img{aspect-ratio:1.4}
+ .caption{font-size:21px}.caption small{font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth} }
+@media(prefers-reduced-motion:reduce){*{transition:none!important} }
 </style>
 </head>
 <body>
-<header><span data-brand>Forma</span><a href="#index">{{İşler||Work}} (03) ↓</a><a href="#studio">{{Stüdyo||Studio}}</a></header>
-<main id="show">
-<h1>{{Hareket||Motion}}</h1>
-<canvas aria-hidden="true"></canvas>
-<div class="info"><small>IST / TR &nbsp; ©26</small><small>{{ÇEVİRMEK İÇİN SÜRÜKLE||DRAG TO ROTATE}}</small></div>
-<div class="bar"><b aria-live="polite"></b><div><button id="prev" aria-label="{{Önceki||Previous}}">←</button><button id="pause" aria-label="{{Hareket||Motion}}"></button><button id="next" aria-label="{{Sonraki||Next}}">→</button></div></div>
+<main id="top">
+<img class="active" src="art/form.webp" alt="{{Kırmızı rüzgârlıklı koşucu||Runner in a red windbreaker}}" fetchpriority="high">
+<img src="art/stone.webp" alt="{{Volkanik taş üzerinde parfüm||Perfume on volcanic rock}}">
+<img src="art/sound.webp" alt="{{Mavi ışık altında dansçı||Dancer in blue light}}">
+<header><a class="logo" href="#"><span data-brand>Forma</span></a>
+<nav><a href="#work">{{İşler||Work}} (3)</a><a href="#studio">{{Stüdyo||Studio}}</a><a class="pill" href="#contact">{{İletişim||Contact}} ↗</a></nav></header>
+<p class="tag">{{İstanbul merkezli bağımsız film ve tasarım stüdyosu.||Independent film and design studio based in Istanbul.}}</p>
+<h1 aria-live="polite"></h1>
+<div class="rail"><button id="open">{{Projeyi incele||View project}} <span>↗</span></button><a href="#work">{{Seçili işler||Selected work}} ↓</a><div class="controls"><span></span><button aria-label="{{Önceki proje||Previous project}}">←</button><button aria-label="{{Sonraki proje||Next project}}">→</button></div></div>
 </main>
-<section id="index">
-<h2>{{Biçim üzerine üç deney.||Three studies in form.}}</h2>
-<button><small>01 / 2026</small>{{Düğüm||Knot}} <span>↗</span></button>
-<button><small>02 / 2025</small>{{Yörünge||Orbit}} <span>↗</span></button>
-<button><small>03 / 2024</small>{{Dalga||Wave}} <span>↗</span></button>
-</section>
-<article id="studio"><small>({{STÜDYO||STUDIO}})</small><p>{{İstanbul’da hareketli kimlikler tasarlıyoruz. Her çalışma basit bir soruyla başlıyor. Bir çizgi kendi etrafında kaç farklı şekilde dönebilir?||We design identities in motion in Istanbul. Each study starts with a simple question. How many ways can a line turn around itself?}}</p></article>
-<footer><span data-brand>Forma</span><a href="mailto:studio@example.com">studio@example.com ↗</a></footer>
+<section id="work"><div class="head"><h2>{{Seçili işler||Selected work}}</h2><small>2024 — 2026</small></div><div id="grid"></div></section>
+<section id="studio"><small>01 / {{Stüdyo||Studio}} &nbsp; IST, TR</small>
+<div><p>{{Kumaşın rüzgârda aldığı biçim, camdan geçen ışık, dansçının nefesi. Filmlerimizi bu küçük hareketlerin etrafında kuruyoruz.||The movement of fabric in the wind, light through glass, a dancer’s breath. We build our films around small gestures.}}</p>
+<details open><summary>{{Sanat yönetimi||Art direction}}</summary>{{İlk görüşmeden sonra görsel bir yaklaşım, renk paleti ve sahne taslakları hazırlıyoruz.||After our first conversation we develop a visual treatment, colour palette and storyboard.}}</details>
+<details><summary>{{Prodüksiyon||Production}}</summary>{{Mekân, oyuncu ve ekip seçimini yapıyor, çekim takvimini ve seti yönetiyoruz.||We scout locations, assemble cast and crew, and run the shoot from schedule to wrap.}}</details>
+<details><summary>{{Kurgu ve hareket tasarımı||Editing and motion}}</summary>{{Ana filmden dikey kesitlere kadar kurgu, renk, jenerik ve ses teslimlerini hazırlıyoruz.||From the master film to vertical cuts, we deliver the edit, grade, titles and sound mix.}}</details>
+</div></section>
+<footer id="contact"><a href="mailto:studio@example.com">studio@example.com ↗</a><a href="#top">{{Başa dön||Back to top}} ↑</a></footer>
+<dialog aria-labelledby="project"><form method="dialog"><small></small><button aria-label="{{Kapat||Close}}">×</button></form>
+<div id="still"></div><article><h2 id="project"></h2><p></p><button class="pill">{{Sonraki proje||Next project}} →</button></article></dialog>
 <!--kit-->
 <script>
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'), rows=[...document.querySelectorAll('section button')];
-const pause=document.querySelector('#pause'), motion=matchMedia('(prefers-reduced-motion: reduce)');
-let choice=0,angle=.45,drag=null,running=!motion.matches,visible=true,frame,last=0;
-const {sin,cos,PI}=Math;
-function draw(){
- const w=canvas.width,h=canvas.height,size=Math.min(w*.152,h*.26),points=[];
- ctx.clearRect(0,0,w,h);
- const colour=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
- for(let j=0;j<320;j++){
-  const t=j*PI/160,r=1.13+.46*cos(3*t),a=angle;
-  const [x,y,z]=choice===0?[r*cos(2*t),r*sin(2*t),.72*sin(3*t)]:choice===1?[1.55*cos(t),.93*sin(2*t),sin(t)]:[1.36*cos(t),sin(t),.74*sin(5*t)];
-  const u=x*cos(a)-z*sin(a),v=x*sin(a)+z*cos(a);
-  points.push([u,y*.86-v*.51,y*.51+v*.86,t]);
- }
- points.sort((a,b)=>a[2]-b[2]);
- for(const [x,y,z,t] of points){
-  const radius=size*(.42+.095*cos(t*6+angle))*(1+.1*z);
-  ctx.save();ctx.translate(w/2+x*size,h*(w<h?.54:.46)+y*size);ctx.rotate(t+.2*angle);
-  ctx.scale(radius,radius);
-  const g=ctx.createLinearGradient(-1,0,1,0);
-  ['#050505','#444','#fafafa','#919191','#080808','#111',colour,'#eee','#242424','#060606'].forEach((c,i)=>g.addColorStop(i/9,c));
-  ctx.beginPath();ctx.arc(0,0,1,0,2*PI);ctx.fillStyle=g;ctx.fill();
-  ctx.strokeStyle='rgba(0,0,0,.48)';ctx.lineWidth=.018;ctx.stroke();ctx.restore();
- }
+const $=s=>document.querySelector(s),photos=[...document.querySelectorAll('main img')],dialog=$('dialog');
+const projects=[
+ ['Headwind','{{Moda filmi||Fashion film}}','2026','{{Kıyıda koşan bir sporcuyu takip eden 45 saniyelik film fikri. Her planda kırmızı ceketin bir parçasını kadrajda tutuyoruz. Geniş planlarda rüzgârı, yakınlarda kumaşın sesini duyuyoruz.||A treatment for a 45-second film following a runner along the coast. A fragment of red jacket anchors every frame. Wide shots carry the wind, close-ups bring out the rustle of the shell.}}'],
+ ['Silex','{{Ürün kampanyası||Product campaign}}','2025','{{Bir parfüm için hazırlanan üç kısa döngü. Siyah taş ve su sabit kalırken hareketli bir ışık kaynağı, şişenin yivlerinden geçen çizgileri zeminde gezdiriyor.||Three short loops for a fragrance. Stone and water stay still while a moving light sends lines across the set through the fluted glass.}}'],
+ ['Afterimage','{{Dans filmi||Dance film}}','2024','{{Tek dansçı, tek mavi ışık. Uzun pozlama ile kaydedilen dönüşleri sert kesmelerle bölüp her hareketin izini bir sonraki plana taşıyoruz.||One dancer, one blue light. Hard cuts interrupt long-exposure turns so the trace of each gesture carries into the following shot.}}']
+];
+let active=0;
+function select(index){
+ active=(index+projects.length)%projects.length;
+ photos.forEach((img,i)=>{img.classList.toggle('active',i===active);img.setAttribute('aria-hidden',i!==active)});
+ $('h1').innerHTML=projects[active][0]+'<sup>(0'+(active+1)+')</sup>';
+ $('.controls span').textContent='0'+(active+1)+' / 03';
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('h1').animate([{clipPath:'inset(100% 0 0)',translate:'0 20px'},{clipPath:'inset(0)',translate:'0 0'}],{duration:600,easing:'ease-out'});
 }
-function resize(){
- const ratio=Math.min(1.6,devicePixelRatio);canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio;draw();
+function inspect(i){
+ select(i);
+ const [title,category,year,story]=projects[active];
+ $('form small').textContent=category+' / '+year;
+ $('#project').textContent=title;$('article p').textContent=story;
+ const photo=photos[active].cloneNode();photo.removeAttribute('aria-hidden');$('#still').replaceChildren(photo);
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
 }
-function loop(now){
- if(now-last>32){angle+=Math.min(60,now-last)*.00032;last=now;draw()}
- frame=requestAnimationFrame(loop);
-}
-function sync(){
- cancelAnimationFrame(frame);pause.textContent=running?'Ⅱ':'▶';pause.setAttribute('aria-pressed',running);
- if(visible&&running&&drag===null)frame=requestAnimationFrame(loop);
-}
-function show(i){
- choice=(i+3)%3;rows.forEach((b,j)=>b.setAttribute('aria-pressed',choice===j));
- document.querySelector('.bar b').textContent='0'+(choice+1)+' / '+rows[choice].childNodes[1].textContent;
- if(!motion.matches)canvas.animate([{scale:'.55',opacity:0},{scale:'1',opacity:1}],{duration:550,easing:'ease-out'});
- draw();
-}
-rows.forEach((b,i)=>b.onclick=()=>{show(i);window.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'})});
-document.querySelector('#next').onclick=()=>show(choice+1);
-document.querySelector('#prev').onclick=()=>show(choice-1);
-pause.onclick=()=>{running=!running;sync()};
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e.clientX;sync()};
-canvas.onpointermove=e=>{if(drag!==null){angle+=(e.clientX-drag)*.012;drag=e.clientX;draw()} };
-canvas.onlostpointercapture=()=>{drag=null;sync()};
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
-addEventListener('resize',resize);addEventListener('accent',draw);resize();show(0);sync();
+projects.forEach(([title,category,year],i)=>{
+ const card=document.createElement('button');card.className='card';
+ card.innerHTML='<div></div><span class="caption">'+title+' ↗<small>'+category+' / '+year+'</small></span>';
+ card.firstChild.append(photos[i].cloneNode());card.onclick=()=>inspect(i);$('#grid').append(card);
+});
+$('#open').onclick=()=>inspect(active);
+$('article button').onclick=()=>inspect(active+1);
+$('.controls button').onclick=()=>select(active-1);$('.controls button:last-child').onclick=()=>select(active+1);
+addEventListener('keydown',e=>{
+ if(!dialog.open&&$('main').getBoundingClientRect().bottom<0)return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key))(dialog.open?inspect:select)(active+(e.key==='ArrowRight'?1:-1));
+});
+let start;
+$('main').ontouchstart=e=>{start=e.touches[0]};
+$('main').ontouchend=e=>{
+ const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(end.clientY-start.clientY))select(active+(dx<0?1:-1));
+};
+select(0);
 </script>
 </body>
 </html>

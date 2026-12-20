@@ -34,7 +34,12 @@ for (const key of todo) {
         const families = list.map((id) => FONTS[id].url.match(/family=[^&]+/)[0]).join("&amp;");
         return `<style data-fonts="https://fonts.googleapis.com/css2?${families}&amp;display=swap">\n${list.map((id) => readFileSync(`scripts/templates/faces/${id}.css`, "utf8")).join("")}</style>`;
       })
-      .replace("<!--kit-->", KIT);
+      .replace("<!--kit-->", KIT)
+      // Keep campaign photography inside the downloadable HTML file.
+      .replace(/src="art\/([a-z0-9-]+\.webp)"/g, (_, file) => {
+        const bytes = readFileSync(`templates/art/${file}`);
+        return `src="data:image/webp;base64,${bytes.toString("base64")}"`;
+      });
     if (/\{\{|\}\}|<!--(fonts|kit)/.test(html)) throw new Error(`${key}/${lang}: unresolved marker`);
     writeFileSync(`public/templates/${key}/${lang}.html`, html);
   }
