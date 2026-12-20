@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma | Motion design</title>
+<style data-fonts="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap">
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(/templates/fonts/schibsted-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(/templates/fonts/schibsted-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
+<style>
+:root { --accent: #c0fa2e; --on-accent:black }
+*{box-sizing:border-box;margin:0}
+body{background:#e5e5e2;color:#141414;font:550 17px 'Schibsted Grotesk',sans-serif;letter-spacing:-.04em}
+header,footer,.bar,button{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer{background:var(--accent);color:var(--on-accent);padding:14px 3vw}
+a,button{color:inherit;font:inherit;text-decoration:none}
+button{border:none;background:none;cursor:pointer;letter-spacing:inherit}
+[data-brand]{overflow-wrap:anywhere;max-width:60%;font-size:28px;font-weight:850;letter-spacing:-.08em}
+main{isolation:isolate;min-height:600px;height:calc(100svh - 62px);position:relative;overflow:hidden;background:radial-gradient(ellipse,#fff,#cececb)}
+h1{font-size:18vw;letter-spacing:-.105em;text-align:center;line-height:.81;position:absolute;top:45%;width:100%;transform:translateY(-50%);padding-right:1vw}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;filter:drop-shadow(0 25px 18px #1113)}
+canvas:active{cursor:grabbing}
+.bar{position:absolute;left:3vw;right:3vw;bottom:4vh}
+.bar div{display:flex;gap:6px}
+.bar button{background:white;border-radius:100px;min-width:50px;height:50px;justify-content:center;font-size:22px}
+button:hover,.bar button:hover,[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+sup,small{font:13px monospace;letter-spacing:0}
+.info{position:absolute;top:4vh;left:3vw;right:3vw;display:flex;justify-content:space-between;pointer-events:none}
+section{padding:8vw 3vw;background:#151515;color:#f3f3f0}
+h2{font-size:clamp(48px,9vw,180px);line-height:.94;letter-spacing:-.085em;max-width:13ch;margin-bottom:65px}
+section button{width:100%;font-size:clamp(28px,5vw,98px);padding:2vw;border-top:1px solid #888;letter-spacing:-.07em;transition:padding .25s}
+section button:hover{padding-left:4vw}
+article{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:8vw 3vw}
+article p{font-size:clamp(24px,3.2vw,70px);line-height:1.13}
+@media(max-width:700px){h1{top:24%}.info,.bar{font-size:14px}.bar button{min-width:44px;height:44px}article{grid-template-columns:1fr}section,article{padding:65px 4vw}section button{padding:20px 8px} }
+</style>
+</head>
+<body>
+<header><span data-brand>Forma</span><a href="#index">Work (03) ↓</a><a href="#studio">Studio</a></header>
+<main id="show">
+<h1>Motion</h1>
+<canvas aria-hidden="true"></canvas>
+<div class="info"><small>IST / TR &nbsp; ©26</small><small>DRAG TO ROTATE</small></div>
+<div class="bar"><b aria-live="polite"></b><div><button id="prev" aria-label="Previous">←</button><button id="pause" aria-label="Motion"></button><button id="next" aria-label="Next">→</button></div></div>
+</main>
+<section id="index">
+<h2>Three studies in form.</h2>
+<button><small>01 / 2026</small>Knot <span>↗</span></button>
+<button><small>02 / 2025</small>Orbit <span>↗</span></button>
+<button><small>03 / 2024</small>Wave <span>↗</span></button>
+</section>
+<article id="studio"><small>(STUDIO)</small><p>We design identities in motion in Istanbul. Each study starts with a simple question. How many ways can a line turn around itself?</p></article>
+<footer><span data-brand>Forma</span><a href="mailto:studio@example.com">studio@example.com ↗</a></footer>
+<script>
+  // Keeps text on the accent colour readable and tells canvases to re-read it.
+  function readAccent() {
+    const root = document.documentElement;
+    const hex = getComputedStyle(root).getPropertyValue("--accent").trim().replace("#", "");
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    root.style.setProperty("--on-accent", 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19 ? "#0c0c0c" : "#ffffff");
+    dispatchEvent(new Event("accent"));
+  }
+  readAccent();
+</script>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'), rows=[...document.querySelectorAll('section button')];
+const pause=document.querySelector('#pause'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+let choice=0,angle=.45,drag=null,running=!motion.matches,visible=true,frame,last=0;
+const {sin,cos,PI}=Math;
+function draw(){
+ const w=canvas.width,h=canvas.height,size=Math.min(w*.152,h*.26),points=[];
+ ctx.clearRect(0,0,w,h);
+ const colour=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+ for(let j=0;j<320;j++){
+  const t=j*PI/160,r=1.13+.46*cos(3*t),a=angle;
+  const [x,y,z]=choice===0?[r*cos(2*t),r*sin(2*t),.72*sin(3*t)]:choice===1?[1.55*cos(t),.93*sin(2*t),sin(t)]:[1.36*cos(t),sin(t),.74*sin(5*t)];
+  const u=x*cos(a)-z*sin(a),v=x*sin(a)+z*cos(a);
+  points.push([u,y*.86-v*.51,y*.51+v*.86,t]);
+ }
+ points.sort((a,b)=>a[2]-b[2]);
+ for(const [x,y,z,t] of points){
+  const radius=size*(.42+.095*cos(t*6+angle))*(1+.1*z);
+  ctx.save();ctx.translate(w/2+x*size,h*(w<h?.54:.46)+y*size);ctx.rotate(t+.2*angle);
+  ctx.scale(radius,radius);
+  const g=ctx.createLinearGradient(-1,0,1,0);
+  ['#050505','#444','#fafafa','#919191','#080808','#111',colour,'#eee','#242424','#060606'].forEach((c,i)=>g.addColorStop(i/9,c));
+  ctx.beginPath();ctx.arc(0,0,1,0,2*PI);ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.48)';ctx.lineWidth=.018;ctx.stroke();ctx.restore();
+ }
+}
+function resize(){
+ const ratio=Math.min(1.6,devicePixelRatio);canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio;draw();
+}
+function loop(now){
+ if(now-last>32){angle+=Math.min(60,now-last)*.00032;last=now;draw()}
+ frame=requestAnimationFrame(loop);
+}
+function sync(){
+ cancelAnimationFrame(frame);pause.textContent=running?'Ⅱ':'▶';pause.setAttribute('aria-pressed',running);
+ if(visible&&running&&drag===null)frame=requestAnimationFrame(loop);
+}
+function show(i){
+ choice=(i+3)%3;rows.forEach((b,j)=>b.setAttribute('aria-pressed',choice===j));
+ document.querySelector('.bar b').textContent='0'+(choice+1)+' / '+rows[choice].childNodes[1].textContent;
+ if(!motion.matches)canvas.animate([{scale:'.55',opacity:0},{scale:'1',opacity:1}],{duration:550,easing:'ease-out'});
+ draw();
+}
+rows.forEach((b,i)=>b.onclick=()=>{show(i);window.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'})});
+document.querySelector('#next').onclick=()=>show(choice+1);
+document.querySelector('#prev').onclick=()=>show(choice-1);
+pause.onclick=()=>{running=!running;sync()};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e.clientX;sync()};
+canvas.onpointermove=e=>{if(drag!==null){angle+=(e.clientX-drag)*.012;drag=e.clientX;draw()} };
+canvas.onlostpointercapture=()=>{drag=null;sync()};
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
+addEventListener('resize',resize);addEventListener('accent',draw);resize();show(0);sync();
+</script>
+</body>
+</html>

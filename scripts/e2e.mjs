@@ -51,7 +51,7 @@ await test("templates: filters, live name and colour, device sizes, download and
   await page.goto("/tr/web-sitesi-sablonlari");
   const cards = page.locator("a.tp-card");
   const all = await cards.count();
-  assert.equal(all, 8);
+  assert.equal(all, 11);
   await page.locator(".tp-filters button", { hasText: "Koyu" }).click();
   assert.ok((await cards.count()) < all);
   const details = (await sitemap("templates")).filter((p) => p.split("/").length === 4);

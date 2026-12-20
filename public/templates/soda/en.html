@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zesto | Fruit soda</title>
+<style data-fonts="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&amp;family=Onest:wght@100..900&amp;display=swap">
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 200 900; font-display: swap; src: url(/templates/fonts/unbounded-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 200 900; font-display: swap; src: url(/templates/fonts/unbounded-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/templates/fonts/onest-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/templates/fonts/onest-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
+<style>
+:root { --accent: #ff5a23; --fruit:#ff8a16; --on-accent:black; --paper:#fff6dc; --ink:#241608 }
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:600 17px Onest,sans-serif}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+button{border:none;padding:12px 20px;border-radius:40px;background:var(--paper)}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:24px 4vw}
+header{position:absolute;inset:0 0 auto;z-index:5}
+[data-brand],h1,h2,strong{font-family:Unbounded,sans-serif;letter-spacing:-.065em;overflow-wrap:anywhere}
+[data-brand]{font-weight:900;font-size:clamp(20px,3vw,48px);max-width:60%;line-height:1}
+header a,section button{background:var(--ink);color:var(--paper);padding:15px 24px;border-radius:50px}
+main{position:relative;height:max(650px,100svh);overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#fff9c5,transparent 62%),linear-gradient(130deg,color-mix(in srgb,var(--fruit),white 35%),var(--fruit))}
+h1{font-size:13vw;color:#fffce9;text-transform:uppercase;text-align:center;transform:rotate(-8deg);line-height:.92;text-shadow:0 .04em #57260021}
+#stage{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.can{position:relative;width:min(25vh,21vw);aspect-ratio: .42;background:var(--accent);color:var(--on-accent);border-radius:12% 12% 13% 13% / 7%;box-shadow:inset 0 5px 6px #fff9,14px 32px 30px #68290055;animation:float 5s ease-in-out infinite alternate}
+@keyframes float{from{transform:rotate(-13deg) translateY(-3%)}to{transform:rotate(-7deg) translateY(3%)} }
+.can:before,.can:after{content:"";position:absolute;width:88%;left:6%;height:3%;background:linear-gradient(90deg,#888,#eee,#777,#fff,#bbb,#444,#ddd);border-radius:50% / 30%;box-shadow:0 2px 3px #0006;top:-1%}
+.can:after{top:98%}
+.shine{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#0005,transparent 7%,#fff6 19%,#fff1 33%,transparent 51%,#260d0044 84%,#fff4 96%,#0004),linear-gradient(#0008,#fff4 4%,transparent 7% 92%,#0004 97%,#fff9)}
+.label{position:absolute;inset:7% 0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;font-size:clamp(10px,1.2vw,18px);overflow:hidden}
+.label strong{writing-mode:vertical-rl;transform:rotate(180deg);font-size:min(7vh,6vw);max-width:none;height:60%}
+.slice{width:100%;height:100%;display:block;border-radius:50%;background:repeating-conic-gradient(#fff5ce 0deg 2deg,transparent 3deg 35deg,#fff5ce 36deg),radial-gradient(#fffcdd 6%,var(--fruit) 7%,#fffb 39%,var(--fruit) 42% 60%,#fff7ca 61% 66%,var(--fruit) 67%),var(--fruit);box-shadow:inset 0 0 10px #83290045,0 12px 0 color-mix(in srgb,var(--fruit),black 18%),0 20px 26px #511c0030}
+.label .slice{width:51%;height:auto;aspect-ratio:1;box-shadow:none}
+i{position:absolute;width:15vw;aspect-ratio:1;transform:rotate(-30deg) scaleY(.68)}
+i:nth-child(1){left:13%;top:15%}
+i:nth-child(2){right:14%;bottom:11%;transform:rotate(42deg) scaleY(.55)}
+i:nth-child(3){width:24vw;left:-7%;bottom:0;filter:blur(4px)}
+i:nth-child(4){right:-6%;top:2%;width:20vw;filter:blur(5px)}
+.drop{position:absolute;border-radius:100%;box-shadow:inset 1px 1px 2px white,inset -1px -2px 3px #0005,1px 2px 2px #0002}
+nav{position:absolute;bottom:5%;background:#fff5;padding:6px;border-radius:60px;backdrop-filter:blur(16px)}
+nav button{background:transparent}
+button[aria-pressed=true],button:hover{background:var(--ink);color:white}
+button:disabled{opacity:.4;cursor:default}
+section{padding:10vw 6vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+h2{font-size:clamp(36px,5.6vw,110px);line-height:1.07}
+p{margin:25px 0;max-width:37ch;font-weight:450;line-height:1.5}
+.row{border-bottom:1px solid;padding:16px 0}
+output{font-size:23px}
+footer{background:var(--accent);color:var(--on-accent)}
+@media(max-width:720px){.can{width:min(44vw,19vh)}.label strong{font-size:min(11vw,5vh)}section{grid-template-columns:1fr;padding:70px 6vw}nav button{padding:13px 10px;font-size:14px}i{width:32vw}i:nth-child(1){left:-12%;top:36%}i:nth-child(2){right:1%;bottom:16%}header a{padding:12px;font-size:14px}h1{position:absolute;top:15%;font-size:14vw} }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.can{animation:none} }
+</style>
+</head>
+<body>
+<header><b data-brand>Zesto</b><a href="#pack">Mix a pack ↘</a></header>
+<main>
+<h1></h1>
+<div id="stage" aria-hidden="true">
+<i><span class="slice"></span></i><i><span class="slice"></span></i><i><span class="slice"></span></i><i><span class="slice"></span></i>
+<div class="can"><div class="label"><b>330 ML</b><strong data-brand>Zesto</strong><span class="slice"></span><b id="taste"></b></div><div class="shine"></div></div>
+</div>
+<nav aria-label="Flavour"></nav>
+</main>
+<section id="pack">
+<div><h2>Six cans.<br>Your mix.</h2><p>Candy-sweet orange, sharp lime or bittersweet grapefruit. Pick your first can and build a six-pack.</p></div>
+<div id="builder"><div class="row"><output aria-live="polite"></output><button id="reset">Reset</button></div>
+<p>Sample pack builder. No orders are placed.</p></div>
+</section>
+<footer><b data-brand>Zesto</b><a href="#">Back to top ↑</a></footer>
+<script>
+  // Keeps text on the accent colour readable and tells canvases to re-read it.
+  function readAccent() {
+    const root = document.documentElement;
+    const hex = getComputedStyle(root).getPropertyValue("--accent").trim().replace("#", "");
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    root.style.setProperty("--on-accent", 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19 ? "#0c0c0c" : "#ffffff");
+    dispatchEvent(new Event("accent"));
+  }
+  readAccent();
+</script>
+<script>
+const $=s=>document.querySelector(s), flavours=['Orange','Lime','Grapefruit'], colours=['#ff8a16','#a3d51a','#ff6781'], counts=[0,0,0];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function select(i){
+ document.documentElement.style.setProperty('--fruit',colours[i]);
+ $('h1').textContent=$('#taste').textContent=flavours[i];
+ $('h1').style.fontSize=(flavours[i].length>8?10:flavours[i].length<6?21:13)+'vw';
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ if(!reduced.matches){
+ $('#stage').animate([{transform:'scale(.6) rotate(-24deg)',opacity:0},{transform:'scale(1.04)'},{transform:'none'}],{duration:660,easing:'ease-out'});
+ $('h1').animate([{translate:'30% 0',opacity:0},{translate:'0'}],500);
+ }
+}
+function render(){
+ const n=counts.reduce((a,b)=>a+b);
+ document.querySelectorAll('#builder .item').forEach((row,j)=>{
+ row.children[1].disabled=!counts[j];row.children[2].textContent=counts[j];row.children[3].disabled=n>=6;
+ });
+ $('output').textContent=n===6?'Pack ready ✓':n+' / 6';
+}
+flavours.forEach((name,i)=>{
+ const b=document.createElement('button'); b.textContent=name;b.onclick=()=>select(i);$('nav').append(b);
+ const row=document.createElement('div');row.className='row item';
+ row.innerHTML='<b style="flex:1">'+name+'</b><button aria-label="'+name+' −">−</button><span></span><button aria-label="'+name+' +">+</button>';
+ row.children[1].onclick=()=>{counts[i]--;render()};row.children[3].onclick=()=>{counts[i]++;render()};
+ $('#builder').insertBefore(row,$('#builder .row:not(.item)'));
+});
+$('#reset').onclick=()=>{counts.fill(0);render()};
+for(let j=0;j<85;j++){
+ const d=document.createElement('span');d.className='drop';d.style.cssText='top:'+ (5+Math.random()*88)+'%;left:'+Math.random()*94+'%;width:'+(1+Math.random()*4)+'%;aspect-ratio:1';$('.shine').append(d);
+}
+const mark=$('.label strong');
+function fit(){
+ mark.style.fontSize='';
+ if(mark.textContent.length>5)mark.style.fontSize=parseFloat(getComputedStyle(mark).fontSize)*5/mark.textContent.length+'px';
+}
+new MutationObserver(fit).observe(mark,{childList:true});
+addEventListener('resize',fit);fit();
+select(0);render();
+addEventListener('scroll',()=>{if(!reduced.matches)$('#stage').style.transform='translateY('+scrollY*.24+'px) rotate('+scrollY*.05+'deg)'},{passive:true});
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perihelion | Planet atlas</title>
+<style data-fonts="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&amp;display=swap">
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/templates/fonts/onest-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/templates/fonts/onest-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
+<style>
+:root { --accent: #efad71; --on-accent:black }
+*{box-sizing:border-box;margin:0}
+body{background:#06070b;color:#f8f3e9;font:400 17px/1.55 Onest,sans-serif}
+a,button{color:inherit;font:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:24px 5vw;position:relative;z-index:2}
+header{position:absolute;inset:0 0 auto}
+[data-brand]{font:italic 30px Georgia,serif;letter-spacing:-.055em;overflow-wrap:anywhere;max-width:65%}
+canvas{position:sticky;top:0;display:block;width:100%;height:100svh;margin-bottom:-100svh;pointer-events:none}
+section{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:10vh 7vw}
+h1,h2{font:400 clamp(68px,10vw,195px)/.9 Georgia,serif;letter-spacing:-.065em;margin:24px 0 32px}
+h2{font-size:clamp(55px,7vw,130px)}
+em,small{color:var(--accent)}
+small,nav,header a{font:12px/1.5 monospace;letter-spacing:.14em;text-transform:uppercase}
+section p{max-width:32ch;color:#dad8d6}
+nav{position:absolute;bottom:5vh;left:7vw;right:7vw;border-top:1px solid #fffa;padding-top:18px}
+nav a{display:flex;align-items:center;gap:13px}
+nav b{display:grid;place-items:center;background:var(--accent);color:var(--on-accent);width:45px;height:45px;border-radius:50%;font-size:21px}
+#surface{align-items:flex-end;text-align:right}
+#atlas{background:#0c0e14;padding-block:12vh;min-height:88vh}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;margin:40px 0}
+button{border:1px solid #fff4;background:none;cursor:pointer;padding:28px 10px;display:grid;justify-items:center;gap:18px}
+button[aria-pressed=true],button:hover{border-color:var(--accent);color:var(--accent)}
+i{width:min(10vw,130px);aspect-ratio:1;border-radius:100%;background:radial-gradient(circle at 20% 20%,#fff8,transparent 35%,#000d 68%),repeating-linear-gradient(15deg,var(--c),#222 7%,var(--c) 17%);box-shadow:0 0 38px #fff1}
+#atlas p{max-width:55ch;min-height:6em}
+@media(max-width:700px){section{justify-content:flex-start;padding-top:16svh}h1{font-size:16vw}h2{font-size:12vw}nav,header a,small{font-size:10px}section p{font-size:15px}.map{gap:5px}button{font-size:14px;padding:18px 4px}i{width:18vw}footer{font-size:12px}[data-brand]{font-size:24px} }
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth} }
+</style>
+</head>
+<body>
+<header><span data-brand>Perihelion</span><a href="#atlas">Open atlas ↗</a></header>
+<main>
+<canvas aria-hidden="true"></canvas>
+<section><small>01 / 03 &nbsp; · &nbsp; Virtual expedition</small><h1>Distant<br><em>worlds.</em></h1><p>Three imaginary planets around one star. Our journey begins in the ice rings of Vela.</p>
+<nav><a href="#surface"><b>↓</b>Approach</a><span>VELA &nbsp; / &nbsp; 08° 42′</span></nav></section>
+<section id="surface"><small>02 / 03 &nbsp; · &nbsp; VELA</small><h2>A belt<br><em>of ice.</em></h2><p>At a distance the rings look like a single line. Up close, thousands of shards of ice trace their own orbits.</p>
+<nav><a href="#atlas"><b>↓</b>Compare</a><span>03 / 03</span></nav></section>
+</main>
+<section id="atlas"><small>03 / 03 &nbsp; · &nbsp; Field notes</small><h2>Planet atlas</h2>
+<div class="map"><button><i style="--c:var(--accent)"></i>01 / Vela</button><button><i style="--c:#81bbec"></i>02 / Mir</button><button><i style="--c:#ce6441"></i>03 / Oru</button></div>
+<p aria-live="polite"></p></section>
+<footer><span data-brand>Perihelion</span><a href="#">Return to start ↑</a></footer>
+<script>
+  // Keeps text on the accent colour readable and tells canvases to re-read it.
+  function readAccent() {
+    const root = document.documentElement;
+    const hex = getComputedStyle(root).getPropertyValue("--accent").trim().replace("#", "");
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    root.style.setProperty("--on-accent", 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19 ? "#0c0c0c" : "#ffffff");
+    dispatchEvent(new Event("accent"));
+  }
+  readAccent();
+</script>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d'),planet=document.createElement('canvas'),p=planet.getContext('2d');
+const notes=['Vela · 16-hour day. Honey-coloured clouds in the upper atmosphere stretch into bands around the equator.','Mir · 42-hour day. A narrow chain of volcanic islands is the only land above the blue ocean.','Oru · 9-hour day. Rust-red dust storms follow the boundary between night and day.'];
+const buttons=document.querySelectorAll('button');
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));document.querySelector('#atlas p').textContent=notes[i];
+});
+buttons[0].click();
+let seed=715;
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+const stars=Array.from({length:1350},()=>[random(),random(),random()]),rings=Array.from({length:430},random);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let accent;
+function texture(){
+ accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+ planet.width=planet.height=1000;
+ const img=p.createImageData(1000,1000),rgb=accent.slice(1).match(/../g).map(v=>parseInt(v,16));
+ for(let j=0;j<1000;j++)for(let i=0;i<1000;i++){
+ const x=i/500-1,y=j/500-1,z2=1-x*x-y*y;
+ if(z2<0)continue;
+ const z=Math.sqrt(z2),t=y+.075*z+.008*Math.sin(x*17+y*9)+.004*Math.cos(34*x+22*y);
+ const band=.78+.09*Math.sin(51*t)+.07*Math.sin(120*t)+.06*Math.sin(317*t)+.045*Math.sin(504*t)+.12*random();
+ const light=Math.max(0,-.65*x-.72*y-.23*z),rim=Math.pow(1-z,5),k=4*(i+j*1000);
+ for(let n=0;n<3;n++)img.data[k+n]=[6,7,11][n]+rgb[n]*(band*light*1.22+.55*rim)+95*light**4+4*random();
+ img.data[k+3]=255;
+ }
+ p.putImageData(img,0,0);paint();
+}
+function paint(){
+ const w=c.width,h=c.height,small=w<h,progress=Math.max(0,Math.min(1,-document.querySelector('main').getBoundingClientRect().top/c.clientHeight));
+ const q=reduced.matches?Math.round(progress):progress;
+ g.fillStyle='#06070b';g.fillRect(0,0,w,h);
+ g.fillStyle='white';
+ for(const [x,y,v] of stars){g.globalAlpha=v*.8;g.fillRect(x*w,(y+1-q*.06*v)%1*h,1.7*v,1.7*v)}
+ g.globalAlpha=1;g.save();g.translate(w*(small?.61-.26*q:.76-.68*q),h*(small?.706:.49));
+ const r=Math.min(w*(small?.31:.215),h*(small?.173:.34))*(1+q*.52);
+ g.scale(r,r);g.rotate(-.39+q*.28);
+ const halo=g.createRadialGradient(0,0,.92,0,0,1.48);halo.addColorStop(0,accent+'55');halo.addColorStop(1,accent+'00');g.fillStyle=halo;g.fillRect(-2,-2,4,4);
+ for(let side=0;side<2;side++){
+ if(side){g.globalAlpha=1;g.drawImage(planet,-1,-1,2,2)}
+ g.save();g.scale(1,.19+.14*q);g.strokeStyle=accent;g.lineWidth=.0035;
+ rings.forEach((v,j)=>{
+ if(j>242&&j<270||j>360&&j<374)return;
+ g.globalAlpha=v*v*(j<80?.18:j>370?.35:.87);g.beginPath();g.arc(0,0,1.18+j*.0025,0,Math.PI,!side);g.stroke();
+ });g.restore();
+ }
+ g.restore();
+}
+function resize(){const d=Math.min(devicePixelRatio,1.6);c.width=c.clientWidth*d;c.height=c.clientHeight*d;paint()}
+let pending=false;
+addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{paint();pending=false})} },{passive:true});
+addEventListener('resize',resize);addEventListener('accent',texture);texture();resize();
+</script>
+</body>
+</html>

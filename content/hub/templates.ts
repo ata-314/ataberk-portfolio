@@ -21,6 +21,81 @@ export const templateCategories: Record<TemplateCategory, L<string>> = {
 
 const list: TemplateEntry[] = [
   {
+    key: "soda", slug: { tr: "icecek-markasi-web-sitesi-sablonu", en: "beverage-website-template" },
+    category: "shop", tone: "colour", brand: "Zesto", accent: "#ff5a23", swatches: ["#ff5a23", "#dfff51", "#ff9dc4", "#452dc9", "#fff5c9"],
+    name: { tr: "İçecek markası", en: "Beverage brand" },
+    title: { tr: "İçecek markası web sitesi şablonu", en: "Beverage website template" },
+    seoTitle: { tr: "İçecek Markası Web Sitesi Şablonu ve Ücretsiz Prompt", en: "Beverage Website Template and Free Prompt" },
+    description: { tr: "Aroma seçildikçe renk değiştiren, altılı paket oluşturuculu içecek sitesi. Ücretsiz HTML dosyasını indir veya tasarım promptunu kopyala.", en: "Try a soda website that changes colour with each flavour and lets you mix a six-pack. Download the free HTML file or copy the design prompt." },
+    lead: { tr: "Portakaldan greyfurda geçince meyve dilimleri kutunun çevresinde yeniden diziliyor. Aşağıda kendi altılı paketini oluşturabilirsin.", en: "Switch from orange to grapefruit to watch the slices swing around the can. Scroll down to mix your own six-pack." },
+    highlights: {
+      tr: [{ name: "Kutu", desc: "Metalik kenarlar ve su damlaları CSS ile çizilir." }, { name: "Aroma seçimi", desc: "Başlık, etiket ve meyve dilimleri birlikte değişir." }, { name: "Karışım", desc: "Altıncı kutuda ekleme durur. Birini çıkarıp başka bir aroma seçebilirsin." }],
+      en: [{ name: "Can", desc: "CSS draws the metal rims and condensation." }, { name: "Flavours", desc: "The headline, label and slices change together." }, { name: "Mix", desc: "Adding stops at six cans. Remove one to swap flavours." }],
+    },
+    adapt: { tr: ["flavours ve colours dizilerindeki adları ve renkleri birlikte düzenle.", "Kutu üzerindeki hacmi ve ürün açıklamasını değiştir."], en: ["Edit the names and colours together in flavours and colours.", "Replace the printed volume and product description."] },
+    fonts: ["Unbounded", "Onest"],
+    prompt: `Create a single responsive HTML file for [BRAND NAME], a citrus soda brand. Draw the entire product in CSS. Shape a tall [ACCENT COLOR] can with rolled silver rims, translucent condensation beads, vertical branding and a citrus seal. Float it above a huge cream flavour name tilted eight degrees. Use four foreshortened citrus wheels at different depths against a warm radial glow.
+
+Place a three-button flavour switcher near the bottom of the first viewport. Orange, lime and grapefruit each update the label, backdrop and wheels in one 660ms rotation and scale transition. Keep the can colour independent from the flavour. Link the header to a six-pack mixer with three quantity steppers, an announced total, a reset button and strict zero and six limits. State that no order is submitted.
+
+Use Unbounded and Onest, keyboard-operable buttons and aria-pressed. Disable float and scroll effects for reduced motion. At 390px keep every flavour reachable without horizontal scrolling. Use vanilla JavaScript, no photos or external scripts.`,
+    faq: {
+      tr: [{ q: "Paket siparişe dönüşür mü?", a: "Hayır. Seçimler sayfada kalır. Satış için adetleri mağazanın sepetine bağla." }],
+      en: [{ q: "Can visitors place an order?", a: "Selections stay on the page. Connect the quantities to your store cart to take orders." }],
+    },
+    topics: ["web-design", "ui-ux", "marketing"], cta: "web", featured: 0, published: "2026-12-20", updated: "2026-12-20", status: "published",
+  },
+  {
+    key: "form", slug: { tr: "hareket-tasarimi-portfolyo-sablonu", en: "motion-design-portfolio-template" },
+    category: "portfolio", tone: "light", brand: "Forma", accent: "#c0fa2e", swatches: ["#c0fa2e", "#ff6633", "#8371ff", "#ff9cce", "#75ddfa"],
+    name: { tr: "Hareket tasarımı", en: "Motion design" },
+    title: { tr: "Hareket tasarımı portfolyo şablonu", en: "Motion design portfolio template" },
+    seoTitle: { tr: "Hareket Tasarımı Portfolyo Şablonu ve Ücretsiz Prompt", en: "Motion Design Portfolio Template and Free Prompt" },
+    description: { tr: "Sürükleyerek döndürebildiğin üç metalik heykelle çalışan portfolyo şablonu. Rengini değiştir, ücretsiz HTML dosyasını indir ya da promptu kopyala.", en: "A motion portfolio with three rotating metallic sculptures. Drag to turn, customise the accent, download the free HTML or copy the prompt." },
+    lead: { tr: "Hareketli bir heykelin arkasında dev bir başlık var. Heykeli sürükleyerek döndür, durdur veya dizinden başka bir çalışma aç.", en: "A moving sculpture crosses a giant headline. Drag it to turn it, pause the motion or pick a different study from the index." },
+    highlights: {
+      tr: [{ name: "Üç biçim", desc: "Düğüm, yörünge ve dalga aynı çizim motorunu kullanır." }, { name: "Yansıma", desc: "Seçtiğin renk metal yüzeyin içinde görünür." }, { name: "Dizin", desc: "Çalışma adına dokununca sahneye dönersin." }],
+      en: [{ name: "Three forms", desc: "One renderer draws a knot, an orbit and a wave." }, { name: "Reflection", desc: "Your chosen colour appears in the metal." }, { name: "Index", desc: "Select a title to return to the stage." }],
+    },
+    adapt: { tr: ["Dizindeki çalışma adlarını ve yılları değiştir.", "Stüdyo metnini yaz ve örnek e-posta adresini iki yerde güncelle."], en: ["Change the project titles and years in the index.", "Write your studio bio and replace both instances of the sample email."] },
+    fonts: ["Schibsted Grotesk"],
+    prompt: `Build a one-file motion design portfolio for [BRAND NAME]. Use Schibsted Grotesk, a narrow [ACCENT COLOR] masthead, grey paper, a huge tightly spaced black Motion headline and a metallic moving sculpture layered in front. Keep the bottom corners clear for the study number and circular previous, pause and next controls.
+
+In Canvas 2D, sample 320 points along a trefoil, figure eight or wavy loop. Rotate them in three dimensions, sort by depth and draw overlapping ribbed discs with alternating black, silver, white and accent reflections. Drag horizontally with pointer capture to turn the sculpture. Keep vertical touch scrolling available. Stop rendering offscreen and start paused when reduced motion is preferred.
+
+Below, invert to black for three large numbered project rows. Each loads its geometry, updates the announced caption and returns to the stage. Finish with a two-column studio bio and an editable example email link. Stack on mobile. No libraries, video or model downloads.`,
+    faq: {
+      tr: [{ q: "Model dosyası gerekiyor mu?", a: "Hayır. Üç biçim de draw fonksiyonundaki eğrilerden üretilir." }],
+      en: [{ q: "Do I need a model file?", a: "No. All three forms come from the curves in the draw function." }],
+    },
+    topics: ["web-design", "ui-ux", "web-dev"], cta: "web", featured: 0, published: "2026-12-20", updated: "2026-12-20", status: "published",
+  },
+  {
+    key: "orbit", slug: { tr: "etkilesimli-gezegen-atlasi-sablonu", en: "interactive-planet-atlas-template" },
+    category: "portfolio", tone: "dark", brand: "Perihelion", accent: "#efad71", swatches: ["#efad71", "#8abdef", "#e1a8fc", "#84e6d0", "#fe917c"],
+    name: { tr: "Gezegen atlası", en: "Planet atlas" },
+    title: { tr: "Etkileşimli gezegen atlası şablonu", en: "Interactive planet atlas template" },
+    seoTitle: { tr: "Etkileşimli Gezegen Atlası Şablonu ve Ücretsiz Prompt", en: "Interactive Planet Atlas Template and Free Prompt" },
+    description: { tr: "Kaydırdıkça halkalı bir gezegene yaklaş. Üç kurgusal dünyayı keşfet, sinematik web sitesi şablonunu ücretsiz indir veya promptunu kopyala.", en: "Scroll towards a ringed planet and explore three fictional worlds. Download a free cinematic storytelling website template or copy its prompt." },
+    lead: { tr: "Sayfayı kaydırınca gezegen büyüyerek kadrajın soluna geçiyor. Son bölümde üç dünyanın alan notları arasında geçiş yapabilirsin.", en: "Scroll to move the planet across the frame and bring its rings closer. Switch between field notes for three worlds in the final section." },
+    highlights: {
+      tr: [{ name: "Atmosfer", desc: "Bulut kuşakları ve gölgeler piksel piksel çizilir." }, { name: "Kamera", desc: "Kaydırma mesafesi halkaların eğimini ve gezegenin büyüklüğünü belirler." }, { name: "Alan notları", desc: "Gezegen seçimi gün uzunluğunu ve yüzey anlatımını değiştirir." }],
+      en: [{ name: "Atmosphere", desc: "Cloud bands and shadows are drawn pixel by pixel." }, { name: "Camera", desc: "Scrolling sets ring tilt and planet size." }, { name: "Field notes", desc: "Select a planet to read its day length and landscape notes." }],
+    },
+    adapt: { tr: ["İlk iki bölümdeki anlatıyı kendi hikâyene göre yaz.", "Atlas düğmelerini ve notes dizisindeki karşılıklarını beraber değiştir."], en: ["Rewrite the opening two chapters for your story.", "Edit the atlas buttons and their matching notes array together."] },
+    fonts: ["Onest", "Georgia"],
+    prompt: `Design a cinematic fictional planet atlas for [BRAND NAME] as one HTML file with vanilla JavaScript. Open on near-black space with sparse stars, a huge ivory Georgia heading with an italic second line in [ACCENT COLOR], small monospace coordinates and a glowing ringed gas giant on the right. Use Onest for short field notes.
+
+Generate a shaded spherical texture on an offscreen canvas with banded sine noise, a directional light and a thin rim. Draw hundreds of tilted elliptical arcs behind and in front of the sphere with gaps between the rings. Cache the texture. Tie a sticky canvas to two viewport-height chapters. Scroll from a distant view to a close-up on the left, moving the copy to the right. Use requestAnimationFrame only for changes. Stack text above the planet on phones and switch directly between compositions for reduced motion.
+
+End with a keyboard-accessible three-planet selector. Each button shows a different miniature planet and replaces an aria-live paragraph about its rotation and terrain. Explicitly identify the worlds as fictional. Include chapter links and a return to the top. No external imagery.`,
+    faq: {
+      tr: [{ q: "Gezegenler gerçek mi?", a: "Vela, Mir ve Oru bu görsel hikâye için tasarlanmış hayalî dünyalar." }],
+      en: [{ q: "Are the planets real?", a: "Vela, Mir and Oru are imaginary worlds created for this story." }],
+    },
+    topics: ["web-design", "web-dev"], cta: "web", featured: 0, published: "2026-12-20", updated: "2026-12-20", status: "published",
+  },
+  {
     key: "real-estate",
     slug: { tr: "gayrimenkul-web-sitesi-sablonu", en: "real-estate-website-template" },
     category: "real-estate", tone: "light", brand: "Kordon", accent: "#ff7a45", swatches: ["#ff7a45", "#e4b363", "#2a9d8f", "#3d6bff", "#d6456b"],
