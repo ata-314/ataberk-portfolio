@@ -9,7 +9,7 @@ function onSurface(){
  update();
 }
 try{
- const renderProbe=viewer(probe,hardware,'@mesh(Scout)',.36,.34,.448,-.39,.25);
+ const renderProbe=studio(probe,@model(Scout),{tilt:.36,roll:.34,azimuth:-.39,drift:.25,fill:.95});
  if(renderProbe){
    approach.hidden=false;
    renderProbe(new ImageData(1,1),0);

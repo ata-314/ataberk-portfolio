@@ -44,8 +44,11 @@ for (const key of todo) {
     const withScenes = html.replace(/<!--scene: ([a-z-]+)-->/g, (_, file) =>
       readFileSync(`templates/scenes/${file}.js`, "utf8"));
     // Blender exports indexed meshes. Inline only the assets used by this page.
-    const standalone = withScenes.replace(/@mesh\(([A-Za-z]+)\)/g, (_, name) =>
-      readFileSync(`templates/models/${name}.bin`).toString("base64"));
+    const b64 = (file) => readFileSync(`templates/models/${file}`).toString("base64");
+    const standalone = withScenes
+      .replace(/@model\(([A-Za-z]+)\)/g, (_, name) => `{mesh:"${b64(name + ".bin")}",meta:${readFileSync(`templates/models/${name}.json`, "utf8")},` +
+        `ao:"data:image/webp;base64,${b64(name + "-ao.webp")}",env:"data:image/webp;base64,${b64(name + "-env.webp")}"}`)
+      .replace(/@mesh\(([A-Za-z]+)\)/g, (_, name) => b64(name + ".bin"));
     writeFileSync(`public/templates/${key}/${lang}.html`, standalone);
   }
 }

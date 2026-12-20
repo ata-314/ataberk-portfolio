@@ -179,7 +179,7 @@ $('#save').onclick=()=>{
  const list=$('[data-brand]').textContent+' — 6 × 330 ml\n'+qty.map((n,i)=>n+' × '+nameOf(i)).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([list],{type:'text/plain;charset=utf-8'}));a.download='mix.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
-<!--scene: viewer-->
+<!--scene: studio-->
 <!--scene: can-->
 select(0);refresh();
 if(!switcher.hidden)switcher.click();

@@ -22,7 +22,7 @@ function paintScreen(){
 function filmOnly(){changeMode(false);mode.hidden=true}
 function initCamera(){
  try{
-  drawCamera=viewer(rig,hardware,'@mesh(Forma)',.30,.09,.52,.81,.22);
+  drawCamera=studio(rig,@model(Forma),{tilt:.30,roll:.09,azimuth:.81,drift:.22,fill:.95});
   if(!drawCamera)return;
   mode.hidden=false;
   rig.addEventListener('fallback',filmOnly);

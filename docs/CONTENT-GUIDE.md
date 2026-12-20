@@ -107,6 +107,11 @@ Read `components/tools/kit.tsx` first, and the reference tool
    form says that it is not connected.
 2. `npm run templates -- <key>` builds both languages and their posters into
    `public/templates/<key>/`. Commit the output: the site serves it as is.
+   A 3D product is modelled in Blender by `scripts/templates/model.py`
+   (`blender -b --factory-startup --python scripts/templates/model.py -- templates/models .scratch/blend <Name>`):
+   it bakes ambient occlusion in Cycles and writes the mesh, materials and a prefiltered studio
+   panorama to `templates/models/`. A page shows it with `<!--scene: studio-->` and
+   `studio(canvas, @model(Name), {tilt, roll, azimuth, drift, fill})`; the builder inlines the files.
 3. Add the entry to `content/hub/templates.ts`. `accent` and `brand` must match
    the source file (`npm run content:validate` checks). Describe only what the
    page really does. The prompt contains `[BRAND NAME]` and `[ACCENT COLOR]`.
