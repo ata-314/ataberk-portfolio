@@ -9,7 +9,7 @@ void main(){
   vec3 rgb;
   if(T.z<.5){
     vec3 ink=texture(label,T.xy).rgb;
-    rgb=ink*(.5+.65*key)+vec3(.27*strip+.26*edge+.23*rim);
+    rgb=ink*(.5+.65*key)+vec3(.27*strip+.26*edge+.23*rim+.07*pow(max(0.,1.-abs(r.x+.28)),8.));
   }else{
     float band=.5+.5*sin(8.*r.x+2.*r.y);
     rgb=vec3(.33,.335,.34)*(.65+key)+.44*band+.45*strip+.32*edge+.23*rim;
@@ -17,15 +17,6 @@ void main(){
   }
   color=vec4(rgb,1.);
 }`;
-function canMesh(lathe){
-  lathe([[.56,-1.49,1],[.57,-1.435,.99],[.626,-1.36,.97],[.64,-1.31,.952],[.64,1.28,.05],[.632,1.33,.035],[.555,1.45,.01],[.55,1.49,0]],0);
-  for(const side of [-1,1]){
-    lathe([[0,side*1.46,0],[.49,side*1.46,0],[.515,side*1.49,0],[.523,side*1.51,0],[.553,side*1.516,0],[.569,side*1.502,0],[.57,side*1.474,0],[.548,side*1.46,0]],1);
-  }
-  lathe([[0,1.463,0],[.18,1.463,0]],2,.8,.245);
-  lathe([[.09,1.49,0],[.11,1.508,0],[.2,1.508,0],[.215,1.48,0],[.18,1.466,0],[.09,1.48,0],[.09,1.49,0]],1,.59,-.13);
-  lathe([[0,1.512,0],[.045,1.512,0],[.05,1.47,0]],1);
-}
 function canLabel(i){
   const c=document.createElement('canvas');c.width=1536;c.height=1152;
   const g=c.getContext('2d'),paper='#fff3d8',ink=flavours[i][1];
@@ -38,11 +29,17 @@ function canLabel(i){
   }
   disc(1481,876,130,paper);
   g.textAlign='center';g.fillStyle=ink;
-  g.font='900 144px Anybody, sans-serif';
-  g.fillText($('[data-brand]').textContent,768,195,512);
-  g.font='bold 46px Onest, sans-serif';g.fillText(nameOf(i),923,418,306);
+  g.font='900 137px Anybody, sans-serif';
+  g.fillText($('[data-brand]').textContent,768,226,488);
+  g.font='bold 46px Onest, sans-serif';g.fillText(nameOf(i),911,418,293);
   g.font='bold 32px Onest, sans-serif';g.fillText('330 ml',768,1050);
   g.font='bold 36px Onest, sans-serif';g.fillText('330 ml',183,430);
+  g.font='bold 23px Onest,sans-serif';
+  g.fillText('S P A R K L I N G   /   0'+(i+1),768,280);
+  g.fillStyle=paper;g.fillRect(1362,462,161,191);
+  g.fillStyle=ink;
+  for(let k=0;k<36;k++)g.fillRect(1372+k*3.86,480,k%3===0?3:1.5,143);
+  g.font='bold 12px monospace';g.fillText('330 00'+(i+1)+'  026',1443,640);
   let seed=9;const random=()=>((seed=seed*16807%2147483647)/2147483647);
   for(let j=0;j<1250;j++){
     const x=random()*1536,y=random()*1152,r=1+random()**4*8;
@@ -64,7 +61,7 @@ switcher.onclick=()=>{
  if(!can.hidden)return flat();
  try{
    can.hidden=false;
-   renderCan??=viewer(can,canShader,canMesh,-.2,-.19,.53);
+   renderCan??=viewer(can,canShader,'@mesh(Zesto)',.19,-.20,.51,.02,.19);
    if(!renderCan)return flat();
    $('figure').classList.add('model');switcher.setAttribute('aria-pressed','true');
    renderCan(canLabel(active),active);
@@ -78,4 +75,7 @@ function fitHeadline(){
  if(title.scrollWidth>space+1)title.style.fontSize=(parseFloat(getComputedStyle(title).fontSize)*space/title.scrollWidth*.97)+'px';
 }
 addEventListener('resize',fitHeadline);
-document.fonts.ready.then(fitHeadline);
+document.fonts.ready.then(()=>{
+  fitHeadline();
+  if(renderCan&&!can.hidden)renderCan(canLabel(active),active,false);
+});

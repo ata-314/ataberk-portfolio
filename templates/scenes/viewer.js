@@ -1,5 +1,4 @@
-// Surface of revolution viewer. The profile points carry radius, height and texture V.
-function viewer(canvas, fragment, build, tilt, roll, zoom) {
+function viewer(canvas, fragment, mesh, tilt, roll, zoom, azimuth=0, drift=0) {
   const gl = canvas.getContext("webgl2", {alpha:true, antialias:true, powerPreference:"low-power"});
   if (!gl) return null;
   const program = gl.createProgram();
@@ -40,25 +39,25 @@ function viewer(canvas, fragment, build, tilt, roll, zoom) {
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const loc=name=>gl.getUniformLocation(program,name);
-  const vertices=[];
-  function lathe(profile,material,ratio=1,offset=0){
-    const segments=128;
-    for(let j=1;j<profile.length;j++){
-      const a=profile[j-1],b=profile[j];
-      const dy=b[1]-a[1],dr=b[0]-a[0],length=Math.hypot(dy,dr);
-      function point(i,[r,y,v]){
-        const t=(i/segments-.5)*2*Math.PI,x=Math.sin(t),z=Math.cos(t);
-        vertices.push(r*x*ratio,y,r*z+offset,x*dy/length/ratio,-dr/length,z*dy/length,i/segments,v,material);
-      }
-      for(let i=0;i<segments;i++){
-        point(i,a);point(i+1,a);point(i,b);
-        point(i,b);point(i+1,a);point(i+1,b);
-      }
+  // Blender export: uint32 counts, 14-byte packed vertices, uint16 triangle indices.
+  const bytes=Uint8Array.from(atob(mesh),c=>c.charCodeAt(0));
+  const data=new DataView(bytes.buffer);
+  const count=data.getUint32(0,true),indexCount=data.getUint32(4,true);
+  const vertices=new Float32Array(count*9);
+  for(let i=0;i<count;i++){
+    const p=8+i*14,b=i*9;
+    for(let j=0;j<3;j++){
+      vertices[b+j]=data.getInt16(p+j*2,true)/8000;
+      vertices[b+j+3]=data.getInt8(p+6+j)/127;
     }
+    vertices[b+6]=data.getUint16(p+10,true)/65535;
+    vertices[b+7]=data.getUint16(p+12,true)/65535;
+    vertices[b+8]=data.getUint8(p+9);
   }
-  build(lathe);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(bytes.buffer,8+count*14,indexCount),gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+  gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
   for(let i=0;i<3;i++){
     gl.enableVertexAttribArray(i);
     gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,i*12);
@@ -67,7 +66,7 @@ function viewer(canvas, fragment, build, tilt, roll, zoom) {
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
   const scale=loc("scale"),angles=loc("angles"),variant=loc("variant");
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
-  let yaw=0,pitch=tilt,drag=null,visible=false,raf=0,last=0,spin=true;
+  let phase=0,yaw=azimuth,pitch=tilt,drag=null,visible=false,raf=0,last=0,spin=true;
   function draw(){
     const w=canvas.width,h=canvas.height;
     const factor=zoom*Math.min(1,w/h*1.12);
@@ -75,7 +74,7 @@ function viewer(canvas, fragment, build, tilt, roll, zoom) {
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform2f(scale,factor*h/w,factor);
     gl.uniform3f(angles,yaw,pitch,roll);
-    gl.drawArrays(gl.TRIANGLES,0,vertices.length/9);
+    gl.drawElements(gl.TRIANGLES,indexCount,gl.UNSIGNED_SHORT,0);
   }
   function size(){
     const dpr=Math.min(1.6,devicePixelRatio,1200/Math.max(1,canvas.clientWidth,canvas.clientHeight));
@@ -84,15 +83,22 @@ function viewer(canvas, fragment, build, tilt, roll, zoom) {
     draw();
   }
   function tick(t){
-    if(t-last>=32){ yaw+=Math.min(50,t-last)*.00022;last=t;draw() }
+    if(t-last>=32){ const dt=Math.min(50,t-last);last=t;
+      if(drift){
+        phase+=dt*.00058;
+        yaw=azimuth+Math.sin(phase)*drift;
+        pitch=tilt+Math.sin(phase*1.6)*.052;
+      }else yaw+=dt*.00022;
+      draw() }
     raf=requestAnimationFrame(tick);
   }
   function sync(){
     cancelAnimationFrame(raf);
-    if(visible && !document.hidden && !drag && !reduce.matches && spin)raf=requestAnimationFrame(tick);
+    if(visible && canvas.isConnected && !document.hidden && !drag && !reduce.matches && spin)raf=requestAnimationFrame(tick);
   }
   canvas.onpointerdown=e=>{
     canvas.setPointerCapture(e.pointerId);
+    canvas.focus({preventScroll:true});
     drag={x:e.clientX,y:e.clientY,yaw,pitch};
     spin=false;sync();
   };
@@ -105,8 +111,8 @@ function viewer(canvas, fragment, build, tilt, roll, zoom) {
   canvas.onlostpointercapture=()=>{drag=null;sync()};
   canvas.onkeydown=e=>{
     if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home"].includes(e.key))return;
-    e.preventDefault();spin=false;sync();
-    if(e.key==="Home"){yaw=0;pitch=tilt}
+    e.preventDefault();e.stopPropagation();spin=false;sync();
+    if(e.key==="Home"){phase=0;yaw=azimuth;pitch=tilt}
     else if(e.key==="ArrowLeft"||e.key==="ArrowRight")yaw+=e.key==="ArrowLeft" ? .3 : -.3;
     else pitch+=e.key==="ArrowUp" ? -.14 : .14;
     draw();
@@ -120,7 +126,7 @@ function viewer(canvas, fragment, build, tilt, roll, zoom) {
     gl.uniform1i(variant,index);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
     gl.generateMipmap(gl.TEXTURE_2D);
-    if(reset){yaw=0;pitch=tilt;spin=true}
+    if(reset){phase=0;yaw=azimuth;pitch=tilt;spin=true}
     size();sync();
   };
 }

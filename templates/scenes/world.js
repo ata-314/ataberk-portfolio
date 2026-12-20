@@ -47,14 +47,6 @@ void main(){
   vec3 rgb=albedo*(.055+1.2*max(0.,day))+.85*haze*rim*smoothstep(-.48,.45,day);
   color=vec4(rgb,1.);
 }`;
-function sphere(lathe){
-  const profile=Array.from({length:81},(_,j)=>{
-    const a=j*Math.PI/80;
-    return [Math.sin(a),-Math.cos(a),j/80];
-  });
-  lathe(profile,0);
-  lathe([[1.12,0,0],[1.96,0,1]],1);
-}
 const globe=$('#globe');
 let renderWorld;
 if(!globe.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})){
@@ -67,7 +59,7 @@ addEventListener('gallerypreview',()=>read(0));
 function viewWorld(i){
   if(globe.hidden)return;
   try{
-    renderWorld??=viewer(globe,worldShader,sphere,-.34,.28,.73);
+    renderWorld??=viewer(globe,worldShader,'@mesh(Vela)',-.34,.28,.73);
     if(!renderWorld){globe.hidden=true;return}
     renderWorld(new ImageData(1,1),i);
     $('#photo img').hidden=true;

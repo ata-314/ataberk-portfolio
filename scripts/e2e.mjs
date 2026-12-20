@@ -100,6 +100,14 @@ await test("templates: embedded scenes, pack list, project details and expeditio
         assert.equal(await page.locator("img").evaluateAll((images) =>
           images.length >= 3 && images.every((im) => im.src.startsWith("data:image/webp") && im.naturalWidth > 0)), true);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        const selector = { soda: "#can", form: "#rig", orbit: "#scout" }[key];
+        const model = page.locator(selector);
+        if (await model.isVisible()) {
+          const before = await model.screenshot();
+          await model.press("ArrowRight");
+          assert.ok(!before.equals(await model.screenshot()), key + " rotates");
+          await model.evaluate((el) => el.blur());
+        }
         if (key === "soda") {
           await page.click(".actions button:last-child");
           assert.match(await page.textContent("h1"), /Misket|Fresh/);

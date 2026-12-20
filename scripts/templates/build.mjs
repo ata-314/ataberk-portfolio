@@ -41,8 +41,11 @@ for (const key of todo) {
         return `src="data:image/webp;base64,${bytes.toString("base64")}"`;
       });
     if (/\{\{|\}\}|<!--(fonts|kit)/.test(html)) throw new Error(`${key}/${lang}: unresolved marker`);
-    const standalone = html.replace(/<!--scene: ([a-z-]+)-->/g, (_, file) =>
+    const withScenes = html.replace(/<!--scene: ([a-z-]+)-->/g, (_, file) =>
       readFileSync(`templates/scenes/${file}.js`, "utf8"));
+    // Blender exports indexed meshes. Inline only the assets used by this page.
+    const standalone = withScenes.replace(/@mesh\(([A-Za-z]+)\)/g, (_, name) =>
+      readFileSync(`templates/models/${name}.bin`).toString("base64"));
     writeFileSync(`public/templates/${key}/${lang}.html`, standalone);
   }
 }
