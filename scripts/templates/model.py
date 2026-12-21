@@ -32,10 +32,11 @@ def log(*a): print(f"[{time.time() - T0:6.1f}s]", *a, flush=True)
 # kind: 0 plain, 1 printed label (texture), 2 screen (texture, emissive), 3 solar cells,
 #       4 foil, 5 coated glass, 6 lamp, 7 mirror tiles, 8 hole (no reflections)
 MATS = {}
-def mat(name, rgb, metal, rough, kind=0):
+def mat(name, rgb, metal, rough, kind=0, wear=0.0):
+    """wear: how far worn edges show bare metal (0 none, 1 fully), read by the page shader."""
     m = bpy.data.materials.new(name)
     lin = [round((int(rgb[i:i + 2], 16) / 255) ** 2.2, 4) for i in (0, 2, 4)]
-    MATS[m.name] = dict(name=name, c=lin, m=metal, r=rough, k=kind)
+    MATS[m.name] = dict(name=name, c=lin, m=metal, r=rough, k=kind, w=wear)
     return m
 
 def reset():
@@ -221,8 +222,74 @@ def cut(ob, tool):
     mod.operation, mod.object = "DIFFERENCE", tool
     return mod
 
+def smooth(pts, k=8):
+    """Catmull-Rom points through the given ones, for cables."""
+    P = [Vector(p) for p in pts]; P = [P[0]] + P + [P[-1]]; out = []
+    for i in range(1, len(P) - 2):
+        a, b, c, d = P[i - 1], P[i], P[i + 1], P[i + 2]
+        for j in range(k):
+            t = j / k
+            out.append(tuple(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)))
+    return out + [tuple(P[-2])]
+
+def screw(c, axis, sign, head, hole, r=0.026):
+    """Socket head cap screw standing on a face: rounded head and a hexagonal socket."""
+    hp = [(0, 0), (r, 0), (r * 1.02, r * 0.5), (r * 0.9, r * 0.75), (0, r * 0.78)]
+    sk = [(0, r * 0.75), (r * 0.48, r * 0.75), (r * 0.48, r * 0.8), (0, r * 0.81)]
+    if sign < 0: hp, sk = flip(hp), flip(sk)
+    lathe("Screw", hp, head, 16, axis=axis, center=c)
+    lathe("Socket", sk, hole, 6, axis=axis, center=c)
+
+def shell(name, quads, thick, m):
+    """Open box from quads, given thickness inwards (matte box hood)."""
+    V, F = [], []
+    for q in quads:
+        F.append(tuple(range(len(V), len(V) + 4))); V += q
+    ob = mesh_obj(name, V, F, m)
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    bm.to_mesh(ob.data); bm.free()
+    so = ob.modifiers.new("Wall", "SOLIDIFY")
+    so.thickness, so.offset, so.use_even_offset = thick, -1, True
+    bevel(ob, thick * 0.3, 2, 30)
+    return ob
+
 # ── finishing: one mesh, smooth groups, lightmap uv, AO bake, export ─────
-def finish(name, light, size):
+def bake_to(me, img, **kw):
+    for m in me.materials:
+        nt = m.node_tree
+        node = nt.nodes.get("Bake target") or nt.nodes.new("ShaderNodeTexImage")
+        node.name, node.image = "Bake target", img
+        nt.nodes.active = node
+    bpy.ops.object.bake(uv_layer="lm", **kw)
+    return np.array(img.pixels[:], dtype=np.float32).reshape(img.size[1], img.size[0], 4)[::-1, :, :3]
+
+def bevel_normals(me, radius):
+    """Routes a Bevel node into every material's normal, so a normal bake rounds the hard edges."""
+    for m in me.materials:
+        nt = m.node_tree
+        bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bsdf is None:
+            bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+            out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None) or nt.nodes.new("ShaderNodeOutputMaterial")
+            nt.links.new(bsdf.outputs[0], out.inputs[0])
+        for l in list(bsdf.inputs["Normal"].links): nt.links.remove(l)
+        if radius:
+            bv = nt.nodes.new("ShaderNodeBevel")
+            bv.samples, bv.inputs["Radius"].default_value = 16, radius
+            nt.links.new(bv.outputs["Normal"], bsdf.inputs["Normal"])
+
+def blur(px, m, passes):
+    """Masked [1 2 1] blur: removes grain without bleeding across uv islands."""
+    a, w = px * m, m.copy()
+    for _ in range(passes):
+        for ax in (0, 1):
+            a = (np.roll(a, 1, ax) + 2 * a + np.roll(a, -1, ax)) / 4
+            w = (np.roll(w, 1, ax) + 2 * w + np.roll(w, -1, ax)) / 4
+    return np.where(m > 0, a / np.maximum(w, 1e-6), px)
+
+def finish(name, light, size, edge=0.012, anchors=None):
+    """anchors: named points in Blender axes, exported in web axes for labels the page draws over the model."""
     order = list(MATS)
     sc = bpy.context.scene
     bpy.ops.object.select_all(action="DESELECT")
@@ -264,27 +331,34 @@ def finish(name, light, size):
     bpy.ops.uv.pack_islands(rotate=True, scale=True, margin_method="FRACTION", margin=0.003, shape_method="CONVEX")
     bpy.ops.object.mode_set(mode="OBJECT")
     log(name, len(me.vertices), "vertices", len(me.polygons), "faces, baking")
-    # bake ambient occlusion
-    img = bpy.data.images.new(name + "-ao", size, size, alpha=False, float_buffer=True)
-    for m in me.materials:
-        nt = m.node_tree
-        node = nt.nodes.new("ShaderNodeTexImage")
-        node.image = img
-        nt.nodes.active = node
+    # bakes, all on the lightmap uv: occlusion, short-range occlusion (cavities), and object-space normals
+    # with and without rounded edges. Detail map: R occlusion, G worn edges, B cavity.
+    img = bpy.data.images.new(name + "-bake", size, size, alpha=False, float_buffer=True)
     sc.cycles.samples = SAMPLES
     sc.render.bake.margin, sc.render.bake.margin_type = 6, "EXTEND"
-    bpy.ops.object.bake(type="AO", uv_layer="lm")
-    px = np.array(img.pixels[:], dtype=np.float32).reshape(size, size, 4)[::-1, :, :3]
-    m = (px.sum(axis=2) > 0).astype(np.float32)[..., None]
-    a, w = px * m, m.copy()
-    for _ in range(2):  # masked [1 2 1] blur: removes grain without crossing uv islands
-        for ax in (0, 1):
-            a = (np.roll(a, 1, ax) + 2 * a + np.roll(a, -1, ax)) / 4
-            w = (np.roll(w, 1, ax) + 2 * w + np.roll(w, -1, ax)) / 4
-    px = np.where(m > 0, a / np.maximum(w, 1e-6), 1.0)
-    save(np.clip(px, 0, 1), OUT / f"{name}-ao.webp", 74)
+    ao = bake_to(me, img, type="AO")
+    m = (ao.sum(axis=2) > 0).astype(np.float32)[..., None]
+    ao = blur(ao, m, 2)[..., :1]
+    sc.world.light_settings.distance = edge * 4
+    cav = blur(bake_to(me, img, type="AO"), m, 1)[..., :1]
+    sc.world.light_settings.distance = 0.45
+    sc.cycles.samples = 24
+    bevel_normals(me, 0)
+    flat = bake_to(me, img, type="NORMAL", normal_space="OBJECT") * 2 - 1
+    bevel_normals(me, edge)
+    round_ = bake_to(me, img, type="NORMAL", normal_space="OBJECT") * 2 - 1
+    round_ /= np.maximum(np.linalg.norm(round_, axis=2, keepdims=True), 1e-6)
+    dev = 1 - np.clip((flat * round_).sum(axis=2, keepdims=True), -1, 1)
+    convex = np.clip((cav - 0.82) / 0.15, 0, 1)
+    wear = blur(np.clip(dev * 14, 0, 1) * convex, m, 1)
+    cavity = np.clip(cav * 1.1, 0, 1)
+    detail = np.where(m > 0, np.concatenate([ao, wear, cavity], axis=2), np.array([1, 0, 1], np.float32))
+    save(np.clip(detail, 0, 1), OUT / f"{name}-ao.webp", 82)
+    web = round_[..., [0, 2, 1]] * np.array([1, 1, -1], np.float32)      # Blender axes to web axes
+    web = np.where(m > 0, web, 0)
+    save(np.clip(web * 0.5 + 0.5, 0, 1), OUT / f"{name}-nrm.webp", 92)
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND / f"{name}.blend"), compress=True)
-    export(ob, name, light, order)
+    export(ob, name, light, order, anchors or {})
 
 def save(arr, path, quality):
     """arr: H x W x 3, 0..1, top row first. quality 100 is lossless."""
@@ -296,7 +370,7 @@ def save(arr, path, quality):
     im.save(quality=quality)
     bpy.data.images.remove(im)
 
-def export(ob, name, light, order):
+def export(ob, name, light, order, anchors):
     me = ob.data
     me.calc_loop_triangles()
     co = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
@@ -311,7 +385,8 @@ def export(ob, name, light, order):
     lmat = np.zeros(len(me.loops), np.int32); lmat[tri] = np.repeat(slots[tmat], 3)
     P = co[lo][:, [0, 2, 1]] * [1, 1, -1]
     N = nr[:, [0, 2, 1]] * [1, 1, -1]
-    P = P - (P.min(0) + P.max(0)) / 2
+    mid = (P.min(0) + P.max(0)) / 2
+    P = P - mid
     radius = float(np.sqrt((P ** 2).sum(1)).max())
     assert np.abs(P).max() < 4.09, (name, np.abs(P).max())
     lm = uvs("lm"); lm[:, 1] = 1 - lm[:, 1]          # images are uploaded top row first
@@ -327,6 +402,8 @@ def export(ob, name, light, order):
     (OUT / f"{name}.bin").write_bytes(b"M2" + struct.pack("<II", len(uniq), len(idx)) + uniq.tobytes() + idx.astype(it).tobytes())
     sh = studio(name, light)
     meta = dict(mats=[MATS[n] for n in order], radius=round(radius, 4), exposure=light.get("exposure", 1), sh=sh)
+    if anchors:
+        meta["anchors"] = {k: [round(float(v), 3) for v in np.array([p[0], p[2], -p[1]]) - mid] for k, p in anchors.items()}
     if "sun" in light: meta["sun"] = [list(light["sun"][0]), [v * 0.00138 for v in light["sun"][1]]]
     (OUT / f"{name}.json").write_text(json.dumps(meta, separators=(",", ":")))
     log(name, len(uniq), "vertices", len(idx) // 3, "triangles", (OUT / f"{name}.bin").stat().st_size // 1024, "KB")
@@ -439,14 +516,16 @@ def zesto():
                                 ((0.93, 0.05, 0.36), 4, 95, 4.0, (1, 1, 1), 0.25),
                                 ((-0.98, 0.1, -0.2), 7, 90, 3.0, (1, 0.95, 0.9), 0.3),
                                 ((0.98, 0.1, -0.15), 7, 90, 2.5, (0.95, 0.97, 1), 0.3),
-                                ((0, 1, 0.1), 60, 60, 1.4, (1, 1, 1))]), 1024)
+                                ((0, 1, 0.1), 60, 60, 1.4, (1, 1, 1))]), 1024, 0.006)
 
 # ── the cinema camera ────────────────────────────────────────────────────
 def forma():
     reset()
-    ano = mat("Anodised", "1c1d21", 0.0, 0.34)
-    ano2 = mat("Anodised dark", "111215", 0.0, 0.42)
-    grey = mat("Cerakote", "45484e", 0.0, 0.5)
+    ano = mat("Anodised", "1c1d21", 0.0, 0.34, wear=0.35)
+    ano2 = mat("Anodised dark", "111215", 0.0, 0.42, wear=0.25)
+    grey = mat("Cerakote", "45484e", 0.0, 0.5, wear=0.25)
+    hood = mat("Matte box", "17181b", 0.0, 0.62, wear=0.2)
+    bolt = mat("Screw", "2b2c30", 1.0, 0.32)
     rubber = mat("Rubber", "18181a", 0.0, 0.78)
     steel = mat("Steel", "b8bcc2", 1.0, 0.18)
     alu = mat("Bead blast", "8d9196", 1.0, 0.45)
@@ -460,7 +539,9 @@ def forma():
     # body: chassis with machined vents, sensor block, rear plate
     body = box("Chassis", (0, 0, 0), (1.3, 1.25, 1.15), ano)
     cut(body, cutter("Vents", [block((0.66, 0.08 + j * 0.075, 0.02), (0.1, 0.036, 0.4)) for j in range(6)]
-                     + [block((-0.66, 0.06 + j * 0.075, 0.0), (0.1, 0.036, 0.62)) for j in range(6)]))
+                     + [block((-0.66, 0.06 + j * 0.075, 0.0), (0.1, 0.036, 0.62)) for j in range(6)]
+                     + [block((-0.65, 0, -0.42), (0.03, 1.4, 0.012)), block((0.65, 0.2, -0.5), (0.03, 1.0, 0.012))]
+                     + [block((0, y, 0.575), (1.4, 0.012, 0.03)) for y in (-0.33, 0.47)]))
     bevel(body, 0.045, 4, 35)
     box("Sensor block", (0, -0.69, -0.03), (1.18, 0.14, 1.06), grey, 0.035, 3)
     box("Rear plate", (0, 0.66, 0), (1.18, 0.08, 1.08), grey, 0.025, 2)
@@ -552,20 +633,53 @@ def forma():
     lathe("FF knob", [(0, 0), (0.15, 0), (0.16, 0.02), (0.16, 0.07), (0.14, 0.09), (0, 0.09)], rubber, 48, axis="x", center=(0.57, fy + 0.1, -0.62))
     teeth("FF knob grip", 36, 0.155, 0.168, 0.02, 0.075, rubber, 0.4, axis="x", center=(0.57, fy + 0.1, -0.62))
     lathe("FF disc", [(0, 0.09), (0.12, 0.09), (0.12, 0.1), (0, 0.1)], paint, 48, axis="x", center=(0.57, fy + 0.1, -0.62))
-    finish("Forma", dict(back=[0.07, 0.07, 0.075], floor=[0.22, 0.05, 0.035], exposure=1.25,
+    # fasteners on every panel
+    for y in (-0.55, 0.55):
+        for z in (-0.5, 0.5):
+            screw((-0.65, y, z), "x", -1, bolt, hole)
+            if not (y < 0 and z > 0): screw((0.65, y, z), "x", 1, bolt, hole)
+    for x in (-0.56, 0.56):
+        for y in (-0.55, 0.55):
+            screw((x, y, 0.575), "z", 1, bolt, hole)
+        for z in (-0.44, 0.38):
+            screw((x, -0.76, z + AX), "y", -1, bolt, hole, 0.022)
+    # clip-on matte box: clamp ring, two filter trays, a tapered hood and three flags on hinges
+    lathe("MB clamp", [(0.555, 0.98), (0.63, 0.98), (0.63, 1.1), (0.555, 1.1)], hood, 72, axis="y", center=C)
+    rect = lambda w, h: [(-w, -h), (w, -h), (w, h), (-w, h)]
+    for j, y in enumerate((-2.0, -2.065)):
+        outline(f"Tray {j}", [rect(0.72, 0.64), rect(0.6, 0.53)[::-1]], 0.018, grey if j else hood, loc=(0, y, AX), rot=(90, 0, 0), bevel_depth=0.004)
+        box(f"Tray handle {j}", (0.76, y, AX + 0.3), (0.08, 0.028, 0.16), steel, 0.01, 2)
+    outline("MB back", [rect(0.76, 0.68), rect(0.6, 0.53)[::-1]], 0.03, hood, loc=(0, -2.13, AX), rot=(90, 0, 0), bevel_depth=0.006)
+    y0, y1 = -2.15, -2.47
+    r0 = [(-0.74, y0, AX - 0.66), (0.74, y0, AX - 0.66), (0.74, y0, AX + 0.66), (-0.74, y0, AX + 0.66)]
+    r1 = [(-0.9, y1, AX - 0.72), (0.9, y1, AX - 0.72), (0.9, y1, AX + 0.72), (-0.9, y1, AX + 0.72)]
+    shell("MB hood", [[r0[3], r0[2], r1[2], r1[3]], [r0[1], r0[0], r1[0], r1[1]], [r0[0], r0[3], r1[3], r1[0]], [r0[2], r0[1], r1[1], r1[2]]], 0.022, hood)
+    rod("Top hinge", (-0.88, y1, AX + 0.72), (0.88, y1, AX + 0.72), 0.016, steel, 12)
+    top = Vector((0, y1, AX + 0.735)) + Vector((0, -cos(radians(6)), sin(radians(6)))) * 0.27
+    parts("Top flag", [block(top, (1.8, 0.54, 0.024), Matrix.Rotation(radians(-6), 3, "X"))], hood)
+    for sx in (-1, 1):
+        hinge = Vector((sx * 0.91, y1, AX))
+        rod("Side hinge", hinge + Vector((0, 0, -0.66)), hinge + Vector((0, 0, 0.66)), 0.015, steel, 12)
+        d = Vector((sx * sin(radians(18)), -cos(radians(18)), 0))
+        parts("Side flag", [block(hinge + d * 0.25, (0.024, 0.5, 1.34), Matrix.Rotation(radians(sx * 18), 3, "Z"))], hood)
+    # SDI cable from the monitor round to the first BNC
+    tube("Cable", smooth([(0.93, -0.42, -0.07), (0.99, -0.38, -0.22), (1.03, -0.1, -0.36), (0.97, 0.26, -0.37), (0.84, 0.5, -0.3), (0.77, 0.5, -0.3)]), 0.018, rubber)
+    finish("Forma", dict(back=[0.06, 0.062, 0.068], floor=[0.085, 0.08, 0.075], exposure=1.3,
                          boxes=[((-0.55, 0.55, 0.65), 55, 40, 7.0, (1, 0.98, 0.95)),
                                 ((-0.9, 0.2, -0.4), 12, 80, 9.0, (0.85, 0.93, 1), 0.3),
-                                ((0.9, 0.3, -0.35), 10, 80, 8.0, (1, 0.55, 0.4), 0.3),
+                                ((0.9, 0.3, -0.35), 10, 80, 8.0, (1, 0.8, 0.62), 0.3),
                                 ((0.75, 0.1, 0.65), 8, 70, 5.0, (1, 1, 1), 0.25),
                                 ((0.05, 1, 0.15), 80, 60, 2.5, (1, 1, 1)),
-                                ((0.0, -0.4, 0.9), 60, 25, 1.0, (1, 0.9, 0.85), 0.5)]), 2048)
+                                ((0.0, -0.4, 0.9), 60, 25, 1.0, (1, 0.9, 0.85), 0.5)]), 2048,
+           anchors=dict(lens=(0, L - 1.13, AX), focus=(0, L - 0.6, AX + 0.52), matte=(0.9, -2.47, AX + 0.72),
+                        monitor=(0.95, -0.22, 0.17), handle=(0, -0.06, 0.88), battery=(0, 1.16, 0.1), record=(0.73, -0.27, -0.36)))
 
 # ── the mapping satellite ────────────────────────────────────────────────
 def scout():
     reset()
     foil = mat("Gold foil", "f0a743", 0.65, 0.38, 4)
     tape = mat("Silver tape", "d6d8dc", 1.0, 0.28)
-    white = mat("White paint", "d9d9d4", 0.0, 0.45)
+    white = mat("White paint", "d9d9d4", 0.0, 0.45, wear=0.15)
     osr = mat("Mirror tiles", "e8ecf0", 1.0, 0.06, 7)
     cells = mat("Solar cells", "0b1430", 0.0, 0.22, 3)
     back = mat("Panel back", "5d6266", 0.0, 0.6)
@@ -655,12 +769,29 @@ def scout():
     lathe("Beacon", [(0, 0), (0.03, 0), (0.03, 0.03), (0, 0.04)], lamp, 16, axis="y", center=(-0.33, -h - 0.01, 0.36))
     box("Mark plate", (0.27, -h - 0.012, -0.34), (0.34, 0.012, 0.1), white, 0.004, 1)
     text("Mark", "SCOUT-7", 0.06, black, 0.002, (0.27, -h - 0.02, -0.34), (90, 0, 0))
+    # launch adapter ring with its clamp band bolts, deck fasteners, cable harnesses to the wings
+    lathe("Adapter", flip([(0.25, 0), (0.33, 0), (0.33, 0.03), (0.3, 0.045), (0.3, 0.12), (0.25, 0.12)]), frame, 72, center=(0, 0, -h - 0.05))
+    teeth("Adapter bolts", 24, 0.325, 0.348, -h - 0.16, -h - 0.13, dark, 0.35)
+    for j in range(20):
+        a = 2 * pi * j / 20
+        q = 0.455 / max(abs(cos(a)), abs(sin(a)))
+        screw((q * cos(a), q * sin(a), h + 0.05), "z", 1, dark, black, 0.014)
+    harness = mat("Harness", "1a1b1e", 0.0, 0.55)
+    for s in (-1, 1):
+        tube("Bus harness", smooth([(s * (h + 0.03), 0.3, h - 0.02), (s * (h + 0.035), 0.3, -0.12), (s * (h + 0.04), 0.16, -0.13), (s * (h + 0.06), 0.06, -0.12)], 6), 0.013, harness)
+        a, b = Vector((s * (h + 0.2), 0.03, -0.02)), Vector((s * (h + 0.62), 0.03, -0.33))
+        tube("Wing harness", [tuple(a + (b - a) * t) for t in np.linspace(0, 1, 6)] + [(s * (h + 0.66), 0.03, -0.3), (s * (h + 0.7), 0.0, -0.2)], 0.011, harness)
+        for t in (0.3, 0.65):
+            p = a + (b - a) * t
+            rod("Tie", p - Vector((0, 0.02, 0)), p + Vector((0, 0.02, 0)), 0.016, tape, 10)
     finish("Scout", dict(back=[0.008, 0.01, 0.018], floor=[0.01, 0.025, 0.06], exposure=1.0,
                          boxes=[((0.15, -0.8, 0.35), 150, 55, 0.9, (0.35, 0.6, 1.0), 0.8),
                                 ((-0.65, 0.45, 0.6), 34, 26, 6.0, (1, 0.93, 0.82), 0.35),
                                 ((0.85, 0.2, -0.45), 10, 70, 3.0, (0.7, 0.85, 1), 0.3),
                                 ((0.1, 0.95, 0.3), 70, 40, 0.6, (1, 1, 1))],
-                         sun=((-0.65, 0.45, 0.6), (2400, 2250, 2050))), 2048)
+                         sun=((-0.65, 0.45, 0.6), (2400, 2250, 2050))), 2048, 0.008,
+           anchors=dict(telescope=(0, -h - 0.42, 0.05), dish=(0, 0.12, h + 0.42), wing=(h + 1.55, 0, 0.51),
+                        tracker=(-0.3, 0.3, h + 0.2), adapter=(0.33, 0, -h - 0.12)))
 
 for name in ONLY:
     {"Zesto": zesto, "Forma": forma, "Scout": scout}[name]()

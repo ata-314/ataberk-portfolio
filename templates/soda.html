@@ -492,7 +492,7 @@ new IntersectionObserver(([e])=>{if(e.isIntersecting)$('.giant').classList.add('
 const root=document.documentElement.style;root.setProperty('--tone',flavours[0][1]);root.setProperty('--chip',flavours[0][2]);
 letters();headline();refresh(-1);sizeFizz();
 addEventListener('resize',()=>{sizeFizz();letters()});
-if(drawCan)drawCan(canLabel(0),0,false);
+if(drawCan){drawCan(canLabel(0),0,false);drawCan.wet(.85)}
 requestAnimationFrame(loop);
 const intro=$('#intro');
 if(still()||!drawCan)intro.remove();

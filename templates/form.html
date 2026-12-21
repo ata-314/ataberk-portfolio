@@ -3,192 +3,390 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forma® — {{Yaratıcı stüdyo||Creative studio}}</title>
+<title>Forma® — {{Film ve tasarım stüdyosu||Film and design studio}}</title>
 <!--fonts: schibsted-->
 <style>
-:root { --accent: #c0fa2e; --ink:#161616; --paper:#f6f6f2 }
+:root { --accent: #c0fa2e; --ink:#0b0b0c; --paper:#f2f0ea; --mute:#8d8c88; --ease:cubic-bezier(.22,.8,.2,1) }
 *{margin:0;box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font:500 16px/1.35 'Schibsted Grotesk',Arial,sans-serif;letter-spacing:-.035em}
-button,a{font:inherit;letter-spacing:inherit;cursor:pointer;color:inherit;border:0;padding:0;background:transparent;text-decoration:none}
-header,nav,.tag,.rail,.controls,footer,.head,.caption,form{display:flex;align-items:center;justify-content:space-between;gap:18px}
-main{height:100svh;min-height:580px;background:#111;position:relative;color:white;isolation:isolate;overflow:hidden}
-img{display:block;width:100%;object-fit:cover}
-main>img,main:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-position:62% 50%;opacity:0;transition:opacity .75s,scale 1.35s;scale:1.06}
-main>img.active{opacity:1;scale:1}
-main:after{content:'';z-index:-1;opacity:1;scale:1;background:linear-gradient(#0006,transparent 32%,transparent 49%,#0009)}
-header{padding:28px 3.5vw}
-[data-brand]{font-weight:750;letter-spacing:-.083em;line-height:1;overflow-wrap:anywhere}
-.logo{font-size:37px;max-width:43%}
-.logo:after{content:'®';vertical-align:top;font-size:15px;margin-left:3px}
-nav{gap:3vw}
-nav a:hover,.rail a:hover,footer a:hover{text-decoration:underline}
-.pill{background:var(--accent);color:var(--on-accent);border-radius:99px;padding:13px 20px;font-weight:600}
-.tag{position:absolute;left:3.5vw;top:21%;max-width:260px;align-items:start;line-height:1.23;gap:10px}
-.tag:before{content:'';width:10px;height:10px;flex:none;border-radius:50%;background:var(--accent);margin-top:5px}
-.rail{position:absolute;bottom:4vh;left:3.5vw;right:3.5vw;padding-top:20px;border-top:1px solid #fff8}
-.controls{gap:8px}
-.controls button,form button{width:48px;height:48px;border:1px solid #fff9;border-radius:50%;font-size:23px}
-.controls button:hover,form button:hover{background:white;color:black}
-.controls span,small{font:12px/1.4 monospace;letter-spacing:.035em;text-transform:uppercase;margin-right:12px}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--paper);font:500 16px/1.4 'Schibsted Grotesk',Arial,sans-serif;letter-spacing:-.02em;overflow-x:clip}
+button,a{font:inherit;letter-spacing:inherit;cursor:pointer;color:inherit;border:0;padding:0;background:none;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+[data-brand]{font-weight:750;letter-spacing:-.08em;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:13px 20px;font-weight:600;white-space:nowrap;transition:transform .4s var(--ease)}
+.pill:hover{transform:translateY(-2px)}
+.meta{font-size:13px;color:var(--mute);letter-spacing:0}
+.label{font-size:13px;color:var(--accent);letter-spacing:0}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* iris intro */
+#iris{position:fixed;inset:0;z-index:60;width:100%;height:100%;pointer-events:none}
+#slate{position:fixed;inset:0;z-index:61;display:grid;place-items:center;pointer-events:none}
+#slate span{font-size:clamp(60px,12vw,200px);color:var(--paper)}
+#slate small{position:absolute;bottom:5vh;font-size:13px;color:var(--mute)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:24px 3.5vw;mix-blend-mode:difference;color:#fff}
+.logo{font-size:34px;display:flex}
+.logo:after{content:'®';font-size:13px;margin-left:2px;letter-spacing:0}
+header nav{display:flex;gap:28px;align-items:center;font-size:15px}
+header nav a:not(.pill):hover{opacity:.6}
+header .pill{background:#fff;color:#000}
+
+/* stage */
+#stage{height:520vh;position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.backdrop{position:absolute;inset:-6%;z-index:-3}
+.backdrop img{position:absolute;inset:0;opacity:0;filter:blur(28px) saturate(1.15);transform:scale(1.08);transition:opacity 1.2s}
+.backdrop img.on{opacity:1}
+.shade{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 60% 60% at 62% 50%,transparent,#0b0b0ccc 90%),linear-gradient(#0b0b0c66,transparent 30%,transparent 60%,#0b0b0cd9)}
+.night{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 50% 60% at 60% 50%,#1b1c1f,var(--ink));opacity:0}
+.floor{position:absolute;left:34%;right:6%;top:70%;height:16%;z-index:-1;background:radial-gradient(ellipse at center,#000b,transparent 65%);filter:blur(10px)}
+#rig{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline:none}
+@media(pointer:fine){#rig{cursor:grab}#rig:active{cursor:grabbing} }
+#fallback{position:absolute;inset:0;z-index:-1}
+.tag{position:absolute;left:3.5vw;top:22vh;max-width:280px;display:flex;gap:12px;line-height:1.3}
+.tag:before{content:'';width:9px;height:9px;flex:none;border-radius:50%;background:var(--accent);margin-top:5px;box-shadow:0 0 0 6px #c0fa2e22}
+.title{position:absolute;left:3vw;bottom:calc(4vh + 96px);display:flex;align-items:flex-start;gap:1vw}
+.title h1{font-size:clamp(72px,13vw,260px);line-height:.86;letter-spacing:-.075em;font-weight:600;overflow:hidden;padding:0 .04em .06em 0}
+.title h1 span{display:block}
+.title sup{font:13px monospace;margin-top:1.4em;color:var(--mute)}
+.rail{position:absolute;left:3.5vw;right:3.5vw;bottom:4vh;padding-top:20px;border-top:1px solid #f2f0ea40;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.rail i{position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
 #open{display:flex;gap:12px;align-items:center;font-size:20px}
-#open span{font-size:24px;color:var(--accent)}
-h1{position:absolute;left:3vw;bottom:calc(4vh + 107px);font-size:clamp(68px,13.6vw,290px);line-height:.88;letter-spacing:-.075em;font-weight:600}
-h1 sup{font:14px monospace;letter-spacing:0;vertical-align:top;margin-left:1vw;display:inline-block;padding-top:1.3em}
-section{padding:100px 3.5vw}
-h2{font-size:clamp(48px,7vw,145px);line-height:.99;letter-spacing:-.065em;font-weight:550}
-.head{align-items:end;margin-bottom:50px}
-#grid{display:grid;grid-template-columns:1fr 1fr;gap:50px 18px}
-.card{text-align:left}
-.card:first-child{grid-column:1/-1}
-.card div{overflow:hidden}
-.card img{aspect-ratio:1.45;transition:transform .7s}
-.card:first-child img{aspect-ratio:2.25}
-.card:hover img{transform:scale(1.045)}
-.caption{padding-top:16px;font-size:24px;letter-spacing:-.045em}
-.caption small{text-align:right;margin:0}
-#studio,dialog{background:var(--ink);color:var(--paper)}
-#studio{display:grid;grid-template-columns:1fr 2fr;gap:36px}
-#studio p{font-size:clamp(27px,3.6vw,72px);line-height:1.12;letter-spacing:-.055em;margin-bottom:45px}
-details{border-top:1px solid #fff5;padding:20px 0;line-height:1.6}
-summary{cursor:pointer;font-size:22px;margin-bottom:4px}
-footer{background:var(--accent);color:var(--on-accent);padding:48px 3.5vw;flex-wrap:wrap}
-footer a:first-child{font-size:clamp(23px,4.5vw,88px);letter-spacing:-.065em}
-dialog{width:min(960px,94vw);border:0;margin:auto;max-height:92svh;overscroll-behavior:contain}
-dialog::backdrop{background:#000b}
-form{position:sticky;top:0;background:var(--ink);padding:14px 4%;z-index:1}
-dialog img{max-height:50svh}
-article{padding:32px 4% 42px}
-article p{max-width:50ch;font-size:clamp(18px,2vw,26px);margin:22px 0 30px}
-@media(max-width:720px){
- main>img:first-child{object-position:79% center}main>img:nth-child(2){object-position:78% center}
- header{padding:20px 5vw}.logo{font-size:29px}nav{font-size:14px;gap:16px}nav a:nth-child(2){display:none}.pill{padding:11px 14px}
- .tag{top:15%;left:5vw;font-size:14px;max-width:130px;text-shadow:0 1px 8px #000}
- h1{font-size:15vw;bottom:148px;left:4vw}h1 sup{font-size:10px;padding-top:4px}
- .rail{left:5vw;right:5vw;bottom:26px;gap:8px}.rail a{display:none}.controls span{font-size:10px;margin:0}
- #open{font-size:16px;gap:4px}.controls button{width:42px;height:42px}
- section{padding:70px 5vw}.head{margin-bottom:28px}.head small{display:none}
- #grid,#studio{grid-template-columns:1fr;gap:32px}.card:first-child img{aspect-ratio:1.4}
- .caption{font-size:21px}.caption small{font-size:10px}
-}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth} }
-@media(prefers-reduced-motion:reduce){*{transition:none!important} }
+#open b{color:var(--accent);font-weight:inherit}
+.controls{display:flex;align-items:center;gap:8px}
+.controls span{font:13px monospace;margin-right:12px;color:var(--mute)}
+.controls button{width:48px;height:48px;border-radius:50%;border:1px solid #f2f0ea60;font-size:20px;transition:background .3s,color .3s}
+.controls button:hover{background:var(--paper);color:var(--ink)}
+.kit{position:absolute;left:3.5vw;top:50%;translate:0 -50%;width:min(430px,32vw);opacity:0}
+.kit h2,.push h2{font-size:clamp(48px,5.6vw,104px);line-height:.92;letter-spacing:-.065em;font-weight:600;margin:14px 0 22px}
+.kit p{font-size:18px;color:#cfcdc6;max-width:34ch}
+#parts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#parts path{fill:none;stroke:var(--paper);stroke-width:1}
+#parts circle{fill:var(--accent);stroke:var(--ink);stroke-width:2}
+.part{position:absolute;left:0;top:0;width:230px;font-size:14px;line-height:1.35;color:#cfcdc6;opacity:0}
+.part b{display:block;color:var(--paper);font-size:19px;font-weight:600;letter-spacing:-.04em;margin-bottom:3px}
+.part.left{text-align:right}
+.push{position:absolute;left:3.5vw;bottom:9vh;width:min(560px,42vw);opacity:0}
+#through{position:absolute;inset:0;z-index:2;clip-path:circle(0 at 50% 50%);pointer-events:none}
+#through:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--cx,50%) var(--cy,50%),transparent 35%,#000a)}
 
-#rack{position:absolute;inset:0;z-index:-2;pointer-events:none;perspective:2000px}
-#rack>div{position:absolute;height:100%;transform-style:preserve-3d}
-#rack>div>div{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
-#rack img{position:absolute;opacity:1;scale:1;z-index:auto;transition:none}
-#elapsed{position:absolute;left:0;top:-1px;height:2px;background:var(--accent);width:100%;transform-origin:left;transform:scaleX(0)}
-#play{display:grid;place-items:center;position:absolute;right:0;bottom:calc(100% + 24px);width:46px;height:46px;border-radius:50%;border:1px solid #fffa;background:#1115;font:16px Arial,sans-serif}
-#play:hover{background:var(--accent);color:var(--on-accent)}
-@media(max-width:720px){#play{bottom:calc(100% + 12px);width:40px;height:40px} }
+/* work */
+#work{position:relative;z-index:1;background:var(--ink)}
+.card{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--ink)}
+.card .ph{position:absolute;inset:0;will-change:transform}
+.card .ph:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,#000b),linear-gradient(90deg,#0006,transparent 50%)}
+.card .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.card .info{position:absolute;left:3.5vw;right:3.5vw;bottom:6vh;display:grid;grid-template-columns:1.4fr 1fr;gap:4vw;align-items:end}
+.card h3{font-size:clamp(72px,12vw,230px);line-height:.85;letter-spacing:-.075em;font-weight:600}
+.card p{font-size:17px;color:#e5e3dc;max-width:40ch;margin-bottom:22px}
+.card .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f2f0ea50;padding-top:16px}
+.card .count{position:absolute;top:13vh;right:3.5vw;font:13px monospace;color:#f2f0eab0}
+.card .row button{font-size:18px}
+.card .row button b{color:var(--accent);font-weight:inherit}
 
-#rig{position:absolute;width:63%;height:76%;top:8%;right:0;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 28px 22px #0007)}
-#rig:active{cursor:grabbing}
-#mode{position:absolute;top:34%;left:3.5%;z-index:1;display:flex;gap:6px;background:#12121270;padding:5px;border:1px solid #fff4;border-radius:99px;backdrop-filter:blur(10px)}
-#mode[hidden],#rig[hidden]{display:none}
-#mode button{padding:12px 17px;font-size:14px;border-radius:40px}
-#mode button[aria-pressed=true]{color:var(--on-accent);background:var(--accent)}
-#handle{position:absolute;top:79%;right:4%;font:11px monospace;letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
-main.equipment:after{background:linear-gradient(90deg,#040403cf,transparent 67%),linear-gradient(0deg,#0009,transparent 57%);backdrop-filter:blur(40px)}
-main.equipment h1{font-size:clamp(68px,9.7vw,180px);pointer-events:none}
-main.equipment #play{bottom:auto;top:-56px}
-main:not(.equipment) #handle{display:none}
-main.equipment #handle{top:auto;bottom:calc(4vh + 88px);right:calc(3.5% + 70px)}
-header{position:relative;z-index:1}
-@media(max-width:800px){
- #rig{width:100%;height:46%;top:23%;right:0}
- #mode{top:12%;left:5%}
- #mode button{font-size:13px;padding:9px 14px}
- .tag{top:24%}main.equipment .tag{display:none}
- main.equipment h1{font-size:14vw;bottom:22%}
- main.equipment #handle{bottom:calc(26px + 88px);left:5%}
- main.equipment #play{top:-52px}
+/* studio */
+#studio{padding:24vh 3.5vw 18vh;display:grid;grid-template-columns:1fr 2.2fr;gap:4vw;background:var(--ink);position:relative;z-index:2}
+.lit{font-size:clamp(32px,4.2vw,80px);line-height:1.06;letter-spacing:-.055em;font-weight:550}
+.lit span{opacity:.16;transition:opacity .35s}
+.lit span.on{opacity:1}
+.services{margin-top:14vh;border-top:1px solid #f2f0ea33}
+.service{border-bottom:1px solid #f2f0ea33}
+.service button{width:100%;display:grid;grid-template-columns:80px 1fr auto;align-items:center;padding:30px 0;text-align:left;font-size:clamp(28px,3.2vw,56px);letter-spacing:-.05em;font-weight:550;transition:color .3s,padding .5s var(--ease)}
+.service button:hover{color:var(--accent);padding-left:14px}
+.service button small{font-size:13px;color:var(--mute);letter-spacing:0;font-weight:500}
+.service button em{font-style:normal;font-size:26px;transition:transform .5s var(--ease)}
+.service[open] button em{transform:rotate(45deg)}
+.service>div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.service[open]>div{grid-template-rows:1fr}
+.service p{overflow:hidden;padding-left:80px;max-width:62ch;font-size:18px;color:#cfcdc6}
+.service[open] p{padding-bottom:30px}
+.peek{position:fixed;left:0;top:0;z-index:30;width:300px;aspect-ratio:4/3;border-radius:6px;overflow:hidden;pointer-events:none;scale:0;rotate:-4deg;transition:scale .45s var(--ease),rotate .45s var(--ease)}
+.peek.on{scale:1;rotate:0deg}
+
+/* contact */
+#contact{background:var(--accent);color:var(--on-accent);padding:16vh 3.5vw 4vh;overflow:hidden;position:relative;z-index:2}
+#contact .label{color:inherit;opacity:.7;font-size:15px}
+.mail{display:inline-block;font-size:clamp(40px,7.4vw,150px);letter-spacing:-.07em;line-height:1;font-weight:600;margin:20px 0 10vh;border-bottom:3px solid}
+.mail:hover{opacity:.75}
+.big{display:flex;justify-content:center;white-space:nowrap;overflow:hidden}
+.big span{font-size:10vw;transform:translateY(105%);transition:transform 1.2s var(--ease);padding-right:.05em}
+.big.in span{transform:none}
+.legal{display:flex;justify-content:space-between;gap:20px;font-size:13px;margin-top:2vh;opacity:.7}
+
+dialog{width:min(1000px,94vw);max-height:92svh;border:0;margin:auto;padding:0;background:var(--paper);color:var(--ink);border-radius:10px;overscroll-behavior:contain}
+dialog::backdrop{background:#000c;backdrop-filter:blur(6px)}
+dialog .ph{aspect-ratio:16/8}
+dialog form{position:absolute;top:16px;right:16px}
+dialog form button{width:46px;height:46px;border-radius:50%;background:var(--paper);font-size:24px}
+dialog article{padding:34px 4% 40px;display:grid;grid-template-columns:1fr 1.3fr;gap:30px}
+dialog h2{font-size:clamp(44px,6vw,90px);letter-spacing:-.07em;line-height:.9;font-weight:600}
+dialog .story{font-size:18px;margin-bottom:24px}
+dialog .meta{color:#6f6e6a;margin-top:12px}
+
+@media(max-width:860px){
+ header{padding:18px 5vw}.logo{font-size:28px}header nav{gap:14px;font-size:14px}header nav a:nth-child(2){display:none}header .pill{padding:10px 14px}
+ #stage{height:460vh}
+ .tag{top:13vh;left:5vw;font-size:14px;max-width:200px}
+ .title{left:4vw;bottom:calc(3vh + 84px)}.title h1{font-size:17vw}
+ .rail{left:5vw;right:5vw;bottom:3vh;gap:10px}.rail>a{display:none}#open{font-size:16px}.controls button{width:42px;height:42px}.controls span{display:none}
+ .floor{left:5%;right:5%;top:56%}
+ .kit,.push{left:5vw;right:5vw;width:auto;top:auto;bottom:5vh;translate:none}.kit h2,.push h2{font-size:12vw;margin:8px 0 10px}.kit p{font-size:15px}
+ .part{width:118px;font-size:11px}.part b{font-size:14px}
+ .card .info{grid-template-columns:1fr;gap:14px;bottom:5vh;left:5vw;right:5vw}.card h3{font-size:19vw}.card p{font-size:15px;margin-bottom:14px}
+ #studio{grid-template-columns:1fr;padding:16vh 5vw 12vh}
+ .service button{grid-template-columns:52px 1fr auto;padding:22px 0}.service p{padding-left:52px;font-size:16px}
+ .peek{display:none}
+ #contact{padding:12vh 5vw 4vh}.mail{font-size:9.6vw}
+ dialog article{grid-template-columns:1fr;gap:10px}
 }
-@media(max-width:800px) and (max-height:700px){
- #mode{top:80px}#rig{top:22%;height:42%}main.equipment h1{bottom:26%;font-size:12vw}
-}
-@media(min-width:801px) and (max-width:980px){#mode button{font-size:12px;padding:10px 12px} }
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lit span{opacity:1}.big span{transform:none} }
 </style>
 </head>
 <body>
-<main id="top">
-<img class="active" src="art/form.webp" alt="{{Kırmızı rüzgârlıklı koşucu||Runner in a red windbreaker}}" fetchpriority="high">
-<img src="art/stone.webp" alt="{{Volkanik taş üzerinde parfüm||Perfume on volcanic rock}}">
-<img src="art/sound.webp" alt="{{Mavi ışık altında dansçı||Dancer in blue light}}">
-<div id="rack" aria-hidden="true"></div>
-<header><a class="logo" href="#"><span data-brand>Forma</span></a>
-<nav><a href="#work">{{İşler||Work}} (3)</a><a href="#studio">{{Stüdyo||Studio}}</a><a class="pill" href="#contact">{{İletişim||Contact}} ↗</a></nav></header>
-<p class="tag">{{İstanbul merkezli bağımsız film ve tasarım stüdyosu.||Independent film and design studio based in Istanbul.}}</p>
-<div id="mode" hidden><button aria-pressed="true">{{3D kamera||3D camera}}</button><button aria-pressed="false">{{Film karesi||Film still}}</button></div>
-<canvas id="rig" hidden tabindex="0" aria-label="{{Kamerayı ok tuşlarıyla veya sürükleyerek döndür||Rotate the camera by dragging or with the arrow keys}}"></canvas>
-<span id="handle">{{Kamerayı döndür||Rotate camera}} ↔</span>
-<h1 aria-live="polite"></h1>
-<div class="rail"><div id="elapsed"></div><button id="play" data-play="{{Oynat||Play}}" data-pause="{{Duraklat||Pause}}">Ⅱ</button><button id="open">{{Projeyi incele||View project}} <span>↗</span></button><a href="#work">{{Seçili işler||Selected work}} ↓</a><div class="controls"><span></span><button aria-label="{{Önceki proje||Previous project}}">←</button><button aria-label="{{Sonraki proje||Next project}}">→</button></div></div>
+<canvas id="iris" aria-hidden="true"></canvas>
+<div id="slate" aria-hidden="true"><span data-brand>Forma</span><small>{{Film ve tasarım stüdyosu · İstanbul||Film and design studio · Istanbul}}</small></div>
+<div class="grain" aria-hidden="true"></div>
+<header id="top"><a class="logo" href="#stage"><span data-brand>Forma</span></a>
+<nav aria-label="{{Ana menü||Main menu}}"><a href="#work">{{İşler||Work}} (3)</a><a href="#studio">{{Stüdyo||Studio}}</a><a class="pill" href="#contact">{{İletişim||Contact}} ↗</a></nav></header>
+
+<main>
+<section id="stage" aria-label="{{Vitrin||Showcase}}">
+<div class="pin">
+ <div class="backdrop" aria-hidden="true">
+  <img class="on" src="art/form.webp" alt="" fetchpriority="high">
+  <img src="art/stone.webp" alt="">
+  <img src="art/sound.webp" alt="">
+ </div>
+ <div class="shade"></div><div class="night"></div><div class="floor"></div>
+ <canvas id="rig" tabindex="0" aria-label="{{Kamerayı sürükleyerek veya ok tuşlarıyla döndür||Rotate the camera by dragging or with the arrow keys}}"></canvas>
+ <div class="hero">
+  <p class="tag">{{İstanbul merkezli bağımsız film ve tasarım stüdyosu.||Independent film and design studio based in Istanbul.}}</p>
+  <div class="title"><h1 aria-live="polite"><span></span></h1><sup></sup></div>
+  <div class="rail"><i></i>
+   <button id="open">{{Projeyi incele||View project}} <b>↗</b></button>
+   <a href="#work">{{Seçili işler||Selected work}} ↓</a>
+   <div class="controls"><span>01 / 03</span><button aria-label="{{Önceki proje||Previous project}}">←</button><button aria-label="{{Sonraki proje||Next project}}">→</button></div>
+  </div>
+ </div>
+ <div class="kit">
+  <span class="label">{{Ekipman||Kit}}</span>
+  <h2>{{Her kare aynı<br>elden geçer.||Every frame<br>passes one hand.}}</h2>
+  <p>{{Kamerayı, ışığı ve kurguyu aynı ekip taşıyor. Sette ne görüyorsak filmde o kalıyor.||The same crew carries camera, light and edit. What we see on set is what stays in the film.}}</p>
+ </div>
+ <svg id="parts" aria-hidden="true"><path/><path/><path/><circle r="5"/><circle r="5"/><circle r="5"/></svg>
+ <div class="part left"><b>Matte box</b>{{Yandan gelen ışığı keser, filtreler lensin önünde durur.||Cuts stray light and holds the filters in front of the lens.}}</div>
+ <div class="part left"><b>{{35 mm sinema lensi||35 mm cine prime}}</b>{{Dişli odak halkası, T1.5 diyafram.||Geared focus ring, T1.5 aperture.}}</div>
+ <div class="part"><b>{{Yönetmen monitörü||Director’s monitor}}</b>{{Kadraj, sette herkesin gözü önünde kurulur.||The frame is built in plain view of the whole set.}}</div>
+ <div class="push">
+  <span class="label">{{Lensin içinden||Through the lens}}</span>
+  <h2>{{Işık camdan<br>geçince başlar.||It starts when<br>light hits glass.}}</h2>
+ </div>
+ <div id="through" aria-hidden="true"><img alt=""></div>
+</div>
+</section>
+
+<section id="work" aria-label="{{Seçili işler||Selected work}}">
+</section>
+
+<section id="studio" aria-label="{{Stüdyo||Studio}}">
+ <span class="label">{{Stüdyo||Studio}}</span>
+ <div>
+  <p class="lit">{{Kumaşın rüzgârda aldığı biçim, camdan geçen ışık, dansçının nefesi. Filmlerimizi bu küçük hareketlerin etrafında kuruyoruz ve her birini ilk taslaktan son renge kadar kendimiz taşıyoruz.||The shape fabric takes in the wind, light through glass, a dancer’s breath. We build our films around small gestures and carry each one ourselves, from the first sketch to the final grade.}}</p>
+  <div class="services">
+   <div class="service" data-photo="0"><button aria-expanded="false"><small>{{Önce||First}}</small>{{Sanat yönetimi||Art direction}}<em>+</em></button><div><p>{{İlk görüşmeden sonra görsel bir yaklaşım, renk paleti ve sahne taslakları hazırlıyoruz.||After our first conversation we develop a visual treatment, colour palette and storyboard.}}</p></div></div>
+   <div class="service" data-photo="1"><button aria-expanded="false"><small>{{Sette||On set}}</small>{{Prodüksiyon||Production}}<em>+</em></button><div><p>{{Mekân, oyuncu ve ekip seçimini yapıyor, çekim takvimini ve seti yönetiyoruz.||We scout locations, assemble cast and crew, and run the shoot from schedule to wrap.}}</p></div></div>
+   <div class="service" data-photo="2"><button aria-expanded="false"><small>{{Sonra||After}}</small>{{Kurgu ve hareket||Edit and motion}}<em>+</em></button><div><p>{{Ana filmden dikey kesitlere kadar kurgu, renk, jenerik ve ses teslimlerini hazırlıyoruz.||From the master film to vertical cuts, we deliver the edit, grade, titles and sound mix.}}</p></div></div>
+  </div>
+ </div>
+</section>
 </main>
-<section id="work"><div class="head"><h2>{{Seçili işler||Selected work}}</h2><small>2024 — 2026</small></div><div id="grid"></div></section>
-<section id="studio"><small>01 / {{Stüdyo||Studio}} &nbsp; IST, TR</small>
-<div><p>{{Kumaşın rüzgârda aldığı biçim, camdan geçen ışık, dansçının nefesi. Filmlerimizi bu küçük hareketlerin etrafında kuruyoruz.||The movement of fabric in the wind, light through glass, a dancer’s breath. We build our films around small gestures.}}</p>
-<details open><summary>{{Sanat yönetimi||Art direction}}</summary>{{İlk görüşmeden sonra görsel bir yaklaşım, renk paleti ve sahne taslakları hazırlıyoruz.||After our first conversation we develop a visual treatment, colour palette and storyboard.}}</details>
-<details><summary>{{Prodüksiyon||Production}}</summary>{{Mekân, oyuncu ve ekip seçimini yapıyor, çekim takvimini ve seti yönetiyoruz.||We scout locations, assemble cast and crew, and run the shoot from schedule to wrap.}}</details>
-<details><summary>{{Kurgu ve hareket tasarımı||Editing and motion}}</summary>{{Ana filmden dikey kesitlere kadar kurgu, renk, jenerik ve ses teslimlerini hazırlıyoruz.||From the master film to vertical cuts, we deliver the edit, grade, titles and sound mix.}}</details>
-</div></section>
-<footer id="contact"><a href="mailto:studio@example.com">studio@example.com ↗</a><a href="#top">{{Başa dön||Back to top}} ↑</a></footer>
-<dialog aria-labelledby="project"><form method="dialog"><small></small><button aria-label="{{Kapat||Close}}">×</button></form>
-<div id="still"></div><article><h2 id="project"></h2><p></p><button class="pill">{{Sonraki proje||Next project}} →</button></article></dialog>
+
+<footer id="contact">
+ <span class="label">{{Bir film mi düşünüyorsun?||Planning a film?}}</span><br>
+ <a class="mail" href="mailto:studio@example.com">studio@example.com ↗</a>
+ <div class="big" aria-hidden="true"><span data-brand>Forma</span></div>
+ <div class="legal"><span>{{Örnek stüdyo. Projeler ve görseller kurgusaldır.||Sample studio. Projects and images are fictional.}}</span><a href="#top">{{Başa dön||Back to top}} ↑</a></div>
+</footer>
+<div class="peek" aria-hidden="true"></div>
+<dialog aria-labelledby="project"><div class="ph"></div><form method="dialog"><button aria-label="{{Kapat||Close}}">×</button></form>
+<article><div><h2 id="project"></h2><p class="meta"></p></div><div><p class="story"></p><button class="pill" id="next">{{Sonraki proje||Next project}} →</button></div></article></dialog>
 <!--kit-->
 <script>
-const $=s=>document.querySelector(s),photos=[...document.querySelectorAll('main img')],dialog=$('dialog');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),span=(p,a,b)=>ease(clamp((p-a)/(b-a))),mix=(a,b,t)=>a+(b-a)*t;
+const photos=$$('.backdrop img'),dialog=$('dialog');
 const projects=[
  ['Headwind','{{Moda filmi||Fashion film}}','2026','{{Kıyıda koşan bir sporcuyu takip eden 45 saniyelik film fikri. Her planda kırmızı ceketin bir parçasını kadrajda tutuyoruz. Geniş planlarda rüzgârı, yakınlarda kumaşın sesini duyuyoruz.||A treatment for a 45-second film following a runner along the coast. A fragment of red jacket anchors every frame. Wide shots carry the wind, close-ups bring out the rustle of the shell.}}'],
  ['Silex','{{Ürün kampanyası||Product campaign}}','2025','{{Bir parfüm için hazırlanan üç kısa döngü. Siyah taş ve su sabit kalırken hareketli bir ışık kaynağı, şişenin yivlerinden geçen çizgileri zeminde gezdiriyor.||Three short loops for a fragrance. Stone and water stay still while a moving light sends lines across the set through the fluted glass.}}'],
  ['Afterimage','{{Dans filmi||Dance film}}','2024','{{Tek dansçı, tek mavi ışık. Uzun pozlama ile kaydedilen dönüşleri sert kesmelerle bölüp her hareketin izini bir sonraki plana taşıyoruz.||One dancer, one blue light. Hard cuts interrupt long-exposure turns so the trace of each gesture carries into the following shot.}}']
 ];
 let active=0;
-<!--scene: shutters-->
 <!--scene: studio-->
 <!--scene: camera-->
-function select(index,automatic=false){
- const last=active;
- if(!automatic)playing=false;
- active=(index+projects.length)%projects.length;
- if(rig.hidden)shutters(photos[last],photos[active],index<last?-1:1);
- else paintScreen();
- schedule();
- photos.forEach((img,i)=>{img.classList.toggle('active',i===active);img.setAttribute('aria-hidden',i!==active)});
- $('h1').innerHTML=projects[active][0]+'<sup>(0'+(active+1)+')</sup>';
+
+// Project cards: one full-screen still per project, stacked as the page scrolls.
+projects.forEach(([title,kind,year,story],i)=>{
+ const c=document.createElement('article');c.className='card';
+ c.innerHTML='<div class="ph"><img alt=""></div><div class="dim"></div><span class="count">{{Seçili işler||Selected work}} · 0'+(i+1)+' / 03</span><div class="info"><h3></h3><div><p></p><div class="row"><span class="meta"></span><button>{{Projeyi incele||View project}} <b>↗</b></button></div></div></div>';
+ const img=c.querySelector('img');img.src=photos[i].src;img.alt=title;
+ c.querySelector('h3').textContent=title;c.querySelector('p').textContent=story.split('. ')[0]+'.';
+ c.querySelector('.meta').textContent=kind+' · '+year;c.querySelector('button').onclick=()=>inspect(i);
+ $('#work').append(c);
+});
+$('#through img').src=photos[0].src;
+
+// Hero: title, monitor and backdrop follow the active project; it advances every seven seconds.
+let shownAt=0,paused=false,drawRig=null;
+function select(i,user){
+ active=(i+3)%3;shownAt=performance.now();if(user)paused=false;
+ photos.forEach((p,j)=>p.classList.toggle('on',j===active));
+ const h=$('.title h1 span');h.textContent=projects[active][0];$('.title sup').textContent='(0'+(active+1)+')';
  $('.controls span').textContent='0'+(active+1)+' / 03';
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('h1').animate([{clipPath:'inset(100% 0 0)',translate:'0 20px'},{clipPath:'inset(0)',translate:'0 0'}],{duration:600,easing:'ease-out'});
+ if(!still())h.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.22,.8,.2,1)'});
+ if(drawRig)drawRig(monitorPicture(active),active,false);
 }
-function inspect(i){
- select(i);
- const [title,category,year,story]=projects[active];
- $('form small').textContent=category+' / '+year;
- $('#project').textContent=title;$('article p').textContent=story;
- const photo=photos[active].cloneNode();photo.removeAttribute('aria-hidden');$('#still').replaceChildren(photo);
- if(!dialog.open)dialog.showModal();
- dialog.scrollTop=0;
-}
-projects.forEach(([title,category,year],i)=>{
- const card=document.createElement('button');card.className='card';
- card.innerHTML='<div></div><span class="caption">'+title+' ↗<small>'+category+' / '+year+'</small></span>';
- card.firstChild.append(photos[i].cloneNode());card.onclick=()=>inspect(i);$('#grid').append(card);
-});
+$('.controls button').onclick=()=>select(active-1,true);
+$('.controls button:last-child').onclick=()=>select(active+1,true);
 $('#open').onclick=()=>inspect(active);
-$('article button').onclick=()=>inspect(active+1);
-$('.controls button').onclick=()=>select(active-1);$('.controls button:last-child').onclick=()=>select(active+1);
-addEventListener('keydown',e=>{
- if(!dialog.open&&$('main').getBoundingClientRect().bottom<0)return;
- if(['ArrowRight','ArrowLeft'].includes(e.key))(dialog.open?inspect:select)(active+(e.key==='ArrowRight'?1:-1));
+function inspect(i){
+ const [title,kind,year,story]=projects[i];dialog.dataset.i=i;
+ $('dialog .ph').replaceChildren(Object.assign(document.createElement('img'),{src:photos[i].src,alt:title}));
+ $('#project').textContent=title;$('dialog .meta').textContent=kind+' · '+year;$('dialog .story').textContent=story;
+ if(!dialog.open)dialog.showModal();
+}
+$('#next').onclick=()=>inspect((+dialog.dataset.i+1)%3);
+
+// The camera: hero three-quarter view, kit profile with labels, then a push into the lens.
+const rig=$('#rig');
+try{drawRig=studio(rig,@model(Forma),{tilt:.2,roll:0,azimuth:.8,drift:0,fill:.82})}catch(e){console.warn(e)}
+if(!drawRig){rig.remove();const f=photos[0].cloneNode();f.id='fallback';f.className='';$('.pin').prepend(f)}
+const A=@anchors(Forma),marks=[A.matte,A.focus,A.monitor];
+let mx=0,my=0,smx=0,smy=0,sp=-1;
+function stage(t){
+ const box=$('#stage').getBoundingClientRect(),run=box.height-innerHeight,target=clamp(-box.top/run);
+ sp=sp<0||still()?target:sp+(target-sp)*.12;
+ const p=sp,phone=innerWidth<860,calm=still();
+ smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
+ const toKit=span(p,.1,.26),toFace=span(p,.5,.66),push=span(p,.62,.9),hero=1-toKit;
+ const idle=calm?0:Math.sin(t*.0007)*.05;
+ const yaw=mix(mix(.8+smx*.35+idle,1.42,toKit),0,toFace);
+ const pitch=mix(mix(.2+smy*.12,.08,toKit),0,toFace);
+ const zoom=mix(phone?1.05:1.32,phone?.95:1.12,toKit)*(1+push*push*4.4);
+ const x=phone?0:mix(mix(.2,.24,toKit),0,toFace),y=phone?mix(.12,.16,toKit)*(1-toFace):idle*.1*hero;
+ if(drawRig)drawRig.pose({yaw,pitch,roll:0,x,y,zoom});
+ $('.night').style.opacity=toKit;
+ $('.floor').style.opacity=hero;
+ const h=$('.hero');h.style.opacity=1-span(p,.03,.12);h.style.visibility=p>.13?'hidden':'visible';
+ const kitIn=span(p,.24,.3)*(1-span(p,.44,.5));
+ $('.kit').style.opacity=kitIn;$('.kit').style.transform='translateY('+(1-kitIn)*30+'px)';
+ const pushIn=span(p,.56,.62)*(1-span(p,.72,.78));
+ $('.push').style.opacity=pushIn;$('.push').style.transform='translateY('+(1-pushIn)*30+'px)';
+ // labels on the matte box, focus ring and monitor
+ const svg=$('#parts'),lines=svg.querySelectorAll('path'),dots=svg.querySelectorAll('circle');
+ $$('.part').forEach((l,k)=>{
+  const v=drawRig?span(kitIn,k*.18,.5+k*.18):0;l.style.opacity=v;dots[k].style.opacity=v;lines[k].style.opacity=v*.7;
+  if(!v)return;
+  const [px,py]=drawRig.project(marks[k]),left=l.classList.contains('left'),reach=innerWidth*(phone?.12:.1);
+  const w=l.offsetWidth,tx=clamp(left?px-reach-w-14:px+reach+14,8,innerWidth-w-8),lx=left?tx+w+14:tx-14;
+  const ly=py+[-60,70,-40][k]*(phone?.6:1),len=Math.abs(lx-px)*1.8+40;
+  lines[k].setAttribute('d','M'+px+' '+py+'L'+(px+(lx-px)*.35)+' '+ly+'L'+lx+' '+ly);
+  lines[k].style.strokeDasharray=len;lines[k].style.strokeDashoffset=len*(1-v);
+  dots[k].setAttribute('cx',px);dots[k].setAttribute('cy',py);
+  l.style.transform='translate('+tx+'px,'+(ly-22)+'px)';
+ });
+ // through the glass: the first project opens inside the lens and fills the screen
+ const thr=$('#through');
+ if(drawRig&&push>0){
+  const [cx,cy]=drawRig.project(A.lens),[ex,ey]=drawRig.project([A.lens[0]+.36,A.lens[1],A.lens[2]]);
+  const r=Math.hypot(ex-cx,ey-cy)*(1+span(p,.82,.97)*9);
+  thr.style.clipPath='circle('+r+'px at '+cx+'px '+cy+'px)';thr.style.setProperty('--cx',cx+'px');thr.style.setProperty('--cy',cy+'px');
+  thr.style.opacity=span(p,.66,.72);
+  thr.firstChild.style.transform='scale('+mix(1.4,1,span(p,.7,1))+')';
+ }else thr.style.clipPath='circle(0 at 50% 50%)';
+ $('.rail i').style.transform='scaleX('+(paused||calm?0:clamp((t-shownAt)/7000))+')';
+ if(!calm&&!paused&&p<.05&&t-shownAt>7000&&!dialog.open)select(active+1);
+}
+
+// Work cards: the card underneath shrinks and darkens as the next one slides over it.
+function cards(){
+ const list=$$('.card');
+ list.forEach((c,i)=>{
+  const next=list[i+1],r=c.getBoundingClientRect();
+  if(r.top>innerHeight)return;
+  const cover=next?clamp(1-next.getBoundingClientRect().top/innerHeight):0;
+  c.querySelector('.ph').style.transform='scale('+(1.08-.08*clamp(1-r.top/innerHeight)-cover*.06)+')';
+  c.querySelector('.dim').style.opacity=cover*.7;
+ });
+}
+
+// Studio statement lights word by word; services open in place with a photo that follows the cursor.
+const lit=$('.lit');lit.innerHTML=lit.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');
+const words=$$('.lit span');
+function light(){
+ const r=lit.getBoundingClientRect(),q=clamp((innerHeight*.8-r.top)/(r.height+innerHeight*.3));
+ words.forEach((w,i)=>w.classList.toggle('on',i<q*words.length*1.1));
+}
+const peek=$('.peek');
+$$('.service').forEach(s=>{
+ const b=s.querySelector('button');
+ b.onclick=()=>{const open=!s.hasAttribute('open');s.toggleAttribute('open',open);b.setAttribute('aria-expanded',open)};
+ b.onpointerenter=e=>{if(e.pointerType!=='mouse')return;peek.replaceChildren(Object.assign(document.createElement('img'),{src:photos[s.dataset.photo].src,alt:''}));peek.classList.add('on')};
+ b.onpointerleave=()=>peek.classList.remove('on');
 });
-let start;
-$('main').ontouchstart=e=>{start=e.target===rig?null:e.touches[0]};
-$('main').ontouchend=e=>{
- if(!start)return;
- const end=e.changedTouches[0],dx=end.clientX-start.clientX;
- if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(end.clientY-start.clientY))select(active+(dx<0?1:-1));
-};
-select(0,true);
-initCamera();
+let px=0,py=0,qx=0,qy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;px=e.clientX;py=e.clientY});
+new IntersectionObserver(([e])=>{if(e.isIntersecting)$('.big').classList.add('in')},{threshold:.4}).observe($('.big'));
+function fitBig(){const s=$('.big span');s.style.fontSize='100px';s.style.fontSize=Math.min(100*innerWidth*.9/Math.max(1,s.scrollWidth),innerHeight*.4)+'px'}
+
+function loop(t){
+ stage(t);cards();light();
+ qx+=(px-qx)*.15;qy+=(py-qy)*.15;peek.style.translate=(qx+24)+'px '+(qy-110)+'px';
+ requestAnimationFrame(loop);
+}
+addEventListener('keydown',e=>{
+ if(dialog.open||$('#stage').getBoundingClientRect().top<-innerHeight*.3)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft')select(active+(e.key==='ArrowRight'?1:-1),true);
+});
+
+// Iris intro: eight blades open from a pinhole while the slate fades.
+function iris(){
+ const c=$('#iris'),g=c.getContext('2d'),slate=$('#slate');
+ if(still()||!drawRig){c.remove();slate.remove();return}
+ const d=Math.min(2,devicePixelRatio);c.width=innerWidth*d;c.height=innerHeight*d;g.scale(d,d);
+ const W=innerWidth,H=innerHeight,R=Math.hypot(W,H)/2+40;
+ let t0=0;
+ const frame=t=>{
+  const k=ease(clamp((t-t0)/1300)),r=mix(0,R,k),rot=mix(0,.9,k);
+  g.clearRect(0,0,W,H);g.fillStyle='#0b0b0c';g.fillRect(0,0,W,H);
+  g.save();g.translate(W/2,H/2);g.rotate(rot);
+  g.globalCompositeOperation='destination-out';g.beginPath();
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}
+  g.closePath();g.fill();g.globalCompositeOperation='source-over';
+  g.strokeStyle='#2c2c2f';g.lineWidth=1.5;
+  for(let i=0;i<8;i++){const a=i*Math.PI/4,b=a+Math.PI/4;g.beginPath();g.moveTo(Math.cos(a)*r,Math.sin(a)*r);g.lineTo(Math.cos(a)*r+Math.cos(b+.5)*R*2,Math.sin(a)*r+Math.sin(b+.5)*R*2);g.stroke()}
+  g.restore();
+  slate.style.opacity=1-clamp((t-t0)/400);
+  if(k<1)requestAnimationFrame(frame);else{c.remove();slate.remove()}
+ };
+ Promise.all([drawRig.ready,document.fonts.ready,new Promise(r=>setTimeout(r,900))]).then(()=>{t0=performance.now();requestAnimationFrame(frame)});
+ g.fillStyle='#0b0b0c';g.fillRect(0,0,W,H);
+}
+
+// Start.
+select(0);fitBig();
+addEventListener('resize',fitBig);
+document.fonts.ready.then(fitBig);
+if(drawRig){
+ drawRig(monitorPicture(0),0,false);
+ photos.forEach((p,i)=>p.decode?.().then(()=>{if(i===active)drawRig(monitorPicture(active),active,false)}).catch(()=>{}));
+}
+new MutationObserver(fitBig).observe($('header [data-brand]'),{childList:true,characterData:true,subtree:true});
+iris();
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>

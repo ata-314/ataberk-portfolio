@@ -55,7 +55,6 @@ if(!globe.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-po
     button.lastChild.textContent=document.documentElement.lang==='tr'?'Saha günlüğünü oku':'Read field log';
   });
 }
-addEventListener('gallerypreview',()=>read(0));
 function viewWorld(i){
   if(globe.hidden)return;
   try{

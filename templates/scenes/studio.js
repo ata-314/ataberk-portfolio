@@ -38,7 +38,10 @@ function studio(canvas, asset, o) {
     in vec3 vN, vP, mP;
     in vec2 vT, vL;
     flat in int vS;
-    uniform sampler2D label, aoMap, env;
+    uniform sampler2D label, aoMap, env, nrmMap;
+    uniform mat3 R;
+    uniform int detailed;
+    uniform float wet;
     uniform vec4 matA[16], matB[16];
     uniform vec3 sh[9];
     uniform vec3 sunDir, sunCol;
@@ -70,13 +73,28 @@ function studio(canvas, asset, o) {
       return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
                  mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
     }
+    // condensation: one layer of beads on a cylinder, (dx, dy) inside the bead and 1 when hit
+    vec3 beads(vec2 q, float scale, float density, float seed){
+      vec2 g = q*scale, id = floor(g), f = fract(g) - .5;
+      if (hash(vec3(id, seed)) > density) return vec3(0.);
+      vec2 c = (vec2(hash(vec3(id, seed + 7.)), hash(vec3(id, seed + 13.))) - .5)*.45;
+      float r = .14 + .24*hash(vec3(id, seed + 3.));
+      vec2 d = (f - c)/r; d.y *= .8 + .35*hash(vec3(id, seed + 5.));
+      return dot(d, d) < 1. ? vec3(d, 1.) : vec3(0.);
+    }
     vec3 aces(vec3 x){ return clamp(x*(2.51*x + .03)/(x*(2.43*x + .59) + .14), 0., 1.); }
     void main(){
       vec4 A = matA[vS], B = matB[vS];
       vec3 base = A.rgb, emit = vec3(0.);
-      float metal = A.a, rough = B.x, ao = texture(aoMap, vL).r, spec = 1.;
+      vec4 dt = texture(aoMap, vL);
+      float metal = A.a, rough = B.x, ao = dt.r, spec = 1.;
+      float worn = detailed == 1 ? dt.g : 0., cav = detailed == 1 ? dt.b : 1.;
       int kind = int(B.y + .5);
       vec3 n = normalize(vN) * (gl_FrontFacing ? 1. : -1.), v = normalize(-vP);
+      if (detailed == 1 && gl_FrontFacing) {        // edges rounded in the bake, so hard corners catch light
+        vec3 m = texture(nrmMap, vL).xyz*2. - 1.;
+        if (dot(m, m) > .25) { vec3 nb = normalize(R*m); if (dot(nb, n) > .25) n = nb; }
+      }
       vec3 F0 = vec3(.04);
       if (kind == 1) base = pow(texture(label, vT).rgb, vec3(2.2));
       else if (kind == 2) emit = pow(texture(label, vT).rgb, vec3(2.2))*1.5;
@@ -95,13 +113,37 @@ function studio(canvas, asset, o) {
         float gap = max(step(c.x, .05), step(c.y, .05));
         rough = mix(.05, .5, gap); base *= 1. - .6*gap;
       } else if (kind == 6) emit = base*4.;
+      if (detailed == 1 && kind != 2 && kind != 6) {
+        // worn edges show the metal under paint or anodising, dirt settles in cavities
+        float e = worn*B.z*smoothstep(.45, .8, noise(mP*38.) + .25*noise(mP*140.));
+        base = mix(base, vec3(.62, .63, .65), e); metal = mix(metal, 1., e); rough = mix(rough, .3, e);
+        base *= mix(.55, 1., cav); ao *= mix(.75, 1., cav);
+        // machining and handling: fine roughness grain, smudges on glossy parts
+        rough = clamp(rough + (noise(mP*60.)*.6 + noise(mP*190.)*.4 - .5)*.08, .02, 1.);
+        rough += .1*smoothstep(.55, .85, noise(mP*5. + 3.))*(1. - smoothstep(.25, .5, rough));
+      }
+      if (kind == 1 && wet > 0.) {
+        float a = atan(mP.x, mP.z);
+        vec2 q = vec2(a*.6, mP.y);
+        vec3 b = beads(q, 11., .42, 1.);
+        if (b.z == 0.) b = beads(q, 26., .55, 2.);
+        if (b.z == 0.) b = beads(q + 1.7, 52., .6, 3.);
+        vec3 N0 = vec3(sin(a), 0., cos(a)), T = vec3(cos(a), 0., -sin(a));
+        rough = mix(rough, .5, wet*.55); base *= mix(1., .9, wet);
+        if (b.z > 0.) {
+          float l = dot(b.xy, b.xy);
+          n = normalize(R*normalize(N0*sqrt(1. - l) + (T*b.x + vec3(0., b.y, 0.))*.95*wet));
+          rough = .03; base *= mix(1.05, .7, l*l); spec = 1.4;
+        }
+      }
+      rough = max(rough, min(.35, length(fwidth(n))*.9));   // specular anti-aliasing
       float nv = max(dot(n, v), 1e-4);
       F0 = mix(F0, base, metal);
       if (kind == 5) F0 = mix(vec3(.09, .04, .14), vec3(.03, .12, .07), nv);   // anti-reflection coating
       vec3 diffuse = base*(1. - metal)*(irradiance(n)*ao + max(dot(n, sunDir), 0.)*sunCol*smoothstep(.15, .6, ao));
       vec2 ab = envBRDF(rough, nv);
       float so = clamp(pow(nv + ao, exp2(-16.*rough - 1.)) - 1. + ao, 0., 1.);
-      vec3 specular = radiance(reflect(-v, n), rough)*(F0*ab.x + ab.y)*so*(kind == 8 ? .08 : 1.);
+      vec3 specular = radiance(reflect(-v, n), rough)*(F0*ab.x + ab.y)*so*spec*(kind == 8 ? .08 : 1.);
       vec3 c = aces((diffuse + specular)*exposure + emit);
       color = vec4(pow(c, vec3(1./2.2)), 1.);
     }`);
@@ -138,7 +180,7 @@ function studio(canvas, asset, o) {
   }, 0);
   // materials, light
   const A = new Float32Array(64), B = new Float32Array(64);
-  meta.mats.forEach((m, i) => { A.set([...m.c, m.m], i*4); B.set([m.r, m.k, 0, 0], i*4); });
+  meta.mats.forEach((m, i) => { A.set([...m.c, m.m], i*4); B.set([m.r, m.k, m.w || 0, 0], i*4); });
   gl.uniform4fv(loc("matA"), A);
   gl.uniform4fv(loc("matB"), B);
   gl.uniform3fv(loc("sh"), meta.sh);
@@ -163,6 +205,8 @@ function studio(canvas, asset, o) {
   const labelTex = texture(0, "label", gl.LINEAR_MIPMAP_LINEAR), aniso = gl.getExtension("EXT_texture_filter_anisotropic");
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
   const maps = [[texture(1, "aoMap", gl.LINEAR), asset.ao], [texture(2, "env", gl.LINEAR), asset.env]];
+  if (asset.nrm) maps.push([texture(3, "nrmMap", gl.LINEAR), asset.nrm]);
+  gl.uniform1i(loc("detailed"), asset.nrm ? 1 : 0);
   let pending = maps.length;
   const ready = new Promise(done => maps.forEach(([t, src], i) => {
     const im = new Image();
@@ -274,5 +318,7 @@ function studio(canvas, asset, o) {
     return [(f/aspect*v[0]/-z + sx + 1)/2*canvas.clientWidth, (1 - f*v[1]/-z - sy)/2*canvas.clientHeight, -z];
   };
   render.ready = ready;
+  // wet(0..1): condensation beads on the printed label, for a can straight from the fridge
+  render.wet = w => { gl.uniform1f(loc("wet"), w); draw(); };
   return render;
 }

@@ -3,7 +3,7 @@
 // files, public/templates/<key>/tr.html and en.html. <!--fonts: a b--> becomes
 // the local faces plus the Google Fonts address the downloaded copy uses
 // (lib/hub/template-file.ts swaps them). With --shots it also takes the posters.
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { FONTS } from "./fonts.data.mjs";
 
 const keys = readdirSync("templates").filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5));
@@ -47,8 +47,10 @@ for (const key of todo) {
     const b64 = (file) => readFileSync(`templates/models/${file}`).toString("base64");
     const standalone = withScenes
       .replace(/@model\(([A-Za-z]+)\)/g, (_, name) => `{mesh:"${b64(name + ".bin")}",meta:${readFileSync(`templates/models/${name}.json`, "utf8")},` +
-        `ao:"data:image/webp;base64,${b64(name + "-ao.webp")}",env:"data:image/webp;base64,${b64(name + "-env.webp")}"}`)
-      .replace(/@mesh\(([A-Za-z]+)\)/g, (_, name) => b64(name + ".bin"));
+        `ao:"data:image/webp;base64,${b64(name + "-ao.webp")}",env:"data:image/webp;base64,${b64(name + "-env.webp")}"` +
+        (existsSync(`templates/models/${name}-nrm.webp`) ? `,nrm:"data:image/webp;base64,${b64(name + "-nrm.webp")}"` : "") + "}")
+      .replace(/@mesh\(([A-Za-z]+)\)/g, (_, name) => b64(name + ".bin"))
+      .replace(/@anchors\(([A-Za-z]+)\)/g, (_, name) => JSON.stringify(JSON.parse(readFileSync(`templates/models/${name}.json`, "utf8")).anchors || {}));
     writeFileSync(`public/templates/${key}/${lang}.html`, standalone);
   }
 }
