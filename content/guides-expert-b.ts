@@ -45,7 +45,6 @@ const cameraMovesTr: Guide = {
   category: "expert",
   status: "published",
   topics: ["ai-video", "camera", "cinematic", "prompting"],
-  tools: ["camera-moves", "video-prompt"],
   prompts: ["camera-moves", "cinematic", "ai-video"],
   sources: [SRC.veoPrompt, SRC.veoBest, SRC.runwayCamera],
   faq: [
@@ -189,7 +188,6 @@ const cameraMovesEn: Guide = {
   category: "expert",
   status: "published",
   topics: ["ai-video", "camera", "cinematic", "prompting"],
-  tools: ["camera-moves", "video-prompt"],
   prompts: ["camera-moves", "cinematic", "ai-video"],
   sources: [SRC.veoPrompt, SRC.veoBest, SRC.runwayCamera],
   faq: [
@@ -337,7 +335,6 @@ const characterTr: Guide = {
   category: "expert",
   status: "published",
   topics: ["ai-video", "ai-image", "prompting", "cinematic"],
-  tools: ["video-prompt", "image-prompt", "model-compare"],
   prompts: ["ai-video", "cinematic", "fashion"],
   sources: [SRC.veoBest, SRC.veoRefs, SRC.runwayCharacters, SRC.klingCharacter, SRC.klingO1],
   faq: [
@@ -465,7 +462,6 @@ const characterEn: Guide = {
   category: "expert",
   status: "published",
   topics: ["ai-video", "ai-image", "prompting", "cinematic"],
-  tools: ["video-prompt", "image-prompt", "model-compare"],
   prompts: ["ai-video", "cinematic", "fashion"],
   sources: [SRC.veoBest, SRC.veoRefs, SRC.runwayCharacters, SRC.klingCharacter, SRC.klingO1],
   faq: [
@@ -594,7 +590,6 @@ const architectureTr: Guide = {
   category: "expert",
   status: "published",
   topics: ["ai-video", "architecture", "real-estate", "camera"],
-  tools: ["video-prompt", "camera-moves", "aspect-ratio"],
   prompts: ["architecture", "real-estate", "drone", "camera-moves"],
   sources: [SRC.veoBest, SRC.veoPrompt, SRC.veoFrames, SRC.klingFrames],
   faq: [
@@ -734,7 +729,6 @@ const architectureEn: Guide = {
   category: "expert",
   status: "published",
   topics: ["ai-video", "architecture", "real-estate", "camera"],
-  tools: ["video-prompt", "camera-moves", "aspect-ratio"],
   prompts: ["architecture", "real-estate", "drone", "camera-moves"],
   sources: [SRC.veoBest, SRC.veoPrompt, SRC.veoFrames, SRC.klingFrames],
   faq: [
@@ -875,7 +869,6 @@ const campaignTr: Guide = {
   category: "expert",
   status: "published",
   topics: ["marketing", "ai-video", "social-media", "branding"],
-  tools: ["aspect-ratio", "video-prompt", "image-prompt", "reels-hook", "caption"],
   prompts: ["social-media", "ai-video", "product"],
   sources: [SRC.metaAds, SRC.tiktokAds, SRC.tiktokAigc, SRC.youtubeAi, SRC.googleAdsAi],
   faq: [
@@ -1017,7 +1010,6 @@ const campaignEn: Guide = {
   category: "expert",
   status: "published",
   topics: ["marketing", "ai-video", "social-media", "branding"],
-  tools: ["aspect-ratio", "video-prompt", "image-prompt", "reels-hook", "caption"],
   prompts: ["social-media", "ai-video", "product"],
   sources: [SRC.metaAds, SRC.tiktokAds, SRC.tiktokAigc, SRC.youtubeAi, SRC.googleAdsAi],
   faq: [
@@ -1160,7 +1152,6 @@ const automationTr: Guide = {
   category: "expert",
   status: "published",
   topics: ["ai-agents", "automation", "productivity", "claude-code"],
-  tools: [],
   prompts: ["ai-agents", "automation", "claude-code"],
   sources: [SRC.agents, SRC.evals],
   faq: [
@@ -1299,7 +1290,6 @@ const automationEn: Guide = {
   category: "expert",
   status: "published",
   topics: ["ai-agents", "automation", "productivity", "claude-code"],
-  tools: [],
   prompts: ["ai-agents", "automation", "claude-code"],
   sources: [SRC.agents, SRC.evals],
   faq: [

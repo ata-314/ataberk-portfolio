@@ -43,7 +43,6 @@ export type Guide = {
   faq: { q: string; a: string }[]; // short answers, also as FAQPage data
   sources?: { label: string; url: string }[]; // primary sources for technical or legal claims
   topics?: Topic[]; // joins the article to tools, prompts and cases (lib/hub/graph.ts); falls back to its service's topics
-  tools?: string[]; // keys of free tools (content/hub/tools) the article leads to
   prompts?: PromptCategory[]; // prompt library categories worth reading next
   category?: "traffic" | "client" | "expert"; // editorial line: how-to, buying decision, craft
   // "draft": written but not verified against sources or real work yet. Drafts

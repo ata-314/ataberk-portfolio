@@ -12,8 +12,8 @@ import { filmHub } from "@/content/film-notes";
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
-const HUBS: Record<string, keyof typeof hubs> = { tools: "tools", templates: "templates", prompts: "prompts", "ai-tools": "aiTools", compare: "compare", resources: "resources", links: "links" };
-const OG_TYPES: NodeType[] = ["tool", "prompt", "ai-tool", "comparison", "resource", "template", "film", "article", "work"];
+const HUBS: Record<string, keyof typeof hubs> = { templates: "templates", prompts: "prompts", "ai-tools": "aiTools", compare: "compare", resources: "resources", links: "links" };
+const OG_TYPES: NodeType[] = ["prompt", "ai-tool", "comparison", "resource", "template", "film", "article", "work"];
 
 export function generateStaticParams() {
   return locales.flatMap((locale) => [

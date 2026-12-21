@@ -2,7 +2,6 @@
 // unique keys and slugs, metadata lengths, both languages filled, dates,
 // references between entries, download files on disk, official sources.
 import { existsSync, readFileSync } from "node:fs";
-import { tools } from "@/content/hub/tools";
 import { prompts } from "@/content/hub/prompts";
 import { aiTools, comparisons } from "@/content/hub/ai-tools";
 import { templates } from "@/content/hub/templates";
@@ -73,7 +72,6 @@ function group(name, list) {
   return keys;
 }
 
-const toolKeys = group("tools", tools);
 group("prompts", prompts);
 const aiKeys = group("ai-tools", aiTools);
 group("comparisons", comparisons);
@@ -88,7 +86,6 @@ for (const t of templates) {
   for (const l of LOCALES) for (const ext of ["html", "jpg"]) if (!existsSync(`public/templates/${t.key}/${l}.${ext}`)) bad(`templates/${t.key}`, `${l}.${ext} is not built (npm run templates)`);
 }
 
-for (const t of tools) for (const r of t.related ?? []) if (!toolKeys.has(r)) bad(`tools/${t.key}`, `related tool ${r} does not exist`);
 for (const t of aiTools) {
   if (!t.sources?.length) bad(`ai-tools/${t.key}`, "no sources");
   for (const a of t.alternatives) if (!aiKeys.has(a)) warn(`ai-tools/${t.key}`, `alternative ${a} is not in the directory`);
@@ -114,7 +111,6 @@ for (const l of LOCALES) {
     unique(descriptions[l], g.description, where, `${l} description`);
     if (!serviceKeys.has(g.service)) bad(where, `service ${g.service}`);
     for (const w of g.work) if (!workSlugs.has(w)) bad(where, `work ${w}`);
-    for (const t of g.tools ?? []) if (!toolKeys.has(t)) bad(where, `tool ${t}`);
     const h = g.sections.map((s) => s.h2);
     if (new Set(h).size !== h.length) bad(where, "a section heading repeats");
     for (const s of g.sections) for (const row of s.table?.rows ?? []) if (row.length !== s.table.rows[0].length) bad(where, `uneven table in "${s.h2}"`);
@@ -125,7 +121,6 @@ for (const l of LOCALES) {
     const where = `services.${l}/${s.key}`;
     unique(titles[l], s.title, where, `${l} title`);
     unique(descriptions[l], s.description, where, `${l} description`);
-    for (const t of s.tools ?? []) if (!toolKeys.has(t)) bad(where, `tool ${t}`);
   }
 }
 for (const l of ["tr"]) {
@@ -139,7 +134,7 @@ for (const f of films("tr")) {
   if (!filmNotes[f.slug]) warn(`films/${f.slug}`, "no note");
 }
 
-console.log(`templates ${templates.length} · tools ${tools.length} · prompts ${prompts.length} · AI tools ${aiTools.length} · comparisons ${comparisons.length} · resources ${resources.length} · articles ${guides.tr.items.length} · services ${services.tr.items.length} · films ${films("tr").length}`);
+console.log(`templates ${templates.length} · prompts ${prompts.length} · AI tools ${aiTools.length} · comparisons ${comparisons.length} · resources ${resources.length} · articles ${guides.tr.items.length} · services ${services.tr.items.length} · films ${films("tr").length}`);
 if (warnings.length) console.log(`\n${warnings.length} warnings\n  ${warnings.join("\n  ")}`);
 if (errors.length) {
   console.error(`\n${errors.length} errors\n  ${errors.join("\n  ")}`);

@@ -79,7 +79,6 @@ export function NodeCards({ items, locale }: { items: Node[]; locale: Locale }) 
 
 const TYPE_LABELS: Record<NodeType, [string, string]> = {
   article: ["Yazı", "Article"],
-  tool: ["Araç", "Tool"],
   prompt: ["Prompt", "Prompt"],
   "ai-tool": ["Yapay zekâ aracı", "AI tool"],
   comparison: ["Karşılaştırma", "Comparison"],

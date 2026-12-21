@@ -20,7 +20,6 @@ const commercial = {
   service: "ai-art",
   work: ["oneavex-ai-studio"],
   topics: ["ai-video", "marketing", "cinematic", "prompting", "audio"],
-  tools: ["video-prompt", "camera-moves", "aspect-ratio", "video-cost"],
   prompts: ["ai-video", "product", "cinematic"],
   sources: [
     { label: "Google Cloud · Veo 3.1 model page", url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate" },
@@ -328,7 +327,6 @@ const claudeCode = {
   service: "web-dev",
   work: ["web-development-agent"],
   topics: ["claude-code", "web-dev", "coding", "ai-agents", "web-design"],
-  tools: ["website-cost", "seo-meta", "palette"],
   prompts: ["claude-code", "web-design"],
   sources: [
     { label: "Claude Code Docs · Quickstart", url: "https://code.claude.com/docs/en/quickstart" },
@@ -584,7 +582,6 @@ const agent = {
   service: "ai",
   work: ["modd-ai", "web-development-agent"],
   topics: ["ai-agents", "automation", "claude-code", "coding", "productivity"],
-  tools: [],
   prompts: ["ai-agents", "automation", "claude-code"],
   sources: [
     { label: "Anthropic · Building effective agents", url: "https://www.anthropic.com/engineering/building-effective-agents" },
@@ -894,7 +891,6 @@ const logo = {
   service: "motion",
   work: [],
   topics: ["logo-animation", "ai-video", "motion", "branding"],
-  tools: ["video-prompt", "camera-moves", "aspect-ratio"],
   prompts: ["logo-animation", "motion-design"],
   sources: [
     { label: "Google Cloud · Generate videos from first and last frames (Veo)", url: "https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-first-and-last-frames" },
@@ -1214,7 +1210,6 @@ const prompt = {
   service: "ai-art",
   work: [],
   topics: ["prompting", "ai-video", "cinematic", "camera"],
-  tools: ["video-prompt", "camera-moves", "seedance-prompt", "model-compare"],
   prompts: ["cinematic", "camera-moves", "ai-video"],
   sources: [
     { label: "Google Cloud · Video generation prompt guide", url: "https://docs.cloud.google.com/gemini/platform/models/video/video-gen-prompt-guide" },

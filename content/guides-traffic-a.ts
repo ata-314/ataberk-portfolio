@@ -16,7 +16,6 @@ const free = {
   key: "free-ai-video",
   work: [],
   topics: ["ai-video", "cost", "prompting"],
-  tools: ["video-cost", "video-prompt", "aspect-ratio"],
   prompts: ["ai-video", "product"],
   sources: [
     {
@@ -32,7 +31,6 @@ const photo = {
   key: "photo-to-video",
   work: [],
   topics: ["ai-video", "photography", "camera", "architecture"],
-  tools: ["camera-moves", "image-to-prompt", "video-prompt"],
   prompts: ["camera-moves", "architecture", "product"],
   sources: [
     motion,
@@ -493,7 +491,6 @@ const generators = {
   key: "ai-video-generators",
   work: [],
   topics: ["ai-video", "prompting", "audio", "camera"],
-  tools: ["model-compare", "video-prompt", "seedance-prompt", "video-cost"],
   prompts: ["ai-video", "cinematic", "camera-moves"],
   sources: [
     { label: "BytePlus ModelArk · Dreamina Seedance 2.5 series tutorial", url: "https://docs.byteplus.com/en/docs/ModelArk/seedance-2-5" },
@@ -518,7 +515,6 @@ const images = {
   key: "free-ai-image-generators",
   work: [],
   topics: ["ai-image", "prompting", "graphic-design", "cost"],
-  tools: ["image-prompt", "image-to-prompt", "palette", "aspect-ratio"],
   prompts: ["ai-image", "photography", "product", "graphic-design"],
   sources: [
     { label: "ChatGPT · Pricing", url: "https://chatgpt.com/pricing" },
@@ -543,7 +539,6 @@ const reels = {
   key: "ai-tools-instagram-reels",
   work: [],
   topics: ["instagram", "social-media", "ai-video", "audio", "writing"],
-  tools: ["reels-hook", "caption", "aspect-ratio", "video-prompt"],
   prompts: ["social-media", "ai-video", "camera-moves"],
   sources: [
     { label: "Instagram Help Center · Reel size and aspect ratios", url: "https://help.instagram.com/1038071743007909" },

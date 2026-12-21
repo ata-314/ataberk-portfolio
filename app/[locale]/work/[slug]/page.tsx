@@ -284,7 +284,7 @@ export default async function CasePage({
         locale={locale}
         self={{ type: "work", key: item.slug, topics: workTopics(item) }}
         specs={[
-          { types: ["tool", "prompt"], heading: hubLabels[locale].relatedTools, limit: 3 },
+          { types: ["prompt"], heading: hubLabels[locale].relatedPrompts, limit: 3 },
           { types: ["article"], heading: hubLabels[locale].relatedArticles, limit: 3, rows: true },
         ]}
       />

@@ -20,7 +20,7 @@ const TYPES: Record<string, [string, string]> = {
   resource: ["Kaynak", "Resource"], template: ["Site şablonu", "Website template"], article: ["Yazı", "Article"], service: ["Hizmet", "Service"], work: ["Proje", "Project"], film: ["Film", "Film"],
 };
 // Order of the groups when nothing is typed yet, and the tie-break after score.
-const ORDER = ["tool", "template", "service", "work", "prompt", "article", "ai-tool", "comparison", "film", "resource"];
+const ORDER = ["template", "service", "work", "prompt", "article", "ai-tool", "comparison", "film", "resource"];
 
 const copy = {
   tr: {
@@ -82,7 +82,7 @@ export default function SearchPalette({ locale, onClose }: { locale: Locale; onC
   const q = query.trim();
   const results = useMemo(() => {
     if (!rows) return [];
-    if (!q) return ORDER.flatMap((t) => rows.filter((r) => r.t === t).slice(0, t === "tool" ? 4 : 2)).slice(0, 10);
+    if (!q) return ORDER.flatMap((t) => rows.filter((r) => r.t === t).slice(0, t === "template" ? 4 : 2)).slice(0, 10);
     return rows
       .map((r) => ({ r, s: score(r.a, r.b, q) }))
       .filter((x) => x.s > 0)

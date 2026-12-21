@@ -28,7 +28,6 @@ export type Service = {
   guides?: string[]; // guide keys worth reading beyond those tied to this service
   updated?: string; // ISO date of the last real content change (sitemap lastmod)
   topics?: Topic[]; // joins the page to articles, tools, prompts and cases (lib/hub/graph.ts)
-  tools?: string[]; // keys of free tools (content/hub/tools) shown on the page
   costFactors?: { name: string; desc: string }[]; // what moves the price, never a price
 };
 
@@ -106,7 +105,6 @@ const tr: Services = {
       ],
       updated: "2026-12-19",
       topics: ["ai-agents", "automation", "claude-code", "marketing"],
-      tools: ["caption", "reels-hook"],
       costFactors: [
         { name: "İşin kapsamı", desc: "Tek bir işi yürüten bir ajan ile rollere bölünmüş çok ajanlı bir sistem aynı emek değildir; adım ve rol sayısı arttıkça iş büyür." },
         { name: "Bağlanacak araçlar", desc: "Ajanın bağlanacağı her araç ve veri kaynağı ayrı bir entegrasyon ve ayrı bir test demektir." },
@@ -160,7 +158,6 @@ const tr: Services = {
       guides: ["real-estate-launch"],
       updated: "2026-12-19",
       topics: ["ai-video", "ai-image", "cinematic", "real-estate", "product"],
-      tools: ["video-prompt", "video-cost", "camera-moves", "model-compare", "seedance-prompt", "aspect-ratio"],
       costFactors: [
         { name: "Süre ve sahne sayısı", desc: "Film uzadıkça ve sahne sayısı arttıkça storyboard, üretim ve kurgu emeği birlikte büyür." },
         { name: "Formatlar ve kesitler", desc: "Aynı filmin dikey, yatay ve kısa sosyal medya kesitleri istenirse her oran için kadraj ve kurgu yeniden ele alınır." },
@@ -213,7 +210,6 @@ const tr: Services = {
       guides: ["real-estate-launch", "website-timeline"],
       updated: "2026-12-19",
       topics: ["web-design", "ui-ux", "real-estate", "seo"],
-      tools: ["website-cost", "seo-meta", "palette"],
       costFactors: [
         { name: "Sayfa sayısı ve içerik yapısı", desc: "Tek sayfalık bir lansman sitesi ile çok bölümlü bir kurumsal site farklı büyüklükte işlerdir; her sayfa tipi ayrı tasarlanır." },
         { name: "Hareket ve etkileşim düzeyi", desc: "Kaydırmayla oynayan video, 3B sahne ya da özel geçişler sade bir siteye göre daha fazla tasarım ve test ister." },
@@ -265,7 +261,6 @@ const tr: Services = {
       guides: ["website-cost"],
       updated: "2026-12-19",
       topics: ["web-dev", "webgl", "3d", "coding"],
-      tools: ["website-cost", "seo-meta"],
       costFactors: [
         { name: "Ürünün türü", desc: "Bir tanıtım sitesi, giriş yapılan bir platform ve bir mobil uygulama birbirinden farklı büyüklükte işlerdir." },
         { name: "3B ve shader işleri", desc: "Özel 3B sahneler, partikül sistemleri ve shader'lar; modelleme, optimizasyon ve cihaz testi ister." },
@@ -306,7 +301,6 @@ const tr: Services = {
       terms: ["grafik tasarımcı", "tasarımcı", "marka kimliği tasarımı", "logo tasarımcısı", "art director", "kreatif direktör", "sosyal medya tasarımı"],
       updated: "2026-12-19",
       topics: ["graphic-design", "branding", "color", "social-media"],
-      tools: ["palette", "image-prompt", "caption"],
       costFactors: [
         { name: "Kimliğin kapsamı", desc: "Yalnızca bir logo ile palet, tipografi ve görsel dili içeren tam bir kimlik sistemi aynı iş değildir." },
         { name: "Uygulama alanları", desc: "Kimliğin taşınacağı her mecra (site, gönderi, basılı iş, film) ayrı bir uyarlama ister." },
@@ -345,7 +339,6 @@ const tr: Services = {
       terms: ["UI/UX tasarımcı", "ürün tasarımcısı", "arayüz tasarımı", "mobil uygulama tasarımı", "kullanıcı deneyimi tasarımı"],
       updated: "2026-12-19",
       topics: ["ui-ux", "web-design", "coding"],
-      tools: ["palette", "website-cost"],
       costFactors: [
         { name: "Ekran ve akış sayısı", desc: "Ürünün kaç ekranı ve kaç ayrı kullanıcı akışı olduğu, tasarım işinin büyüklüğünü doğrudan belirler." },
         { name: "Platform", desc: "Web, iOS ve Android'in her biri kendi alışkanlıklarını ve ekran boyutlarını getirir; platform arttıkça iş artar." },
@@ -383,7 +376,6 @@ const tr: Services = {
       terms: ["motion tasarımcı", "motion graphics", "3D tasarımcı", "3D görselleştirme", "web animasyonu", "animasyon"],
       updated: "2026-12-19",
       topics: ["motion", "3d", "logo-animation", "ai-video"],
-      tools: ["camera-moves", "video-prompt", "aspect-ratio"],
       costFactors: [
         { name: "Süre ve sahne sayısı", desc: "Kısa bir logo animasyonu ile çok sahneli bir anlatım filmi farklı büyüklükte işlerdir." },
         { name: "2B ya da 3B", desc: "3B sahneler modelleme, ışık ve render gerektirir; 2B hareketli grafiğe göre daha fazla emek ister." },
@@ -437,7 +429,6 @@ const tr: Services = {
       guides: ["website-cost", "interactive-website"],
       updated: "2026-12-19",
       topics: ["real-estate", "web-design", "architecture", "ai-video"],
-      tools: ["website-cost", "video-cost", "seo-meta"],
       costFactors: [
         { name: "Sitenin tipi", desc: "Tek projelik bir lansman sitesi, çok projeli bir kurumsal site ve filtrelenen bir portföy farklı büyüklükte işlerdir." },
         { name: "Proje ve daire tipi sayısı", desc: "Blok, daire tipi, plan ve görsel sayısı arttıkça yerleştirilecek ve kontrol edilecek içerik de artar." },
@@ -517,7 +508,6 @@ const en: Services = {
       ],
       updated: "2026-12-19",
       topics: ["ai-agents", "automation", "claude-code", "marketing"],
-      tools: ["caption", "reels-hook"],
       costFactors: [
         { name: "Scope of the job", desc: "One agent running one job and a multi-agent system split into roles are not the same effort; the work grows with every step and role." },
         { name: "Tools to connect", desc: "Each tool and data source the agent connects to is its own integration and its own round of testing." },
@@ -570,7 +560,6 @@ const en: Services = {
       guides: ["real-estate-launch"],
       updated: "2026-12-19",
       topics: ["ai-video", "ai-image", "cinematic", "real-estate", "product"],
-      tools: ["video-prompt", "video-cost", "camera-moves", "model-compare", "seedance-prompt", "aspect-ratio"],
       costFactors: [
         { name: "Length and scene count", desc: "A longer film with more scenes means more storyboard, generation and editing work." },
         { name: "Formats and cut-downs", desc: "Vertical, horizontal and short social versions each need their own framing and edit." },
@@ -621,7 +610,6 @@ const en: Services = {
       guides: ["real-estate-launch", "website-timeline"],
       updated: "2026-12-19",
       topics: ["web-design", "ui-ux", "real-estate", "seo"],
-      tools: ["website-cost", "seo-meta", "palette"],
       costFactors: [
         { name: "Page count and content structure", desc: "A one-page launch site and a company site with many sections are different sizes of work; each page type is designed on its own." },
         { name: "Level of motion and interaction", desc: "Scroll-driven video, a 3D scene or custom transitions take more design and testing than a quiet site." },
@@ -672,7 +660,6 @@ const en: Services = {
       guides: ["website-cost"],
       updated: "2026-12-19",
       topics: ["web-dev", "webgl", "3d", "coding"],
-      tools: ["website-cost", "seo-meta"],
       costFactors: [
         { name: "Type of product", desc: "A marketing site, a platform with accounts and a mobile app are very different sizes of work." },
         { name: "3D and shader work", desc: "Custom 3D scenes, particle systems and shaders need modelling, optimisation and device testing." },
@@ -712,7 +699,6 @@ const en: Services = {
       terms: ["graphic designer", "designer", "brand identity design", "logo designer", "art director", "creative director"],
       updated: "2026-12-19",
       topics: ["graphic-design", "branding", "color", "social-media"],
-      tools: ["palette", "image-prompt", "caption"],
       costFactors: [
         { name: "Scope of the identity", desc: "A logo alone and a full identity system with palette, type and imagery are not the same job." },
         { name: "Places it has to work", desc: "Every medium the identity is carried into (site, posts, print, film) needs its own adaptation." },
@@ -750,7 +736,6 @@ const en: Services = {
       terms: ["UI/UX designer", "product designer", "interface design", "mobile app design", "UX design"],
       updated: "2026-12-19",
       topics: ["ui-ux", "web-design", "coding"],
-      tools: ["palette", "website-cost"],
       costFactors: [
         { name: "Screens and flows", desc: "The number of screens and separate user flows sets the size of the design work directly." },
         { name: "Platform", desc: "Web, iOS and Android each bring their own conventions and screen sizes; more platforms mean more work." },
@@ -787,7 +772,6 @@ const en: Services = {
       terms: ["motion designer", "motion graphics", "3D designer", "3D visualization", "web animation"],
       updated: "2026-12-19",
       topics: ["motion", "3d", "logo-animation", "ai-video"],
-      tools: ["camera-moves", "video-prompt", "aspect-ratio"],
       costFactors: [
         { name: "Length and scene count", desc: "A short logo animation and a multi-scene explainer film are different sizes of work." },
         { name: "2D or 3D", desc: "3D scenes need modelling, lighting and rendering, which takes more work than 2D motion graphics." },
@@ -841,7 +825,6 @@ const en: Services = {
       guides: ["website-cost", "interactive-website"],
       updated: "2026-12-19",
       topics: ["real-estate", "web-design", "architecture", "ai-video"],
-      tools: ["website-cost", "video-cost", "seo-meta"],
       costFactors: [
         { name: "Type of site", desc: "A launch site for one development, a developer site with several projects and a filterable portfolio are different sizes of work." },
         { name: "Projects and unit types", desc: "More blocks, unit types, plans and visuals mean more content to place and to check." },

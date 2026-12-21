@@ -36,29 +36,7 @@ type Base = {
   status: Status;
 };
 
-// ── Free tools ────────────────────────────────────────────────────────────
-export const TOOL_CATEGORIES = ["video", "image", "social", "seo", "design", "planning"] as const;
-export type ToolCategory = (typeof TOOL_CATEGORIES)[number];
 export type CtaKind = "film" | "web" | "agent" | "brand" | "general";
-
-export type ToolEntry = Base & {
-  category: ToolCategory;
-  lead: L<string>; // one or two sentences under the h1
-  // How results are produced, said plainly on the page: every tool runs in
-  // the browser from templates and maths, and none calls a model.
-  engine: "rules";
-  engineNote: L<string>;
-  steps: L<string[]>; // how to use it
-  useCases: L<{ name: string; desc: string }[]>;
-  faq: L<Faq[]>;
-  related: string[]; // tool keys
-  promptCategories: PromptCategory[]; // prompt library categories worth linking
-  cta: CtaKind;
-  featured?: number; // editor's order on the hub (lower first); not a usage figure
-  embeddable?: boolean; // gets an /embed view and a copyable iframe snippet
-  applicationCategory: string; // schema.org SoftwareApplication category
-  sources?: Source[];
-};
 
 // ── Prompt library ────────────────────────────────────────────────────────
 export const PROMPT_CATEGORIES = [
@@ -78,8 +56,6 @@ export type PromptEntry = Base & {
   settings: { label: L<string>; value: L<string> }[]; // suggested settings
   variables: { name: string; hint: L<string> }[]; // [BRACKETED] parts to swap
   tips: L<string[]>;
-  // Opens the video prompt generator with these fields filled (see components/tools/video-prompt).
-  generator?: Record<string, string | number | boolean | string[]>;
   // Real output only: a file in /public produced with this prompt. Never a stand-in.
   media?: { src: string; poster?: string; kind: "image" | "video"; credit: L<string> };
   featured?: number; // editor's pick order; not a usage figure

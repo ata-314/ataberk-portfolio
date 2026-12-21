@@ -1,28 +1,12 @@
 import type { Locale } from "@/lib/i18n";
-import type { AiCategory, CtaKind, L, PromptCategory, ResourceKind, ToolCategory } from "@/content/hub/types";
+import type { AiCategory, CtaKind, L, PromptCategory, ResourceKind } from "@/content/hub/types";
 
 // Words of the platform sections: hub titles and leads, category names, the
 // shared labels of their pages, and the contextual closing lines.
 
 type Hub = { name: string; title: string; description: string; h1: string; lead: string };
 
-export const hubs: Record<"tools" | "templates" | "prompts" | "aiTools" | "compare" | "resources" | "links", L<Hub>> = {
-  tools: {
-    tr: {
-      name: "Araçlar",
-      title: "Ücretsiz Yapay Zekâ ve Tasarım Araçları | ATABERX Tools",
-      description: "Üyeliksiz, ücretsiz araçlar: AI video ve görsel prompt oluşturucu, kamera hareketi, Reels hook, SEO başlık, renk paleti, maliyet ve oran hesaplayıcılar.",
-      h1: "Araçlar",
-      lead: "Video, görsel, sosyal medya ve web işlerinde her gün kullandığım hesapları ve prompt kalıplarını araca çevirdim. Hepsi ücretsiz, üyelik istemiyor.",
-    },
-    en: {
-      name: "Tools",
-      title: "Free AI and Design Tools | ATABERX Tools",
-      description: "Free tools, no sign-up: AI video and image prompt generators, camera moves, Reels hooks, SEO titles, colour palettes, cost and aspect ratio calculators.",
-      h1: "Tools",
-      lead: "The calculations and prompt patterns I use every day for video, images, social and web work, turned into tools. All free, none asks you to sign up.",
-    },
-  },
+export const hubs: Record<"templates" | "prompts" | "aiTools" | "compare" | "resources" | "links", L<Hub>> = {
   templates: {
     tr: {
       name: "Web Sitesi Şablonları",
@@ -121,15 +105,6 @@ export const hubs: Record<"tools" | "templates" | "prompts" | "aiTools" | "compa
   },
 };
 
-export const toolCategories: Record<ToolCategory, L<string>> = {
-  video: { tr: "Video", en: "Video" },
-  image: { tr: "Görsel", en: "Image" },
-  social: { tr: "Sosyal medya", en: "Social media" },
-  seo: { tr: "SEO", en: "SEO" },
-  design: { tr: "Tasarım", en: "Design" },
-  planning: { tr: "Planlama", en: "Planning" },
-};
-
 export const promptCategories: Record<PromptCategory, L<string>> = {
   "ai-video": { tr: "AI Video", en: "AI Video" },
   "ai-image": { tr: "AI Görsel", en: "AI Image" },
@@ -196,10 +171,10 @@ type Labels = {
   home: string; search: string; searchPlaceholder: string; all: string; featured: string; newest: string; az: string; sort: string;
   favorites: string; recent: string; noResults: string; clearFilters: string; count: (n: number) => string;
   favAdd: string; favRemove: string; share: string; shared: string; copy: string; copied: string; open: string;
-  howTo: string; useCases: string; howItWorks: string; faq: string; relatedTools: string; relatedPrompts: string; relatedArticles: string;
+  howTo: string; useCases: string; howItWorks: string; faq: string; relatedPrompts: string; relatedArticles: string;
   relatedServices: string; relatedWork: string; relatedAi: string; relatedResources: string; embed: string; embedHint: string; cite: string; citeHint: string;
   prompt: string; purpose: string; explanation: string; models: string; settings: string; variables: string; tips: string; similar: string;
-  editInGenerator: string; category: string; model: string; kindVideo: string; kindImage: string; kindText: string; output: string;
+  category: string; model: string; kindVideo: string; kindImage: string; kindText: string; output: string;
   official: string; pricing: string; features: string; platforms: string; freePlan: string; pros: string; limits: string; alternatives: string;
   firstSteps: string; checked: string; sources: string; compareWith: string; comparisons: string; maker: string; free: Record<"yes" | "trial" | "no" | "unclear", string>;
   chooseIf: (name: string) => string; answer: string; table: string; published: string; updated: string; by: string; download: string; view: string;
@@ -211,11 +186,11 @@ export const labels: L<Labels> = {
     home: "Ana sayfa", search: "Ara", searchPlaceholder: "Ara…", all: "Tümü", featured: "Öne çıkanlar", newest: "En yeni", az: "A–Z", sort: "Sırala",
     favorites: "Favoriler", recent: "Son kullanılanlar", noResults: "Bu aramaya uyan bir şey yok.", clearFilters: "Filtreleri temizle", count: (n) => `${n} sonuç`,
     favAdd: "Favorilere ekle", favRemove: "Favorilerden çıkar", share: "Paylaş", shared: "Bağlantı kopyalandı", copy: "Kopyala", copied: "Kopyalandı", open: "Aç",
-    howTo: "Nasıl kullanılır", useCases: "Ne için kullanılır", howItWorks: "Nasıl çalışır", faq: "Sık sorulanlar", relatedTools: "İlgili araçlar", relatedPrompts: "İlgili promptlar",
+    howTo: "Nasıl kullanılır", useCases: "Ne için kullanılır", howItWorks: "Nasıl çalışır", faq: "Sık sorulanlar", relatedPrompts: "İlgili promptlar",
     relatedArticles: "İlgili yazılar", relatedServices: "İlgili hizmetler", relatedWork: "Gerçek işlerden", relatedAi: "İlgili yapay zekâ araçları", relatedResources: "İlgili kaynaklar",
     embed: "Sitene ekle", embedHint: "Bu aracı kendi sayfana eklemek için kodu kopyala.", cite: "Kaynak göster", citeHint: "Bu sayfayı kaynak gösterirken kullanabileceğin bağlantı.",
     prompt: "Prompt", purpose: "Ne için", explanation: "Prompt nasıl kurulu", models: "Kullanılabilecek modeller", settings: "Önerilen ayarlar", variables: "Değiştirebileceğin yerler",
-    tips: "İpuçları", similar: "Benzer promptlar", editInGenerator: "Prompt oluşturucuda düzenle", category: "Kategori", model: "Model", kindVideo: "Video", kindImage: "Görsel", kindText: "Metin",
+    tips: "İpuçları", similar: "Benzer promptlar", category: "Kategori", model: "Model", kindVideo: "Video", kindImage: "Görsel", kindText: "Metin",
     output: "Örnek çıktı", official: "Resmi site", pricing: "Resmi fiyat sayfası", features: "Öne çıkan özellikler", platforms: "Platformlar", freePlan: "Ücretsiz plan", pros: "Güçlü yanları",
     limits: "Sınırları", alternatives: "Alternatifler", firstSteps: "İlk adımlar", checked: "Son kontrol", sources: "Kaynaklar", compareWith: "Karşılaştır", comparisons: "Karşılaştırmalar",
     maker: "Geliştiren", free: { yes: "Var", trial: "Deneme", no: "Yok", unclear: "Belirtilmemiş" }, chooseIf: (name) => `${name} şu durumda daha uygun`, answer: "Kısa cevap", table: "Karşılaştırma tablosu",
@@ -226,11 +201,11 @@ export const labels: L<Labels> = {
     home: "Home", search: "Search", searchPlaceholder: "Search…", all: "All", featured: "Featured", newest: "Newest", az: "A–Z", sort: "Sort",
     favorites: "Favourites", recent: "Recently used", noResults: "Nothing matches this search.", clearFilters: "Clear filters", count: (n) => `${n} result${n === 1 ? "" : "s"}`,
     favAdd: "Add to favourites", favRemove: "Remove from favourites", share: "Share", shared: "Link copied", copy: "Copy", copied: "Copied", open: "Open",
-    howTo: "How to use it", useCases: "What it is for", howItWorks: "How it works", faq: "Questions", relatedTools: "Related tools", relatedPrompts: "Related prompts",
+    howTo: "How to use it", useCases: "What it is for", howItWorks: "How it works", faq: "Questions", relatedPrompts: "Related prompts",
     relatedArticles: "Related articles", relatedServices: "Related services", relatedWork: "From real work", relatedAi: "Related AI tools", relatedResources: "Related resources",
     embed: "Embed on your site", embedHint: "Copy this code to place the tool on your own page.", cite: "Cite this page", citeHint: "A link you can use when citing this page.",
     prompt: "Prompt", purpose: "What it is for", explanation: "How the prompt is built", models: "Models it suits", settings: "Suggested settings", variables: "Parts you can change",
-    tips: "Tips", similar: "Similar prompts", editInGenerator: "Edit in the prompt generator", category: "Category", model: "Model", kindVideo: "Video", kindImage: "Image", kindText: "Text",
+    tips: "Tips", similar: "Similar prompts", category: "Category", model: "Model", kindVideo: "Video", kindImage: "Image", kindText: "Text",
     output: "Sample output", official: "Official site", pricing: "Official pricing page", features: "Key features", platforms: "Platforms", freePlan: "Free plan", pros: "Strengths",
     limits: "Limits", alternatives: "Alternatives", firstSteps: "First steps", checked: "Last checked", sources: "Sources", compareWith: "Compare", comparisons: "Comparisons",
     maker: "Made by", free: { yes: "Yes", trial: "Trial", no: "No", unclear: "Not stated" }, chooseIf: (name) => `Choose ${name} if`, answer: "Short answer", table: "Comparison table",

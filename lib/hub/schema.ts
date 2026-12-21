@@ -48,23 +48,4 @@ export const collectionLd = (o: { path: string; name: string; description: strin
   itemListLd(o.path, o.name, o.items),
 ];
 
-// A free tool that runs in the browser. `offers` states that it is free,
-// which the page also says in words.
-export const webAppLd = (o: { path: string; name: string; description: string; locale: Locale; category: string; published: string; updated: string }): Node => ({
-  "@type": "WebApplication",
-  "@id": `${abs(o.path)}#app`,
-  name: o.name,
-  url: abs(o.path),
-  description: o.description,
-  applicationCategory: o.category,
-  operatingSystem: "Any",
-  browserRequirements: "Requires JavaScript",
-  inLanguage: o.locale,
-  isAccessibleForFree: true,
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  creator: { "@id": PERSON_ID },
-  datePublished: o.published,
-  dateModified: o.updated,
-});
-
 export const absolute = abs;

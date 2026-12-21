@@ -44,7 +44,6 @@ const tr: Guide[] = [
     category: "client",
     status: "published",
     topics: ["ai-video", "cost", "marketing", "cinematic"],
-    tools: ["video-cost", "aspect-ratio"],
     prompts: ["ai-video", "cinematic"],
     keywords: [
       "yapay zeka reklam filmi fiyatları", "AI reklam filmi fiyat", "yapay zeka tanıtım filmi fiyatı", "AI video prodüksiyon fiyatları",
@@ -205,7 +204,6 @@ const tr: Guide[] = [
     category: "client",
     status: "published",
     topics: ["real-estate", "ai-video", "cost", "architecture"],
-    tools: ["video-cost", "aspect-ratio", "camera-moves"],
     prompts: ["real-estate", "architecture", "drone"],
     keywords: [
       "gayrimenkul tanıtım filmi maliyeti", "konut projesi tanıtım filmi fiyat", "emlak tanıtım filmi fiyatları", "proje tanıtım filmi maliyeti",
@@ -332,7 +330,6 @@ const tr: Guide[] = [
     category: "client",
     status: "published",
     topics: ["real-estate", "ai-video", "architecture", "marketing"],
-    tools: ["video-cost", "video-prompt", "aspect-ratio"],
     prompts: ["real-estate", "architecture", "ai-video"],
     keywords: [
       "inşaat projelerinde yapay zeka", "konut projesi reklam filmi", "yapay zeka gayrimenkul reklamı", "inşaat firması reklam videosu",
@@ -460,7 +457,6 @@ const tr: Guide[] = [
     category: "client",
     status: "published",
     topics: ["ai-video", "marketing", "cinematic", "real-estate"],
-    tools: ["video-cost", "video-prompt", "aspect-ratio"],
     prompts: ["ai-video", "cinematic", "real-estate"],
     keywords: [
       "İstanbul yapay zeka video prodüksiyon", "yapay zeka video prodüksiyon", "AI video prodüksiyon İstanbul", "yapay zeka reklam filmi İstanbul",
@@ -580,7 +576,6 @@ const tr: Guide[] = [
     category: "client",
     status: "published",
     topics: ["architecture", "ai-video", "real-estate", "camera", "cinematic"],
-    tools: ["camera-moves", "video-prompt", "image-prompt", "aspect-ratio", "video-cost"],
     prompts: ["architecture", "real-estate", "camera-moves", "drone"],
     keywords: [
       "mimari renderdan tanıtım filmi", "renderdan video oluşturma", "render animasyon yapay zeka", "mimari render video",
@@ -710,7 +705,6 @@ const en: Guide[] = [
     category: "client",
     status: "published",
     topics: ["ai-video", "cost", "marketing", "cinematic"],
-    tools: ["video-cost", "aspect-ratio"],
     prompts: ["ai-video", "cinematic"],
     keywords: [
       "AI commercial cost", "AI commercial price", "AI video production cost", "how much does an AI commercial cost",
@@ -871,7 +865,6 @@ const en: Guide[] = [
     category: "client",
     status: "published",
     topics: ["real-estate", "ai-video", "cost", "architecture"],
-    tools: ["video-cost", "aspect-ratio", "camera-moves"],
     prompts: ["real-estate", "architecture", "drone"],
     keywords: [
       "real estate promo film cost", "property development video cost", "real estate video production cost", "off-plan property film",
@@ -998,7 +991,6 @@ const en: Guide[] = [
     category: "client",
     status: "published",
     topics: ["real-estate", "ai-video", "architecture", "marketing"],
-    tools: ["video-cost", "video-prompt", "aspect-ratio"],
     prompts: ["real-estate", "architecture", "ai-video"],
     keywords: [
       "AI advertising for construction projects", "AI real estate advertising", "off-plan property marketing video", "property development commercial",
@@ -1126,7 +1118,6 @@ const en: Guide[] = [
     category: "client",
     status: "published",
     topics: ["ai-video", "marketing", "cinematic", "real-estate"],
-    tools: ["video-cost", "video-prompt", "aspect-ratio"],
     prompts: ["ai-video", "cinematic", "real-estate"],
     keywords: [
       "AI video production Istanbul", "AI video production company", "AI commercial Istanbul", "AI video producer Turkey",
@@ -1246,7 +1237,6 @@ const en: Guide[] = [
     category: "client",
     status: "published",
     topics: ["architecture", "ai-video", "real-estate", "camera", "cinematic"],
-    tools: ["camera-moves", "video-prompt", "image-prompt", "aspect-ratio", "video-cost"],
     prompts: ["architecture", "real-estate", "camera-moves", "drone"],
     keywords: [
       "promo film from architectural renders", "render to video", "architectural render animation AI", "image to video architecture",

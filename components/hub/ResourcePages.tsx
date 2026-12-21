@@ -23,7 +23,7 @@ import { ContactBlock } from "@/components/contact/ContactPage";
 import { PageHero, SubSection, Faq } from "@/components/page/PageHero";
 import { PageMotion } from "@/components/page/PageMotion";
 import { WhatsAppButton } from "@/components/contact/WhatsAppButton";
-import "@/components/tools/tools.css";
+import "@/components/hub/kit.css";
 import { Explorer, type ExplorerItem } from "./Explorer";
 import { CopyText, SharePage, TrackLink, ViewBeacon } from "./Actions";
 import { Fragment, Suspense } from "react";

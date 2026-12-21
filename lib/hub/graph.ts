@@ -16,7 +16,7 @@ import { sectionPath } from "@/lib/hub/sections";
 // feed and the SEO checks all read this, so a new entry in any registry shows
 // up everywhere at once and no page is left without a way in.
 
-export type NodeType = "article" | "tool" | "prompt" | "ai-tool" | "comparison" | "resource" | "template" | "service" | "work" | "film";
+export type NodeType = "article" | "prompt" | "ai-tool" | "comparison" | "resource" | "template" | "service" | "work" | "film";
 
 export type Node = {
   type: NodeType;

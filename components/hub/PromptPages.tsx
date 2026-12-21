@@ -13,7 +13,7 @@ import { Footer } from "@/components/sections/HomeSections";
 import { ContactBlock } from "@/components/contact/ContactPage";
 import { PageHero, SubSection } from "@/components/page/PageHero";
 import { PageMotion } from "@/components/page/PageMotion";
-import "@/components/tools/tools.css";
+import "@/components/hub/kit.css";
 import { Explorer, type ExplorerItem } from "./Explorer";
 import { CopyText, DownloadText, FavoriteButton, SharePage, ViewBeacon } from "./Actions";
 import { Newsletter } from "./Newsletter";

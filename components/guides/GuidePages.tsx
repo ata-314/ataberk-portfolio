@@ -27,7 +27,7 @@ import { labels as hubLabels } from "@/content/hub/copy";
 import { Related } from "@/components/hub/parts";
 import { CopyText, SharePage, ViewBeacon } from "@/components/hub/Actions";
 import { ReadBeacon } from "@/components/hub/ReadBeacon";
-import "@/components/tools/tools.css";
+import "@/components/hub/kit.css";
 
 // The media hub (/tr/medya, /en/media) and one page per article: plain,
 // server-rendered reading pages for people and answer engines alike, each with

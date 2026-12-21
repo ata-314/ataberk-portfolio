@@ -15,7 +15,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : "tr";
   const items = nodes(locale)
-    .filter((n) => ["article", "prompt", "tool", "comparison", "resource", "template"].includes(n.type) && n.published)
+    .filter((n) => ["article", "prompt", "comparison", "resource", "template"].includes(n.type) && n.published)
     .sort((a, b) => (b.published ?? "").localeCompare(a.published ?? "") || a.key.localeCompare(b.key))
     .slice(0, 60);
   const self = `${BASE_URL}/${locale}/rss.xml`;
