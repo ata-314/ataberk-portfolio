@@ -383,24 +383,31 @@ function studio(canvas, asset, o) {
   const R = loc("R"), proj = loc("proj"), dist = loc("dist"), shift = loc("shift");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let phase = 0, yaw = azimuth, pitch = tilt, drag = null, visible = false, raf = 0, last = 0, spin = true;
+  // Controlled mode: the page sets the pose (from scroll, say) and dragging adds an offset on top.
+  let ctl = null, oy = 0, op = 0;
+  function frame() {
+    const w = canvas.width, h = canvas.height, aspect = w/h, z = ctl && ctl.zoom || 1;
+    return {aspect, f: 1/Math.tan(fov*Math.PI/360), d: meta.radius/Math.sin(fov*Math.PI/360)/fill/Math.min(1, aspect)/z};
+  }
   function rotation() {
-    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
+    if (ctl) { yaw = (ctl.yaw ?? azimuth) + oy; pitch = (ctl.pitch ?? tilt) + op; }
+    const r = ctl && ctl.roll != null ? ctl.roll : roll;
+    const cr = Math.cos(r), sr = Math.sin(r);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     // turn about y, then tip about x, then roll about z (column major)
     const Y = [cy, 0, sy, 0, 1, 0, -sy, 0, cy], X = [1, 0, 0, 0, cp, sp, 0, -sp, cp], Z = [cr, sr, 0, -sr, cr, 0, 0, 0, 1];
     const mul = (a, b) => [0, 1, 2].flatMap(c => [0, 1, 2].map(r => a[r]*b[c*3] + a[3 + r]*b[c*3 + 1] + a[6 + r]*b[c*3 + 2]));
     return mul(Z, mul(X, Y));
   }
   function draw() {
-    const w = canvas.width, h = canvas.height, aspect = w/h;
-    const f = 1/Math.tan(fov*Math.PI/360);
-    const d = meta.radius/Math.sin(fov*Math.PI/360)/fill/Math.min(1, aspect);
+    const w = canvas.width, h = canvas.height, {aspect, f, d} = frame();
     gl.viewport(0, 0, w, h);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniformMatrix3fv(R, false, rotation());
     const near = Math.max(.05, d - 1.6*meta.radius), far = d + 1.6*meta.radius;
     gl.uniformMatrix4fv(proj, false, [f/aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near)/(near - far), -1, 0, 0, 2*far*near/(near - far), 0]);
     gl.uniform1f(dist, d);
-    gl.uniform2f(shift, 0, lift);
+    gl.uniform2f(shift, ctl && ctl.x || 0, lift + (ctl && ctl.y || 0));
     gl.drawElements(gl.TRIANGLES, indexCount, wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
   }
   function size() {
@@ -428,13 +435,13 @@ function studio(canvas, asset, o) {
   canvas.onpointerdown = e => {
     canvas.setPointerCapture(e.pointerId);
     canvas.focus({preventScroll:true});
-    drag = {x:e.clientX, y:e.clientY, yaw, pitch};
+    drag = ctl ? {x:e.clientX, y:e.clientY, yaw:oy, pitch:op} : {x:e.clientX, y:e.clientY, yaw, pitch};
     spin = false; sync();
   };
   canvas.onpointermove = e => {
     if (!drag) return;
-    yaw = drag.yaw - (e.clientX - drag.x)*.012;
-    pitch = Math.max(-1.3, Math.min(1.3, drag.pitch + (e.clientY - drag.y)*.007));
+    const a = drag.yaw - (e.clientX - drag.x)*.012, b = Math.max(-1.3, Math.min(1.3, drag.pitch + (e.clientY - drag.y)*.007));
+    if (ctl) { oy = a; op = b; } else { yaw = a; pitch = b; }
     draw();
   };
   canvas.onlostpointercapture = () => { drag = null; sync(); };
@@ -452,7 +459,7 @@ function studio(canvas, asset, o) {
   reduce.addEventListener("change", sync);
   canvas.addEventListener("webglcontextlost", () => { spin = false; sync(); canvas.dispatchEvent(new Event("fallback")); });
   // The page hands in the printed label or the monitor picture; variant is kept for the old signature.
-  return (image, variant, reset = true) => {
+  const render = (image, variant, reset = true) => {
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, labelTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
@@ -461,6 +468,18 @@ function studio(canvas, asset, o) {
     if (reset) { phase = 0; yaw = azimuth; pitch = tilt; spin = true; }
     size(); sync();
   };
+  // pose({yaw, pitch, roll, x, y, zoom}) takes over from the idle drift; x and y are in clip space.
+  render.pose = o => { ctl = {...ctl, ...o}; spin = false; sync(); draw(); };
+  render.release = () => { oy = op = 0; draw(); };
+  // project([x, y, z]) gives the CSS pixel position of a model point, for labels drawn over the canvas.
+  render.project = p => {
+    const m = rotation(), {aspect, f, d} = frame();
+    const v = [0, 1, 2].map(r => m[r]*p[0] + m[3 + r]*p[1] + m[6 + r]*p[2]);
+    const z = v[2] - d, sx = ctl && ctl.x || 0, sy = lift + (ctl && ctl.y || 0);
+    return [(f/aspect*v[0]/-z + sx + 1)/2*canvas.clientWidth, (1 - f*v[1]/-z - sy)/2*canvas.clientHeight, -z];
+  };
+  render.ready = ready;
+  return render;
 }
 
 const rig=$('#rig'),mode=$('#mode');

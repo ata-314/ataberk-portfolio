@@ -6,183 +6,504 @@
 <title>Zesto — {{Meyveli soda||Fruit soda}}</title>
 <!--fonts: anybody onest-->
 <style>
-:root { --accent: #ff5a23; --ink:#251910; --paper:#fff8e9; --tone:#b2260c }
+:root { --accent: #ff5a23; --ink:#21150d; --paper:#fff8e9; --tone:#b2260c; --chip:#f45f23; --ease:cubic-bezier(.22,.8,.2,1) }
 *{box-sizing:border-box;margin:0}
-body{background:var(--paper);color:var(--ink);font:500 16px/1.45 Onest,sans-serif}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font:450 16px/1.5 Onest,sans-serif;overflow-x:clip}
 button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:0;background:none;padding:0}
-button:disabled{opacity:.38;cursor:default}
-header,footer,nav,.line,.actions,.steps,.total,.brand,.tabs{display:flex;align-items:center;justify-content:space-between;gap:18px}
-header,footer{padding:20px 4vw}
-header{border-bottom:1px solid #25191030}
-.brand{font:950 40px/.95 Anybody,sans-serif;letter-spacing:-.085em;gap:5px;overflow-wrap:anywhere;max-width:47%;transform:skew(-9deg)}
-.brand:after{content:'®';font:14px Onest;align-self:flex-start}
-.pill{display:inline-flex;justify-content:center;align-items:center;gap:26px;border-radius:44px;background:var(--ink);color:var(--paper);padding:15px 24px;font-weight:650;transition:transform .25s}
-.pill:hover{transform:translateY(-3px)}
-nav{gap:3vw;font-size:15px}
-nav a:hover,.link:hover{text-decoration:underline}
-header .pill{padding:11px 19px;gap:12px;font-size:14px}
-.count{background:var(--accent);color:var(--on-accent);border-radius:50%;width:24px;line-height:24px;text-align:center}
-main{display:grid;grid-template-columns:44% 56%;min-height:max(630px,calc(100svh - 87px))}
-figure{overflow:hidden;position:relative;isolation:isolate;background:var(--tone)}
-img{width:100%;height:100%;object-fit:cover;display:block}
-figure img{position:absolute;inset:0;opacity:0;transition:opacity .6s,transform .9s cubic-bezier(.22,.65,.27,1);transform:scale(1.09)}
-figure img.active{opacity:1;transform:scale(1)}
-.actions{position:absolute;bottom:26px;right:26px;gap:8px;color:white}
-.actions span{margin-right:10px;font-size:14px;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000}
-.actions button,.steps button{background:var(--paper);color:var(--ink);width:48px;height:48px;border-radius:50%;font-size:22px}
-.actions button:hover,.steps button:enabled:hover{background:var(--ink);color:white}
-.copy{padding:5vw 3vw 4vw 4vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-small{font:700 12px/1.4 Onest,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-small:before{content:'';display:inline-block;width:.75em;height:.75em;background:var(--tone);border-radius:50%;margin-right:10px}
-h1,h2{font:820 clamp(58px,7.6vw,164px)/.86 Anybody,sans-serif;font-stretch:72%;letter-spacing:0em;text-transform:uppercase;color:var(--tone);margin:32px 0 20px}
-p{max-width:36ch;text-wrap:pretty}
-.tabs{margin:32px 0;gap:12px}
-.tabs button{padding:5px;border:1.5px solid transparent;border-radius:50%}
-.tabs span{display:block;width:36px;height:36px;background:var(--chip);border-radius:50%}
-.tabs button[aria-pressed=true]{border-color:var(--ink)}
-.link{font-size:14px;border-bottom:1px solid;margin-top:20px}
-#pack{padding:8vw 4vw;background:#f1e8d4;display:grid;grid-template-columns:1fr 1.16fr;gap:6vw}
-h2{font-size:6.9vw;color:inherit}
-.line{padding:18px 0;border-top:1px solid #25191044}
-.line img{width:80px;aspect-ratio:1;height:auto;border-radius:12px}
-.line b{margin-right:auto;line-height:1.12;font-size:20px}
-.steps{gap:12px;font-variant-numeric:tabular-nums}
-.steps button{width:44px;height:44px}
-.total{padding:26px 0;border-top:1px solid}
-.total .pill,dialog .pill{background:var(--accent);color:var(--on-accent)}
-#pack p{margin:16px 0}
-#pack .link{margin:0}
-dialog{background:var(--paper);color:inherit;border:0;padding:36px;margin:auto;width:min(92%,500px);border-radius:20px}
-dialog::backdrop{background:#170e0799}
-dialog p{white-space:pre-line;margin:24px 0;line-height:1.7}
-h3{font:800 31px/1 Anybody;letter-spacing:-.05em}
-@media(max-width:900px){nav{display:none}.copy{padding-right:4vw}#pack{grid-template-columns:1fr}h1{font-size:7.4vw}.total .pill{padding:14px} }
-@media(max-width:700px){
- header{padding:14px 5vw}.brand{font-size:33px}header .pill{padding:9px 14px}
- main{display:flex;flex-direction:column;min-height:0}figure{order:-1;height:clamp(270px,44svh,480px)}
- .actions{bottom:14px;right:14px}.actions button{width:42px;height:42px}
- .copy{padding:30px 5vw 48px}h1,h2{font-size:14.4vw;margin:20px 0 12px}
- .tabs{margin:20px 0}.tabs span{width:32px;height:32px}
- #pack{padding:56px 5vw}.line{gap:10px}.line img{width:17vw}.line b{font-size:15px}.steps{gap:6px}.total{gap:8px;font-size:14px}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%}
+.wordmark{font-family:Anybody,sans-serif;font-weight:900;line-height:.8;font-stretch:82%;letter-spacing:-.06em;text-transform:uppercase;font-style:italic}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:14px;border-radius:99px;background:var(--ink);color:var(--paper);padding:16px 24px;font-weight:600;transition:transform .4s var(--ease),background .3s}
+.pill:enabled:hover{transform:translateY(-2px)}
+.pill i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:14px;transition:transform .5s var(--ease)}
+.pill:enabled:hover i{transform:rotate(90deg)}
+.link{border-bottom:1px solid currentColor;padding-bottom:2px;font-size:14px}
+.kicker{font-size:14px;font-weight:600;color:var(--tone)}
+
+[data-split] [data-brand]{display:none!important}
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:var(--tone);color:var(--paper);display:grid;place-items:center;overflow:hidden}
+#intro .wordmark{font-size:min(27vw,46vh);display:flex;overflow:hidden;padding:.08em .12em}
+#intro .wordmark span{display:inline-block;transform:translateY(110%);animation:rise .9s var(--ease) forwards}
+#intro output{position:absolute;right:4vw;bottom:3vh;font:800 clamp(40px,7vw,110px)/1 Anybody;font-stretch:70%;font-variant-numeric:tabular-nums}
+#intro p{position:absolute;left:4vw;bottom:4vh;font-size:14px;opacity:.8}
+#intro.out{transition:clip-path 1s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 100% 0)}
+@keyframes rise{to{transform:none} }
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 3vw;color:var(--hd,var(--paper));transition:color .4s,background .4s}
+header.solid{--hd:var(--ink);background:#fff8e9e0;backdrop-filter:blur(14px)}
+.brand{font-size:38px;justify-self:start;display:flex;gap:2px;max-width:100%;overflow:hidden;padding-right:.1em}
+.brand:after{content:'®';font:600 12px Onest;font-style:normal;letter-spacing:0}
+header nav{display:flex;gap:4px;background:#ffffff1f;border:1px solid #ffffff2e;padding:5px;border-radius:99px;backdrop-filter:blur(10px)}
+header.solid nav{background:#21150d0a;border-color:#21150d14}
+header nav a{padding:8px 16px;border-radius:99px;font-size:14px;font-weight:550;transition:background .3s}
+header nav a:hover{background:#ffffff2e}
+header.solid nav a:hover{background:#21150d12}
+#bag{justify-self:end;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;padding:6px 6px 6px 18px;border-radius:99px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px #21150d14}
+#bag b{min-width:30px;height:30px;border-radius:99px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+#bag.bump b{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.35)} }
+
+/* stage */
+#stage{height:560vh;position:relative}
+#story-anchor{position:absolute;top:150vh}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.bg,.wipe{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse 70% 80% at 50% 55%,var(--chip),var(--tone) 75%)}
+.wipe{background:none;pointer-events:none}
+.paperfade{position:absolute;inset:0;background:var(--paper);z-index:-3;opacity:0}
+.rows{position:absolute;inset:0;z-index:-2;display:grid;align-content:center;gap:2vh;pointer-events:none;color:var(--paper)}
+.rows div{display:flex;gap:4vw;white-space:nowrap;font-size:clamp(120px,21vw,400px);will-change:transform}
+.rows .wordmark{padding-right:.1em}
+.rows div:nth-child(odd) .wordmark{color:transparent;-webkit-text-stroke:1.5px #fff8e980}
+#fizz,#can{position:absolute;inset:0;width:100%;height:100%}
+#fizz{z-index:-1;pointer-events:none}
+#can{touch-action:pan-y;outline:none}
+@media(pointer:fine){#can{cursor:none} }
+#fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.cursor{position:fixed;left:0;top:0;z-index:30;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-size:13px;font-weight:650;pointer-events:none;scale:0;transition:scale .35s var(--ease)}
+.cursor.on{scale:1}
+.hero{position:absolute;inset:auto 3vw 4vh;display:flex;justify-content:space-between;align-items:end;gap:4vw;color:var(--paper);pointer-events:none}
+.hero>*{pointer-events:auto}
+.eyebrow{font-size:14px;font-weight:550;opacity:.85;display:flex;gap:10px;align-items:center}
+.eyebrow:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--paper)}
+h1{font-size:clamp(64px,9.2vw,176px);margin:18px 0 18px -.04em}
+h1 span{display:block;overflow:hidden;padding:0 .1em .04em 0}
+h1 b{display:block;font-weight:inherit}
+.hero p{max-width:34ch;font-size:17px;opacity:.92}
+.picker{display:grid;gap:4px;min-width:min(360px,32vw)}
+.picker button{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;text-align:left;font-weight:550;transition:background .3s,color .3s}
+.picker button:hover{background:#ffffff1c}
+.picker button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.picker button:not(.pill) span{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px #fff8e9cc;flex:none}
+.picker em{margin-left:auto;font-style:normal;font-size:13px;opacity:.55}
+.picker .pill{margin-top:10px;justify-content:space-between;background:var(--ink);color:var(--paper)}
+.picker .pill:hover{background:var(--ink)}
+.chapter{position:absolute;left:6vw;top:50%;width:min(520px,38vw);margin-top:-190px;opacity:0;pointer-events:none}
+.chapter h2{font-size:clamp(56px,7vw,132px);color:var(--tone);margin:14px 0 22px}
+.chapter p{font-size:19px;max-width:36ch;text-wrap:pretty}
+.stat{margin-top:34px;padding-top:20px;border-top:1px solid #21150d30;display:flex;gap:18px;align-items:baseline}
+.stat b{font:800 clamp(44px,4.4vw,80px)/1 Anybody;font-stretch:70%;color:var(--tone)}
+#parts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;overflow:visible}
+#parts path{fill:none;stroke:var(--ink);stroke-width:1.2}
+#parts circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.part{position:absolute;left:0;top:0;width:220px;font-size:14px;line-height:1.35;opacity:0}
+.part b{display:block;font:800 22px/1.05 Anybody;font-stretch:80%;margin-bottom:4px;color:var(--tone)}
+.part.left{text-align:right}
+#anatomy{position:absolute;left:6vw;top:18vh;opacity:0}
+#anatomy h2{font-size:clamp(44px,5.4vw,104px);color:var(--tone);margin-top:10px}
+.progress{position:absolute;left:3vw;right:3vw;bottom:18px;height:2px;background:#21150d1a;opacity:0}
+.progress i{display:block;height:100%;background:var(--tone);transform-origin:left;transform:scaleX(0)}
+
+/* flavours */
+#flavours{position:relative;background:var(--ink);color:var(--paper)}
+#flavours .sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;gap:2vw;padding:0 3vw;will-change:transform}
+.intro{flex:0 0 min(460px,34vw);align-self:center;padding-right:3vw}
+.intro h2{font-size:clamp(52px,6vw,118px);margin:16px 0 24px}
+.intro p{opacity:.75;max-width:32ch}
+.panel{flex:0 0 min(64vw,1100px);height:min(78svh,720px);border-radius:22px;overflow:hidden;position:relative;color:var(--paper);background:var(--t)}
+.panel img{position:absolute;inset:0;width:118%;max-width:none;height:100%;object-fit:cover;will-change:transform}
+.panel:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,#000000a0)}
+.panel .copy{position:absolute;inset:auto 3vw 3vw;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.panel h3{font-size:clamp(56px,7.4vw,140px)}
+.panel p{max-width:30ch;margin-top:14px;opacity:.9}
+.acts{display:flex;flex-direction:column;align-items:end;gap:16px;flex:none}
+.panel .pill{background:var(--paper);color:var(--ink)}
+.rail{position:absolute;left:3vw;right:3vw;bottom:4vh;height:2px;background:#fff8e926}
+.rail i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+
+/* ribbons */
+#ribbons{height:46vh;min-height:300px;position:relative;overflow:hidden;background:var(--paper);display:grid;place-items:center}
+.band{position:absolute;left:-10vw;right:-10vw;padding:2.2vh 0;display:flex;white-space:nowrap;font-size:clamp(44px,6vw,110px);overflow:hidden}
+.band div{display:flex;flex:none;will-change:transform}
+.band span{display:flex;gap:.45em;align-items:center;padding-right:.45em}
+.band span:after{content:'✺';font-style:normal;font-size:.5em}
+.band.a{background:var(--accent);color:var(--on-accent);rotate:-4deg;z-index:1}
+.band.b{background:var(--ink);color:var(--paper);rotate:3deg}
+
+/* pack */
+#pack{padding:16vh 3vw 14vh;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+#pack h2{font-size:clamp(60px,7vw,140px);margin:16px 0 22px;color:var(--tone)}
+#pack>div>p{max-width:36ch;font-size:18px}
+.crate{margin-top:6vh;position:relative;padding:28px 28px 0;border-radius:18px 18px 8px 8px;background:linear-gradient(#ecdcbc,#dcc69c);box-shadow:inset 0 2px 0 #fff6,0 40px 60px -30px #5a3a1466}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:230px;align-items:end}
+.slot{height:100%;display:flex;align-items:end;justify-content:center;border-radius:12px 12px 0 0;background:linear-gradient(#21150d08,#21150d1c)}
+.slot svg{width:82%;height:auto;filter:drop-shadow(0 8px 6px #3b210c44)}
+.slot svg.drop{animation:drop .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes drop{from{transform:translateY(-140%) rotate(-12deg);opacity:0} }
+.front{margin:0 -28px;padding:20px 28px;background:#c9ad7a;border-radius:0 0 8px 8px;display:flex;justify-content:space-between;align-items:center;color:#4a2f12;box-shadow:inset 0 3px 6px #5a3a1433}
+.front .wordmark{font-size:40px;padding-right:.1em}
+.line{display:flex;align-items:center;gap:18px;padding:16px 0;border-top:1px solid #21150d26}
+.line img{width:72px;height:72px;object-fit:cover;border-radius:14px}
+.line b{margin-right:auto;font:800 26px/1 Anybody;font-stretch:80%;text-transform:uppercase}
+.steps{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;font-weight:600}
+.steps button{width:44px;height:44px;border-radius:50%;border:1.5px solid #21150d33;font-size:20px;transition:background .25s,color .25s,border-color .25s}
+.steps button:enabled:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.steps span{min-width:20px;text-align:center}
+.total{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-top:1.5px solid var(--ink)}
+.total output{font:800 30px/1 Anybody;font-stretch:70%}
+.total .pill{background:var(--accent);color:var(--on-accent)}
+.total .pill i{background:var(--on-accent);color:var(--accent)}
+.note{font-size:13px;opacity:.6;margin-top:6px}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);padding:12vh 3vw 4vh;overflow:hidden}
+.cols{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:15px}
+.cols div{display:grid;gap:6px;align-content:start}
+.cols small{opacity:.5;font-size:13px}
+.cols a:hover{text-decoration:underline}
+.giant{display:flex;justify-content:center;margin-top:10vh;overflow:hidden;padding-bottom:.02em}
+.giant .wordmark{display:flex;font-size:10vw;padding-right:.1em}
+.giant .wordmark span{display:inline-block;transform:translateY(100%);transition:transform 1.1s var(--ease)}
+.giant.in .wordmark span{transform:none}
+.legal{display:flex;justify-content:space-between;gap:20px;margin-top:3vh;font-size:13px;opacity:.55}
+
+dialog{background:var(--paper);color:inherit;border:0;padding:36px;margin:auto;width:min(92%,480px);border-radius:22px}
+dialog::backdrop{background:#170e07a6;backdrop-filter:blur(4px)}
+dialog h3{font-size:40px;color:var(--tone);padding-right:.1em}
+dialog p{white-space:pre-line;margin:20px 0 26px;line-height:1.7}
+
+@media(max-width:860px){
+ header{grid-template-columns:1fr auto;padding:14px 5vw}header nav{display:none}.brand{font-size:30px}
+ #stage{height:480vh}
+ .hero{flex-direction:column;align-items:stretch;inset:auto 5vw 3vh;gap:12px}
+ h1{font-size:15vw;margin:8px 0 0}.hero p{display:none}
+ .picker{min-width:0;grid-template-columns:repeat(3,1fr)}.picker button{flex-direction:column;gap:6px;font-size:13px;padding:10px 4px;text-align:center;line-height:1.2}.picker em{display:none}
+ .picker .pill{grid-column:1/-1;margin-top:4px;flex-direction:row;justify-content:space-between;padding:15px 22px;font-size:15px}
+ .chapter{left:5vw;right:5vw;width:auto;top:auto;bottom:5vh;margin:0}.chapter h2{font-size:14vw;margin:8px 0 12px}.chapter p{font-size:16px}.stat{margin-top:16px;padding-top:14px}
+ #anatomy{left:5vw;top:11vh}#anatomy h2{font-size:12vw}.part{width:120px;font-size:12px}.part b{font-size:16px}
+ #flavours .sticky{position:static;height:auto;display:block;padding:14vh 0 10vh}
+ .track{flex-direction:column;gap:18px;padding:0 5vw;transform:none!important}.intro{flex:auto;padding:0 0 20px}
+ .panel{flex:auto;height:76svh}.panel img{width:100%;transform:none!important}.panel .copy{flex-direction:column;align-items:start;inset:auto 6vw 6vw}.acts{align-items:center;flex-direction:row}
+ .rail{display:none}
+ #pack{grid-template-columns:1fr;padding:12vh 5vw}.slots{height:150px;gap:6px}.crate{padding:16px 16px 0}.front{margin:0 -16px;padding:14px 16px}.front .wordmark{font-size:28px}
+ .line img{width:56px;height:56px}.line b{font-size:19px}.steps button{width:40px;height:40px}
+ .total{flex-wrap:wrap}.total .pill{width:100%;justify-content:center}
+ .cols{display:grid;grid-template-columns:1fr 1fr}
 }
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth} }
-@media(prefers-reduced-motion:reduce){*{transition:none!important} }
-
-#model{position:absolute;top:20px;left:20px;background:#211307c9;color:white;border:1px solid #fff7;border-radius:44px;padding:12px 18px;font-size:14px;backdrop-filter:blur(12px)}
-#model[aria-pressed=true]{background:var(--paper);color:var(--ink)}
-#model[aria-pressed=true] .off,#model[aria-pressed=false] .on{display:none}
-#can{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;filter:drop-shadow(16px 32px 20px #18090044)}
-#can:active{cursor:grabbing}
-figure.model{background:radial-gradient(ellipse at 43% 37%,var(--chip),var(--tone) 78%)}
-figure.model img{opacity:0;transform:scale(1.16)}
-#hint{display:none;position:absolute;left:24px;bottom:40px;color:white;font-size:14px}
-.model #hint{display:block}
-@media(max-width:700px){#model{left:13px;top:13px;padding:10px 13px}#hint{bottom:26px;left:12px;font-size:11px}.model .actions span{display:none} }
-
-#typewheel{position:absolute;inset:0;display:none;align-content:center;justify-items:center;pointer-events:none;overflow:hidden}
-.model #typewheel{display:grid}
-#typewheel span{font:900 20vw/.78 Anybody,sans-serif;letter-spacing:-.07em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px #fff9}
-#typewheel span:nth-child(2){color:#fff4d8;-webkit-text-stroke:0}
-figure.model{background:radial-gradient(ellipse at 53% 48%,var(--chip),var(--tone) 82%)}
-#can{touch-action:pan-y;filter:drop-shadow(20px 23px 16px #31080659)}
-#hint{text-shadow:0 1px 5px #0009}
-@media(max-width:700px){#typewheel span{font-size:33vw} }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.giant .wordmark span{transform:none} }
 </style>
 </head>
 <body>
-<header><a class="brand" href="#"><span data-brand>Zesto</span></a><nav><a href="#fruit">{{Aromalar||Flavours}}</a><a href="#pack">{{Karışık paket||Mix a pack}}</a></nav><a class="pill" href="#pack">{{Paketim||My pack}} <span class="count">0</span></a></header>
-<main id="fruit">
-<div class="copy">
-<small>{{Meyveli soda||Sparkling soda}} &nbsp; / &nbsp; 330 ml</small>
-<div aria-live="polite"><h1></h1><p></p></div>
-<div class="tabs" role="group" aria-label="{{Aromalar||Flavours}}"></div>
-<button class="pill" id="add">{{Pakete ekle||Add to pack}} <span>＋</span></button>
-<button class="link" id="note">{{İçindekiler||Ingredients}}</button>
+<div id="intro" aria-hidden="true"><div class="wordmark" data-split><span data-brand>Zesto</span></div><output>00</output><p>{{Soğuk sıkım narenciye sodası||Cold-pressed citrus soda}}</p></div>
+<header id="top"><a class="brand wordmark" href="#stage"><span data-brand>Zesto</span></a>
+<nav aria-label="{{Ana menü||Main menu}}"><a href="#story-anchor">{{Hikâye||Story}}</a><a href="#flavours">{{Aromalar||Flavours}}</a><a href="#pack">{{Karışık paket||Mix a pack}}</a></nav>
+<a id="bag" href="#pack">{{Paketim||My pack}} <b>0</b></a></header>
+
+<main>
+<section id="stage" aria-label="{{Ürün||Product}}">
+<span id="story-anchor"></span>
+<div class="pin">
+ <div class="bg"></div><div class="wipe"></div><div class="paperfade"></div>
+ <div class="rows" aria-hidden="true"><div></div><div></div><div></div></div>
+ <canvas id="fizz" aria-hidden="true"></canvas>
+ <canvas id="can" tabindex="0" aria-label="{{Kutuyu sürükleyerek veya ok tuşlarıyla döndür||Rotate the can by dragging or with the arrow keys}}"></canvas>
+ <div class="hero">
+  <div class="copy" aria-live="polite">
+   <span class="eyebrow">{{Meyveli soda · 330 ml||Sparkling soda · 330 ml}}</span>
+   <h1 class="wordmark"><span><b></b></span><span><b></b></span></h1>
+   <p></p>
+  </div>
+  <div class="picker" role="group" aria-label="{{Aroma seç||Choose a flavour}}">
+   <button class="pill" id="add"><span class="label">{{Pakete ekle||Add to pack}}</span><i>＋</i></button>
+  </div>
+ </div>
+ <article class="chapter">
+  <span class="kicker">{{Meyve||Fruit}}</span>
+  <h2 class="wordmark">{{Soğuk<br>sıkım.||Cold<br>pressed.}}</h2>
+  <p>{{Meyveyi ısıtmadan sıkıyoruz. Kabuktaki yağ, kutuyu açtığın ana kadar taze kalıyor.||We press the fruit without heat, so the oil in the peel stays fresh until the moment you open the can.}}</p>
+  <div class="stat"><b>%12</b><span>{{gerçek meyve suyu||real fruit juice}}</span></div>
+ </article>
+ <article class="chapter">
+  <span class="kicker">{{Gaz||Fizz}}</span>
+  <h2 class="wordmark">{{İnce<br>kabarcık.||Fine<br>bubbles.}}</h2>
+  <p>{{Daha küçük kabarcık, daha yumuşak bir gaz. Bardakta uzun süre canlı kalıyor, ilk yudumda yakmıyor.||Smaller bubbles make a softer fizz. It stays lively in the glass and never stings on the first sip.}}</p>
+  <div class="stat"><b>4 g</b><span>{{şeker, kutu başına||sugar per can}}</span></div>
+ </article>
+ <div id="anatomy"><span class="kicker">{{Kutu||The can}}</span><h2 class="wordmark">{{Sonsuz<br>döngü.||Endless<br>loop.}}</h2></div>
+ <svg id="parts" aria-hidden="true"><path/><path/><path/><circle r="5"/><circle r="5"/><circle r="5"/></svg>
+ <div class="part left"><b>{{Açma halkası||Pull tab}}</b>{{Tek parmakla açılır, kutudan ayrılmaz.||Opens with one finger and stays on the can.}}</div>
+ <div class="part"><b>{{Alüminyum gövde||Aluminium body}}</b>{{Tamamı geri dönüştürülebilir.||Fully recyclable, again and again.}}</div>
+ <div class="part left"><b>{{Bombeli taban||Domed base}}</b>{{Basınca dayanır, kutu dik durur.||Holds the pressure and keeps the can upright.}}</div>
+ <div class="progress"><i></i></div>
 </div>
-<figure>
-<img class="active" src="art/soda.webp" alt="{{Kan portakallı soda||Blood orange soda}}" fetchpriority="high">
-<img src="art/lime.webp" alt="{{Misket limonlu soda||Lime soda}}">
-<img src="art/grape.webp" alt="{{Greyfurtlu soda||Grapefruit soda}}">
-<div id="typewheel" aria-hidden="true"><span data-brand>Zesto</span><span data-brand>Zesto</span><span data-brand>Zesto</span></div>
-<canvas id="can" hidden tabindex="0" aria-label="{{Kutuyu sürükleyerek veya ok tuşlarıyla döndür||Rotate the can by dragging or using arrow keys}}"></canvas>
-<button id="model" aria-pressed="false"><span class="off">⟳ {{3D incele||Explore 3D}}</span><span class="on">{{Ürün fotoğrafı||Product photo}}</span></button>
-<span id="hint">{{Sürükle ve döndür||Drag to rotate}} ↔</span>
-<div class="actions"><span>01 / 03</span><button aria-label="{{Önceki||Previous}}">←</button><button aria-label="{{Sonraki||Next}}">→</button></div>
-</figure>
-</main>
-<section id="pack">
-<div><small>6 × 330 ml</small><h2>{{Altısını da<br>sen seç.||Mix your<br>own six.}}</h2>
-<p>{{Tek aromadan altı kutu ya da her birinden ikişer tane. Karışımı tamamlayınca listeyi telefonuna kaydet.||All six of one flavour or two of each. Finish your mix and save the list to your phone.}}</p>
-<button class="link" id="balance">{{Her birinden iki tane||Two of each}}</button></div>
-<div><div id="items"></div>
-<div class="total"><output aria-live="polite"></output><button class="link" id="reset">{{Sıfırla||Reset}}</button><button class="pill" id="save">{{Listeyi kaydet||Save list}} ↓</button></div>
-<p>{{Örnek ürünler. Bu sayfadan sipariş alınmaz.||Sample products. This page does not take orders.}}</p></div>
 </section>
-<footer><span class="brand"><span data-brand>Zesto</span></span><a href="#">{{Yukarı||Top}} ↑</a></footer>
-<dialog><h3></h3><p></p><form method="dialog"><button class="pill">{{Kapat||Close}}</button></form></dialog>
+
+<section id="flavours" aria-label="{{Aromalar||Flavours}}">
+<div class="sticky"><div class="track">
+ <div class="intro"><span class="kicker" style="color:var(--accent)">{{Üç aroma||Three flavours}}</span><h2 class="wordmark">{{Kabuktan<br>gelen<br>tat.||Taste<br>from the<br>peel.}}</h2><p>{{Her aroma tek bir narenciyenin kabuğu ve suyuyla yapılıyor. Yapay aroma yok, renk meyvenin kendisinden.||Each flavour is made from the peel and juice of a single citrus. No artificial flavouring, the colour comes from the fruit.}}</p></div>
+ <article class="panel" style="--t:#b2260c"><img src="art/soda.webp" alt="{{Kan portakalı ve sodası||Blood oranges and the soda}}" loading="lazy"><div class="copy"><div><h3 class="wordmark"></h3><p></p></div><div class="acts"><button class="pill"><span>{{Pakete ekle||Add to pack}}</span><i>＋</i></button><button class="link">{{İçindekiler||Ingredients}}</button></div></div></article>
+ <article class="panel" style="--t:#265129"><img src="art/lime.webp" alt="{{Misket limonu ve sodası||Limes and the soda}}" loading="lazy"><div class="copy"><div><h3 class="wordmark"></h3><p></p></div><div class="acts"><button class="pill"><span>{{Pakete ekle||Add to pack}}</span><i>＋</i></button><button class="link">{{İçindekiler||Ingredients}}</button></div></div></article>
+ <article class="panel" style="--t:#a60c49"><img src="art/grape.webp" alt="{{Pembe greyfurt ve sodası||Pink grapefruit and the soda}}" loading="lazy"><div class="copy"><div><h3 class="wordmark"></h3><p></p></div><div class="acts"><button class="pill"><span>{{Pakete ekle||Add to pack}}</span><i>＋</i></button><button class="link">{{İçindekiler||Ingredients}}</button></div></div></article>
+</div><div class="rail"><i></i></div></div>
+</section>
+
+<section id="ribbons" aria-hidden="true">
+ <div class="band a wordmark"><div>{{<span>Buzla aç</span><span>Az şeker</span><span>Gerçek kabuk</span><span>İnce kabarcık</span>||<span>Pour over ice</span><span>Low sugar</span><span>Real peel</span><span>Fine bubbles</span>}}</div></div>
+ <div class="band b wordmark"><div>{{<span>Kan portakalı</span><span>Misket limonu</span><span>Pembe greyfurt</span>||<span>Blood orange</span><span>Fresh lime</span><span>Pink grapefruit</span>}}</div></div>
+</section>
+
+<section id="pack" aria-label="{{Karışık paket||Mix a pack}}">
+<div>
+ <span class="kicker">6 × 330 ml</span>
+ <h2 class="wordmark">{{Altısını da<br>sen seç.||Mix your<br>own six.}}</h2>
+ <p>{{Tek aromadan altı kutu ya da her birinden ikişer tane. Kasa doldukça listeni telefonuna kaydet.||Six of one flavour or two of each. Fill the crate, then save the list to your phone.}}</p>
+ <div class="crate" aria-hidden="true"><div class="slots"></div><div class="front"><span class="wordmark" data-brand>Zesto</span><span>6 × 330 ml</span></div></div>
+</div>
+<div>
+ <div id="items"></div>
+ <div class="total"><output id="sum" aria-live="polite">0 / 6</output><button class="link" id="balance">{{Her birinden iki||Two of each}}</button><button class="link" id="reset">{{Sıfırla||Reset}}</button><button class="pill" id="save" disabled>{{Listeyi kaydet||Save list}} <i>↓</i></button></div>
+ <p class="note">{{Örnek marka ve ürünler. Bu sayfadan sipariş alınmaz.||Sample brand and products. This page does not take orders.}}</p>
+</div>
+</section>
+</main>
+
+<footer>
+ <div class="cols">
+  <div><small>{{Aromalar||Flavours}}</small><a href="#flavours">{{Kan portakalı||Blood orange}}</a><a href="#flavours">{{Misket limonu||Fresh lime}}</a><a href="#flavours">{{Pembe greyfurt||Pink grapefruit}}</a></div>
+  <div><small>{{Sayfa||Page}}</small><a href="#story-anchor">{{Hikâye||Story}}</a><a href="#pack">{{Karışık paket||Mix a pack}}</a><a href="#top">{{Yukarı||Back to top}} ↑</a></div>
+  <div><small>{{Servis||Serve}}</small><span>{{Soğuk, bol buzla.||Cold, over plenty of ice.}}</span><span>{{Açtıktan sonra hemen iç.||Drink soon after opening.}}</span></div>
+ </div>
+ <div class="giant" aria-hidden="true"><div class="wordmark" data-split><span data-brand>Zesto</span></div></div>
+ <div class="legal"><span>{{Örnek marka. Gerçek bir ürün değildir.||Sample brand. Not a real product.}}</span><span>330 ml</span></div>
+</footer>
+<dialog><h3 class="wordmark"></h3><p></p><form method="dialog"><button class="pill">{{Kapat||Close}}</button></form></dialog>
+<div class="cursor" aria-hidden="true">{{Sürükle||Drag}}</div>
 <!--kit-->
 <script>
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),span=(p,a,b)=>ease(clamp((p-a)/(b-a))),mix=(a,b,t)=>a+(b-a)*t;
 const flavours=[
- ['{{Kan|portakalı||Blood|orange}}','#b2260c','#f45f23','{{İlk yudumda tatlı, bitişte hafif buruk. Kan portakalının kabuğundan gelen narenciye kokusu buzla açılıyor.||Sweet at first, with a bittersweet finish. Pour over ice to release the oils in the blood orange peel.}}','{{Kan portakalı suyu, portakal kabuğu yağı||Blood orange juice, orange peel oil}}'],
+ ['{{Kan|portakalı||Blood|orange}}','#b2260c','#f45f23','{{İlk yudumda tatlı, bitişte hafif buruk. Kabuktan gelen narenciye kokusu buzla açılıyor.||Sweet at first, with a bittersweet finish. Pour over ice to release the oils in the peel.}}','{{Kan portakalı suyu, portakal kabuğu yağı||Blood orange juice, orange peel oil}}'],
  ['{{Misket|limonu||Fresh|lime}}','#265129','#9dc73f','{{Ekşi, ferah ve keskin. İnce bir dilim salatalık ve bol buzla uzun bir bardakta dene.||Clean, sharp and tart. Try it in a tall glass with plenty of ice and a ribbon of cucumber.}}','{{Misket limonu suyu, limon kabuğu yağı||Lime juice, lemon peel oil}}'],
  ['{{Pembe|greyfurt||Pink|grapefruit}}','#a60c49','#ff8197','{{Çiçeksi bir koku, ardından greyfurtun kendine has acılığı. Bir tutam deniz tuzu ile servis et.||A floral nose followed by the distinctive bite of grapefruit. Serve with a pinch of sea salt.}}','{{Pembe greyfurt suyu, greyfurt kabuğu yağı||Pink grapefruit juice, grapefruit peel oil}}']
 ];
-let active=0;
-const qty=[0,0,0],photos=[...document.querySelectorAll('figure img')];
 const nameOf=i=>flavours[i][0].replace('|',' ');
-function select(i){
- const last=active;
- active=(i+3)%3;
- const [title,tone,,copy]=flavours[active];
- document.documentElement.style.setProperty('--tone',tone);
- $('figure').style.setProperty('--chip',flavours[active][2]);
- if(renderCan&&!can.hidden){
-   renderCan(canLabel(active),active);
-   if(last!==active&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-     can.animate([{transform:'translateY(-9%) rotate(-18deg)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.16,.9,.29,1.25)'});
-   }
- }
- $('h1').innerHTML=title.replace('|','<br>');$('.copy p').textContent=copy;
- fitHeadline();
- if(last!==active&&can.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   photos[active].animate([{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],{duration:680,easing:'cubic-bezier(.22,.7,.22,1)'});
- }
- $('.actions span').textContent='0'+(active+1)+' / 03';
- photos.forEach((img,j)=>{img.classList.toggle('active',active===j);img.setAttribute('aria-hidden',active!==j);$('.tabs').children[j].setAttribute('aria-pressed',j===active)});
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('.copy div').animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],380);
-}
-function total(){return qty.reduce((sum,n)=>sum+n,0)}
-function refresh(){
- const n=total();$('.count').textContent=n;$('output').textContent=n+' / 6';$('#save').disabled=n!==6;
- $('#add').innerHTML=n===6?'{{Paketi gör ↘||View pack ↘}}':'{{Pakete ekle||Add to pack}} <span>＋</span>';
- document.querySelectorAll('.steps').forEach((row,i)=>{
- row.children[0].disabled=qty[i]===0;row.children[1].textContent=qty[i];row.children[2].disabled=n===6;
- });
-}
-flavours.forEach((f,i)=>{
- const chip=document.createElement('button');chip.innerHTML='<span></span>';chip.style.setProperty('--chip',f[2]);
- chip.title=nameOf(i);chip.setAttribute('aria-label',nameOf(i));chip.onclick=()=>select(i);$('.tabs').append(chip);
- const row=document.createElement('div');row.className='line';
- row.innerHTML='<b>'+nameOf(i)+'</b><div class="steps"><button>−</button><span></span><button>+</button></div>';
- const thumb=photos[i].cloneNode();thumb.alt='';row.prepend(thumb);
- row.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-label',nameOf(i)+' '+b.textContent);b.onclick=()=>{qty[i]+=j?1:-1;refresh()} });
- $('#items').append(row);
-});
-$('.actions button').onclick=()=>select(active-1);$('.actions button:last-child').onclick=()=>select(active+1);
-$('#add').onclick=()=>{if(total()===6)return $('#pack').scrollIntoView();qty[active]++;refresh();if(total()<6)$('#add').textContent='{{Eklendi||Added}} ✓  '+total()+' / 6'};
-$('#balance').onclick=()=>{qty.fill(2);refresh()};$('#reset').onclick=()=>{qty.fill(0);refresh()};
-$('#note').onclick=()=>{
- $('dialog h3').textContent=nameOf(active);$('dialog p').textContent=flavours[active][4]+', {{su, şeker, karbondioksit.\n\nÖrnek içerik listesi.||water, sugar, carbon dioxide.\n\nSample ingredients.}}';$('dialog').showModal();
-};
-$('#save').onclick=()=>{
- const list=$('[data-brand]').textContent+' — 6 × 330 ml\n'+qty.map((n,i)=>n+' × '+nameOf(i)).join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([list],{type:'text/plain;charset=utf-8'}));a.download='mix.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
-};
+const brandName=()=>$('header [data-brand]').textContent;
+let active=0;const qty=[0,0,0];
 <!--scene: studio-->
 <!--scene: can-->
-select(0);refresh();
-if(!switcher.hidden)switcher.click();
+
+// Brand lettering: the rows behind the can, and the intro and footer split into letters.
+let rowW=1;
+function letters(){
+ const word=brandName();
+ $$('.rows div').forEach(row=>{
+  row.textContent='';
+  for(let k=0;k<5;k++){const s=document.createElement('span');s.className='wordmark';s.textContent=word;row.append(s)}
+ });
+ const first=$('.rows span');rowW=first.offsetWidth+parseFloat(getComputedStyle(first.parentNode).columnGap);
+ $$('[data-split]').forEach(el=>{
+  el.querySelector('[data-brand]').hidden=true;
+  el.querySelectorAll('.ch').forEach(c=>c.remove());
+  [...word].forEach((ch,k)=>{
+   const s=document.createElement('span');s.className='ch';s.textContent=ch;
+   s.style.animationDelay=s.style.transitionDelay=(.05*k)+'s';el.append(s);
+  });
+ });
+ fitGiant();
+}
+function fitGiant(){
+ const w=$('.giant .wordmark');w.style.fontSize='100px';
+ w.style.fontSize=Math.min(100*$('footer').clientWidth*.94/Math.max(1,w.scrollWidth),innerHeight*.45)+'px';
+}
+
+// Picker, headline and the flavour panels.
+flavours.forEach((f,i)=>{
+ const b=document.createElement('button');b.style.setProperty('--c',f[2]);
+ b.innerHTML='<span></span>'+nameOf(i)+'<em>0'+(i+1)+'</em>';b.onclick=()=>select(i,b);
+ $('.picker').insertBefore(b,$('#add'));
+ const panel=$$('.panel')[i];
+ panel.querySelector('h3').innerHTML=f[0].replace('|','<br>');panel.querySelector('p').textContent=f[3];
+ panel.querySelector('.pill').onclick=()=>add(i);
+ panel.querySelector('.link').onclick=()=>ingredients(i);
+});
+const chips=$$('.picker button:not(.pill)');
+function headline(){
+ const parts=flavours[active][0].split('|'),h=$$('h1 b');
+ h.forEach((x,k)=>x.textContent=parts[k]);
+ $('.hero p').textContent=flavours[active][3];
+ chips.forEach((b,j)=>b.setAttribute('aria-pressed',j===active));
+ if(!still())h.forEach((x,k)=>x.animate([{transform:'translateY(110%)'},{transform:'none'}],{duration:800,delay:k*70,easing:'cubic-bezier(.22,.8,.2,1)',fill:'backwards'}));
+}
+let spinFrom=-1e9,labelDone=true;
+function select(i,origin){
+ if(i===active)return;
+ active=i;
+ const [,tone,chip]=flavours[i],root=document.documentElement.style;
+ const swap=()=>{root.setProperty('--tone',tone);root.setProperty('--chip',chip)};
+ if(still()){swap();if(drawCan)drawCan(canLabel(i),i,false)}else{
+  const r=origin.getBoundingClientRect(),at=(r.left+r.width/2)+'px '+(r.top+r.height/2)+'px',w=$('.wipe');
+  w.style.background='radial-gradient(ellipse 70% 80% at 50% 55%,'+chip+','+tone+' 75%)';
+  w.animate([{clipPath:'circle(0px at '+at+')'},{clipPath:'circle(150% at '+at+')'}],{duration:900,easing:'cubic-bezier(.7,0,.2,1)'}).onfinish=()=>{swap();w.style.background='none'};
+  spinFrom=performance.now();labelDone=false;
+ }
+ headline();
+}
+
+// Pack: steppers, the crate and the saved list.
+const photos=$$('.panel img');
+function canSvg(i){
+ const [,tone,chip]=flavours[i];
+ return '<svg viewBox="0 0 60 128"><rect x="7" y="3" width="46" height="10" rx="4" fill="#cfd2d6"/><rect x="5" y="10" width="50" height="114" rx="8" fill="'+chip+'"/><circle cx="25" cy="50" r="15" fill="#fff3d8"/><circle cx="31" cy="80" r="17" fill="'+tone+'"/><circle cx="15" cy="104" r="9" fill="#fff3d8"/><rect x="11" y="14" width="4" height="100" fill="#fff" opacity=".35"/><rect x="5" y="114" width="50" height="10" rx="5" fill="#b9bcc2"/></svg>';
+}
+flavours.forEach((f,i)=>{
+ const row=document.createElement('div');row.className='line';
+ row.innerHTML='<b>'+nameOf(i)+'</b><div class="steps"><button>−</button><span>0</span><button>+</button></div>';
+ const t=photos[i].cloneNode();t.alt='';row.prepend(t);
+ const [minus,,plus]=row.querySelector('.steps').children;
+ minus.setAttribute('aria-label',nameOf(i)+' {{bir azalt||remove one}}');plus.setAttribute('aria-label',nameOf(i)+' {{bir ekle||add one}}');
+ minus.onclick=()=>{qty[i]--;refresh(-1)};plus.onclick=()=>add(i);
+ $('#items').append(row);
+});
+for(let k=0;k<6;k++){const s=document.createElement('div');s.className='slot';$('.slots').append(s)}
+const total=()=>qty.reduce((a,b)=>a+b,0);
+let shown=[];
+function refresh(added){
+ const n=total(),bag=$('#bag');
+ bag.querySelector('b').textContent=n;$('#sum').textContent=n+' / 6';$('#save').disabled=n!==6;
+ if(added>=0){bag.classList.remove('bump');void bag.offsetWidth;bag.classList.add('bump')}
+ $$('.steps').forEach((row,i)=>{row.children[0].disabled=!qty[i];row.children[1].textContent=qty[i];row.children[2].disabled=n===6});
+ $$('.panel .pill').forEach(b=>b.disabled=n===6);
+ $('#add .label').textContent=n===6?'{{Kasa doldu, paketi gör||Crate full, view pack}}':'{{Pakete ekle||Add to pack}}';
+ const list=qty.flatMap((q,i)=>Array(q).fill(i));
+ $$('.slot').forEach((s,k)=>{
+  if(list[k]===shown[k])return;
+  s.innerHTML=list[k]===undefined?'':canSvg(list[k]);
+  if(list[k]!==undefined&&added===list[k])s.firstChild.classList.add('drop');
+ });
+ shown=list;
+}
+function add(i){if(total()<6){qty[i]++;refresh(i)} }
+$('#add').onclick=()=>{if(total()===6)return $('#pack').scrollIntoView({behavior:still()?'auto':'smooth'});add(active)};
+$('#balance').onclick=()=>{qty.fill(2);shown=[];refresh(-1)};
+$('#reset').onclick=()=>{qty.fill(0);refresh(-1)};
+$('#save').onclick=()=>{
+ const text=brandName()+' — 6 × 330 ml\n'+qty.map((n,i)=>n+' × '+nameOf(i)).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download='mix.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+function ingredients(i){
+ $('dialog h3').textContent=nameOf(i);
+ $('dialog p').textContent=flavours[i][4]+', {{su, şeker, karbondioksit.\n\nÖrnek içerik listesi.||water, sugar, carbon dioxide.\n\nSample ingredients.}}';
+ $('dialog').showModal();
+}
+
+// Fizz: rising bubbles at three depths, on a canvas sized only when the window changes.
+const fizz=$('#fizz'),fg=fizz.getContext('2d');let bubbles=[];
+function sizeFizz(){
+ const d=Math.min(2,devicePixelRatio);fizz.width=fizz.clientWidth*d;fizz.height=fizz.clientHeight*d;fg.setTransform(d,0,0,d,0,0);
+ bubbles=Array.from({length:innerWidth<700?40:80},()=>({x:Math.random(),y:Math.random(),z:Math.random(),w:Math.random()*6.3}));
+}
+function drawFizz(t,alpha){
+ const W=fizz.clientWidth,H=fizz.clientHeight;fg.clearRect(0,0,W,H);
+ if(alpha<=.01)return;
+ fg.globalAlpha=alpha;
+ for(const b of bubbles){
+  const r=1.2+b.z*b.z*9,x=(b.x+Math.sin(t*.0012+b.w)*.008*(1+b.z))*W,y=(((b.y-t*.00004*(.4+b.z))%1+1)%1)*(H+40)-20;
+  fg.beginPath();fg.arc(x,y,r,0,7);fg.strokeStyle='rgba(255,248,233,'+(.25+.5*b.z)+')';fg.lineWidth=.6+b.z;fg.stroke();
+  fg.beginPath();fg.arc(x-r*.35,y-r*.35,r*.28,0,7);fg.fillStyle='rgba(255,255,255,'+(.4+.5*b.z)+')';fg.fill();
+ }
+ fg.globalAlpha=1;
+}
+
+// The can, posed by scroll: hero, story on the right, back to the centre for its anatomy, then away.
+const can=$('#can');let drawCan=null;
+try{drawCan=studio(can,@model(Zesto),{tilt:.12,roll:-.16,azimuth:.3,drift:0,fill:.62})}catch(e){console.warn(e)}
+if(!drawCan){can.remove();const img=photos[0].cloneNode();img.id='fallback';img.removeAttribute('loading');$('.pin').prepend(img)}
+let mx=0,my=0,smx=0,smy=0,sp=-1;
+const anchors=[[0,1.5,0],[.6,.15,0],[0,-1.46,0]];
+function stage(t){
+ const box=$('#stage').getBoundingClientRect(),run=box.height-innerHeight,target=clamp(-box.top/run);
+ sp=sp<0||still()?target:sp+(target-sp)*.14;
+ const p=sp,phone=innerWidth<860,calm=still();
+ smx+=(mx-smx)*.06;smy+=(my-smy)*.06;
+ const toStory=span(p,.1,.24),toCentre=span(p,.6,.68),out=span(p,.91,.99);
+ let spin=calm?1:clamp((t-spinFrom)/950);
+ if(spin>.45&&!labelDone&&drawCan){drawCan(canLabel(active),active,false);labelDone=true}
+ const flip=spin<1?ease(spin)*Math.PI*2:0,idle=calm?0:Math.sin(t*.0009)*.035,hero=1-toStory;
+ const x=phone?0:mix(mix(0,.42,toStory),0,toCentre);
+ const y=(phone?mix(mix(.2,.3,toStory),.1,toCentre):idle*hero+.05*hero)+out*1.7;
+ const zoom=phone?mix(mix(1.25,1.05,toStory),1.1,toCentre):mix(mix(1.12,1.04,toStory),.86,toCentre);
+ const yaw=.3+smx*.5*hero+flip+(calm?0:t*.00012*hero)+(p-.1)*Math.PI*3*(1-toCentre)+toCentre*(.5+(p-.68)*2.4);
+ if(drawCan)drawCan.pose({yaw,pitch:mix(.12+smy*.18,.06,toStory)+toCentre*.14,roll:mix(-.16+smx*.05,0,toStory),x,y,zoom});
+ $('.paperfade').style.opacity=toStory;
+ $('.rows').style.opacity=hero;
+ const off=calm?0:t*.04+p*innerWidth*1.2;
+ $$('.rows div').forEach((r,k)=>r.style.transform='translateX('+(k%2?-(rowW-off%rowW):-(off%rowW))+'px)');
+ const fade=span(p,.04,.14),h=$('.hero');
+ h.style.opacity=1-fade;h.style.transform='translateY('+(-fade*40)+'px)';h.style.visibility=p>.15?'hidden':'visible';
+ $('#top').classList.toggle('solid',p>.16&&box.bottom>innerHeight*.5||box.bottom<80);
+ $$('.chapter').forEach((c,k)=>{
+  const a=.24+k*.18,inn=span(p,a,a+.05),v=inn*(1-span(p,a+.13,a+.18));
+  c.style.opacity=v;c.style.transform='translateY('+((1-v)*(inn<1?40:-40))+'px)';c.style.pointerEvents=v>.5?'auto':'none';
+ });
+ const an=span(p,.68,.74)*(1-out),head=$('#anatomy');
+ head.style.opacity=an;head.style.transform='translateY('+(1-an)*30+'px)';
+ const bar=$('.progress');bar.style.opacity=toStory*(1-out);bar.firstChild.style.transform='scaleX('+span(p,.24,.93)+')';
+ const svg=$('#parts'),labels=$$('.part'),lines=svg.querySelectorAll('path'),dots=svg.querySelectorAll('circle');
+ svg.style.opacity=an?1:0;
+ labels.forEach((l,k)=>{
+  const v=an&&drawCan?span(an,k*.15,.55+k*.15):0;l.style.opacity=v;dots[k].style.opacity=v;
+  if(!v)return;
+  const [px,py]=drawCan.project(anchors[k]),left=l.classList.contains('left'),reach=innerWidth*(phone?.1:.12);
+  const lx=left?px-reach:px+reach,ly=py+[-26,-50,34][k],len=reach*1.6;
+  lines[k].setAttribute('d','M'+px+' '+py+'L'+(px+(lx-px)*.4)+' '+ly+'L'+lx+' '+ly);
+  lines[k].style.strokeDasharray=len;lines[k].style.strokeDashoffset=len*(1-v);
+  dots[k].setAttribute('cx',px);dots[k].setAttribute('cy',py);
+  l.style.transform='translate('+(left?lx-l.offsetWidth-14:lx+14)+'px,'+(ly-24)+'px)';
+ });
+ drawFizz(t,hero*(calm?.5:.75));
+}
+
+// Flavour track: vertical scroll moves the panels sideways, photos drift inside their frames.
+function track(){
+ const sec=$('#flavours'),tr=$('.track');
+ if(innerWidth<860){sec.style.height='';return}
+ const dist=tr.scrollWidth-innerWidth;sec.style.height=(dist+innerHeight)+'px';
+ const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ const q=clamp(-r.top/Math.max(1,dist));
+ tr.style.transform='translateX('+(-q*dist)+'px)';
+ $('.rail i').style.transform='scaleX('+q+')';
+ photos.forEach(img=>{const b=img.parentNode.getBoundingClientRect();img.style.transform='translateX('+(-((b.left+b.width/2)/innerWidth-.5)*6-8)+'%)'});
+}
+let lastY=scrollY,vel=0,shift=0;
+function ribbons(){
+ vel+=((scrollY-lastY)-vel)*.1;lastY=scrollY;
+ if(still())return;
+ shift+=.8+Math.abs(vel)*.5;
+ $$('.band div').forEach((d,k)=>{const w=d.scrollWidth/2;d.style.transform='translateX('+(k?-(w-shift%w):-(shift%w))+'px)'});
+}
+function loop(t){stage(t);track();ribbons();requestAnimationFrame(loop)}
+$$('.band div').forEach(d=>d.innerHTML+=d.innerHTML);
+
+// Pointer: parallax over the stage, and the drag cursor over the can.
+const cursor=$('.cursor');
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;cursor.style.translate=e.clientX+'px '+e.clientY+'px'});
+can.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')cursor.classList.add('on')});
+can.addEventListener('pointerleave',()=>cursor.classList.remove('on'));
+can.addEventListener('dblclick',()=>drawCan&&drawCan.release());
+new IntersectionObserver(([e])=>{if(e.isIntersecting)$('.giant').classList.add('in')},{threshold:.3}).observe($('.giant'));
+
+// Start.
+const root=document.documentElement.style;root.setProperty('--tone',flavours[0][1]);root.setProperty('--chip',flavours[0][2]);
+letters();headline();refresh(-1);sizeFizz();
+addEventListener('resize',()=>{sizeFizz();letters()});
+if(drawCan)drawCan(canLabel(0),0,false);
+requestAnimationFrame(loop);
+const intro=$('#intro');
+if(still()||!drawCan)intro.remove();
+else{
+ const counter=$('#intro output'),t0=performance.now();
+ const count=t=>{const v=clamp((t-t0)/900);counter.textContent=String(Math.round(v*100)).padStart(2,'0');if(v<1)requestAnimationFrame(count)};
+ requestAnimationFrame(count);
+ Promise.all([drawCan.ready,document.fonts.ready,new Promise(r=>setTimeout(r,1000))]).then(()=>{intro.classList.add('out');setTimeout(()=>intro.remove(),1100)});
+}
+document.fonts.ready.then(()=>{letters();if(drawCan)drawCan(canLabel(active),active,false)});
+new MutationObserver(()=>{letters();if(drawCan)drawCan(canLabel(active),active,false)}).observe($('header [data-brand]'),{childList:true,characterData:true,subtree:true});
 </script>
 </body>
 </html>
