@@ -26,10 +26,9 @@ async function test(name, fn) {
 const clip = (page) => page.evaluate(() => navigator.clipboard.readText());
 
 const sitemap = async (name) => [...(await (await fetch(`${BASE}/sitemap-${name}.xml`)).text()).matchAll(/<loc>https:\/\/www\.ataberksoylu\.com([^<]+)</g)].map((m) => m[1]);
-const toolPages = (await sitemap("tools")).filter((p) => p.split("/").length === 4);
 
 await test("every page type fits every screen width without errors", async () => {
-  const paths = ["/tr", "/en", "/tr/araclar", toolPages.find((p) => p.startsWith("/tr")), "/tr/web-sitesi-sablonlari", "/en/website-templates", (await sitemap("templates"))[2], "/tr/promptlar", (await sitemap("prompts"))[2], "/tr/yapay-zeka-araclari", "/en/ai-tools/compare", (await sitemap("ai-tools"))[2], "/tr/kaynaklar", "/tr/links", "/tr/filmler", "/en/films/piyes-levent", "/tr/medya", (await sitemap("blog"))[2], "/tr/hizmetler/web-tasarim", "/tr/about", "/tr/iletisim", "/tr/work/ala-cekmekoy"];
+  const paths = ["/tr", "/en", "/tr/web-sitesi-sablonlari", "/en/website-templates", (await sitemap("templates"))[2], "/tr/promptlar", (await sitemap("prompts"))[2], "/tr/yapay-zeka-araclari", "/en/ai-tools/compare", (await sitemap("ai-tools"))[2], "/tr/kaynaklar", "/tr/links", "/tr/filmler", "/en/films/piyes-levent", "/tr/medya", (await sitemap("blog"))[2], "/tr/hizmetler/web-tasarim", "/tr/about", "/tr/iletisim", "/tr/work/ala-cekmekoy"];
   const wrong = [];
   for (const width of [375, 390, 430, 768, 1024, 1440, 1920]) {
     const { context, page, errors } = await open(width);
@@ -139,48 +138,6 @@ await test("templates: embedded scenes, pack list, project details and expeditio
   } finally { await context.close(); }
 });
 
-await test("every tool opens, fills from an example or input and keeps its state", async () => {
-  const { context, page, errors } = await open();
-  for (const path of toolPages) {
-    await page.goto(path, { waitUntil: "load" });
-    const tool = page.locator(".tk, .tk-bench, [data-tool]").first();
-    await tool.waitFor();
-    const box = await tool.boundingBox();
-    assert.ok(box.y < 900, `${path}: the tool starts at ${Math.round(box.y)}px, below the first screen`);
-    assert.equal(await page.locator("h1").count(), 1, path);
-    assert.deepEqual(errors.splice(0), [], path);
-  }
-  await context.close();
-});
-
-await test("video generator: typing updates the prompt, copy matches, reset clears", async () => {
-  const { context, page } = await open();
-  await page.goto("/en/tools/ai-video-prompt-generator").catch(() => {});
-  const path = toolPages.find((p) => p.startsWith("/en") && p.includes("video-prompt"));
-  await page.goto(path);
-  await page.locator("textarea, input[type=text]").first().fill("a lighthouse keeper");
-  const out = page.locator(".vp-body pre, .tk-result-body pre, .tk-output pre").first();
-  await page.waitForFunction(() => [...document.querySelectorAll("pre")].some((p) => p.textContent.includes("lighthouse keeper")));
-  await page.getByRole("button", { name: /^copy/i }).first().click();
-  assert.ok((await clip(page)).includes("lighthouse keeper"));
-  assert.ok((await out.innerText()).length > 40);
-  await page.reload();
-  await page.waitForFunction(() => [...document.querySelectorAll("pre")].some((p) => p.textContent.includes("lighthouse keeper")));
-  await context.close();
-});
-
-await test("a library prompt copies and opens in the generator", async () => {
-  const { context, page } = await open();
-  const path = (await sitemap("prompts")).find((p) => p.includes("architectural-render"));
-  await page.goto(path);
-  await page.getByRole("button", { name: /copy/i }).first().click();
-  assert.ok((await clip(page)).length > 100);
-  await page.locator('a[href*="#s="]').first().click();
-  await page.waitForURL(/tools\//);
-  await page.waitForFunction(() => [...document.querySelectorAll("pre")].some((p) => p.textContent.length > 60));
-  await context.close();
-});
-
 await test("prompt library: search, category and favourites", async () => {
   const { context, page } = await open();
   await page.goto("/tr/promptlar");
@@ -198,17 +155,17 @@ await test("prompt library: search, category and favourites", async () => {
 
 await test("site search opens with the keyboard, finds and follows a result", async () => {
   const { context, page } = await open();
-  await page.goto("/tr/araclar");
+  await page.goto("/tr/promptlar");
   await page.waitForTimeout(500);
   await page.keyboard.press("ControlOrMeta+k");
   const box = page.locator(".sp-field input");
-  await box.fill("renk paleti");
+  await box.fill("gezegen atlası");
   await page.locator(".sp-row").first().waitFor();
   await page.keyboard.press("Enter");
-  await page.waitForURL(/\/tr\/araclar\/.*(renk|palet)/);
+  await page.waitForURL(/\/tr\/web-sitesi-sablonlari\/.*gezegen/);
   await page.keyboard.press("ControlOrMeta+k");
   await page.locator(".sp-field input").waitFor();
-  assert.ok(await page.getByText("renk paleti", { exact: true }).isVisible(), "recent search");
+  assert.ok(await page.getByText("gezegen atlası", { exact: true }).isVisible(), "recent search");
   await page.keyboard.press("Escape");
   await page.locator(".sp-field input").waitFor({ state: "detached" });
   await context.close();
@@ -216,7 +173,7 @@ await test("site search opens with the keyboard, finds and follows a result", as
 
 await test("resources menu works by hover and by keyboard", async () => {
   const { context, page } = await open();
-  await page.goto("/en/tools");
+  await page.goto("/en/prompts");
   await page.locator('[data-nav-id="resources"]').hover();
   await page.locator("#nav-resources a").first().waitFor();
   await page.mouse.move(700, 800);
@@ -231,10 +188,10 @@ await test("resources menu works by hover and by keyboard", async () => {
 
 await test("mobile menu reaches every section and closes", async () => {
   const { context, page } = await open(375);
-  await page.goto("/tr/araclar");
+  await page.goto("/tr/promptlar");
   await page.getByRole("button", { name: "Menü" }).click();
   const sheet = page.locator("#mobile-navigation");
-  for (const name of ["İşler", "Hizmetler", "Araçlar", "Kaynaklar", "Medya", "Hakkımda", "Prompt Library"]) assert.ok(await sheet.getByRole("link", { name, exact: true }).count(), name);
+  for (const name of ["İşler", "Hizmetler", "Kaynaklar", "Medya", "Hakkımda", "Prompt Library"]) assert.ok(await sheet.getByRole("link", { name, exact: true }).count(), name);
   await page.keyboard.press("Escape");
   await sheet.waitFor({ state: "detached" });
   await context.close();
@@ -242,7 +199,7 @@ await test("mobile menu reaches every section and closes", async () => {
 
 await test("language switch lands on the same page in the other language", async () => {
   const { context, page } = await open();
-  for (const path of [toolPages.find((p) => p.startsWith("/tr")), (await sitemap("prompts")).find((p) => /^\/tr\/promptlar\/./.test(p)), (await sitemap("blog")).find((p) => /^\/tr\/rehber\/./.test(p))]) {
+  for (const path of [(await sitemap("templates")).find((p) => /^\/tr\/web-sitesi-sablonlari\/./.test(p)), (await sitemap("prompts")).find((p) => /^\/tr\/promptlar\/./.test(p)), (await sitemap("blog")).find((p) => /^\/tr\/rehber\/./.test(p))]) {
     await page.goto(path);
     await page.waitForTimeout(500);
     const expected = new URL(await page.locator('link[hreflang="en"]').getAttribute("href")).pathname;
@@ -274,20 +231,20 @@ await test("sign-up says it is closed when no mailbox is set, and refuses bad ad
   assert.equal(res.status, 503, "start the server with SMTP_USER and DATABASE_URL empty");
 });
 
-await test("security headers, embeds, robots and unknown addresses", async () => {
+await test("security headers, retired tools, robots and unknown addresses", async () => {
   const head = async (p) => (await fetch(BASE + p)).headers;
   const page = await head("/tr");
   assert.match(page.get("content-security-policy"), /frame-ancestors 'self'/);
   assert.equal(page.get("x-content-type-options"), "nosniff");
-  const embeds = [...(await (await fetch(BASE + toolPages[0])).text()).matchAll(/\/embed\/(?:tr|en)\/[a-z0-9-]+/g)].map((m) => m[0]);
-  const embed = embeds[0] ?? "/embed/en/aspect-ratio-calculator";
-  const res = await fetch(BASE + embed);
-  assert.equal(res.status, 200, embed);
-  assert.equal(res.headers.get("content-security-policy").match(/frame-ancestors [^;]*/)[0], "frame-ancestors *");
-  assert.match(await res.text(), /noindex/);
-  assert.equal((await fetch(`${BASE}/tr/araclar/yok`)).status, 404);
+  // The free tools section is retired: its pages and embeds land on the home page.
+  for (const p of ["/tr/araclar", "/en/tools/ai-video-prompt-generator", "/embed/en/aspect-ratio-calculator"]) {
+    const res = await fetch(BASE + p, { redirect: "manual" });
+    assert.equal(res.status, 308, p);
+    assert.match(res.headers.get("location"), /\/(tr|en)$/, p);
+  }
+  assert.equal((await fetch(`${BASE}/tr/promptlar/yok`)).status, 404);
   assert.equal((await fetch(`${BASE}/tr/filmler/yok`)).status, 404);
-  for (const p of ["/llms.txt", "/llms-full.txt", "/tr/rss.xml", "/en/rss.xml", "/robots.txt", "/search-index/tr", "/og/tr/hub/tools"]) assert.equal((await fetch(BASE + p)).status, 200, p);
+  for (const p of ["/llms.txt", "/llms-full.txt", "/tr/rss.xml", "/en/rss.xml", "/robots.txt", "/search-index/tr", "/og/tr/hub/prompts"]) assert.equal((await fetch(BASE + p)).status, 200, p);
 });
 
 await browser.close();

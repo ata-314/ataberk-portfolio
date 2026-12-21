@@ -5,7 +5,6 @@ import { BASE_URL, PERSON_ID } from "@/lib/url";
 import { site } from "@/content/site";
 import { PROMPT_CATEGORIES, type PromptEntry } from "@/content/hub/types";
 import { prompts, promptPath, promptAlternates } from "@/content/hub/prompts";
-import { toolByKey, toolPath } from "@/content/hub/tools";
 import { ctas, dateLabel, hubs, labels, promptCategories } from "@/content/hub/copy";
 import { pairAlternates } from "@/lib/hub/sections";
 import { pageMeta, ogPath } from "@/lib/hub/meta";
@@ -61,7 +60,6 @@ export function PromptsHub({ locale }: { locale: Locale }) {
   const models = [...new Set(prompts.flatMap((p) => p.models))].sort((a, b) => a.localeCompare(b));
   const used = PROMPT_CATEGORIES.filter((c) => prompts.some((p) => p.category === c));
   const path = promptPath(locale);
-  const generator = toolByKey("video-prompt");
   return (
     <main id="content" className="sub-page relative z-10">
       <PageMotion />
@@ -72,7 +70,6 @@ export function PromptsHub({ locale }: { locale: Locale }) {
         counts={[
           { n: prompts.length, label: locale === "tr" ? "prompt" : "prompts" },
           { n: used.length, label: locale === "tr" ? "kategori" : "categories" },
-          ...(generator ? [{ n: "→", label: generator.title[locale], href: toolPath(locale, generator) }] : []),
         ]}
       />
       <div className="hx-shell">
@@ -92,7 +89,6 @@ export function PromptsHub({ locale }: { locale: Locale }) {
           locale={locale}
           self={{ topics: ["prompting", "ai-video", "ai-image", "cinematic"] }}
           specs={[
-            { types: ["tool"], heading: l.relatedTools, limit: 3 },
             { types: ["article"], heading: l.relatedArticles, limit: 3 },
           ]}
         />
@@ -127,11 +123,6 @@ export function PromptPage({ locale, prompt: p }: { locale: Locale; prompt: Prom
   const h = hubs.prompts[locale];
   const path = promptPath(locale, p);
   const url = `${BASE_URL}${path}`;
-  const generator = toolByKey("video-prompt");
-  // The generator reads its fields from #s= (components/tools/kit.tsx).
-  const preset = p.generator && generator && p.kind === "video"
-    ? `${toolPath(locale, generator)}#s=${Buffer.from(JSON.stringify(p.generator)).toString("base64url")}`
-    : null;
   const same = prompts.filter((x) => x.category === p.category && x.key !== p.key).map((x) => x.key);
   const cta = ctas[p.kind === "text" ? (p.topics.includes("ai-agents") || p.topics.includes("automation") ? "agent" : "web") : "film"];
 
@@ -175,11 +166,6 @@ export function PromptPage({ locale, prompt: p }: { locale: Locale; prompt: Prom
             <div className="px-block-foot">
               <CopyText text={p.prompt} locale={locale} event="prompt_copy" params={{ prompt: p.key, where: "page" }} />
               <DownloadText text={`${p.prompt}\n\n— ${p.title[locale]}\n${url}\n`} filename={`${p.slug[locale]}.txt`} label={locale === "tr" ? "TXT indir" : "Download TXT"} params={{ prompt: p.key }} />
-              {preset && (
-                <Link href={preset} className="tk-btn" data-track="prompt_to_generator">
-                  {l.editInGenerator} <span aria-hidden>→</span>
-                </Link>
-              )}
             </div>
           </section>
 
@@ -252,7 +238,6 @@ export function PromptPage({ locale, prompt: p }: { locale: Locale; prompt: Prom
             self={{ type: "prompt", key: p.key, topics: p.topics }}
             specs={[
               { types: ["prompt"], heading: l.similar, limit: 3, prefer: same },
-              { types: ["tool"], heading: l.relatedTools, limit: 3 },
               { types: ["article", "comparison"], heading: l.relatedArticles, limit: 3 },
               { types: ["service"], heading: l.relatedServices, limit: 2, rows: true },
             ]}

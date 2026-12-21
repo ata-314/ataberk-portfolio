@@ -91,14 +91,14 @@ export const hubs: Record<"tools" | "templates" | "prompts" | "aiTools" | "compa
     tr: {
       name: "Kaynaklar",
       title: "Ücretsiz Kaynaklar: Promptlar, Claude Skill'leri, Şablonlar",
-      description: "İndirilebilir prompt paketleri, Claude Skill'leri, AI agent şablonları, kontrol listeleri ve ücretsiz araçlar. Sosyal medyada paylaştıklarımın tamamı burada.",
+      description: "İndirilebilir prompt paketleri, Claude Skill'leri, AI agent şablonları ve kontrol listeleri. Sosyal medyada paylaştıklarımın tamamı burada.",
       h1: "Kaynaklar",
       lead: "Instagram ve YouTube'da gösterdiğim şeylerin dosyaları, şablonları ve uzun halleri burada. İndir, kopyala, kendi işinde kullan.",
     },
     en: {
       name: "Resources",
       title: "Free Resources: Prompts, Claude Skills, Templates",
-      description: "Downloadable prompt packs, Claude Skills, AI agent templates, checklists and free tools. Everything I share on social media, in one place.",
+      description: "Downloadable prompt packs, Claude Skills, AI agent templates and checklists. Everything I share on social media, in one place.",
       h1: "Resources",
       lead: "The files, templates and long versions of what I show on Instagram and YouTube. Download, copy and use them in your own work.",
     },
@@ -107,14 +107,14 @@ export const hubs: Record<"tools" | "templates" | "prompts" | "aiTools" | "compa
     tr: {
       name: "Bağlantılar",
       title: "Ataberk Soylu | ATABERX Bağlantılar",
-      description: "Ataberk Soylu'nun (ATABERX) ücretsiz araçları, prompt kütüphanesi, kaynakları, işleri ve iletişim bağlantıları tek sayfada.",
+      description: "Ataberk Soylu'nun (ATABERX) site şablonları, prompt kütüphanesi, kaynakları, işleri ve iletişim bağlantıları tek sayfada.",
       h1: "Ataberk Soylu",
       lead: "Creative technologist. Web siteleri, yapay zekâ filmleri ve AI agent'lar.",
     },
     en: {
       name: "Links",
       title: "Ataberk Soylu | ATABERX Links",
-      description: "Free tools, the prompt library, resources, work and contact links of Ataberk Soylu (ATABERX) on one page.",
+      description: "Website templates, the prompt library, resources, work and contact links of Ataberk Soylu (ATABERX) on one page.",
       h1: "Ataberk Soylu",
       lead: "Creative technologist. Websites, AI films and AI agents.",
     },

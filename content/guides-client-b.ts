@@ -128,7 +128,7 @@ const tr: Guide[] = [
           "Sahne açılmadığında gösterilecek sade sürümü kapsamın içine yaz.",
           "Yayından sonra kimin neyi güncelleyeceğini netleştir.",
         ],
-        links: [{ label: "Ücretsiz web sitesi maliyet aracı: kapsamı çıkar", href: "/tr/araclar/web-sitesi-maliyet-hesaplayici" }, { label: "Web geliştirme hizmeti: Next.js, WebGL ve 3B web", href: "/tr/hizmetler/web-gelistirme" }],
+        links: [{ label: "Web geliştirme hizmeti: Next.js, WebGL ve 3B web", href: "/tr/hizmetler/web-gelistirme" }],
       },
       {
         h2: "Sık yapılan hatalar",
@@ -833,7 +833,7 @@ const en: Guide[] = [
           "Put the simplified fallback version inside the scope, in writing.",
           "Decide who updates what after launch.",
         ],
-        links: [{ label: "Free website cost tool: outline your scope", href: "/en/tools/website-cost-calculator" }, { label: "Web development: Next.js, WebGL and 3D web", href: "/en/services/web-development" }],
+        links: [{ label: "Web development: Next.js, WebGL and 3D web", href: "/en/services/web-development" }],
       },
       {
         h2: "Common mistakes",

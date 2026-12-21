@@ -33,7 +33,7 @@ test("every content node links to a page that exists", () => {
 });
 
 test("related links are stable, on topic and never the page itself", () => {
-  const self = nodes("tr").find((n) => n.type === "tool" && n.key === "video-prompt")!;
+  const self = nodes("tr").find((n) => n.type === "template")!;
   const a = related("tr", self, ["prompt", "article"], 6);
   assert.deepEqual(a, related("tr", self, ["prompt", "article"], 6));
   assert.equal(a.length, 6);

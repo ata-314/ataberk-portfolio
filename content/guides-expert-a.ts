@@ -129,7 +129,6 @@ const tr: Guide[] = [
           lang: "text",
           text: "Ekteki üç ekran görüntüsü, tasarım yönü için seçtiğim referanslar.\nBunlardan bir token dosyası çıkar: renk (arka plan, yüzey, metin, vurgu),\nyazı ölçeği (en fazla 6 basamak), boşluk ölçeği, köşe yarıçapı, hareket süresi.\nHer token'a anlamına göre ad ver (color.text.primary gibi), değerine göre değil.\nMetin ve arka plan çiftlerinin kontrast oranını hesapla, 4.5:1 altında kalanları işaretle.\nTasarım önerme, yalnızca gördüğünü dök ve tutarsızlıkları listele.",
         },
-        links: [{ label: "Renk paleti oluşturucu", href: "/tr/araclar/renk-paleti-olusturucu" }],
       },
       {
         h2: "Kodda prototip: ajanı nasıl yönlendirirsin",
@@ -305,7 +304,6 @@ const tr: Guide[] = [
           ],
         },
         links: [
-          { label: "Yapay zekâ model karşılaştırma aracı", href: "/tr/araclar/ai-model-karsilastirma" },
           { label: "Yapay zekâ araçları dizini", href: "/tr/yapay-zeka-araclari" },
         ],
       },
@@ -447,7 +445,6 @@ const tr: Guide[] = [
             ["Ekran yazısı", "Varsa metin ve onay durumu"],
           ],
         },
-        links: [{ label: "Sinematik kamera hareketi oluşturucu", href: "/tr/araclar/sinematik-kamera-hareketi-olusturucu" }],
       },
       {
         h2: "5. Görsel dil",
@@ -467,7 +464,6 @@ const tr: Guide[] = [
           "Gerçek çekim: konum, çevre, şantiye ilerlemesi ve gerçek insanlar için.",
           "Motion tasarım: logo, rakamlar, harita ve yazılar. Bunlar üretilmez, gerçek dosyalardan yerleştirilir.",
         ],
-        links: [{ label: "Yapay zekâ video prompt oluşturucu", href: "/tr/araclar/ai-video-prompt-olusturucu" }],
       },
       {
         h2: "7. Kurgu",
@@ -511,7 +507,6 @@ const tr: Guide[] = [
           "Kaynak paketi: proje dosyaları, onaylı kareler, lisans belgeleri.",
         ],
         links: [
-          { label: "En boy oranı ve çözünürlük hesaplayıcı", href: "/tr/araclar/en-boy-orani-cozunurluk-hesaplayici" },
           { label: "Rehber: konut projesi lansman sitesi", href: "/tr/rehber/konut-projesi-lansman-sitesi" },
           { label: "Yapay zekâ artist hizmeti", href: "/tr/hizmetler/yapay-zeka-artist" },
         ],
@@ -582,10 +577,6 @@ const tr: Guide[] = [
           "Nano Banana (Gemini görsel üretimi): Google'ın belgeleri sohbet ederek üretim ve düzenlemeyi, referans görsellerle çalışmayı ve gelişmiş yazı işlemeyi anlatıyor. Üretilen bütün görsellerin SynthID filigranı taşıdığını da belirtiyor.",
           "Adobe Firefly: Adobe, Firefly'ı görsel, video ve ses üretimi için bir stüdyo olarak tanımlıyor, kendi modellerinin ticari kullanım için güvenli olduğunu ve çıktılara Content Credentials eklendiğini söylüyor. Aynı arayüzde iş ortağı modeller de seçilebiliyor.",
         ],
-        links: [
-          { label: "Yapay zekâ görsel prompt oluşturucu", href: "/tr/araclar/ai-gorsel-prompt-olusturucu" },
-          { label: "Görselden prompt", href: "/tr/araclar/gorselden-prompt" },
-        ],
       },
       {
         h2: "Video",
@@ -596,10 +587,6 @@ const tr: Guide[] = [
           "Runway: ürün sayfası metinden videoyu, görselden videoyu, doğal dille düzenlemeyi ve video büyütmeyi listeliyor. Üretilmiş ya da çekilmiş bir planı sonradan düzenlemek için de kullanılır.",
           "Veo: Google, Veo'nun ses efektlerini, ortam sesini ve diyaloğu kendisinin ürettiğini, görselden videoyu ve sahne, karakter ya da nesne için referans görsel vermeyi desteklediğini belirtiyor. Gemini ve Flow üzerinden kullanılıyor.",
           "Kling: sitesi metinden video, görselden video, video düzenleyici ve Motion Control araçlarını listeliyor.",
-        ],
-        links: [
-          { label: "Yapay zekâ video prompt oluşturucu", href: "/tr/araclar/ai-video-prompt-olusturucu" },
-          { label: "Yapay zekâ model karşılaştırma", href: "/tr/araclar/ai-model-karsilastirma" },
         ],
       },
       {
@@ -884,7 +871,6 @@ const en: Guide[] = [
           lang: "text",
           text: "The three attached screenshots are the references I chose for the design direction.\nExtract a token file from them: colour (background, surface, text, accent),\ntype scale (6 steps at most), spacing scale, corner radius, motion duration.\nName each token by its role (color.text.primary), not by its value.\nCalculate the contrast ratio of each text and background pair and flag any below 4.5:1.\nDo not propose a design. List what you see and where the references disagree.",
         },
-        links: [{ label: "Colour palette generator", href: "/en/tools/color-palette-generator" }],
       },
       {
         h2: "Prototyping in code: directing the agent",
@@ -1060,7 +1046,6 @@ const en: Guide[] = [
           ],
         },
         links: [
-          { label: "AI model comparison tool", href: "/en/tools/ai-model-comparison" },
           { label: "AI tools directory", href: "/en/ai-tools" },
         ],
       },
@@ -1202,7 +1187,6 @@ const en: Guide[] = [
             ["On-screen text", "The copy, if any, and its approval status"],
           ],
         },
-        links: [{ label: "Cinematic camera movement generator", href: "/en/tools/cinematic-camera-movement-generator" }],
       },
       {
         h2: "5. Look development",
@@ -1222,7 +1206,6 @@ const en: Guide[] = [
           "Live shoot: for the location, the surroundings, construction progress and real people.",
           "Motion design: logo, figures, maps and titles. These are not generated; they are placed from the real files.",
         ],
-        links: [{ label: "AI video prompt generator", href: "/en/tools/ai-video-prompt-generator" }],
       },
       {
         h2: "7. Edit",
@@ -1266,7 +1249,6 @@ const en: Guide[] = [
           "A source package: project files, approved frames, licence documents.",
         ],
         links: [
-          { label: "Aspect ratio and resolution calculator", href: "/en/tools/aspect-ratio-resolution-calculator" },
           { label: "Guide: a real estate launch website", href: "/en/guides/real-estate-launch-website" },
           { label: "AI artist service", href: "/en/services/ai-artist" },
         ],
@@ -1337,10 +1319,6 @@ const en: Guide[] = [
           "Nano Banana (Gemini image generation): Google's docs cover conversational generation and editing, working from reference images and advanced text rendering. They also state that all generated images include a SynthID watermark.",
           "Adobe Firefly: Adobe describes Firefly as a studio for producing images, video and audio, says its own models are commercially safe and that outputs carry Content Credentials. Partner models can be chosen in the same interface.",
         ],
-        links: [
-          { label: "AI image prompt generator", href: "/en/tools/ai-image-prompt-generator" },
-          { label: "Image to prompt", href: "/en/tools/image-to-prompt" },
-        ],
       },
       {
         h2: "Video",
@@ -1351,10 +1329,6 @@ const en: Guide[] = [
           "Runway: its product page lists text to video, image to video, editing with natural language and video upscaling. It is also used to rework a shot after it has been generated or filmed.",
           "Veo: Google states that Veo generates sound effects, ambient noise and dialogue natively, and supports image to video and reference images of a scene, character or object. It is available through Gemini and Flow.",
           "Kling: its site lists text to video, image to video, a video editor and Motion Control.",
-        ],
-        links: [
-          { label: "AI video prompt generator", href: "/en/tools/ai-video-prompt-generator" },
-          { label: "AI model comparison", href: "/en/tools/ai-model-comparison" },
         ],
       },
       {

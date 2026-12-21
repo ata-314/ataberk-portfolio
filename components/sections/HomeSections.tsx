@@ -10,7 +10,6 @@ import { PROFILES } from "@/lib/url";
 import { templates } from "@/content/hub/templates";
 import { sectionPath } from "@/lib/hub/sections";
 import { hubs } from "@/content/hub/copy";
-import { tools } from "@/content/hub/tools";
 import { prompts } from "@/content/hub/prompts";
 import { aiTools } from "@/content/hub/ai-tools";
 import { films } from "@/content/films";
@@ -114,12 +113,11 @@ export function ContactFinale({ locale, t }: { locale: Locale; t: SiteContent["c
   );
 }
 
-// The free side of the site, in a few lines before the contact scene: tools,
-// prompts, the AI tools directory and the films, each with what is really in it.
+// The free side of the site, in a few lines before the contact scene:
+// templates, prompts, the AI tools directory and the films, each with what is really in it.
 export function Discover({ locale }: { locale: Locale }) {
   const tr = locale === "tr";
   const rows = [
-    { href: sectionPath("tools", locale), name: hubs.tools[locale].name, n: tools.length, unit: tr ? "ücretsiz araç" : "free tools", note: tr ? "Video promptu, kadraj oranı, renk paleti, maliyet kapsamı" : "Video prompts, aspect ratios, palettes, cost scoping" },
     { href: sectionPath("templates", locale), name: tr ? "Site Şablonları" : "Website Templates", n: templates.length, unit: tr ? "şablon" : "templates", note: tr ? "Adını ve rengini gir, canlı dene, indir" : "Enter your name and colour, try it live, download" },
     { href: sectionPath("prompts", locale), name: hubs.prompts[locale].name, n: prompts.length, unit: tr ? "prompt" : "prompts", note: tr ? "Video, görsel, web ve ajanlar için kopyalanmaya hazır" : "Ready to copy, for video, images, web and agents" },
     { href: sectionPath("aiTools", locale), name: hubs.aiTools[locale].name, n: aiTools.length, unit: tr ? "araç" : "tools", note: tr ? "Resmî kaynaklardan doğrulanmış rehber" : "A directory checked against official sources" },
@@ -131,10 +129,10 @@ export function Discover({ locale }: { locale: Locale }) {
       <div className="mx-auto grid max-w-[88rem] gap-8 md:grid-cols-12 md:gap-6">
         <div data-reveal className="hero-copy md:col-span-4">
           <h2 id="discover-title" className="font-display leading-[1.02] font-semibold tracking-[-0.04em] text-balance" style={{ fontSize: "clamp(1.9rem, 3.2vw, 3.2rem)" }}>
-            {tr ? "Ücretsiz araçlar ve kaynaklar" : "Free tools and resources"}
+            {tr ? "Ücretsiz kaynaklar" : "Free resources"}
           </h2>
           <p className="mt-5 max-w-sm text-base leading-relaxed text-bone-dim">
-            {tr ? "Kendi işlerimde kullandığım hesapları, prompt kalıplarını ve notları açık tutuyorum. Üyelik yok." : "The calculations, prompt patterns and notes I use in my own work, kept open. No sign-up."}
+            {tr ? "Kendi işlerimde kullandığım şablonları, prompt kalıplarını ve notları açık tutuyorum. Üyelik yok." : "The templates, prompt patterns and notes I use in my own work, kept open. No sign-up."}
           </p>
         </div>
         <ul data-reveal className="hero-copy md:col-span-8">
@@ -170,8 +168,7 @@ export function Footer({ t, name, locale }: { t: SiteContent["footer"]; name: st
         ))}
       </nav>
       <nav aria-label={locale === "tr" ? "Araçlar ve kaynaklar" : "Tools and resources"} className="mx-auto mb-8 flex max-w-[88rem] flex-wrap gap-x-6 gap-y-2 border-b border-white/10 pb-8 text-sm text-bone-dim">
-        <Link href={sectionPath("tools", locale)} className="link-draw text-bone">{hubs.tools[locale].name}</Link>
-        <Link href={sectionPath("templates", locale)} className="link-draw hover:text-bone">{locale === "tr" ? "Site Şablonları" : "Website Templates"}</Link>
+        <Link href={sectionPath("templates", locale)} className="link-draw text-bone">{locale === "tr" ? "Site Şablonları" : "Website Templates"}</Link>
         <Link href={sectionPath("prompts", locale)} className="link-draw hover:text-bone">{hubs.prompts[locale].name}</Link>
         <Link href={sectionPath("aiTools", locale)} className="link-draw hover:text-bone">{hubs.aiTools[locale].name}</Link>
         <Link href={sectionPath("resources", locale)} className="link-draw hover:text-bone">{hubs.resources[locale].name}</Link>

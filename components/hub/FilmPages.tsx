@@ -176,7 +176,7 @@ export function FilmPage({ locale, film: f }: { locale: Locale; film: Film }) {
         locale={locale}
         self={{ type: "film", key: f.slug, topics: note?.topics ?? [...FALLBACK_TOPICS] }}
         specs={[
-          { types: ["tool", "prompt"], heading: locale === "tr" ? "Kendi filmin için araçlar ve promptlar" : "Tools and prompts for your own film", limit: 4 },
+          { types: ["prompt"], heading: locale === "tr" ? "Kendi filmin için promptlar" : "Prompts for your own film", limit: 4 },
           { types: ["article"], heading: l.relatedArticles, limit: 3, rows: true },
         ]}
       />

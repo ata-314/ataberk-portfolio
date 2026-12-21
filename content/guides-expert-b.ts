@@ -167,8 +167,6 @@ const cameraMovesTr: Guide = {
         "Birden fazla hareket gerekiyorsa çekimi böl ve kurguda birleştir.",
       ],
       links: [
-        { label: "Kamera hareketi aracı: hareketi seç, prompt cümlesini kopyala", href: "/tr/araclar/sinematik-kamera-hareketi-olusturucu" },
-        { label: "AI video prompt oluşturucu: özne, ışık ve kamerayı tek prompt'ta kur", href: "/tr/araclar/ai-video-prompt-olusturucu" },
         { label: "AI reklam filmi nasıl üretilir?", href: "/tr/rehber/ai-reklam-filmi-nasil-uretilir" },
       ],
     },
@@ -313,8 +311,6 @@ const cameraMovesEn: Guide = {
         "If the idea needs several moves, split the shot and join the clips in the edit.",
       ],
       links: [
-        { label: "Camera movement tool: pick a move, copy the prompt line", href: "/en/tools/cinematic-camera-movement-generator" },
-        { label: "AI video prompt generator: subject, light and camera in one prompt", href: "/en/tools/ai-video-prompt-generator" },
         { label: "How is an AI commercial made?", href: "/en/guides/how-ai-commercials-are-made" },
       ],
     },
@@ -436,7 +432,6 @@ const characterTr: Guide = {
           ["Runway", "Karakter görseli referans görsel olarak yüklenir; rehber önce kare üretip sonra videoya çevirmeyi önerir", "Onaylı kare üretimi"],
         ],
       },
-      links: [{ label: "AI video modellerini yan yana karşılaştır", href: "/tr/araclar/ai-model-karsilastirma" }],
     },
     {
       h2: "Sık yapılan hatalar",
@@ -565,7 +560,6 @@ const characterEn: Guide = {
           ["Runway", "The character image is uploaded as a reference image; the guide recommends generating a still first and then converting it to video", "Producing the approved still"],
         ],
       },
-      links: [{ label: "Compare AI video models side by side", href: "/en/tools/ai-model-comparison" }],
     },
     {
       h2: "Common mistakes",
@@ -676,7 +670,6 @@ const architectureTr: Guide = {
         "Mimaride bunun anlamı şudur: çekimin iki ucu da onaylı render olur, model yalnızca arayı doldurur. Kling'in rehberindeki uyarı burada önemli: iki kare birbirine yakın olmalı, büyük fark çekimin ortasında bir kesmeye yol açabilir. Aynı projenin birbirine yakın iki bakış açısını seç.",
         "Hangi model sürümlerinin bu özelliği desteklediği ve süre sınırları değişir. Planlamadan önce modelin güncel sayfasını oku.",
       ],
-      links: [{ label: "AI video modellerini yan yana karşılaştır", href: "/tr/araclar/ai-model-karsilastirma" }],
     },
     {
       h2: "Her çekimi planlarla karşılaştır",
@@ -817,7 +810,6 @@ const architectureEn: Guide = {
         "For architecture this means both ends of the shot are approved renders and the model only fills the middle. One warning in Kling's guide matters here: the two frames should be similar, because a large difference may cause a cut in the middle of the shot. Pick two nearby viewpoints of the same project.",
         "Which model versions support the feature, and at what durations, changes over time. Read the model's current page before you plan a shot around it.",
       ],
-      links: [{ label: "Compare AI video models side by side", href: "/en/tools/ai-model-comparison" }],
     },
     {
       h2: "Check every shot against the plans",
@@ -923,7 +915,6 @@ const campaignTr: Guide = {
           ["Açılış sayfası", "Hero görseli ya da videosu", "Aksiyonu aldırmak", "Mesaj uyumu"],
         ],
       },
-      links: [{ label: "En boy oranı aracı", href: "/tr/araclar/en-boy-orani-cozunurluk-hesaplayici" }],
     },
     {
       h2: "Yapay zekâ ile üretim",
@@ -1066,7 +1057,6 @@ const campaignEn: Guide = {
           ["Landing page", "Hero image or video", "Get the action", "Message match"],
         ],
       },
-      links: [{ label: "Aspect ratio tool", href: "/en/tools/aspect-ratio-resolution-calculator" }],
     },
     {
       h2: "Production with AI",

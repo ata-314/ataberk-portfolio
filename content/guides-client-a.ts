@@ -90,7 +90,6 @@ const tr: Guide[] = [
           "Teklif isterken “30 saniyelik film” demek yetmez. Otuz saniye, altı uzun plandan da on beş kısa plandan da oluşabilir ve ikincisi çok daha fazla üretim ve seçim demektir. Ritmi yüksek bir sosyal medya filmi ile sakin, uzun planlı bir marka filmi aynı sürede bile aynı iş değildir.",
           "Her plan birkaç denemeyle üretilir ve içlerinden biri seçilir. Deneme sayısını yükselten şey planın zorluğudur: karmaşık kamera hareketi, ince detaylı ürün, kalabalık sahne. Bu ilişkiyi kendi rakamlarınla görmek için sitedeki ücretsiz hesaplayıcıyı kullanabilirsin: süreyi, plan sayısını ve plan başına deneme sayısını girersin, kaç üretim gerektiğini ve işin hangi kalemlerde toplandığını gösterir. Fiyat vermez.",
         ],
-        links: [{ label: "AI video maliyet hesaplayıcı (kapsam ve iş yükü)", href: "/tr/araclar/ai-video-maliyet-hesaplayici" }],
       },
       {
         h2: "Kaynak malzemenin kalitesi",
@@ -133,7 +132,6 @@ const tr: Guide[] = [
           "Kullanım hakkı da fiyatın parçasıdır. Filmi yalnızca kendi sosyal medya hesaplarında mı, ücretli reklamda mı, televizyonda ya da açık hava ekranlarında mı kullanacaksın? Ne kadar süreyle, hangi ülkelerde? Ham üretimler ve proje dosyaları teslime dahil mi? Bunlar yazılı değilse iki teklif aynı şeyi satmıyor olabilir.",
           "Takvim son etkendir. Sıkışık bir tarih, aynı işin başka işlerin önüne alınarak yapılması demektir. Gerçek tarihini ve o tarihin neye bağlı olduğunu (lansman, fuar, kampanya başlangıcı) yaz.",
         ],
-        links: [{ label: "En-boy oranı ve çözünürlük hesaplayıcı", href: "/tr/araclar/en-boy-orani-cozunurluk-hesaplayici" }],
       },
       {
         h2: "Karşılaştırılabilir teklif için brief",
@@ -301,7 +299,6 @@ const tr: Guide[] = [
           "Yukarıdaki rakamları sitedeki ücretsiz AI video maliyet hesaplayıcıya girebilirsin. Araç fiyat söylemez ve içinde herhangi bir tarife yoktur. Yaptığı şey şudur: süre, plan sayısı ve plan başına deneme sayısından kaç üretim gerektiğini hesaplar, üretilen görüntünün ne kadarının filme girmediğini gösterir ve işi konsept, storyboard, kaynak hazırlığı, üretim, kurgu, ses, müzik, renk, revizyon ve versiyon kalemlerine göreli ağırlıklarla dağıtır. Bu ağırlıklar aracın açıkça yazdığı varsayımlardır, ölçülmüş veri ya da para değildir.",
           "Bu dağılım iki işe yarar. Birincisi, kapsamdaki bir değişikliğin (iki plan daha, bir dil daha, bir revizyon turu daha) iş yükünü nasıl oynattığını teklif almadan görürsün. İkincisi, aldığın teklifte hangi kalemin eksik yazıldığını fark edersin.",
         ],
-        links: [{ label: "AI video maliyet hesaplayıcı", href: "/tr/araclar/ai-video-maliyet-hesaplayici" }],
       },
       {
         h2: "Sık yapılan hatalar",
@@ -538,7 +535,6 @@ const tr: Guide[] = [
         ],
         links: [
           { label: "Yapay zekâ reklam filmi fiyatlarını ne belirler?", href: "/tr/rehber/yapay-zeka-reklam-filmi-fiyatlari" },
-          { label: "AI video maliyet hesaplayıcı (kapsam ve iş yükü)", href: "/tr/araclar/ai-video-maliyet-hesaplayici" },
         ],
       },
       {
@@ -653,10 +649,6 @@ const tr: Guide[] = [
           "Her planı renderla yan yana kontrol et: kat, pencere, balkon ve malzeme sayılarak karşılaştırılır. Tutmayan planı üst üste düzeltmek yerine temiz bir tarifle baştan üret.",
         ],
         code: { lang: "text", text: RENDER_PROMPT },
-        links: [
-          { label: "Sinematik kamera hareketi oluşturucu", href: "/tr/araclar/sinematik-kamera-hareketi-olusturucu" },
-          { label: "AI video prompt oluşturucu", href: "/tr/araclar/ai-video-prompt-olusturucu" },
-        ],
       },
       {
         h2: "Plan listesi nasıl kurulur?",
@@ -670,7 +662,6 @@ const tr: Guide[] = [
           "Hedef oranı baştan belirle: dikey ve yatay birlikte istenecekse her plan iki kadraj için de düşünülür.",
           "Müziği erken seç: plan uzunlukları müziğin ritmine göre kesilir.",
         ],
-        links: [{ label: "En-boy oranı ve çözünürlük hesaplayıcı", href: "/tr/araclar/en-boy-orani-cozunurluk-hesaplayici" }],
       },
       {
         h2: "Yalnızca renderla yapılamayanlar",
@@ -765,7 +756,6 @@ const en: Guide[] = [
           "“A 30-second film” is not enough to price. Thirty seconds can be six long shots or fifteen short ones, and the second means far more generating and selecting. A fast social cut and a calm brand film built on long takes are different jobs even at the same length.",
           "Each shot is generated several times and one take is chosen. What pushes the number of takes up is difficulty: a complex camera move, a finely detailed product, a crowded scene. To see that relationship with your own numbers, use the free calculator on this site: enter the length, the shot count and the takes per usable shot, and it shows how many generations the film needs and where the effort sits. It does not give a price.",
         ],
-        links: [{ label: "AI video production calculator (scope and effort)", href: "/en/tools/ai-video-production-cost-calculator" }],
       },
       {
         h2: "The quality of your source material",
@@ -808,7 +798,6 @@ const en: Guide[] = [
           "Usage rights are part of the price too. Will the film run only on your own social accounts, in paid ads, on television, on outdoor screens? For how long and in which countries? Are raw generations and project files part of delivery? If none of this is written down, two quotes may not be selling the same thing.",
           "The deadline is the last factor. A tight date means the same work is done ahead of other work. State the real date and what it depends on: a launch, a trade fair, the start of a campaign.",
         ],
-        links: [{ label: "Aspect ratio and resolution calculator", href: "/en/tools/aspect-ratio-resolution-calculator" }],
       },
       {
         h2: "A brief that gets comparable quotes",
@@ -976,7 +965,6 @@ const en: Guide[] = [
           "You can enter those numbers into the free AI video production calculator on this site. It does not state a price and has no rate card built in. What it does: from length, shot count and takes per usable shot it works out how many generations are needed, shows how much generated footage never reaches the film, and spreads the work across concept, storyboard, source preparation, generation, edit, sound, music, colour, revisions and versions as relative weights. Those weights are the tool's stated assumptions, not measured data and not money.",
           "That breakdown is useful in two ways. You can see how a change in scope (two more shots, one more language, one more revision round) moves the workload before you ask anyone for a quote. And you can spot which line is missing from a quote you have received.",
         ],
-        links: [{ label: "AI video production calculator", href: "/en/tools/ai-video-production-cost-calculator" }],
       },
       {
         h2: "Common mistakes",
@@ -1213,7 +1201,6 @@ const en: Guide[] = [
         ],
         links: [
           { label: "What determines the price of an AI commercial?", href: "/en/guides/ai-commercial-cost-factors" },
-          { label: "AI video production calculator (scope and effort)", href: "/en/tools/ai-video-production-cost-calculator" },
         ],
       },
       {
@@ -1328,10 +1315,6 @@ const en: Guide[] = [
           "Check every shot side by side with the render, counting floors, windows and balconies and comparing materials. A shot that fails is better regenerated from a clean description than corrected pass after pass.",
         ],
         code: { lang: "text", text: RENDER_PROMPT },
-        links: [
-          { label: "Cinematic camera movement generator", href: "/en/tools/cinematic-camera-movement-generator" },
-          { label: "AI video prompt generator", href: "/en/tools/ai-video-prompt-generator" },
-        ],
       },
       {
         h2: "Building the shot list",
@@ -1345,7 +1328,6 @@ const en: Guide[] = [
           "Fix the target ratio at the start. If vertical and horizontal are both wanted, each shot is framed for both.",
           "Choose the music early: shot lengths are cut to its rhythm.",
         ],
-        links: [{ label: "Aspect ratio and resolution calculator", href: "/en/tools/aspect-ratio-resolution-calculator" }],
       },
       {
         h2: "What cannot be done from renders alone",

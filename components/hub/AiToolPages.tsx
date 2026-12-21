@@ -94,7 +94,6 @@ export function AiToolsHub({ locale }: { locale: Locale }) {
           self={{ topics: ["ai-video", "ai-image", "ai-agents", "automation", "claude-code"] }}
           specs={[
             { types: ["article"], heading: l.relatedArticles, limit: 3 },
-            { types: ["tool"], heading: l.relatedTools, limit: 3 },
           ]}
         />
       </div>
@@ -278,7 +277,6 @@ export function AiToolPage({ locale, tool: t }: { locale: Locale; tool: AiToolEn
             specs={[
               { types: ["prompt"], heading: l.relatedPrompts, limit: 3 },
               { types: ["article"], heading: l.relatedArticles, limit: 3 },
-              { types: ["tool"], heading: l.relatedTools, limit: 3 },
             ]}
           />
         </div>
@@ -441,7 +439,7 @@ export function ComparisonPage({ locale, comparison: c }: { locale: Locale; comp
             specs={[
               { types: ["comparison"], heading: l.comparisons, limit: 3, rows: true },
               { types: ["article"], heading: l.relatedArticles, limit: 3 },
-              { types: ["tool", "prompt"], heading: l.relatedTools, limit: 3 },
+              { types: ["prompt"], heading: l.relatedPrompts, limit: 3 },
             ]}
           />
         </div>

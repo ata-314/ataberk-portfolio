@@ -7,7 +7,6 @@ import { privacyPath } from "@/content/privacy";
 import { guides, guidePath, guideAlternates } from "@/content/guides";
 import { services, servicePath, serviceAlternates } from "@/content/services";
 import { films, FILMS_SERVICE, type Film } from "@/content/films";
-import { tools, toolPath, toolAlternates } from "@/content/hub/tools";
 import { prompts, promptPath, promptAlternates } from "@/content/hub/prompts";
 import { aiTools, aiToolPath, aiToolAlternates, comparisons, comparisonPath, comparisonAlternates } from "@/content/hub/ai-tools";
 import { templates, templatePath, templateAlternates, templatePoster } from "@/content/hub/templates";
@@ -54,10 +53,6 @@ const groups: Record<string, () => Entry[]> = {
     ...L.flatMap((l) => films(l).map<Entry>((f) => ({ path: sectionPath("films", l, f.slug), lastmod: f.published, alternates: pairAlternates(sectionPath("films", "tr", f.slug), sectionPath("films", "en", f.slug)) }))),
   ],
   blog: () => L.flatMap((l) => guides[l].items.map<Entry>((g) => ({ path: guidePath(l, g.slug), lastmod: g.updated, alternates: guideAlternates(g.key) }))),
-  tools: () => [
-    ...paired((l) => toolPath(l), latest(tools.map((t) => t.updated))),
-    ...L.flatMap((l) => tools.map<Entry>((t) => ({ path: toolPath(l, t), lastmod: t.updated, alternates: toolAlternates(t) }))),
-  ],
   prompts: () => (prompts.length ? [
     ...paired((l) => promptPath(l), latest(prompts.map((p) => p.updated))),
     ...L.flatMap((l) => prompts.map<Entry>((p) => ({ path: promptPath(l, p), lastmod: p.updated, alternates: promptAlternates(p) }))),

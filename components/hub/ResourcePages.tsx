@@ -9,7 +9,6 @@ import { site } from "@/content/site";
 import { RESOURCE_KINDS, type ResourceEntry } from "@/content/hub/types";
 import { resources, resourcePath, resourceAlternates } from "@/content/hub/resources";
 import { templates, templatePath } from "@/content/hub/templates";
-import { tools, toolPath } from "@/content/hub/tools";
 import { prompts, promptPath } from "@/content/hub/prompts";
 import { aiTools, aiToolPath } from "@/content/hub/ai-tools";
 import { guides, guidePath } from "@/content/guides";
@@ -109,7 +108,6 @@ export function ResourcesHub({ locale }: { locale: Locale }) {
   const shelves = [
     { n: templates.length, name: hubs.templates[locale].name, desc: hubs.templates[locale].lead, href: templatePath(locale) },
     { n: prompts.length, name: hubs.prompts[locale].name, desc: hubs.prompts[locale].lead, href: promptPath(locale) },
-    { n: tools.length, name: hubs.tools[locale].name, desc: hubs.tools[locale].lead, href: toolPath(locale) },
     { n: aiTools.length, name: hubs.aiTools[locale].name, desc: hubs.aiTools[locale].lead, href: aiToolPath(locale) },
     { n: guides[locale].items.length, name: tr ? "Rehberler" : "Guides", desc: guides[locale].hub.lead, href: guidePath(locale) },
   ].filter((s) => s.n > 0);
@@ -240,7 +238,7 @@ export function ResourcePage({ locale, resource: r }: { locale: Locale; resource
             self={{ type: "resource", key: r.key, topics: r.topics }}
             specs={[
               { types: ["resource"], heading: l.relatedResources, limit: 3 },
-              { types: ["tool", "prompt"], heading: locale === "tr" ? "İlgili araç ve promptlar" : "Related tools and prompts", limit: 3 },
+              { types: ["prompt"], heading: locale === "tr" ? "İlgili promptlar" : "Related prompts", limit: 3 },
               { types: ["article"], heading: l.relatedArticles, limit: 3 },
             ]}
           />
@@ -286,13 +284,10 @@ export function linksMetadata(locale: Locale): Metadata {
 export function LinksPage({ locale }: { locale: Locale }) {
   const h = hubs.links[locale];
   const tr = locale === "tr";
-  const generator = tools.find((t) => t.key === "video-prompt") ?? tools[0];
   const latest = [...resources].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
   const main = [
-    ...(generator ? [{ href: toolPath(locale, generator), title: generator.title[locale], note: tr ? "Ücretsiz araç" : "Free tool", accent: true }] : []),
-    { href: templatePath(locale), title: tr ? "Ücretsiz site şablonları" : "Free website templates", note: tr ? "Canlı dene, HTML olarak indir" : "Try them live, download the HTML" },
+    { href: templatePath(locale), title: tr ? "Ücretsiz site şablonları" : "Free website templates", note: tr ? "Canlı dene, HTML olarak indir" : "Try them live, download the HTML", accent: true },
     { href: promptPath(locale), title: hubs.prompts[locale].name, note: tr ? `${prompts.length} hazır prompt` : `${prompts.length} ready prompts` },
-    { href: toolPath(locale), title: tr ? "Tüm ücretsiz araçlar" : "All free tools", note: tr ? `${tools.length} araç, üyelik yok` : `${tools.length} tools, no sign-up` },
     { href: resourcePath(locale), title: hubs.resources[locale].name, note: tr ? "Dosyalar, şablonlar, Claude Skill'leri" : "Files, templates, Claude Skills" },
     { href: aiToolPath(locale), title: hubs.aiTools[locale].name, note: tr ? "Doğrulanmış araç rehberi" : "A checked directory" },
     { href: `/${locale}#work`, title: tr ? "İşler" : "Work", note: tr ? "Web siteleri ve yapay zekâ filmleri" : "Websites and AI films" },

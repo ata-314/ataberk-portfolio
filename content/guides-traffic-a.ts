@@ -85,7 +85,6 @@ const freeTr: Guide = {
         "Bir düzeltme hakkı ayırmak istiyorsan bu sayıdan bir çıkar. Elinde yalnızca tek üretim kalıyorsa önce fotoğrafı telefon ekranında dene. Altta yazı olacaksa geçici bir metin koy ve fincanın ne kadarının örtüldüğüne bak. Bu kontrol için üretim yapman gerekmez.",
         "Her denemede önceki bakiyeyi ve yeni bakiyeyi yaz. Ayarı değiştirdiysen bir önceki çekimin bedelini yeni deneme için kullanma. Kalan bütçeyi yeniden hesapla.",
       ],
-      links: [{ label: "Video maliyetini kendi değerlerinle hesapla", href: "/tr/araclar/ai-video-maliyet-hesaplayici" }],
     },
     {
       h2: "Fincan fotoğrafından ilk klibi üret",
@@ -196,7 +195,6 @@ const freeEn: Guide = {
         "Reserve one attempt for a correction if the balance allows. With only one attempt available, spend more time on the still. Put it on a phone screen, overlay a temporary caption and make sure the text leaves room for the handle and the steam. This rehearsal costs no generation credits.",
         "Record your balance before and after each run. If you switch models or adjust duration, check the quote again. A useful production note records both how much footage you requested and how much of it made the cut.",
       ],
-      links: [{ label: "Estimate video production costs", href: "/en/tools/ai-video-production-cost-calculator" }],
     },
     {
       h2: "Make the first shot",
@@ -602,7 +600,6 @@ const generatorsTr: Guide = {
           ["Wan2.7 (Alibaba)", "2-15 sn", "Var", "Var", "Var"],
         ],
       },
-      links: [{ label: "Modelleri yan yana karşılaştır", href: "/tr/araclar/ai-model-karsilastirma" }],
     },
     {
       h2: "Metinden video: fikir aşaması ve var olmayan sahneler",
@@ -634,7 +631,6 @@ const generatorsTr: Guide = {
         "Bir karakteri, ürünü ya da mekânı birkaç çekimde korumak için referans desteğine bak. Sınırlar modele göre çok değişiyor: BytePlus belgesi Seedance 2.5 için 30 görsele kadar referans tanımlıyor, Google'ın belgesi Veo 3.1 için en fazla 3 referans görsel ve yalnızca 8 saniyelik üretim. Kling 4.0'da Omni Reference ile ana kareler aynı işte birleştirilemiyor.",
         "Tek üretimde birkaç çekim isteyenler için Seedance 2.5, Kling 4.0 ve Wan2.7 çoklu çekimi belgeliyor. Kamera için ise okuduğum belgelerin çoğunda ayrı bir parametre yok: hareket promptta tarif ediliyor. MiniMax, [pan] ya da [static] gibi köşeli parantezli kamera komutları öneriyor.",
       ],
-      links: [{ label: "Kamera hareketi cümlesi oluştur", href: "/tr/araclar/sinematik-kamera-hareketi-olusturucu" }],
     },
     {
       h2: "Modele nereden erişeceksin?",
@@ -724,7 +720,6 @@ const generatorsEn: Guide = {
           ["Wan2.7 (Alibaba)", "2 to 15 s", "Yes", "Yes", "Yes"],
         ],
       },
-      links: [{ label: "Compare the models side by side", href: "/en/tools/ai-model-comparison" }],
     },
     {
       h2: "Text to video: early ideas and scenes that do not exist",
@@ -756,7 +751,6 @@ const generatorsEn: Guide = {
         "To hold a character, product or location across shots, look at reference support. The limits differ widely: BytePlus documents up to 30 reference images for Seedance 2.5, while Google documents up to 3 for Veo 3.1 and only at 8 seconds. In Kling 4.0, Omni Reference and keyframes cannot be combined in one task.",
         "For several shots from one generation, Seedance 2.5, Kling 4.0 and Wan2.7 document multi-shot. For camera work, most of the documentation I read has no separate parameter: the move is described in the prompt. MiniMax suggests bracketed camera commands such as [pan] or [static].",
       ],
-      links: [{ label: "Build a camera movement line", href: "/en/tools/cinematic-camera-movement-generator" }],
     },
     {
       h2: "Where you reach the model",
@@ -889,10 +883,6 @@ const imagesTr: Guide = {
         lang: "text",
         text: "Product photograph of a matte ceramic coffee cup on a light oak table, soft window light from the left, shallow depth of field, eye-level framing with empty space on the right for text, muted warm palette, no text, no logo.",
       },
-      links: [
-        { label: "Görsel promptunu adım adım oluştur", href: "/tr/araclar/ai-gorsel-prompt-olusturucu" },
-        { label: "Bir görselden prompt çıkar", href: "/tr/araclar/gorselden-prompt" },
-      ],
     },
     {
       h2: "Ücretsiz planların sınırları",
@@ -1014,10 +1004,6 @@ const imagesEn: Guide = {
         lang: "text",
         text: "Product photograph of a matte ceramic coffee cup on a light oak table, soft window light from the left, shallow depth of field, eye-level framing with empty space on the right for text, muted warm palette, no text, no logo.",
       },
-      links: [
-        { label: "Build an image prompt step by step", href: "/en/tools/ai-image-prompt-generator" },
-        { label: "Turn an image into a prompt", href: "/en/tools/image-to-prompt" },
-      ],
     },
     {
       h2: "The limits of free plans",
@@ -1088,7 +1074,6 @@ const reelsTr: Guide = {
           ["Dosya (API ile yayın)", "MOV ya da MP4, H264 ya da HEVC video, AAC ses, en az 3 saniye", "Platform belgeleri"],
         ],
       },
-      links: [{ label: "Oranı ve çözünürlüğü hesapla", href: "/tr/araclar/en-boy-orani-cozunurluk-hesaplayici" }],
     },
     {
       h2: "1. Fikir ve hook",
@@ -1096,7 +1081,6 @@ const reelsTr: Guide = {
         "Reels'in kaderi ilk cümlede belli olur. Bir sohbet modelinden tek bir hook değil, aynı fikir için birbirinden farklı on açılış iste; sonra kendi sesine en yakın olanı seç ve elle düzelt. Modele kime konuştuğunu, videonun tek fikrini ve izleyicinin sonunda ne yapmasını istediğini yaz.",
         "Yapay zekânın burada iyi olduğu şey çeşit üretmek, kötü olduğu şey senin kitleni tanımak. Hangi açılışın tutacağına geçmiş paylaşımlarına bakarak sen karar verirsin.",
       ],
-      links: [{ label: "Reels hook oluşturucu", href: "/tr/araclar/reels-hook-olusturucu" }],
     },
     {
       h2: "2. Senaryo: çekim listesi olarak yaz",
@@ -1117,7 +1101,6 @@ const reelsTr: Guide = {
       ],
       links: [
         { label: "En iyi yapay zekâ video araçları: işe göre seçim", href: "/tr/rehber/en-iyi-yapay-zeka-video-olusturma-araclari" },
-        { label: "Video promptu oluştur", href: "/tr/araclar/ai-video-prompt-olusturucu" },
         { label: "Dikey tanıtım filmlerini izle", href: "/tr/filmler" },
       ],
     },
@@ -1135,7 +1118,6 @@ const reelsTr: Guide = {
         "Otomatik altyazıyı yayınlamadan önce oku: özel adlar, marka adı ve Türkçe karakterler en sık bozulan yerlerdir. Ekran yazısını ve logoyu video modeline çizdirme; kurguda gerçek font ve gerçek logo dosyasıyla ekle.",
         "Kapağı ayrıca tasarla. Instagram kapak için 420 x 654 piksel öneriyor ve kapağın yüklendikten sonra düzenlenemediğini belirtiyor.",
       ],
-      links: [{ label: "Paylaşım açıklaması oluştur", href: "/tr/araclar/instagram-aciklama-olusturucu" }],
     },
     {
       h2: "6. Dışa aktarım ve yapay zekâ etiketi",
@@ -1211,7 +1193,6 @@ const reelsEn: Guide = {
           ["File (publishing through the API)", "MOV or MP4, H264 or HEVC video, AAC audio, at least 3 seconds", "Platform docs"],
         ],
       },
-      links: [{ label: "Work out ratio and resolution", href: "/en/tools/aspect-ratio-resolution-calculator" }],
     },
     {
       h2: "1. Idea and hook",
@@ -1219,7 +1200,6 @@ const reelsEn: Guide = {
         "A reel is decided by its first line. Ask a chat model for ten different openings on one idea, not one hook, then pick the one closest to your own voice and rewrite it by hand. Tell the model who you are speaking to, the single idea of the video and what the viewer should do at the end.",
         "AI is good at producing variety here and poor at knowing your audience. Which opening will hold is your call, made from how your past posts performed.",
       ],
-      links: [{ label: "Reels hook generator", href: "/en/tools/reels-hook-generator" }],
     },
     {
       h2: "2. Script: write it as a shot list",
@@ -1240,7 +1220,6 @@ const reelsEn: Guide = {
       ],
       links: [
         { label: "Guide: AI video generators by job", href: "/en/guides/best-ai-video-generators" },
-        { label: "Build a video prompt", href: "/en/tools/ai-video-prompt-generator" },
         { label: "Watch the vertical brand films", href: "/en/films" },
       ],
     },
@@ -1258,7 +1237,6 @@ const reelsEn: Guide = {
         "Read automatic captions before publishing: proper names, brand names and non-English characters are where they break most often. Do not ask the video model to draw on-screen text or a logo. Add them in the edit with the real font and the real logo file.",
         "Design the cover separately. Instagram recommends 420 x 654 pixels for it and notes that the cover cannot be edited after upload.",
       ],
-      links: [{ label: "Write the post caption", href: "/en/tools/instagram-caption-generator" }],
     },
     {
       h2: "6. Export and the AI label",

@@ -4,12 +4,11 @@ import { guides, guidePath, type Guide } from "@/content/guides";
 import { services, servicePath, type Service } from "@/content/services";
 import { work, type WorkItem } from "@/content/work";
 import { films } from "@/content/films";
-import { tools, toolPath } from "@/content/hub/tools";
 import { prompts, promptPath } from "@/content/hub/prompts";
 import { aiTools, aiToolPath, comparisons, comparisonPath } from "@/content/hub/ai-tools";
 import { templates, templatePath, templateCategories } from "@/content/hub/templates";
 import { resources, resourcePath } from "@/content/hub/resources";
-import { promptCategories, toolCategories, aiCategories, resourceKinds } from "@/content/hub/copy";
+import { promptCategories, aiCategories, resourceKinds } from "@/content/hub/copy";
 import { sectionPath } from "@/lib/hub/sections";
 
 // Every page of content as one list of nodes joined by topics. The internal
@@ -72,10 +71,6 @@ export function nodes(locale: Locale): Node[] {
     ...guides[locale].items.map<Node>((g) => ({
       type: "article", key: g.key, href: guidePath(locale, g.slug), title: g.h1, description: g.description,
       topics: guideTopics(g), keywords: g.keywords, published: g.published, updated: g.updated,
-    })),
-    ...tools.map<Node>((t) => ({
-      type: "tool", key: t.key, href: toolPath(locale, t), title: t.title[locale], description: t.description[locale],
-      topics: t.topics, category: toolCategories[t.category][locale], published: t.published, updated: t.updated,
     })),
     ...prompts.map<Node>((p) => ({
       type: "prompt", key: p.key, href: promptPath(locale, p), title: p.title[locale], description: p.description[locale],

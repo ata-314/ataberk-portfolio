@@ -85,7 +85,6 @@ export function TemplatesHub({ locale }: { locale: Locale }) {
           locale={locale}
           self={{ topics: ["web-design", "web-dev", "seo"] }}
           specs={[
-            { types: ["tool"], heading: l.relatedTools, limit: 3, prefer: ["website-cost", "palette", "seo-meta"] },
             { types: ["article"], heading: l.relatedArticles, limit: 3 },
           ]}
         />
@@ -163,7 +162,6 @@ export function TemplatePage({ locale, template: t }: { locale: Locale; template
             locale={locale}
             self={{ type: "template", key: t.key, topics: t.topics }}
             specs={[
-              { types: ["tool"], heading: l.relatedTools, limit: 3, prefer: ["website-cost", "palette", "seo-meta"] },
               { types: ["article"], heading: l.relatedArticles, limit: 3 },
               { types: ["service"], heading: l.relatedServices, limit: 2, rows: true },
             ]}

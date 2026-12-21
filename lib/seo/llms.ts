@@ -4,7 +4,6 @@ import { BASE_URL, PROFILES } from "@/lib/url";
 import { site } from "@/content/site";
 import { work } from "@/content/work";
 import { services, servicePath } from "@/content/services";
-import { tools, toolPath } from "@/content/hub/tools";
 import { prompts, promptPath } from "@/content/hub/prompts";
 import { aiTools, aiToolPath, aiToolByKey, comparisons, comparisonPath } from "@/content/hub/ai-tools";
 import { templates, templatePath } from "@/content/hub/templates";
@@ -26,7 +25,7 @@ function head() {
     "",
     services.tr.hub.who,
     "",
-    "Names: Ataberk Soylu; the ATABERX mark on the home page and the free tools (ATABERX Tools, ATABERX Prompt Library); @theataberx on Instagram (explained on the About page). Founder of the studio Oneavex; builder of ModdTeam.",
+    "Names: Ataberk Soylu; the ATABERX mark on the home page and the free libraries (ATABERX Prompt Library); @theataberx on Instagram (explained on the About page). Founder of the studio Oneavex; builder of ModdTeam.",
     "Roles: Creative Technologist, Multi Designer, AI Creator (AI video production), Web Designer and Developer, AI Agent Developer.",
     "Contact: ataberk@ataberksoylu.com · Location: İstanbul, Türkiye (works remotely) · Languages: Turkish, English",
     `Project enquiries (pricing is quoted per scope): ${u(contactPath("en"))} · ${u(contactPath("tr"))}`,
@@ -38,11 +37,6 @@ function head() {
 export function llmsTxt() {
   const lines = [
     ...head(),
-    "## Free tools (ATABERX Tools)",
-    "",
-    ...tools.map((t) => `- [${t.title.en}](${u(toolPath("en", t))}): ${t.description.en}`),
-    `- Türkçe: ${u(toolPath("tr"))}`,
-    "",
     "## Free website templates",
     "",
     `- [${hubs.templates.en.name}](${u(templatePath("en"))}): ${hubs.templates.en.description}`,
@@ -125,8 +119,6 @@ export function llmsFullTxt() {
     }
     for (const c of comparisons) lines.push(`## ${c.title.en}`, "", `URL: ${u(comparisonPath("en", c))} · Last checked: ${c.checked}`, "", c.answer.en, "", ...c.rows.en.map((r) => `| ${r.label} | ${r.a} | ${r.b} |`), "");
   }
-  lines.push("# Free tools", "");
-  for (const t of tools) lines.push(`## ${t.title.en}`, "", `URL: ${u(toolPath("en", t))}`, "", t.lead.en, "", t.engineNote.en, "", ...t.faq.en.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]));
   lines.push("# Free website templates", "");
   for (const t of templates) lines.push(`## ${t.title.en}`, "", `URL: ${u(templatePath("en", t))} · Updated: ${t.updated}`, "", t.lead.en, "", ...t.highlights.en.map((h) => `- ${h.name}: ${h.desc}`), "", "Prompt that rebuilds it:", "", "```", t.prompt, "```", "", ...t.faq.en.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]));
   lines.push("# Services", "");

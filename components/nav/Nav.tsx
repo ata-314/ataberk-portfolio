@@ -48,12 +48,11 @@ export function Nav({ locale, t, resourceKinds = [] }: { locale: Locale; t: Site
   const panel = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
 
-  // Work, services and about are sections of the home page; tools, resources
-  // and media are places of their own.
+  // Work, services and about are sections of the home page; resources and
+  // media are places of their own.
   const links = [
     { href: `/${locale}#work`, id: "work", label: t.work },
     { href: `/${locale}#services`, id: "services", label: tr ? "Hizmetler" : "Services" },
-    { href: sectionPath("tools", locale), id: "tools", label: tr ? "Araçlar" : "Tools" },
     { href: sectionPath("resources", locale), id: "resources", label: tr ? "Kaynaklar" : "Resources" },
     { href: guidePath(locale), id: "media", label: tr ? "Medya" : "Media" },
     { href: `/${locale}#about`, id: "about", label: tr ? "Hakkımda" : "About" },
@@ -135,7 +134,6 @@ export function Nav({ locale, t, resourceKinds = [] }: { locale: Locale; t: Site
   const current = home
     ? onScreen
     : pathname === guidePath(locale) || /^\/(tr\/rehber|en\/guides)\//.test(pathname) ? "media"
-    : section === "tools" ? "tools"
     : section && section !== "links" ? "resources"
     : base === "about" ? "about"
     : base === "work" ? "work"
