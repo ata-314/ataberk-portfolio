@@ -1,0 +1,280 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#03050a">
+<title>AERA — {{Yörüngenin ötesi||Beyond orbit}}</title>
+<!--fonts: unbounded onest-->
+<style>
+:root{--accent: #ff7136;--pad:4.3vw;--mono:500 clamp(10px,.77vw,14px)/1.4 "SFMono-Regular",Consolas,monospace;--light:#f7f9ff;color-scheme:dark;background:#020409;color:var(--light);font:450 16px/1.35 Onest,Arial,sans-serif;scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+*{box-sizing:border-box;margin:0}
+button,input,select{font:inherit;color:inherit;background:none;cursor:pointer;border:none;padding:0}
+button{display:inline-flex;align-items:center;justify-content:center;transition:color .25s,background-color .25s,border-color .25s,opacity .25s}
+button:hover{color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+button:disabled{opacity:.3;pointer-events:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.45}
+.symbols,h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+main{height:676svh}
+#stage{position:fixed;inset:0;overflow:hidden;isolation:isolate;background:#020409}
+#space,#still,.shade{position:absolute;inset:0;width:100%;height:100%}
+#still{background-position:center;background-size:cover}
+#space{touch-action:pan-y;cursor:grab;outline:none;opacity:0;transition:opacity .65s}
+#space:active{cursor:grabbing}
+#stage.ready #space{opacity:1}
+.shade{background:linear-gradient(#02050ab5,transparent 19%,transparent 67%,#02050ad4 95%,#02050af5);pointer-events:none}
+header,footer,.start,.return,.heading{display:flex;align-items:center;justify-content:space-between}
+header,footer,.start{position:absolute;left:var(--pad);right:var(--pad);z-index:5;pointer-events:none}
+header>*,footer>*,.start button{pointer-events:auto}
+header{top:4svh;height:46px}
+.mark{font:640 clamp(17px,1.42vw,36px) Unbounded;gap:11px;letter-spacing:-.045em}
+.mark span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:17vw}
+.mark svg{width:39px;height:32px}
+nav,#scroll{position:absolute;left:50%;translate:-50% 0}
+nav{display:flex;gap:2.55vw}
+nav button{position:relative;height:44px;font-size:clamp(12px,.94vw,20px);color:#c3c9d3;letter-spacing:-.02em}
+nav button[aria-current=true]{color:white}
+nav button[aria-current=true]:before,.over i,small:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 11px var(--accent)}
+nav button[aria-current=true]:before{position:absolute;left:-14px}
+.actions,.bars,.controls,.counter,#auto,#sound,.over,small,.hint,.coordinates,#scroll{display:flex;align-items:center}
+.actions{gap:2vw}
+#menu,.close,#prev,#next{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#06091544}
+#menu{flex-direction:column;gap:5px}
+#menu span{width:18px;height:1px;background:currentColor}
+#sound,#auto,#scroll,small,.coordinates,.over,.hint,.counter,.again{font:var(--mono);text-transform:uppercase;letter-spacing:.095em;gap:13px}
+#sound{min-height:42px}
+.bars{gap:3px;height:24px}
+.bars i{height:5px;background:currentColor;width:1.5px}
+.bars i:nth-child(even){height:11px;animation-delay:-.3s!important}
+.bars i:nth-child(3){height:17px;animation-delay:-.5s!important}
+#sound[aria-pressed=true] .bars i{background:var(--accent);animation:beat .64s alternate infinite}
+@keyframes beat{0%{transform:scaleY(.45)}100%{transform:scaleY(1.63)} }
+section{position:absolute;opacity:0;pointer-events:none;will-change:opacity,transform}
+section[inert]{visibility:hidden}
+section:not([inert]) button{pointer-events:auto}
+.opening{inset:0}
+.over,.hint,.coordinates{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;text-shadow:0 1px 5px #000}
+.over{top:17%;letter-spacing:.18em}
+.hint,.coordinates{top:62.6%;left:var(--pad);translate:0;color:#e7edf5}
+.coordinates b{color:var(--accent);font-size:16px}
+.hint{left:auto;right:var(--pad);gap:9px}
+.hint svg{width:34px}
+.start{bottom:14.6%;align-items:flex-end}
+.callout strong{display:block;font:410 clamp(25px,2.6vw,60px)/1.15 Unbounded;letter-spacing:-.058em;margin-top:14px}
+.cta{background:white;min-height:57px;padding:0 24px 0 27px;gap:40px;border-radius:40px;color:#080d17;font-size:clamp(15px,1.13vw,22px);font-weight:600;letter-spacing:-.036em}
+.cta:hover{background:var(--accent);color:var(--on-accent)}
+.cta svg{transform:rotate(-38deg);transition:transform .35s}
+.cta:hover svg{transform:rotate(0)}
+footer{bottom:3.3%;height:6svh}
+.counter{font-size:12px;letter-spacing:.01em;color:#a2acbd}
+.counter b{color:white;font-weight:500}
+.track{background:#fff4;width:10vw;height:2px}
+.track i{background:var(--accent);display:block;height:100%;transform-origin:left}
+#scroll{height:44px;color:#f1f3fa;letter-spacing:.11em;white-space:nowrap}
+.mouse{display:block;width:14px;height:22px;border:1px solid currentColor;border-radius:11px}
+.mouse:after{content:"";display:block;margin:4px auto;width:2px;height:5px;background:var(--accent);animation:move 2s infinite}
+@keyframes move{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(6px)} }
+.controls{gap:10px}
+#auto{height:42px;margin-right:16px;gap:7px}
+#auto svg{height:17px;width:17px;fill:currentColor;stroke-width:1.8}
+#auto[aria-pressed=true]{color:var(--accent)}
+#auto[aria-pressed=true] path:first-child,#auto[aria-pressed=false] path+path{display:none}
+#prev svg{rotate:180deg}
+#prev:hover,#next:hover,.close:hover,#menu:hover{border-color:currentColor}
+.chapter,.return{top:50%;translate:0 -50%}
+.chapter{width:33%;text-shadow:0 2px 18px #0105107a}
+.left{left:6.8vw}
+.right{right:4.5vw}
+h2{font:415 clamp(48px,6.6vw,168px)/.99 Unbounded;letter-spacing:-.07em;margin:25px 0}
+p{line-height:1.53;font-weight:400;font-size:clamp(16px,1.23vw,25px);letter-spacing:-.015em;color:#d2d8e2;max-width:34ch;text-wrap:pretty}
+.next{margin-top:37px;min-height:44px;border-bottom:1px solid #fffa;gap:30px;font-size:clamp(16px,1.11vw,22px)}
+.next svg{width:19px}
+.return{left:6vw;right:6vw}
+.return h2{font-size:5.82vw}
+.finish{width:24%}
+.finish .cta{margin:26px 0 18px}
+.again{display:flex;padding:12px}
+dialog{position:fixed;inset:0;margin:auto;padding:32px;background:#080d16f5;border:1px solid #fff3;color:white;width:min(540px,92vw);max-height:94dvh;border-radius:24px}
+dialog::backdrop{background:#0009;backdrop-filter:blur(13px)}
+dialog[open]{animation:pop .32s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(14px)} }
+html:has(dialog[open]){overflow:hidden}
+dialog p{margin-top:18px;color:#a1adbf;font-size:13px;max-width:none}
+#stops{margin:15px 0 30px}
+#stops button{display:flex;width:100%;justify-content:flex-start;gap:24px;font:400 25px Unbounded;letter-spacing:-.04em;min-height:64px;border-bottom:1px solid #ffffff26}
+#stops button b{font:var(--mono);color:var(--accent)}
+#stops button svg{margin-left:auto}
+#card{display:block;width:100%;margin:18px 0 22px;border-radius:13px}
+form{display:grid;grid-template-columns:1.5fr 1fr;gap:20px 12px}
+label{display:grid;gap:9px;font-size:14px;min-width:0}
+input,select{border:1px solid #fff4;background:#060911;border-radius:9px;min-height:46px;min-width:0;padding:0 12px}
+input{cursor:text}
+form .cta{grid-column:1/-1}
+@media(max-width:980px){
+ nav{gap:2vw}#state{display:none}.cta{gap:24px;padding-inline:20px}
+ .finish{width:27%}.return{left:4%;right:4%}
+}
+@media(max-width:759px),(max-aspect-ratio:100/109){
+ :root{--pad:5.6vw}
+ header{top:2.5%}
+ .mark span{max-width:46vw}
+ .mark svg{width:32px}
+ .actions{gap:6vw}
+ nav,.hint,.coordinates,#state,#scroll span+span,#auto span{display:none}
+ .over{top:15%;font-size:9px;letter-spacing:.14em}
+ .start{bottom:13%;align-items:center;flex-direction:column;gap:17px}
+ .start small{display:none}
+ .callout strong{font-size:clamp(21px,5.75vw,37px);margin:0}
+ .cta{min-height:49px;font-size:15px;gap:32px}
+ .controls{gap:6px}
+ #auto{margin-right:4px;width:28px}
+ #prev,#next{width:38px;height:38px}
+ .counter{gap:7px}
+ #scroll{min-width:40px}
+ footer{bottom:3%}
+ .chapter{inset:auto var(--pad) 13%;width:auto;translate:0;text-shadow:0 1px 7px black}
+ h2{font-size:clamp(39px,9vw,68px);margin:11px 0}
+ p{font-size:clamp(14px,3.68vw,18px);line-height:1.35;max-width:43ch}
+ .next{margin-top:10px;min-height:35px;font-size:15px}
+ .return{inset:14% 5% 12%;flex-direction:column;text-align:center;translate:0}
+ .return small{justify-content:center}
+ .return br{display:none}
+ .return h2{font-size:7vw}
+ .finish{width:auto}
+ .finish p{display:none}
+ .finish .cta{margin:0}
+ .again{margin:0 auto}
+ .shade{background:linear-gradient(#020510b3,transparent 27%,transparent 57%,#02040ad9 85%,#02040a)}
+ dialog{padding:20px}
+ #stops button{font-size:20px;min-height:52px}
+}
+@media(max-height:680px) and (orientation:portrait){
+ .start{bottom:12%;gap:9px}.over{top:14%}.callout strong{font-size:19px}
+ .cta{min-height:43px}.chapter{bottom:11%}.chapter p{font-size:13px}
+ h2{font-size:33px;margin:6px 0}.next{margin-top:6px}
+}
+@media(max-height:590px) and (orientation:landscape){
+ header{top:2%}nav,#scroll,.hint,.coordinates,.over,.finish p{display:none}
+ .start{bottom:18%}.cta{min-height:40px;font-size:13px}.callout strong{font-size:19px}
+ footer{bottom:6%}h2{margin:12px 0;font-size:5vw}p{font-size:13px}
+ .next{margin-top:5px}.finish{width:29%}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important} }
+
+@media(max-width:759px),(max-aspect-ratio:100/109){
+ .chapter{bottom:12%}.over{top:14%}
+ .chapter p{max-width:38ch}
+ .finish .cta{min-height:45px}
+ .return{bottom:11%}
+}
+
+#still img{position:absolute;width:min(67svh,105vw);top:48%;left:50%;translate:-50% -50%;visibility:hidden}
+#stage.ready #still{display:none}
+#stage.fallback #still img{visibility:visible}
+.fallback .hint{display:none}
+.fallback #space{pointer-events:none}
+.fallback #still:has(+canvas){transition:background-image .5s}
+.fallback:has(.left:not([inert])) #still img{left:68%}
+.fallback:has(.right:not([inert])) #still img{left:33%}
+.fallback .chapter,.fallback .return{text-shadow:0 1px 10px #000}
+.fallback .shade{background:linear-gradient(#030712cc,transparent 32%,#03071233 55%,#030712ee)}
+@media(max-width:759px),(max-aspect-ratio:100/109){
+ #stage.fallback #still img{left:50%;width:min(48svh,90vw)}
+ .fallback:has(.chapter:not([inert])) #still img{top:37%}
+}
+
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true">
+ <symbol id="wing" viewBox="0 0 48 36"><path fill="currentColor" stroke="none" d="M0 33 23 1h4L14 25l15-9-8 11-9 6zm25 0L37 16l11 17h-9l-3-6-4 6z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<div class="photons" hidden>
+<img src="art/aera-earth.webp" alt=""><img src="art/aera-frost.webp" alt=""><img src="art/aera-flare.webp" alt=""><img src="art/aera-void.webp" alt="">
+</div>
+<main>
+ <div id="stage">
+  <div id="still" aria-hidden="true"><img src="art/aera-eva.webp" alt=""></div>
+  <canvas id="space" tabindex="0" aria-label="{{Astronotu döndürmek için sürükle veya yön tuşlarını kullan.||Drag or use arrow keys to turn the astronaut.}}"></canvas>
+  <div class="shade"></div>
+  <header>
+   <button class="mark" data-to="0"><svg><use href="#wing"/></svg><span data-brand>AERA</span></button>
+   <nav aria-label="{{Uçuş rotası||Flight path}}">
+    <button data-to="0">{{Başlangıç||Launch}}</button>
+    <button data-to="1">Nival</button>
+    <button data-to="2">Solis</button>
+    <button data-to="3">Umbra</button>
+    <button data-to="4">{{Dönüş||Return}}</button>
+   </nav>
+   <div class="actions">
+    <button id="sound" aria-label="{{Ses||Sound}}" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span id="state">{{Ses kapalı||Sound off}}</span></button>
+    <button id="menu" aria-haspopup="dialog" aria-label="{{Menü||Menu}}"><span></span><span></span></button>
+   </div>
+  </header>
+  <section class="opening">
+   <h1 data-brand>AERA</h1>
+   <div class="over"><i></i>{{Yıldızlararası keşif programı||Interstellar exploration program}}</div>
+   <div class="coordinates">EVA — 07 <b>+</b> <span>{{Dünya yörüngesi||Earth orbit}}</span></div>
+   <div class="hint"><svg viewBox="0 0 36 18"><path d="M1 10h34m-30-4-4 4 4 4m26-8 4 4-4 4"/></svg>{{Sürükle ve döndür||Drag to rotate}}</div>
+   <div class="start"><div class="callout"><small>{{Görev||Mission}} &nbsp; / &nbsp; 01</small><strong>{{Yörüngenin ötesi||Beyond orbit}}</strong></div><button class="cta" id="fly">{{Uçuşu başlat||Begin flight}}<svg><use href="#arrow"/></svg></button></div>
+  </section>
+  <section class="chapter left">
+    <small>01 &nbsp; / &nbsp; {{Buz uydusu||Ice moon}}</small><h2>Nival</h2>
+    <p>{{Halkaları tek parça gibi görünüyor. Yaklaştığında her bir buz kristalinin kendi yörüngesinde döndüğünü fark ediyorsun.||The rings look solid from a distance. Move closer and each shard of ice traces an orbit of its own.}}</p>
+    <button class="next" data-to="2">{{Yıldıza yaklaş||Approach the star}}<svg><use href="#arrow"/></svg></button>
+  </section>
+  <section class="chapter right">
+    <small>02 &nbsp; / &nbsp; {{Yıldız tacı||Stellar corona}}</small><h2>Solis</h2>
+    <p>{{Vizörün kararırken bir plazma kemeri beliriyor. Kızgın gaz, manyetik alan boyunca yükselip yeniden yıldızın yüzeyine yağıyor.||As your visor darkens, a loop of plasma comes into focus. Hot gas rises along a magnetic field and rains back onto the star.}}</p>
+    <button class="next" data-to="3">{{Gölgeye geç||Enter the shadow}}<svg><use href="#arrow"/></svg></button>
+  </section>
+  <section class="chapter left">
+    <small>03 &nbsp; / &nbsp; {{Kara delik||Black hole}}</small><h2>Umbra</h2>
+    <p>{{Önündeki ışık şeridinin bir kısmı kara deliğin arkasından geliyor. Kütleçekimi, ışığın yolunu sana doğru büküyor.||Part of the glowing ribbon ahead comes from behind the black hole. Its gravity bends the path of that light toward you.}}</p>
+    <button class="next" data-to="4">{{Dünya’ya dön||Return to Earth}}<svg><use href="#arrow"/></svg></button>
+  </section>
+  <section class="return">
+   <div><small>04 &nbsp; / &nbsp; {{Görev sonu||Mission complete}}</small><h2>{{Eve <br>dönüş.||Back <br>home.}}</h2></div>
+   <div class="finish"><p>{{Bu yolculuktan bir hatıra al. Adını ve favori durağını taşıyan bir uçuş kartı oluştur.||A keepsake from your voyage. Create a flight pass with your name and favourite stop.}}</p>
+    <button class="cta pass">{{Uçuş kartını al||Get your pass}}<svg><use href="#arrow"/></svg></button>
+    <button class="again" data-to="0">{{Başa dön||Back to launch}} ↺</button>
+   </div>
+  </section>
+  <footer>
+   <div class="counter"><b id="no">01</b><span class="track"><i></i></span>05</div>
+   <button id="scroll"><span class="mouse"></span><span>{{Keşfetmek için kaydır||Scroll to explore}}</span></button>
+   <div class="controls"><button id="auto" aria-label="{{Otomatik uçuş||Autopilot}}" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="m6 4 10 6-10 6z"/><path d="M7 4v12m6-12v12"/></svg><span>{{Otomatik||Auto}}</span></button>
+   <button id="prev" aria-label="{{Önceki||Previous}}"><svg><use href="#arrow"/></svg></button><button id="next" aria-label="{{Sonraki||Next}}"><svg><use href="#arrow"/></svg></button></div>
+  </footer>
+ </div>
+</main>
+<dialog id="routes">
+ <div class="heading"><small>{{Uçuş rotası||Flight path}}</small><button class="close" aria-label="{{Kapat||Close}}"><svg><use href="#close"/></svg></button></div>
+ <div id="stops"></div>
+ <button class="pass cta">{{Uçuş kartını al||Get your pass}}<svg><use href="#arrow"/></svg></button>
+ <p>{{Kurgusal bir uzay yolculuğu.||A fictional space voyage.}}</p>
+</dialog>
+<dialog id="ticket">
+ <div class="heading"><small>{{Anı kartı||Souvenir pass}} / EVA–07</small><button class="close" aria-label="{{Kapat||Close}}"><svg><use href="#close"/></svg></button></div>
+ <canvas id="card" width="1500" height="850"></canvas>
+ <form>
+ <label>{{Yolcu adı||Passenger name}}<input name="name" id="name" autocomplete="off" placeholder="{{Adını yaz||Your name}}" maxlength="30" required></label>
+ <label>{{Durak||Destination}}<select id="dest"><option>Nival</option><option>Solis</option><option>Umbra</option></select></label>
+ <button class="cta" type="submit">{{Kartı indir||Download pass}} <svg><use href="#arrow"/></svg></button>
+ </form>
+ <p>{{Kart cihazında hazırlanır. Bu bir uçuş bileti değildir.||Generated on your device. This is a keepsake, not a travel ticket.}}</p>
+</dialog>
+<!--kit-->
+<script>
+<!--scene: aera-engine-->
+<!--scene: eva-->
+<!--scene: transit-->
+<!--scene: aera-->
+</script>
+</body>
+</html>

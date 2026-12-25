@@ -169,6 +169,9 @@ export function GlImage({ srcs, index = 0, intro = false, alt, className, fit = 
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (!visible || !ready) return;
+      // At rest (picture settled, no cursor) the last frame stays on screen.
+      const idle = st.intro >= 1 && st.mix >= 1 && st.over === 0 && st.hover < 0.002 && target.current === st.to;
+      if (idle && el.dataset.gl === "on") return;
       step(now, dt);
     };
     drawNow = () => { if (ready) step(performance.now(), 0); };

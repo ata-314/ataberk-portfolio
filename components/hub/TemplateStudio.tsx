@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
+import { bundleTemplate } from "@/lib/hub/bundle-template";
 import { BRAND_MAX, HEX, templateFile, templatePrompt } from "@/lib/hub/template-file";
 
 // The template running in a frame of this page, with the visitor's name and
@@ -69,7 +70,7 @@ export function TemplateStudio({ locale, id, live, poster, title, brand: default
       const res = await fetch(live);
       if (!res.ok) throw new Error(String(res.status));
       const file = templateFile(await res.text(), { accent, brand, defaultBrand, source });
-      const url = URL.createObjectURL(new Blob([file], { type: "text/html;charset=utf-8" }));
+      const url = URL.createObjectURL(await bundleTemplate(file, live));
       const a = document.createElement("a");
       a.href = url;
       a.download = filename;

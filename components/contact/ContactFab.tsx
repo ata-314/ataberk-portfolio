@@ -31,8 +31,8 @@ export function ContactFab({ locale }: { locale: Locale }) {
   }, [pathname, locale]);
 
   useEffect(() => {
-    // The contact form and the project game both carry their own way in.
-    const panes = document.querySelectorAll("#contact, #proje-kur");
+    // Keep the floating button clear of forms and interactive stages.
+    const panes = document.querySelectorAll("#contact, #proje-kur, .tp-orbit");
     if (!panes.length) return;
     const on = new Set<Element>();
     const io = new IntersectionObserver((entries) => {

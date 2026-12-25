@@ -1,5 +1,6 @@
 const g = (q) => `https://fonts.googleapis.com/css2?family=${q}&display=swap`;
 export const FONTS = {
+  cormorant: { url: g("Cormorant+Garamond:wght@400") },
   schibsted: { url: g("Schibsted+Grotesk:wght@400..900") },
   familjen: { url: g("Familjen+Grotesk:wght@400..700") },
   yeseva: { url: g("Yeseva+One") },

@@ -1,0 +1,411 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KORD — Fold 01 / {{Teknik Giyim||Technical Apparel}}</title>
+<!--fonts: unbounded onest-->
+<style>
+:root{--accent: #d5ff51;--ink:#f0f1f1;--fade:#a6a8ae;--line:#ffffff27;--pad:clamp(25px,4.45vw,108px);--mono:"SFMono-Regular","Menlo","Courier New",monospace;--ease:cubic-bezier(.15,.8,.23,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:#08090b;color:var(--ink);scroll-behavior:smooth}
+body{font:500 clamp(12px,1vw,18px)/1.3 var(--mono);text-transform:uppercase;overflow-x:clip}
+button,a{font:inherit;text-transform:inherit;text-decoration:none;color:inherit;cursor:pointer;padding:0;background:none;border:none;touch-action:manipulation;letter-spacing:inherit}
+button:disabled{opacity:.36;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:var(--accent);color:var(--on-accent)}
+[hidden]{display:none!important}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.35;width:24px;height:24px;flex:none;stroke-linejoin:round}
+.symbols{width:0;height:0;position:absolute}
+small,.code{font:500 clamp(10px,.83vw,14px)/1.35 var(--mono);color:var(--fade);display:block}
+p{font:450 clamp(15px,1.17vw,22px)/1.5 Onest,Arial,sans-serif;text-transform:none;color:#b1b5be;max-width:33ch}
+h2{font:400 clamp(35px,4.26vw,110px)/1.03 Unbounded,Arial,sans-serif;letter-spacing:-.035em}
+.code{display:flex;align-items:center;gap:10px;margin-bottom:24px;letter-spacing:.035em}
+.code i{width:30px;height:1px;background:currentColor}
+#lattice{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
+header{position:fixed;inset:0 0 auto;height:clamp(72px,10svh,120px);background:linear-gradient(#07080af0,transparent);z-index:20;letter-spacing:.025em;pointer-events:none}
+header>*{pointer-events:auto}
+header a,header button{display:inline-flex;align-items:center;min-height:42px}
+.brand{display:flex;align-items:center;gap:5px;white-space:nowrap;font:900 clamp(23px,2.05vw,54px)/1 Unbounded,Arial,sans-serif;transform:skewX(-14deg) scaleY(1.16);letter-spacing:-.099em;position:relative}
+.brand span{max-width:21vw;text-overflow:ellipsis;overflow:hidden;padding-right:.1em}
+.brand sup{font:500 .38em/1 var(--mono);align-self:center;transform:translateY(-63%) skewX(14deg)}
+.brand:after{content:"";position:absolute;top:49%;height:.055em;left:-6%;right:15%;background:#08090b;transform:skewY(-2.6deg);pointer-events:none}
+nav{display:flex;gap:3.3vw;position:absolute;left:50%;transform:translateX(-50%)}
+nav a{position:relative;white-space:nowrap}
+nav a:hover,nav a[aria-current=true],#bag b,footer a:hover,.more:hover,#chart:hover{color:var(--accent)}
+nav a[aria-current=true]:before{content:"";position:absolute;left:-10px;top:calc(50% - 2px);width:4px;height:4px;background:currentColor}
+#menu{display:none}
+#bag{gap:10px}
+#bag:hover{color:var(--accent)}
+#top{height:275svh;position:relative}
+#build{position:absolute;top:151svh}
+#stage,.lab{height:100svh;position:sticky;top:0;overflow:hidden;isolation:isolate}
+#contour{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.sight{position:absolute;top:45%;translate:0 -50%;padding:26px 10px;line-height:1.22;min-width:13.5vw;pointer-events:none;letter-spacing:.03em}
+.sight:before,.sight:after{content:"";position:absolute;inset:0;--mark:linear-gradient(#ffffff80,#ffffff80);background:var(--mark) no-repeat top left/8px 1px,var(--mark) no-repeat top left/1px 8px,var(--mark) no-repeat bottom right/8px 1px,var(--mark) no-repeat bottom right/1px 8px}
+.sight:after{transform:scaleX(-1)}
+.sight small{margin-bottom:12px;letter-spacing:.08em}
+.sight i,.data:first-child small:before{display:inline-block;width:6px;height:6px;background:var(--accent);margin-right:7px;box-shadow:0 0 10px color-mix(in srgb,var(--accent),transparent 40%)}
+.west{left:var(--pad)}
+.east{right:var(--pad);text-align:right}
+#viewer{width:min(101svh,82vw);aspect-ratio:1;position:absolute;top:44%;left:50%;translate:-50% -50%;z-index:2;pointer-events:none}
+#viewer canvas,#sample canvas,#viewer img,#sample img{width:100%;height:100%;display:block;object-fit:contain;position:absolute;inset:0}
+#viewer canvas,#sample canvas{pointer-events:auto;cursor:grab;touch-action:pan-y}
+#viewer canvas:active,#sample canvas:active{cursor:grabbing}
+#viewer img,#sample img{pointer-events:none}
+#viewer img{scale:.68}
+#viewer.ready img,#sample.ready img{visibility:hidden}
+#viewer:has(canvas:focus-visible):after{content:"";position:absolute;inset:16% 26%;outline:1px dashed var(--accent)}
+#garment:focus-visible{outline:none}
+.hero-foot{position:absolute;inset:auto var(--pad) 6.3svh;display:flex;align-items:flex-end;justify-content:space-between;z-index:4;pointer-events:none}
+.hero-foot>*{pointer-events:auto}
+.data{display:flex;align-items:center;text-align:left;min-height:57px;gap:14px;font-size:clamp(11px,.88vw,17px);padding:9px 14px;border:1px solid var(--line);background:#08090b4a}
+.data svg{width:29px;height:29px;stroke-width:1.1}
+.data small{margin-top:3px}
+.data span{border-left:1px solid var(--line);padding-left:14px}
+.data:hover,.data[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.hero-title{position:absolute;bottom:0;left:50%;translate:-50% 0;text-align:center}
+h1{font:500 clamp(13px,1.13vw,24px)/1.1 var(--mono);white-space:nowrap;letter-spacing:.035em;margin-bottom:19px}
+h1 span{color:var(--accent);margin-inline:3px}
+.box{display:inline-flex;align-items:center;justify-content:space-between;border:1px solid #ddd;padding:0 20px;min-height:50px;min-width:clamp(175px,14vw,290px);gap:24px;background:#07080ad4;transition:.3s var(--ease);white-space:nowrap}
+.box svg{width:18px;transition:transform .3s}
+.box:hover:enabled,.solid{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.solid:hover:enabled{background:var(--ink);color:#07080a;border-color:var(--ink)}
+.box:hover svg{transform:translateX(5px)}
+.spec{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;visibility:hidden}
+.spec .intro,.parts{position:absolute;top:52%;translate:0 -50%;width:24%;left:var(--pad);pointer-events:auto}
+.intro p{margin:25px 0 42px}
+.parts{width:23%;left:auto;right:var(--pad)}
+.parts button,#strata button{display:flex;gap:1.3vw;align-items:center;text-align:left;width:100%;padding:clamp(16px,2.45svh,37px) 6px;border-top:1px solid var(--line);line-height:1.18}
+.parts button:last-child,#strata button:last-child{border-bottom:1px solid var(--line)}
+.parts button:is(:hover,[aria-pressed=true]),#strata button:is(:hover,[aria-pressed=true]){color:var(--accent)}
+.parts small,#strata small{margin-top:7px;text-transform:none;font:420 clamp(13px,1vw,18px)/1.3 Onest,sans-serif}
+#pin{display:none;position:absolute;width:11px;height:11px;background:var(--accent);border-radius:50%;outline:1px solid #fffa;outline-offset:6px;translate:-50% -50%;box-shadow:0 0 22px #000}
+#resetView{position:absolute;left:50%;bottom:6%;translate:-50% 0;padding:12px 18px;background:#070809c9;pointer-events:auto}
+#resetView:hover{color:var(--accent)}
+#collection,#guide{padding:14svh var(--pad);border-top:1px solid var(--line);position:relative}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:55px}
+#looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.look{border:1px solid var(--line);text-align:left;background:linear-gradient(140deg,#1113198c,transparent);position:relative;overflow:hidden;transition:border-color .32s;padding:1.4vw}
+.look:hover{border-color:var(--ink)}
+.look:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,var(--tone),transparent 67%);opacity:.053;transition:opacity .4s}
+.look:hover:before{opacity:.18}
+.look img{position:relative;width:110%;margin:8% -5%;transition:transform .62s var(--ease)}
+.look:hover img{transform:scale(1.08) rotate(-4deg)}
+.look .id,.look .foot{display:flex;justify-content:space-between;align-items:center}
+.look .id b{color:var(--tone);font-size:22px;font-weight:400;transition:transform .45s var(--ease)}
+.look:hover b{transform:rotate(90deg)}
+.look strong{display:block;font:480 clamp(14px,1.25vw,28px) Unbounded,sans-serif;letter-spacing:-.035em}
+.look .foot{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;gap:5px}
+.look .foot:before{content:"";border-radius:50%;background:var(--tone);width:10px;height:10px}
+.look .foot small{margin-right:auto;color:#ccc}
+#tech{height:310svh;border-top:1px solid var(--line)}
+.lab .headline,.lab p{position:absolute;left:var(--pad);z-index:2;pointer-events:none}
+.headline{top:20%}
+.lab p{bottom:17%;width:22%}
+#sample{position:absolute;width:min(43.5vw,75svh);aspect-ratio:1;left:49%;top:53%;translate:-50% -50%;pointer-events:none}
+#leader{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;stroke:#fff9;stroke-width:.8}
+#leader circle{fill:var(--accent);stroke:none}
+#strata{width:22.4%;position:absolute;right:var(--pad);top:52%;translate:0 -50%}
+#strata b{font-weight:400;font-size:.87em;align-self:flex-start}
+#strata button{opacity:.5;transition:opacity .35s}
+#strata button:is([aria-pressed=true],:hover){opacity:1}
+#strata button[aria-pressed=true] small{color:#f0f0f0}
+#guide{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:90svh;overflow:hidden}
+.questions{grid-column:2;grid-row:1;z-index:3}
+.questions h2{margin-bottom:42px}
+#outro{position:relative;height:70svh;grid-row:1}
+#outro #viewer{top:58%;left:39%;width:min(73vw,126svh)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:20px 2px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:20px}
+details[open] summary:after{content:"−";color:var(--accent)}
+details p{padding-bottom:26px;max-width:48ch}
+footer{padding-block:60px;border-top:1px solid var(--line);background:#090a0d}
+body:has(dialog[open]){overflow:hidden}
+dialog{color:var(--ink);background:#101115;border:1px solid #393a3f;margin:auto;max-width:94vw;max-height:92svh;overflow:auto}
+dialog::backdrop{background:#020306c9;backdrop-filter:blur(9px)}
+#product[open]{display:grid;width:min(980px,93vw);grid-template-columns:50% 50%}
+.close{position:absolute;z-index:6;top:8px;right:8px;width:44px;height:44px;font-size:28px}
+.close:hover{color:var(--accent)}
+#studio{position:relative;background:radial-gradient(ellipse,#242833,#090a0d 75%);min-height:540px;overflow:hidden}
+#studio #viewer{width:min(54vw,620px);top:50%}
+.order,#cart{padding:55px clamp(24px,3.3vw,52px)}
+dialog h2{font-size:clamp(28px,3vw,48px);margin-bottom:16px;text-wrap:balance}
+.price{font-size:17px;font-weight:400}
+#finish{font:inherit;color:white;text-transform:uppercase;margin:34px 0 14px}
+#colors,#sizes,.size-row,.sum,.line{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#colors{justify-content:flex-start;gap:15px}
+#colors button{background:var(--tone);border:1px solid #ffffff47;width:32px;height:32px;border-radius:50%}
+#colors button[aria-pressed=true]{outline:1px solid;outline-offset:4px}
+.size-row{margin:36px 0 12px}
+#chart{color:var(--fade)}
+#sizes button{min-height:46px;flex:1;border:1px solid var(--line)}
+#sizes button[aria-pressed=true]{background:#f4f3ee;color:#080808}
+#measure{margin-top:18px}
+table{width:100%;font-size:13px;text-align:left;margin-top:8px}
+th,td{padding:4px;border-bottom:1px solid var(--line)}
+.solid{width:100%;margin:30px 0 14px}
+#cart{width:min(540px,94vw)}
+#rows{margin-block:34px}
+.line{padding:16px 0;border-block:1px solid var(--line);gap:9px}
+.line img{width:18%}
+.line div{margin-right:auto;display:grid;gap:6px}
+.line button{width:34px;height:40px;border:1px solid var(--line);font-size:18px}
+.more{display:block;margin:16px auto 34px}
+
+@media(max-width:940px){
+ nav{gap:2vw}
+ .parts button,#strata button{gap:10px}
+ .look{padding:13px}
+ .hero-foot .data{gap:7px;padding:7px;min-height:45px}
+ .data span{padding-left:8px}
+ #looks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ header{height:66px;pointer-events:auto}
+ #menu{display:block;position:absolute;left:50%;translate:-50%}
+ nav{display:none;position:fixed;inset:66px 0 auto;transform:none;padding:22px var(--pad);background:#0b0c0ff7;border-block:1px solid var(--line)}
+ nav a{display:flex;min-height:60px;border-bottom:1px solid var(--line);font-size:16px}
+ #menu[aria-expanded=true]+nav{display:block}
+ .brand{font-size:20px}
+ #bag{gap:5px}
+ :root{--pad:5vw}
+ .sight{top:14%;font-size:10px;padding:12px 8px}
+ .sight small{font-size:9px;margin-bottom:4px}
+ #viewer{width:min(87svh,155vw);top:48%}
+ .hero-foot{bottom:5svh}
+ .hero-title{bottom:5px}
+ .data span{display:none}
+ .hero-foot .data{padding:6px}
+ .hero-foot svg{width:24px}
+ .box{min-width:152px;padding:0 16px;min-height:46px}
+ h1{font-size:12px;margin-bottom:2.6svh}
+ #top{height:265svh}
+ #build{top:144svh}
+ .intro p,.intro .box{display:none}
+ .spec .intro{top:11%;width:90%;translate:none}
+ .intro h2,.headline h2{font-size:clamp(29px,6vw,58px)}
+ .intro h2 br,.headline h2 br{display:none}
+ .intro h2 br:after{content:" "}
+ .code{font-size:10px;margin-bottom:12px}
+ .parts{translate:none;inset:auto var(--pad) 4svh;width:auto;display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+ .parts button{padding:12px 0;align-items:flex-start;font-size:11px}
+ .parts button svg{width:18px;height:18px}
+ .parts button small{font-size:11px;margin-top:4px}
+ .parts button:last-child{border-bottom:0}
+ #resetView{left:auto;right:var(--pad);translate:none;bottom:31%;background:#101115c9;font-size:10px;padding:9px}
+ #collection,#guide{padding-block:11svh}
+ .heading{display:block;margin-bottom:28px}
+ .heading p{margin-top:18px;font-size:14px}
+ h2{font-size:clamp(29px,6.4vw,54px)}
+ .look .foot{font-size:11px;flex-wrap:wrap;margin-top:10px;padding-top:10px}
+ .look .foot:before{width:7px;height:7px}
+ .look strong{font-size:13px}
+ .look img{margin:12% -5%}
+ #sample{top:43%;width:min(95vw,49svh)}
+ .headline{top:12%}
+ .lab p{display:none}
+ #strata{position:absolute;top:auto;bottom:4%;left:var(--pad);width:90%;translate:none}
+ #strata button{padding:10px 2px}
+ #strata small{display:none;margin-top:4px;font-size:12px}
+ #strata button[aria-pressed=true] small{display:block}
+ #leader{display:none}
+ #guide{display:block;padding-top:2svh}
+ #outro{height:52svh;overflow:hidden}
+ #outro #viewer{width:min(102vw,67svh);top:50%;left:50%}
+ .questions{padding-top:68px}
+ .questions h2{margin-bottom:20px}
+ .questions p{font-size:14px}
+ footer{gap:23px 8px;flex-wrap:wrap;padding-block:34px}
+ footer small{order:3;width:100%}
+ #product[open]{display:block}
+ #studio{min-height:0;height:33svh}
+ #studio #viewer{width:38svh}
+ .order{padding:24px}
+ #finish,.size-row{margin:19px 0 10px}
+ #colors button{width:27px;height:27px}
+ #sizes button{min-height:37px}
+ .solid{margin:20px 0 11px}
+ .close{background:#0c0d10aa}
+}
+@media(max-height:670px){
+ .sight small,.parts button small{display:none}
+ .sight{top:17%}
+ .hero-foot{bottom:3%}
+ h1{margin-bottom:10px}
+ .box{min-height:40px}
+ #resetView{bottom:24%}
+ .parts button{padding-block:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:after,*:before{transition:none!important;animation:none!important}
+ #tech{height:auto}
+ .lab{position:relative}
+}
+
+#contour{mask-image:linear-gradient(transparent 6%,black 23%,black 67%,transparent 80%)}
+.spec.zoomed:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08090bde 0 22%,transparent 37% 63%,#08090bde 78% 100%)}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .spec.zoomed:before{background:linear-gradient(#08090be8 0 17%,transparent 30% 55%,#08090bf7 72% 100%)}
+ .parts{bottom:3.5svh}
+ #outro{margin-bottom:-2svh}
+}
+
+.playback{display:flex;align-items:stretch;gap:8px}
+#gait{justify-content:center;width:50px;padding:0}
+#gait svg{width:22px;height:22px;stroke-width:2.4}
+#gait:not(.paused) path+path,#gait.paused path:first-child{display:none}
+#gait.paused{color:var(--accent)}
+#gait.paused path+path{fill:currentColor;stroke:none}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .playback{position:relative}
+ #gait{position:absolute;bottom:calc(100% + 7px);width:100%;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){#gait{display:none} }
+
+</style>
+</head>
+<body>
+<canvas id="lattice" aria-hidden="true"></canvas>
+<svg class="symbols" aria-hidden="true">
+ <symbol id="forward" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+ <symbol id="world" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><ellipse cx="18" cy="18" rx="7" ry="16"/><path d="M2 18h32M5 9q13 6 26 0M5 27q13-6 26 0"/></symbol>
+ <symbol id="focus" viewBox="0 0 36 36"><circle cx="18" cy="18" r="12"/><path d="M18 0v9m0 18v9M0 18h9m18 0h9M15 18h6m-3-3v6"/></symbol>
+ <symbol id="seam" viewBox="0 0 32 32"><path d="m16 3 13 7-13 7L3 10Zm-13 13 13 7 13-7M3 22l13 7 13-7"/></symbol>
+ <symbol id="zip" viewBox="0 0 32 32"><path d="M5 10h22v12H5ZM2 13h3m22 0h3M2 19h3m22 0h3m-15-9v12m5-8v4"/></symbol>
+ <symbol id="space" viewBox="0 0 32 32"><path d="M4 12V4h8m8 0h8v8m0 8v8h-8m-8 0H4v-8M4 4l8 8m8 0 8-8m0 24-8-8m-8 0-8 8"/></symbol>
+ <symbol id="pocket" viewBox="0 0 32 32"><path d="M5 5h22v18l-11 5-11-5Zm0 6 11 4 11-4m-11 7v2"/></symbol>
+</svg>
+<header>
+ <a class="brand" href="#top"><span data-brand>KORD</span><sup>®</sup></a>
+ <button id="menu" aria-controls="links" aria-expanded="false">{{Menü||Menu}}</button>
+ <nav id="links">
+  <a href="#collection">{{Koleksiyon||Collection}}</a>
+  <a href="#build">{{Detaylar||Details}}</a>
+  <a href="#tech">{{Teknoloji||Technology}}</a>
+  <a href="#guide">{{Destek||Support}}</a>
+ </nav>
+ <button id="bag">{{Sepet||Bag}} <span>[ <b id="count">0</b> ]</span></button>
+</header>
+<main>
+ <div id="top">
+  <div id="build"></div>
+  <div id="stage">
+   <canvas id="contour" aria-hidden="true"></canvas>
+   <div class="sight west"><small><i></i> K–01 / FW26</small>{{Şehirde hareket<br>için tasarlandı.||Cut for motion.<br>Built for the city.}}</div>
+   <div class="sight east"><small>01 — 04</small>{{Teknik dokuma.<br>Geniş kesim.||Technical weave.<br>Relaxed volume.}}</div>
+   <div id="viewer">
+    <canvas id="garment" tabindex="0" aria-label="{{Kargo pantolon. Döndürmek için sürükle veya ok tuşlarını kullan. Home ile sıfırla.||Cargo pants. Drag or press arrow keys to turn. Home resets the view.}}"></canvas>
+    <img id="poster" src="art/fold-0.webp" alt="{{Gece mavisi kargo pantolon||Midnight cargo trousers}}">
+   </div>
+   <div class="hero-foot">
+    <a class="data" href="#tech" aria-label="{{Kumaş yapısı||Fabric structure}}"><svg><use href="#world"/></svg><span>{{Kumaş yapısı||Fabric structure}}<small>{{04 katman||04 layers}} ↗</small></span></a>
+    <div class="hero-title">
+     <h1>FOLD–01 <span>/</span> {{Kargo pantolon||Cargo trousers}}</h1>
+     <button class="box choose">{{Ürünü seç||Shop the piece}} <svg><use href="#forward"/></svg></button>
+    </div>
+    <div class="playback">
+     <button id="gait" class="data" aria-label="{{Yürüyüşü duraklat||Pause walk}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/><path d="M8 5l11 7-11 7z"/></svg></button>
+     <button aria-label="{{Pantolonu döndür||Rotate the garment}}" id="revolve" class="data" aria-pressed="false"><svg><use href="#focus"/></svg><span>360° {{İncele||View}}<small>{{Döndür||Rotate}}</small></span></button>
+    </div>
+   </div>
+   <div class="spec">
+     <div class="intro">
+      <div class="code">01 / 04 <i></i> {{Kalıp||Cut}}</div>
+      <h2>{{Kesim ve <br>detay.||Cut and <br>detail.}}</h2>
+      <p>{{Bol paça, hareket payını dizdeki penslerden alır. Cepler yükü uyluğun dışına taşır.||Darts shape the wide leg around the knee. The pockets carry weight on the outside of the thigh.}}</p>
+      <button class="box choose">{{Bedeni seç||Select size}}<svg><use href="#forward"/></svg></button>
+     </div>
+     <div class="parts" role="group" aria-label="{{Detay seç||Inspect a feature}}">
+      <button data-part="belt"><svg><use href="#zip"/></svg><span>{{Ayar tokası||Belt adjuster}}<small>{{Dokuma kemeri çekerek beli ayarla.||Pull the webbing to adjust the waist.}}</small></span></button>
+      <button data-part="pocket"><svg><use href="#pocket"/></svg><span>{{Körüklü cep||Bellows pocket}}<small>{{Katlı yan panel, cep doldukça açılır.||A folded side panel expands as you fill the pocket.}}</small></span></button>
+      <button data-part="knee"><svg><use href="#space"/></svg><span>{{Biçimlendirilmiş diz||Articulated knee}}<small>{{İki yatay pens, bükülme payı bırakır.||Two horizontal darts leave room for flexion.}}</small></span></button>
+      <button data-part="cuff"><svg><use href="#seam"/></svg><span>{{Paça kordonu||Hem cord}}<small>{{Kordon kilidiyle paça genişliğini değiştir.||Set the opening with the cord lock.}}</small></span></button>
+     </div>
+     <button id="resetView">[ {{Tam görünüm||Full view}} ]</button>
+     <div id="pin" aria-hidden="true"></div>
+   </div>
+  </div>
+ </div>
+ <section id="collection">
+  <div class="heading"><div><div class="code">02 / 04 <i></i> FW26</div><h2>{{Koleksiyon.||Collection.}}</h2></div>
+  <p>{{Bir kalıp. Dört renk.<br>Farklı ışıkta farklı bir yüzey.||One silhouette. Four finishes.<br>Each catches the light differently.}}</p></div>
+  <div id="looks">
+   <button class="look"><img src="art/fold-0.webp" alt=""></button>
+   <button class="look"><img src="art/fold-1.webp" alt=""></button>
+   <button class="look"><img src="art/fold-2.webp" alt=""></button>
+   <button class="look"><img src="art/fold-3.webp" alt=""></button>
+  </div>
+ </section>
+ <section id="tech">
+  <div class="lab">
+   <div class="headline">
+    <div class="code">03 / 04 <i></i> {{Kumaş||Fabric}}</div>
+    <h2>{{Katman <br>katman.||Layer <br>by layer.}}</h2>
+   </div>
+   <p>{{Dış yüzeyden iç astara doğru ilerle. Dokuyu yakından incelemek için katmanları sürükleyerek döndür.||Explore the fabric from its outer face to the lining. Drag the layers to inspect the weave.}}</p>
+   <div id="sample">
+    <canvas id="layers" tabindex="0" aria-label="{{Dört kumaş katmanı. Sürükleyerek veya ok tuşlarıyla çevir.||Four fabric layers. Drag or use the arrow keys to rotate.}}"></canvas>
+    <img src="art/fold-4.webp" alt="{{Kumaş kesiti||Fabric cross-section}}">
+   </div>
+   <svg id="leader" aria-hidden="true"><path/><circle r="4"/></svg>
+   <div id="strata">
+    <button><b>01</b><span>{{Dış kaplama||Face coating}}<small>{{Işığın geliş açısıyla tonu değişen parlak yüzey.||A glossy finish shifts colour with the angle of light.}}</small></span></button>
+    <button><b>02</b><span>{{Ripstop dokuma||Ripstop weave}}<small>{{Kareli örgüde aralıklı kalın iplikler dokuyu güçlendirir.||Thicker yarns reinforce the weave at regular intervals.}}</small></span></button>
+    <button><b>03</b><span>{{Kanallı ara kat||Channel layer}}<small>{{Kabartılı şeritler kumaşa hacim verir.||Raised ribs give the fabric volume.}}</small></span></button>
+    <button><b>04</b><span>{{File astar||Mesh lining}}<small>{{İnce gözenekli iç yüzey, tenle dış kumaş arasında boşluk bırakır.||Fine mesh keeps a little space between skin and shell.}}</small></span></button>
+   </div>
+  </div>
+ </section>
+ <section id="guide">
+   <div class="questions">
+    <div class="code">04 / 04 <i></i> {{Destek||Support}}</div>
+    <h2>{{Sık sorulan<br>sorular.||Good to<br>know.}}</h2>
+    <details open><summary>{{Kalıp nasıl?||How does it fit?}}</summary><p>{{Yüksek bel ve bol paça. Belini ölç, ürün ekranındaki beden tablosuyla karşılaştır.||High rise with a wide leg. Measure your waist and check the size chart on the product screen.}}</p></details>
+    <details><summary>{{Kumaş içeriği nedir?||What is it made of?}}</summary><p>{{Dış yüzey kaplamalı poliamid, iç astar polyester file. Ürün ve malzemeler bu koleksiyon için kurgulandı.||Coated polyamide shell and polyester mesh lining. The design and specifications are fictional.}}</p></details>
+    <details><summary>{{Nasıl temizlenir?||How do I care for it?}}</summary><p>{{Örnek bakım talimatı. Tokayı kapat, ters çevir ve soğuk suda elde yıka. Gölgede kurut.||Sample care instructions. Close the buckle, turn inside out and hand wash cold. Line dry in the shade.}}</p></details>
+    <details><summary>{{Sipariş verebilir miyim?||Can I place an order?}}</summary><p>{{Bu bir mağaza demosu. Sepetini liste olarak indirebilirsin. Ödeme alınmaz, gönderim yapılmaz.||This is a demo store. Save your bag as a list. No payments or deliveries are processed.}}</p></details>
+   </div>
+   <div id="outro"></div>
+ </section>
+</main>
+<footer><a class="brand" href="#top"><span data-brand>KORD</span><sup>®</sup></a><small>{{Örnek mağaza / Fiyatlar temsilidir.||Demo store / Sample prices.}}</small><a href="#top">{{Başa dön||Back to top}} ↑</a></footer>
+<dialog aria-labelledby="productTitle" id="product">
+ <button class="close" aria-label="{{Kapat||Close}}">×</button>
+ <div id="studio"></div>
+ <section class="order">
+  <div class="code">FOLD—01 / FW26</div>
+  <h2 id="productTitle">{{Kargo pantolon||Cargo trousers}}</h2>
+  <strong class="price"></strong>
+  <p id="finish" aria-live="polite"></p>
+  <div id="colors"></div>
+  <div class="size-row"><span>{{Beden||Size}}</span><button id="chart" aria-expanded="false" aria-controls="measure">{{Beden tablosu||Size guide}} ↗</button></div>
+  <div id="sizes"></div>
+  <div id="measure" hidden><small>{{Bel çevresi ve dış bacak boyu, cm||Waist and outseam, cm}}</small><table><thead><tr><th>{{Beden||Size}}</th><th>{{Bel||Waist}}</th><th>{{Boy||Length}}</th></tr></thead><tbody></tbody></table></div>
+  <button class="box solid" id="add">{{Sepete ekle||Add to bag}} <svg><use href="#forward"/></svg></button>
+  <small>{{Demo ürün. Ödeme alınmaz.||Sample product. No payment.}}</small>
+ </section>
+</dialog>
+<dialog aria-labelledby="bagTitle" id="cart">
+ <button class="close" aria-label="{{Kapat||Close}}">×</button>
+ <h2 id="bagTitle">{{Sepet||Bag}}</h2>
+ <div id="rows"></div>
+ <div class="sum">{{Toplam||Total}}<strong></strong></div>
+ <button id="save" class="box solid">{{Listeyi indir||Save list}} ↓</button>
+ <button class="more">{{Koleksiyona dön||Back to collection}} ↗</button>
+ <small>{{Demo mağaza. Sipariş oluşturulmaz.||Demo store. No order is placed.}}</small>
+</dialog>
+<!--kit-->
+<script>
+const tr=document.documentElement.lang==='tr';
+<!--scene: studio-->
+<!--scene: twill-->
+<!--scene: kord-->
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e0e0a">
+<title>ARES — {{Mars’ta İlk Temas||First Contact on Mars}}</title>
+<!--fonts: unbounded onest-->
+<style>
+:root{--accent: #ff793f;--ink:#fff7e9;--x:clamp(23px,3.7vw,86px);--y:clamp(25px,5.1vh,65px)}
+*{box-sizing:border-box}
+html{scrollbar-width:none;overscroll-behavior-y:none}
+body{margin:0;color:var(--ink);background:#170e0b;font:500 15px Onest,Arial,sans-serif}
+::-webkit-scrollbar{display:none}
+main{height:980vh}
+#view,canvas,#still,#curtain{position:fixed;inset:0;width:100%;height:100%}
+#view{isolation:isolate;user-select:none;overflow:hidden}
+canvas,#still{object-fit:cover;z-index:-3;touch-action:pan-y pinch-zoom;cursor:grab}
+canvas:active{cursor:grabbing}
+#still{object-fit:contain}#still:not([src]){display:none}
+#view:before,#view:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+#view:before{background:linear-gradient(#11090670,transparent 22%,transparent 65%,#100906b3),radial-gradient(ellipse 48% 40% at 0% 100%,#1109079c,transparent)}
+#view:after{background:var(--plate) center/cover;z-index:-4;filter:blur(21px)}
+button{color:inherit;background:none;font:inherit;padding:0;cursor:pointer;border:0}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+button:disabled{cursor:default;opacity:.34}
+[hidden]{display:none!important}
+.mono,small,nav,footer button,#label,.note{font:550 11px/1.45 'SFMono-Regular',Consolas,monospace;letter-spacing:.095em;text-transform:uppercase}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+header,footer{display:flex;justify-content:space-between;align-items:center;position:absolute;left:var(--x);right:var(--x)}
+header{top:var(--y)}
+#home{display:flex;gap:9px;align-items:center;max-width:41%;font:830 clamp(26px,2.85vw,58px)/1 Unbounded,Arial,sans-serif;letter-spacing:-.075em}
+#home span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home svg{width:1.34em;height:1.03em;stroke:none;fill:currentColor;flex:none}
+#home sup{font:500 13px monospace;letter-spacing:0;margin:-1em 0 0 -5px}
+nav,.tools,nav button,.tools button,#go,.ticker,dialog header,#label{display:flex;align-items:center;gap:12px}
+nav{gap:clamp(18px,2.54vw,50px)}
+nav button{height:44px;text-shadow:0 1px 8px #2b120760}
+nav button:hover,.tools button:hover,#go:hover{color:var(--accent)}
+#sound b{display:flex;align-items:center;gap:3px;height:22px}
+#sound i{display:block;width:1.5px;background:currentColor;height:var(--h,5px);transform:scaleY(.53);animation:breath .46s ease-in-out infinite alternate paused}
+#sound i:nth-child(2){--h:15px;animation-delay:-.3s}
+#sound i:nth-child(3){--h:22px;animation-delay:-.12s}
+#sound i:nth-child(4){--h:12px;animation-delay:-.42s}
+#sound[aria-pressed=true] i{animation-play-state:running}
+@keyframes breath{to{transform:scaleY(1.22)} }
+#menu svg{width:29px;height:24px}
+#station{position:absolute;left:var(--x);top:calc(var(--y) + clamp(60px,5vw,93px));font-size:10px;display:grid;line-height:1.66;gap:1px;opacity:.91}
+#status{display:flex;gap:10px;align-items:center}
+#status:before{content:"";background:var(--accent);box-shadow:0 0 11px var(--accent);height:6px;width:6px;border-radius:100%}
+#rail{position:absolute;right:calc(var(--x) - 7px);top:50%;transform:translateY(-50%);display:grid;gap:0}
+#rail button{width:72px;justify-content:end;padding:7px;gap:10px;font-size:10px}
+#rail button:after{content:"";width:11px;height:1px;background:currentColor;transition:width .4s}
+#rail button span{opacity:0}
+#rail button:hover span,#rail button[aria-current=true] span{opacity:1}
+#rail button[aria-current=true]:after{width:28px;height:2px;background:var(--accent)}
+#label{position:absolute;top:32%;left:70%;padding:7px 10px;gap:9px;text-align:left;line-height:1.65;font-size:10px;background:#27150e66;backdrop-filter:blur(12px);border-radius:3px;text-shadow:0 1px 6px #221415cc}
+#label:before{content:"";position:absolute;right:99%;top:50%;width:8vw;height:6vh;border-left:1px solid;border-top:1px solid;transform:skew(-42deg);transform-origin:right top;opacity:.7}
+#label:after{content:"";position:absolute;right:calc(99% + 8vw + 5.4vh - 3px);top:calc(50% + 6vh - 3px);width:6px;height:6px;border-radius:100%;background:var(--ink);box-shadow:0 0 10px white}
+#label b{display:grid;place-items:center;font:400 18px/1 Onest;width:24px;height:24px;border:1px solid #fff9;border-radius:50%;transition:.3s}
+#label:hover b{background:var(--accent);color:var(--on-accent);transform:rotate(90deg)}
+footer{bottom:var(--y);align-items:flex-end}
+#chapter{max-width:41%}
+.ticker{margin-bottom:11px;font-size:10px;letter-spacing:.13em}
+.ticker:before{content:"";width:28px;height:10px;background:repeating-linear-gradient(115deg,var(--accent) 0 2px,transparent 2px 5px)}
+h1,h2{font:550 clamp(26px,3.35vw,66px)/1.1 Unbounded,sans-serif;letter-spacing:-.055em;margin:0}
+#go{position:absolute;left:50%;bottom:0;transform:translateX(-50%);flex-direction:column;gap:8px;font-size:10px}
+#go svg{width:24px;height:37px;animation:down 2.4s ease-in-out infinite}
+@keyframes down{50%{transform:translateY(6px)} }
+.tools{gap:9px}
+.tools button,.round{height:44px;min-width:44px;border-radius:100%;border:1px solid #fff6;display:flex;justify-content:center;align-items:center}
+.tools button:hover:enabled,.round:hover{background:var(--ink);color:#24120b}
+#auto{border:0;border-radius:0;padding:0 12px}
+#auto:hover:enabled{background:transparent;color:var(--accent)}
+#auto svg{width:14px}
+#scan[aria-pressed=true]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+#track{position:absolute;bottom:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+dialog{width:min(485px,92vw);background:#140f0dec;border:1px solid #fff3;backdrop-filter:blur(18px);color:var(--ink);padding:clamp(21px,3vw,44px);border-radius:8px;max-height:88dvh}
+dialog::backdrop{background:#100b0959}
+dialog header{position:static;justify-content:space-between}
+h2{font-size:clamp(24px,3vw,37px);margin:19px 0}
+#list button{display:flex;align-items:center;gap:24px;padding:16px 0;border-top:1px solid #fff3;width:100%;font:500 18px Unbounded;letter-spacing:-.03em}
+#list button:hover,#list [aria-current=true]{color:var(--accent)}
+#text{font-size:17px;line-height:1.58}
+#curtain{background:#1b100b;pointer-events:none;z-index:4;transition:opacity .5s;display:grid;place-content:center;gap:18px;text-align:center}
+#curtain svg{width:90px;height:64px;stroke:var(--accent);stroke-width:.7;margin:auto;animation:down 2s infinite}
+.ready #curtain{opacity:0;visibility:hidden;transition:opacity .55s,visibility 0s .6s}
+@media(max-width:960px){#auto span{display:none}#auto{padding:0}#label{top:29%} }
+@media(max-width:700px){
+:root{--x:19px;--y:max(env(safe-area-inset-top),23px)}
+#home{font-size:20px;gap:5px;max-width:50%}
+#home sup{margin-left:0;font-size:10px}
+nav{gap:16px}#menu span{display:none}
+#sound{font-size:9px;gap:8px}
+#station{font-size:9px;top:calc(var(--y) + 54px)}
+#rail{right:3px;top:48%}#rail button{width:35px;height:39px}#rail button span{display:none}
+#rail button[aria-current=true]:after{width:18px}
+#label{left:auto;right:var(--x);top:22%;font-size:9px}
+#label:before{width:6vw;height:4vh}#label:after{right:calc(99% + 6vw + 3.6vh - 3px);top:calc(50% + 4vh - 3px)}
+footer{bottom:max(env(safe-area-inset-bottom),var(--y))}
+#chapter{position:absolute;bottom:68px;max-width:100%;left:0}
+h1{font-size:clamp(24px,6.7vw,39px)}
+.ticker{font-size:9px;margin-bottom:6px}
+#go{position:static;flex-direction:row;transform:none;font-size:9px;gap:4px;text-align:left;max-width:38%}
+.tools{gap:5px}.tools button{min-width:39px;height:39px}
+#view:before{background:linear-gradient(#11090698,transparent 28%,transparent 66%,#100906ce)}
+#still{object-fit:contain}
+}
+@media(max-height:540px){:root{--y:12px;--x:17px}#station,#label,#go{display:none}#chapter{position:static;max-width:53%}#rail button{height:29px}h1{font-size:22px} }
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important} }
+#subjects{position:absolute;display:flex;gap:7px;flex-wrap:wrap;left:var(--x);top:calc(var(--y) + clamp(111px,5vw + 51px,144px))} 
+#subjects button{display:flex;align-items:center;gap:9px;font-size:10px;background:#28180e66;padding:9px 13px 9px 10px;border:1px solid #fff5;border-radius:26px;backdrop-filter:blur(10px)}
+#subjects svg{width:16px;height:16px}#subjects button:hover,#subjects button[aria-pressed=true]{background:#211713bf;border-color:var(--accent)}
+@media(max-width:700px){#subjects{top:calc(var(--y) + 96px)}#subjects button{font-size:9px;padding:7px 9px} #view:has(#subjects:not([hidden])) #label{top:max(180px,26%)} }
+@media(max-height:540px){#subjects{top:68px} }
+@media(max-width:700px){
+ #view:has(#eva[aria-pressed=true]) #label{top:auto;bottom:22%;right:15px}
+ #view:has(#eva[aria-pressed=true]) #label:before,#view:has(#eva[aria-pressed=true]) #label:after{display:none}
+}
+</style></head>
+<body>
+<main><div id="view">
+<img id="still" alt=""><canvas id="sky" aria-hidden="true"></canvas>
+<header>
+<button id="home" aria-label="{{Başlangıç||Home}}"><svg viewBox="0 0 58 42"><path d="M0 40 23 2h11L12 40Zm17 0L37 7l20 33H44l-7-13-8 13Z"/><path fill="var(--accent)" d="M36 40h6l-3-6Z"/></svg><span data-brand>ARES</span><sup>™</sup></button>
+<nav><button id="sound" aria-pressed="false"><b><i></i><i></i><i></i><i></i><i></i></b><span>{{Ses kapalı||Sound off}}</span></button><button id="menu"><span>{{Rota||Route}}</span><svg viewBox="0 0 26 23"><path d="M1 8H25M1 15H25"/></svg></button></nav>
+</header>
+<div id="station" class="mono"><span id="status">{{Mars seferi||Mars expedition}} / 04</span><span>14° 34′ S &nbsp; 175° 28′ E</span></div>
+<div id="subjects" hidden><button class="mono" id="wreck" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="4"/></svg><span>{{Enkazı incele||Inspect wreck}}</span></button>
+<button class="mono" id="eva" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 15a9 9 0 1 1 16 0l-1 4H5zM6 19v2h12v-2"/><rect x="6" y="7" width="12" height="8" rx="4"/></svg><span>{{Astronot||Astronaut}}</span></button></div>
+<nav id="rail" aria-label="{{Bölümler||Chapters}}"></nav>
+<button id="label" aria-haspopup="dialog"><b>+</b><span></span></button>
+<footer>
+<section id="chapter" aria-live="polite" aria-atomic="true"><div class="ticker mono"></div><h1></h1></section>
+<button id="go"><svg viewBox="0 0 22 38"><path d="M11 1v34m-7-7 7 7 7-7"/></svg><span>{{Kaydır||Scroll}}</span></button>
+<div class="tools">
+<button id="auto" aria-pressed="false" aria-label="{{Otomatik tur||Auto tour}}"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></svg><span>{{Otomatik tur||Auto tour}}</span></button>
+<button id="scan" hidden aria-label="{{Katı model||Solid model}}" title="{{Katı model||Solid model}}" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10L3 7m9 5 9-5m-9 5v10"/></svg></button>
+<button id="prev" aria-label="{{Geri||Back}}"><svg viewBox="0 0 24 24"><path d="M21 12H3l7-7M3 12l7 7"/></svg></button>
+<button id="next" aria-label="{{İleri||Next}}"><svg viewBox="0 0 24 24"><path d="M3 12H21l-7-7M21 12l-7 7"/></svg></button>
+</div>
+</footer><div id="track"></div>
+</div></main>
+<dialog aria-labelledby="heading"><header><small id="id"></small><button id="close" class="round" aria-label="{{Kapat||Close}}"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></header>
+<h2 id="heading"></h2><div id="list"></div><div id="text"></div></dialog>
+<div id="curtain" class="mono"><svg viewBox="0 0 86 60"><ellipse cx="43" cy="30" rx="27" ry="27"/><ellipse cx="43" cy="30" rx="16" ry="27"/><ellipse cx="43" cy="30" rx="7" ry="27"/><path d="M0 30H86M18 19H68M18 41H68M43 0V60"/></svg>{{Yüzey taranıyor||Surveying surface}}</div>
+<div hidden id="evaLog" data-id="EVA 01 / SOL 184"><strong>{{Astronot||Astronaut}}</strong><i>{{Yüzey görevi||Surface mission}}</i><b>{{Bilek sensörü||Wrist sensor}}</b><p>{{Kask kamerası kayıtta. Bileğimdeki sensör her ışık darbesinde aynı değeri gösteriyor. Enkazdan uzaklaştıkça sinyal güçleniyor.||Helmet camera rolling. The sensor on my wrist gives the same reading with each pulse of light. The signal gets stronger as I walk away from the wreck.}}</p></div>
+<div hidden id="log" data-id="KESTREL 04 / SOL 184"><strong>Kestrel 04</strong><i>{{Enkaz||Wreckage}}</i><b>{{Uçuş kaydı||Flight log}}</b><p>{{Sağ motor sustuğunda vadiye iki yüz metre kalmıştı. Kanadın ucu ilk temasta koptu. Gövdenin açtığı iz monolitin dibinde bitiyor. Acil durum vericisi hâlâ çalışıyor.||The starboard engine cut out two hundred metres above the valley. The wingtip sheared off on impact. The furrow ends at the foot of the monolith. The emergency transmitter is still active.}}</p></div>
+<div id="records" hidden>
+<article data-id="SOL 184 / 05:32"><i>{{Yüzey||Surface}}</i><strong>{{Monolit||Monolith}}</strong><b>{{Sinyalin kaynağı||Signal source}}</b><p>{{İnişten 184 gün sonra, vadi tabanından ilk kez düzenli bir vuruş duyduk. İki levha birbirinden uzaklaştıkça kayalar da yerden yükseliyor. Işığın yukarı doğru izlediği yolu takip et.||On the 184th day after landing we heard the first steady pulse from the valley floor. As the slabs separate, loose stones lift off the ground. Follow the light upwards.}}</p></article>
+<article data-id="AX–01 / VESPER"><i>{{İlk temas||First contact}}</i><strong>Vesper</strong><b>{{Taç reseptörleri||Crown receptors}}</b><p>{{Vesper’in ışığa duyarlı tacından gövdesine doğru bir dalga yayılıyor. Omuzlarından sarkan dört çift duyu uzantısı var. İmleci boncukların üzerinde gezdir veya ekrana dokun. Küp düğmesiyle katı modeli açabilirsin.||A wave travels down from Vesper’s light-sensitive crown. Four pairs of sensory filaments hang from its shoulders. Move your pointer over the beads or touch the screen. Use the cube to reveal the solid model.}}</p></article>
+<article data-id="SOL 184 / 05:34"><i>{{Yukarıdan bakış||Overhead}}</i><strong>{{Çözülme||Dissolution}}</strong><b>{{Parçacık izi||Particle trace}}</b><p>{{Vesper’in görüntüsü dağılıyor. Kamera yükseldiğinde odanın tabanındaki halkaların bir kuyuya uzandığını fark ediyoruz. Merkeze doğru ilerle.||Vesper scatters. As the camera rises, the rings on the chamber floor reveal a shaft below. Move towards the centre.}}</p></article>
+<article data-id="AX–02 / −420 M"><i>{{Yeraltı||Underground}}</i><strong>{{Eşik||Threshold}}</strong><b>{{Basınç halkası||Pressure ring}}</b><p>{{Altı halka farklı hızlarda dönüyor. Derine indikçe yüzeydeki rüzgâr kesiliyor. İkinci bir çağrı tünelin öteki ucundan geliyor.||Six rings turn at different speeds. The surface wind fades as we descend. A second call rises from the far end of the tunnel.}}</p></article>
+<article data-id="AX–03 / −810 M"><i>{{Mineral arşivi||Mineral archive}}</i><strong>{{Koza||Chrysalis}}</strong><b>{{Prizma kabuğu||Prism shell}}</b><p>{{Kristalin merkezinde ritmik biçimde kasılan bir zar var. Kabuğun dışındaki kırıkların arasından turkuaz ışık sızıyor. Biraz daha yaklaştığında kabuk açılacak.||A membrane pulses inside the mineral. Turquoise light escapes between the fractures. Move closer to open the shell.}}</p></article>
+<article data-id="AX–04 / NEMORA"><i>{{İkinci temas||Second contact}}</i><strong>Nemora</strong><b>{{Işık lifleri||Luminous filaments}}</b><p>{{Nemora’nın ışıklı lifleri zarın her kasılışında dalgalanıyor. İmleci liflerin üzerinde gezdir. Aşağıdaki uzun sarmallar merkezdeki ışığı sarıyor. İlk sinyalin ritmini şimdi burada, vadinin çok altında duyuyoruz.||Each contraction sends a wave through Nemora’s luminous filaments. Move your pointer through the strands to stir the beads. Far beneath the valley, the first signal returns.}}</p></article>
+</div>
+<div id="plates" hidden><img alt="" src="art/ares-0.webp"><img alt="" src="art/ares-1.webp"><img alt="" src="art/ares-2.webp"><img alt="" src="art/ares-3.webp"><img alt="" src="art/ares-4.webp"><img alt="" src="art/ares-5.webp"><img alt="" src="art/ares-eva.webp"><img alt="" src="art/ares-wreck.webp"></div>
+<!--kit-->
+<script>
+<!--scene: aera-engine-->
+<!--scene: ares-fx-->
+<!--scene: ares-base-->
+<!--scene: ares-life-->
+<!--scene: ares-render-->
+<!--scene: ares-sound-->
+<!--scene: ares-->
+</script>
+</body>
+</html>

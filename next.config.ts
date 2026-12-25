@@ -52,6 +52,9 @@ const nextConfig: NextConfig = {
       { source: "/:locale(tr|en)/:base(araclar|tools)/:path*", destination: "/:locale", permanent: true },
       { source: "/embed/:locale(tr|en)/:path*", destination: "/:locale", permanent: true },
       // Keep retired template bookmarks useful in both languages.
+      { source: "/tr/web-sitesi-sablonlari/3d-kutup-kesfi-sablonu", destination: "/tr/web-sitesi-sablonlari/3d-mars-kesfi-sablonu", permanent: false },
+      { source: "/en/website-templates/3d-polar-expedition-template", destination: "/en/website-templates/3d-mars-expedition-template", permanent: false },
+      { source: "/templates/svala/:lang(tr|en).html", destination: "/templates/ares/:lang.html", permanent: false },
       { source: "/tr/web-sitesi-sablonlari/:slug(gayrimenkul-web-sitesi-sablonu|restoran-web-sitesi-sablonu|portfolyo-web-sitesi-sablonu|yapay-zeka-urunu-web-sitesi-sablonu|kahve-e-ticaret-sitesi-sablonu|mimarlik-ofisi-web-sitesi-sablonu|muzik-web-sitesi-sablonu|klinik-web-sitesi-sablonu)", destination: "/tr/web-sitesi-sablonlari", permanent: true },
       { source: "/templates/:key(real-estate|restaurant|portfolio|ai-product|coffee-shop|architecture|music-label|clinic)/tr.html", destination: "/tr/web-sitesi-sablonlari", permanent: true },
       { source: "/en/website-templates/:slug(real-estate-website-template|restaurant-website-template|portfolio-website-template|ai-saas-website-template|coffee-shop-website-template|architecture-website-template|music-website-template|dental-clinic-website-template)", destination: "/en/website-templates", permanent: true },

@@ -303,6 +303,8 @@ def finish(name, light, size, edge=0.012, anchors=None):
     for o in keep:
         if "tex" not in o.data.uv_layers: o.data.uv_layers.new(name="tex")
         for l in [l for l in o.data.uv_layers if l.name != "tex"]: o.data.uv_layers.remove(l)
+        if "joint" in o:  # rigid joint mask for articulated models without a printed label
+            for loop in o.data.uv_layers["tex"].data: loop.uv = (o["joint"], 0)
         o.select_set(True)
     bpy.context.view_layer.objects.active = keep[0]
     bpy.ops.object.join()
@@ -482,7 +484,7 @@ def studio(name, light):
 def zesto():
     reset()
     alu = mat("Aluminium", "c9ccd1", 1.0, 0.22)
-    ink = mat("Print", "ffffff", 0.0, 0.2, 1)
+    ink = mat("Print", "ffffff", 0.17, 0.245, 1)
     lid = mat("Lid", "bfc3c8", 1.0, 0.3)
     TOP, BOT = 1.16, -1.30
     prof = [(0, -1.36), (0.2, -1.372), (0.36, -1.403), (0.44, -1.452), (0.466, -1.489), (0.484, -1.503), (0.503, -1.506),
@@ -510,13 +512,14 @@ def zesto():
     outer = rrect(-0.15, -0.19, 0.15, 0.36, 0.13, 12)
     hole = [(0.088 * cos(a), 0.215 + 0.078 * sin(a)) for a in np.linspace(2 * pi, 0, 40, endpoint=False)]
     outline("Tab", [outer, hole], 0.007, alu, loc=(0, 0, 1.505), rot=(-3, 0, 0), bevel_depth=0.004)
-    finish("Zesto", dict(back=[0.1, 0.095, 0.09], floor=[0.2, 0.12, 0.07], exposure=1.05,
-                         boxes=[((-0.45, 0.55, 0.7), 40, 30, 3.5, (1, 0.98, 0.95)),
-                                ((-0.76, 0.06, 0.64), 9, 95, 5.0, (1, 0.98, 0.95), 0.25),
-                                ((0.93, 0.05, 0.36), 4, 95, 4.0, (1, 1, 1), 0.25),
-                                ((-0.98, 0.1, -0.2), 7, 90, 3.0, (1, 0.95, 0.9), 0.3),
-                                ((0.98, 0.1, -0.15), 7, 90, 2.5, (0.95, 0.97, 1), 0.3),
-                                ((0, 1, 0.1), 60, 60, 1.4, (1, 1, 1))]), 1024, 0.006)
+    # Sunlit aluminium: warm key, long cool sea reflections and a dark negative fill.
+    finish("Zesto", dict(back=[0.045, 0.064, 0.094], floor=[0.027, 0.105, 0.18], exposure=1.05,
+                         boxes=[((-0.45, 0.61, 0.7), 46, 34, 3.4, (1, 0.91, 0.78)),
+                                ((-0.76, 0.06, 0.64), 8, 115, 5.6, (1, 0.94, 0.85), 0.5),
+                                ((0.93, 0.05, 0.36), 16, 112, 1.5, (0.7, 0.84, 1), 0.55),
+                                ((-0.9, 0.1, -0.45), 12, 90, 4.0, (1, .96, .94), 0.4),
+                                ((0.67, 0.1, -0.7), 8, 90, 3.1, (0.8, 0.94, 1), 0.3),
+                                ((0, 1, 0.1), 65, 70, 2.4, (0.89, .95, 1))]), 1024, 0.004)
 
 # ── the cinema camera ────────────────────────────────────────────────────
 def forma():
@@ -793,6 +796,7 @@ def scout():
            anchors=dict(telescope=(0, -h - 0.42, 0.05), dish=(0, 0.12, h + 0.42), wing=(h + 1.55, 0, 0.51),
                         tracker=(-0.3, 0.3, h + 0.2), adapter=(0.33, 0, -h - 0.12)))
 
-for name in ONLY:
-    {"Zesto": zesto, "Forma": forma, "Scout": scout}[name]()
-    log(name, "done")
+if __name__ == "__main__":
+    for name in ONLY:
+        {"Zesto": zesto, "Forma": forma, "Scout": scout}[name]()
+        log(name, "done")

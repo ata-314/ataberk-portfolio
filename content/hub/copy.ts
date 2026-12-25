@@ -11,14 +11,14 @@ export const hubs: Record<"templates" | "prompts" | "aiTools" | "compare" | "res
     tr: {
       name: "Web Sitesi Şablonları",
       title: "Ücretsiz Web Sitesi Şablonları (HTML, Türkçe) | ATABERX",
-      description: "İçecek markası, film stüdyosu ve gezegen atlası için üç etkileşimli şablon. Canlı dene, ücretsiz promptu kopyala veya tek HTML dosyası olarak indir.",
+      description: "Sanal müzeden film stüdyosuna, etkileşimli web sitesi şablonları. Canlı dene, ücretsiz promptu kopyala veya tek HTML dosyası olarak indir.",
       h1: "Site şablonları",
       lead: "Her biri tek bir fikir üzerine kurulu, çalışan web siteleri. Kendi adını ve rengini gir, sonucu canlı gör, tek dosya olarak indir.",
     },
     en: {
       name: "Website Templates",
       title: "Free Website Templates (HTML, No Sign-up) | ATABERX",
-      description: "Three interactive templates for a soda brand, a film studio and a planet atlas. Try each live, copy the free prompt or download a single HTML file.",
+      description: "Interactive website templates for a virtual museum, film studio and more. Try each live, copy the free prompt or download a single HTML file.",
       h1: "Website templates",
       lead: "Working websites, each built around a single idea. Enter your own name and colour, see the result live and download it as one file.",
     },

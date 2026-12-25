@@ -1,0 +1,162 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SVALA — {{Kutup Gözlemevi||Polar Observatory}}</title>
+<!--fonts: unbounded onest-->
+<style>
+:root{--accent: #ff542b;--ink:#102739;--veil:#e3f4ff;--edge:clamp(20px,3.7vw,78px);--pad:clamp(22px,5vh,62px)}
+*{box-sizing:border-box}
+body{margin:0;background:#d2e6f4;color:var(--ink);font:500 15px Onest,sans-serif;scrollbar-width:none}
+html{scrollbar-width:none;overscroll-behavior-y:none}
+::-webkit-scrollbar{display:none}
+body.night{--ink:#f0faff;--veil:#06172b}
+main{height:820vh}
+#view,#sky,#wash,#photo{position:fixed;inset:0;width:100%;height:100%}
+#view{isolation:isolate;user-select:none;transition:color .35s}
+#sky,#photo{z-index:-2;object-fit:cover;touch-action:pan-y pinch-zoom;cursor:grab}
+#sky:active{cursor:grabbing}
+#photo{object-fit:contain}#view:after{content:"";position:fixed;inset:-10%;background:var(--back) center/cover;filter:blur(30px);z-index:-3;pointer-events:none}#photo:not([src]){display:none}
+#view:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(0deg,color-mix(in srgb,var(--veil) 90%,transparent),transparent 28%,transparent 82%,color-mix(in srgb,var(--veil) 46%,transparent)),radial-gradient(ellipse 52% 31% at bottom left,var(--veil),transparent)}
+#wash{pointer-events:none;background:white;z-index:-1;opacity:0}
+button{cursor:pointer;color:inherit;font:inherit;background:none;border:0;padding:0}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+svg{fill:none;stroke:currentColor;stroke-width:1.7;width:18px;height:18px;stroke-linejoin:round;stroke-linecap:round}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;left:var(--edge);right:var(--edge)}
+header{top:var(--pad)}
+#home,.cluster,.pill,.meta,.locator,.step,.play{display:flex;align-items:center}
+#home{gap:10px;text-align:left;max-width:46%;font:850 clamp(16px,1.8vw,36px)/1 Unbounded,sans-serif;letter-spacing:-.06em}
+#home span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#home svg{width:1.85em;height:1.4em;stroke:none;fill:currentColor;flex:none}
+.mono,.pill,.meta,.locator,.play,#rail,small{font:600 11px/1.4 'SFMono-Regular',Consolas,monospace;text-transform:uppercase;letter-spacing:.085em}
+.cluster{gap:10px}
+.pill,.round,.play{backdrop-filter:blur(14px);background:color-mix(in srgb,var(--veil) 44%,transparent);border:1px solid color-mix(in srgb,currentColor 29%,transparent);height:46px;border-radius:30px;justify-content:center;gap:12px;padding:0 20px;transition:background .22s,color .22s,transform .2s}
+.round{display:grid;place-items:center;padding:0;width:46px}
+button:is(.pill,.round,.play):hover:enabled,#next{background:var(--ink);color:var(--veil);border-color:transparent}
+#next:hover,#auto[aria-pressed=true],.round[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+#sound{display:flex;gap:3px;align-items:center}
+#sound i{width:2px;height:var(--bar,6px);background:currentColor;animation:pulse .7s ease-in-out alternate infinite paused}
+#sound i:nth-child(2){--bar:13px;animation-delay:-.56s}
+#sound i:nth-child(3){--bar:18px;animation-delay:-.23s}
+#sound i:nth-child(4){--bar:11px;animation-delay:-.45s}
+#sound[aria-pressed=true] i{animation-play-state:running}
+@keyframes pulse{to{transform:scaleY(.25)} }
+#rail{position:absolute;top:50%;right:calc(var(--edge) - 5px);display:grid;transform:translateY(-50%)}
+#rail button{display:flex;gap:10px;justify-content:flex-end;align-items:center;height:49px;width:64px;padding:5px;text-shadow:0 0 7px var(--veil)}
+#rail button:after{content:"";width:11px;height:1px;background:currentColor}
+#rail button span{opacity:0}
+#rail button:hover span,#rail button[aria-current=true] span{opacity:1}
+#rail button[aria-current=true]:after{width:26px;height:3px;background:var(--accent)}
+#info{position:absolute;bottom:calc(var(--pad) + 2px);left:var(--edge);pointer-events:none}
+.meta{gap:10px;margin-bottom:13px}
+.meta:before{content:"";background:repeating-linear-gradient(115deg,var(--accent) 0 3px,transparent 3px 5px);width:29px;height:11px}
+h1{font:620 clamp(28px,3.6vw,80px)/1.1 Unbounded,sans-serif;letter-spacing:-.06em;margin:0}
+h1+div{margin-top:12px;max-width:min(36vw,430px);font-size:clamp(13px,1.05vw,18px);line-height:1.45}
+footer{bottom:var(--pad);left:50%;gap:10px}
+#start{transform:translateX(-50%);gap:9px;display:flex;align-items:center;flex-direction:column;font-size:10px}
+#start svg{height:31px;animation:nudge 2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)} }
+#bar{position:absolute;bottom:0;width:100%;height:3px;transform-origin:left;transform:scaleX(0);background:var(--accent)}
+.locator{gap:10px;position:absolute;top:calc(var(--pad) + 62px);left:var(--edge);font-size:10px}
+.locator:before{content:"";border-radius:100%;background:var(--accent);width:7px;height:7px}
+#tag{position:absolute;left:72%;top:23%;display:flex;gap:8px;align-items:center;white-space:nowrap;background:color-mix(in srgb,var(--veil) 80%,transparent);padding:6px 10px 6px 6px;border-radius:24px;font-size:10px;box-shadow:0 4px 32px #0a23481f}
+#tag b{display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font:500 20px/1 Onest;width:27px;height:27px;border-radius:50%}
+#tag:before{content:"";position:absolute;top:50%;right:100%;width:5vw;height:4vh;border-top:1px solid;border-left:1px solid;transform:skew(-44deg);transform-origin:right top;opacity:.7}
+dialog{background:#081e31ed;color:white;border:1px solid #ffffff30;border-radius:22px;width:min(500px,92%);max-height:86dvh;padding:clamp(20px,4vw,38px);backdrop-filter:blur(24px)}
+dialog::backdrop{background:#081e3166}
+dialog .step{justify-content:space-between}
+dialog button.round{background:#ffffff15}
+h2{font:600 clamp(21px,3vw,34px) Unbounded;letter-spacing:-.04em;margin:18px 0}
+#chapters button{width:100%;display:flex;align-items:center;gap:20px;font:500 clamp(15px,2vw,22px) Unbounded;letter-spacing:-.04em;border-top:1px solid #ffffff32;padding:18px 0}
+#chapters button:hover,#chapters [aria-current=true]{color:var(--accent)}
+#log{font-size:17px;line-height:1.6}
+[hidden]{display:none!important}
+@media(max-width:900px){
+#start{visibility:hidden}
+h1+div{max-width:48vw}
+}
+@media(max-width:680px){
+:root{--pad:max(21px,env(safe-area-inset-top));--edge:18px}
+footer{left:var(--edge);bottom:max(21px,env(safe-area-inset-bottom))}
+#start{transform:none;visibility:visible;flex-direction:row}
+#info{bottom:max(95px,calc(env(safe-area-inset-bottom) + 68px))}
+h1{font-size:clamp(21px,7vw,38px)}
+h1+div{max-width:93vw;margin-top:8px;font-size:13px}
+.meta{font-size:10px;margin-bottom:8px}
+header .pill{width:40px;padding:0}
+header .pill span{display:none}
+.cluster{gap:6px}
+.round,.pill{height:40px;width:40px}
+.locator{top:calc(var(--pad) + 48px);font-size:9px}
+#rail{top:43%;right:3px}
+#rail button{height:38px;width:32px}
+#rail button span{display:none}
+#rail button[aria-current=true]:after{width:18px}
+#tag{top:18%;left:auto;right:6%;font-size:9px}
+#view:before{background:linear-gradient(0deg,var(--veil) 2%,color-mix(in srgb,var(--veil) 85%,transparent) 17%,transparent 38%,transparent 76%,color-mix(in srgb,var(--veil) 52%,transparent))}
+}
+@media(max-height:530px){
+:root{--pad:13px;--edge:16px}
+#tag,.locator,h1+div,#start{display:none}
+#info{bottom:var(--pad)}
+footer{left:auto}
+#rail button{height:32px}
+h1{font-size:24px}
+.meta{margin-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<main>
+<div id="view">
+<img id="photo" alt=""><canvas id="sky" aria-hidden="true"></canvas><div id="wash"></div>
+<header>
+<button id="home" aria-label="{{Başlangıç||Start}}">
+<svg viewBox="0 0 54 36"><path d="M0 2 18 8 28 22 39 6 54 0 29 35 19 20Z"/><path d="m0 13 14 5 8 12-13-7Z" fill="var(--accent)"/></svg><span data-brand>SVALA</span>
+</button>
+<div class="cluster">
+<button class="round" id="sound" aria-pressed="false" title="{{Rüzgâr sesi||Wind sound}}" aria-label="{{Rüzgâr sesi||Wind sound}}"><i></i><i></i><i></i><i></i><i></i></button>
+<button id="auto" class="pill" aria-pressed="false" aria-label="{{Otomatik tur||Auto tour}}"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></svg><span>{{Otomatik tur||Auto tour}}</span></button>
+<button id="index" class="pill" aria-label="{{Bölümler||Chapters}}"><span>{{Bölümler||Chapters}}</span><svg viewBox="0 0 24 24"><path d="M2 8H22M2 16H22"/></svg></button>
+</div>
+</header>
+<div class="locator" id="coords"></div>
+<nav id="rail" aria-label="{{Keşif rotası||Expedition route}}"></nav>
+<button id="tag" class="mono" aria-haspopup="dialog"><b>+</b>{{Saha notu||Field note}}</button>
+<section id="info" aria-live="polite" aria-atomic="true"><div class="meta"></div><h1></h1><div></div></section>
+<footer>
+<button class="mono" id="start"><svg viewBox="0 0 22 32"><path d="M11 2v27M4 22l7 7 7-7"/></svg><span>{{Keşfe başla||Explore}}</span></button>
+<div class="cluster">
+<button class="round" id="scan" aria-label="{{Nokta bulutu||Point cloud}}" title="{{Nokta bulutu||Point cloud}}" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 2H2V8M16 2H22V8M8 22H2V16M16 22H22V16M10 10h.2m4 0h.2M10 14h.2m4 0h.2"/></svg></button>
+<button class="round" id="prev" aria-label="{{Önceki||Previous}}"><svg viewBox="0 0 24 24"><path d="M20 12H4l7-7M4 12l7 7"/></svg></button>
+<button class="round" id="next" aria-label="{{Sonraki||Next}}"><svg viewBox="0 0 24 24"><path d="M4 12h16l-7-7M20 12l-7 7"/></svg></button>
+</div>
+</footer>
+<div id="bar"></div>
+</div>
+</main>
+<dialog aria-labelledby="heading">
+<div class="step"><small>{{Kutup Gözlemevi||Polar Observatory}} / <span id="num"></span></small><button class="round" id="close" aria-label="{{Kapat||Close}}"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<h2 id="heading"></h2><div id="chapters"></div><div id="log"></div>
+</dialog>
+<div hidden id="stops">
+<article data-id="78° 13′ N  ·  15° 38′ E"><i>{{Kutup gözlemevi||Polar observatory}}</i><strong>{{Buzun Eşiği||Icebound}}</strong><p>{{Karın altında bir sinyal var. Kubbeye yaklaşmak için aşağı kaydır.||A signal stirs beneath the snow. Scroll down to approach the dome.}}</p><aside>{{Kayalıkların arasındaki bu istasyon her bahar aynı sesi bekliyor. Buzda saklanan izi bulmak için geçide doğru ilerle.||Each spring this station between the ridges waits for the same call. Move through the arch to find its imprint in the ice.}}</aside></article>
+<article data-id="SV–02  /  −18 °C"><i>{{Buz arşivi||Ice archive}}</i><strong>{{İlk Sinyal||First Signal}}</strong><p>{{Kristalin içinde iki kanat kıpırdıyor. Sürükleyerek etrafında dön.||Two wings stir inside the crystal. Drag to turn it around.}}</p><aside>{{İstasyonun arşivinde her kayıt bir buz kristalinde saklanıyor. Kanatların arasındaki siyah başlığa dikkat et. Bir adım daha ilerleyip kristali aç.||In the station archive each recording takes the shape of an ice crystal. Look for the black cap between the wings. Move forward to open it.}}</aside></article>
+<article data-id="01  /  STERNA PARADISAEA"><i>{{Göç yolu||Migration route}}</i><strong>{{Kutup Sumrusu||Arctic Tern}}</strong><p>{{Kanat uçlarını izle. Tarama düğmesiyle uçuşu noktalar hâlinde görebilirsin.||Follow the wingtips. Use the scan button to see the flight in points.}}</p><aside>{{Uzun, çatallı kuyruk ve siyah başlık. Kuş yana yattığında kanadın dışındaki uzun teleklerle gövdeye yakın kısa tüylerin farklı açılarda hareket ettiğini görebilirsin.||A long forked tail and a black cap. As the bird banks, watch the long outer flight feathers move at a different angle from those near its body.}}</aside></article>
+<article data-id="02  /  ORCINUS ORCA"><i>{{Buzun altı||Beneath the ice}}</i><strong>{{Orka||Orca}}</strong><p>{{Şimdi suyun altındayız. Beyaz göz lekesinden kuyruğa uzanan hareketi takip et.||Now below the surface, follow the motion from the white eye patch to the tail.}}</p><aside>{{Orkanın gözünü bulmak için beyaz lekenin hemen önüne bak. Hayvanı döndürdüğünde kuyruk yüzgecinin yukarı ve aşağı vuruşunu da görebilirsin.||Look just ahead of the white patch to find the eye. Turn the animal to see the up and down stroke of its tail flukes.}}</aside></article>
+<article data-id="79° 42′ N  ·  11° 03′ E"><i>{{Kuzey ışıkları||Northern lights}}</i><strong>{{Gece Uçuşu||Night Flight}}</strong><p>{{Sürünün peşinden geçidi aş. Başlangıca dönüp rotayı kendi hızında tekrar uçabilirsin.||Follow the flock over the pass. Return to the start and fly the route at your own pace.}}</p><aside>{{Gözlemevinin ışıkları artık arkanda. Uçuş boyunca kuşların aynı anda kanat çırpmadığına dikkat et. Her biri bir süre süzülüp yeniden hızlanıyor.||The lights of the observatory are behind you. Watch how the birds alternate between gliding and flapping at their own pace.}}</aside></article>
+</div>
+<div id="plates" hidden><img alt="" src="art/svala-0.webp"><img alt="" src="art/svala-1.webp"><img alt="" src="art/svala-2.webp"><img alt="" src="art/svala-3.webp"><img alt="" src="art/svala-4.webp"></div>
+<!--kit-->
+<script>
+<!--scene: aera-engine-->
+<!--scene: svala-wind-->
+<!--scene: svala-world-->
+<!--scene: svala-life-->
+<!--scene: svala-->
+</script>
+</body>
+</html>

@@ -62,12 +62,13 @@ export type PromptEntry = Base & {
 };
 
 // ── Website templates ─────────────────────────────────────────────────────
-export const TEMPLATE_CATEGORIES = ["real-estate", "architecture", "food", "music", "software", "portfolio", "shop", "health"] as const;
+export const TEMPLATE_CATEGORIES = ["real-estate", "architecture", "food", "music", "software", "portfolio", "shop", "textile", "space", "health"] as const;
 export type TemplateCategory = (typeof TEMPLATE_CATEGORIES)[number];
 
 // The page itself is templates/<key>.html, built by `npm run templates` into
 // public/templates/<key>/{tr,en}.html with a poster beside each.
 export type TemplateEntry = Base & {
+  openLive?: boolean; // the gallery opens the demo directly and links the studio separately
   category: TemplateCategory;
   tone: "dark" | "light" | "colour";
   brand: string; // the sample name written on the page (its data-brand parts)

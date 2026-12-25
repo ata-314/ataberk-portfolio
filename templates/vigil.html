@@ -1,0 +1,430 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VIGIL — {{Son Frekans||The Last Frequency}}</title>
+<!--fonts: onest unbounded-->
+<style>
+* { box-sizing:border-box }
+:root {
+  --accent: #ffa638;
+  --ink:#fff9ed;
+  --muted:#e1e5de;
+  --edge:4.8vw;
+  --line:#e5ede53d;
+  --bottom:max(5.4svh,env(safe-area-inset-bottom));
+  --display:Unbounded,Onest,sans-serif;
+  --label:clamp(10px,.86vw,16px);
+  --copy:clamp(16px,1.45vw,26px);
+  --btn:clamp(46px,4vw,74px);
+  --control:clamp(40px,3.35vw,66px);
+  --panel:#08141475;
+}
+body { margin:0; font:500 clamp(13px,1.06vw,21px)/1.4 Onest,Arial,sans-serif; background:#10191b; color:var(--ink); overflow-x:clip; -webkit-font-smoothing:antialiased }
+body:has(dialog[open]) { overflow:hidden }
+.story { height:500svh }
+main { position:sticky; top:0; height:100dvh; isolation:isolate; overflow:hidden; --ground:0; --progress:0; touch-action:pan-y pinch-zoom }
+button { cursor:pointer; font:inherit; color:inherit; background:none; border:0; padding:0; transition:color .2s,background .25s,transform .23s,border-color .2s; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+button[hidden] { display:none }
+button:active { transform:scale(.96) }
+:focus-visible { outline:2px solid var(--ink); outline-offset:4px }
+svg { width:1.4em; height:1.4em; display:block; flex-shrink:0 }
+button svg,.caption svg,.intro small svg { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+small,.caption div,.next,.entries em { font:650 var(--label)/1.35 Onest,sans-serif; letter-spacing:.16em; text-transform:uppercase }
+small { color:var(--accent) }
+.terrain,.valley,.air,.veil,.robot,.robot>*,.studio-light,.sky,.shade { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.modeled .valley,.modeled .sky { display:none }
+.valley img { width:100%; height:100%; object-fit:cover; object-position:46% 71% }
+.valley img:last-child { display:none }
+.valley { transform:scale(calc(1.025 + var(--detail,0)*.14)) translateX(calc(1% - var(--progress)*2%)); transition:filter 1s }
+main:has(#day.on) .valley { filter:saturate(.48) brightness(1.35) }
+main:has(#dawn.on) .valley { filter:hue-rotate(-18deg) saturate(.72) brightness(1.13) }
+main:has(#night.on) .valley { filter:grayscale(1) brightness(.58) }
+.sky { transition:opacity 1s; opacity:0; mix-blend-mode:color }
+.sky.on { opacity:1 }
+#dawn { background:linear-gradient(#564581a8,#ffa98454) }
+#day { background:linear-gradient(#5493c9cc,#839fb62e) }
+#night { background:linear-gradient(#205689,#172d48) }
+#night:after { content:""; position:absolute; inset:0 0 57%; background-image:radial-gradient(1px 1px at 32px 72px,#dfe7ff,transparent),radial-gradient(1px 1px at 145px 12px,#ffeee888,transparent); background-size:223px 187px,321px 241px }
+.shade { background:linear-gradient(90deg,#061113dc,#07181c96 25%,transparent 51%),linear-gradient(#041212aa,transparent 26%,transparent 62%,#070d1182) }
+.studio-light { opacity:var(--detail,0); background:radial-gradient(ellipse at 33% 40%,#31545cbb,#0b191df5 65%); backdrop-filter:blur(14px) }
+.studio-light:after { content:""; position:absolute; inset:0; opacity:var(--pulse,0); background:radial-gradient(ellipse at 74% 42%,#925232ad,#261e19dd 58%,#131619) }
+.robot>* { object-fit:contain }
+.robot canvas,.pending img { visibility:hidden }
+.ready canvas { visibility:visible }
+.robot img:first-child { object-position:center bottom }
+main:has(#day.on) .robot img { filter:brightness(1.12) saturate(.9) }
+main:has(#dawn.on) .robot img { filter:sepia(.12) hue-rotate(-9deg) }
+main:has(#night.on) .robot img { filter:brightness(.58) saturate(.8) }
+.veil { background:linear-gradient(#050c114f,transparent 14%,transparent 83%,#050c114f) }
+body.detail .veil { background:linear-gradient(#080f13bc,transparent 22%,transparent 80%,#060d134a) }
+header { position:absolute; inset:max(3.8dvh,env(safe-area-inset-top)) var(--edge) auto; display:flex; align-items:center; gap:1.7em; z-index:5 }
+.home { display:flex; align-items:center; gap:.63em; color:var(--ink); min-height:40px }
+.home b { font:680 1.33em/1 var(--display); letter-spacing:-.015em; max-width:21vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.home svg { width:2.48em; height:auto; fill:var(--accent); stroke:none }
+nav { display:flex; align-items:center; gap:2.3em; margin-left:2.45vw }
+nav button,.sound { font-size:1.035em; font-weight:500; letter-spacing:-.015em; min-height:40px; color:var(--muted); text-shadow:0 1px 6px #03121466 }
+nav button { position:relative }
+nav button:after { content:""; position:absolute; bottom:.08em; left:50%; width:5px; height:5px; border-radius:50%; background:var(--accent); transform:translateX(-50%) scale(0); transition:transform .25s }
+nav button[aria-pressed=true] { color:var(--ink) }
+nav button[aria-pressed=true]:after { transform:translateX(-50%) scale(1) }
+.sound,.index,.next { display:flex; align-items:center; gap:.8em }
+.sound { margin-left:auto; color:var(--ink) }
+.sound>i { display:flex; height:22px; gap:2.5px; align-items:center }
+.sound i i { width:2px; border-radius:4px; height:28%; background:currentColor }
+.sound i i:nth-child(2n) { height:63%; animation-delay:-.3s }
+.sound i i:nth-child(3) { height:40%; animation-delay:-.17s }
+.sound i i:nth-child(4) { height:93%; animation-delay:-.52s }
+.sound i i:nth-child(5) { height:56%; animation-delay:-.62s }
+.sound[aria-pressed=true] i i { color:var(--accent); animation-name:transmit; animation-duration:.72s; animation-direction:alternate; animation-iteration-count:infinite }
+@keyframes transmit { from { transform:scaleY(.3) } to { transform:scaleY(1.25) } }
+.index { border:1px solid #fefff955; background:#09131335; border-radius:99px; height:var(--control); padding:0 1.25em; backdrop-filter:blur(10px) }
+.index svg { width:1.28em; height:1.28em }
+.index.reading svg { color:var(--accent) }
+.intro,.chapter { position:absolute; z-index:2; left:var(--edge); top:46.6%; transform:translateY(-50%); width:33%; pointer-events:none }
+.intro button,.chapter button,.chapter input { pointer-events:auto }
+.intro { width:min(31.95vw,55svh) }
+.intro small,.chapter small { display:flex; align-items:center; gap:1.12em; margin:0 0 2em; letter-spacing:.24em; font-size:clamp(11px,.94vw,18px); font-weight:660 }
+.intro small svg { width:3.7em; height:auto; stroke-width:2.25 }
+h1,h2,p { margin:0 }
+h1 { position:relative; color:var(--ink); width:100%; font:690 min(10vw,16svh)/.96 var(--display); letter-spacing:-.033em; white-space:nowrap }
+.wordmark { display:none; width:100%; height:auto; overflow:visible }
+.original .wordmark { display:block }
+h1 span { display:block; width:max-content; transform-origin:left center }
+h1.original span { position:absolute; clip-path:inset(50%); overflow:hidden; width:1px; height:1px }
+main p { font-weight:410; font-size:var(--copy); line-height:1.5; color:#faf8ef; letter-spacing:-.005em; margin-top:1.24em; max-width:32ch; text-shadow:0 2px 12px #06131880; text-wrap:pretty }
+.intro p { max-width:min(34ch,100%); text-wrap:pretty; margin-top:1.42em }
+.primary,.secondary,.top { display:inline-flex; align-items:center; justify-content:center; gap:1.4em; border-radius:99px; height:var(--btn); padding:0 1.52em; margin-top:2.1em; font-weight:620; font-size:clamp(14px,1.12vw,22px); letter-spacing:-.015em; vertical-align:middle; white-space:nowrap }
+.primary { background:var(--accent); color:var(--on-accent); box-shadow:inset 0 1px 0 #fff3,0 6px 24px #050b0b2b }
+.explore { font-size:clamp(15px,1.2vw,23px); min-width:10.35em; height:calc(var(--btn) + .32em); gap:2.4em }
+.primary svg,.secondary svg,.top svg,.next svg { transition:transform .32s }
+.secondary,.top { border:1px solid #ffffff61; background:#09131640; color:var(--ink); backdrop-filter:blur(9px) }
+.chapter button + button { margin-left:.55em }
+.guard[aria-pressed=true] { color:var(--accent); border-color:var(--accent) }
+.controls { z-index:3; position:absolute; bottom:var(--bottom); left:var(--edge); display:grid; grid-template-columns:1fr 1fr; gap:.82em 1.85em }
+.setting { display:flex; justify-content:space-between; align-items:center; gap:.6em; padding:0 .25em }
+.setting:nth-child(3) { grid-area:1/2 }
+.setting small { font-size:clamp(10px,.78vw,15px); color:#dfebe7bc; letter-spacing:.145em }
+.setting output { font-size:clamp(12px,1.01vw,18px); font-weight:540; letter-spacing:-.015em }
+.row { display:flex; align-items:center; gap:.16em; padding:.29em; background:var(--panel); border:1px solid var(--line); border-radius:99px; backdrop-filter:blur(14px) }
+.row button { position:relative; display:grid; place-items:center; color:#eee; width:var(--control); height:var(--control); border-radius:50% }
+.row svg { width:1.42em; height:1.42em; stroke-width:1.55 }
+.row button[aria-pressed=true] { background:var(--accent); color:var(--on-accent) }
+.row span,.steps button:after { position:absolute; border:1px solid var(--line); border-radius:6px; font:500 12px/1.3 Onest,sans-serif; letter-spacing:0; padding:7px 10px; background:#091514f5; color:var(--ink); white-space:nowrap; opacity:0; transition:opacity .2s,translate .2s; pointer-events:none }
+.row span { left:50%; bottom:calc(100% + .7em); translate:-50% 4px }
+.row button:focus-visible span { opacity:1; translate:-50% 0 }
+.caption { position:absolute; right:var(--edge); bottom:var(--bottom); text-align:right; text-shadow:0 2px 7px #000; pointer-events:none }
+.caption span { display:flex; align-items:center; justify-content:flex-end; gap:.65em; letter-spacing:.02em; font-weight:560; font-size:1.08em }
+.caption svg { color:var(--accent) }
+.caption div { margin-top:.6em; font-size:clamp(10px,.8vw,15px); opacity:.78; font-variant-numeric:tabular-nums }
+.chapter { opacity:0; top:49%; width:min(35vw,710px) }
+.chapter[inert],.intro[inert],.controls[inert] { visibility:hidden }
+.chapter small { gap:1em; margin-bottom:1.7em }
+.chapter em { font-style:normal; display:flex; align-items:center; gap:1em }
+.chapter em:after { content:""; width:3.25em; height:1px; background:currentColor }
+.chapter h2 { font:510 min(5vw,8.35dvh)/1.07 var(--display); letter-spacing:-.028em; text-wrap:balance; margin-left:-.048em }
+.body-view h2 { max-width:9em }
+.chapter p { max-width:min(31ch,100%) }
+.gaze-view { left:auto; right:7.5%; width:min(29.4vw,550px) }
+.gaze-view button { margin-top:1.45em }
+.tuner { margin-top:1.65em; font-variant-numeric:tabular-nums }
+.readout,.range,.reception { display:flex; align-items:center; justify-content:space-between }
+.tuner output { font:470 clamp(18px,1.62vw,32px)/1.25 var(--display); letter-spacing:-.019em }
+.reception { color:var(--accent); gap:.7em; font:600 clamp(12px,1vw,19px)/1.3 Onest,sans-serif }
+.reception i { width:2.35em; height:.96em; background:linear-gradient(90deg,currentColor var(--strength),#ffffff3d var(--strength)); mask:repeating-linear-gradient(to right,#000 0 9%,transparent 9% 13%); clip-path:polygon(0 83%,100% 0,100% 100%,0 100%) }
+.tuner canvas { display:block; width:100%; height:clamp(35px,5.4svh,84px); margin:.9em 0 0; background:linear-gradient(transparent 49%,#fff3 49% 51%,transparent 51%),repeating-linear-gradient(90deg,#ffffff16 0 1px,transparent 1px 5%) }
+.tuner input { appearance:none; width:100%; margin:0; display:block; height:36px; touch-action:pan-y; background:linear-gradient(to right,var(--accent) var(--position),#ffffff5c var(--position)) center/100% 2px no-repeat; cursor:ew-resize }
+.tuner input::-webkit-slider-thumb { appearance:none; width:15px; height:23px; border:3px solid #152322; border-radius:5px; box-shadow:0 0 0 1px var(--accent); background:var(--accent) }
+.tuner input::-moz-range-thumb { width:10px; height:18px; border:3px solid #152322; border-radius:5px; box-shadow:0 0 0 1px var(--accent); background:var(--accent) }
+.range { color:#d8e3debf; font-size:clamp(10px,.8vw,17px); letter-spacing:.055em; margin-top:-.22em }
+.range b { font-weight:480 }
+.steps { display:flex; flex-direction:column; position:absolute; top:50%; right:1.65vw; z-index:4; transform:translateY(-50%); align-items:center }
+.steps button { position:relative; width:clamp(36px,3.2vw,60px); height:clamp(36px,4.8vh,60px); display:grid; place-items:center }
+.steps button:before { content:""; width:6px; height:6px; background:var(--ink); opacity:.65; border-radius:50%; transition:box-shadow .32s,opacity .24s; box-shadow:0 1px 4px #1a120e }
+.steps button[aria-current]:before { background:var(--accent); opacity:1; box-shadow:0 0 0 7px #0b131761,0 0 0 8px var(--accent) }
+.steps button:after { content:attr(data-label); right:100%; translate:5px 0 }
+.steps button:focus-visible:after { opacity:1; translate:0 }
+.next { z-index:2; position:absolute; left:var(--edge); bottom:var(--bottom); min-height:40px; font-weight:550; letter-spacing:.11em; color:var(--muted); text-shadow:0 1px 3px #0008 }
+.next svg { width:1.65em; height:1.65em; color:var(--accent) }
+.rail { position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--accent); transform-origin:left; transform:scaleX(var(--progress)) }
+dialog { --pad:clamp(24px,3.1vw,60px); width:min(500px,93vw); margin:auto 3vw auto auto; max-height:90dvh; padding:var(--pad); border-radius:22px; border:1px solid var(--line); background:#0a171bf5; color:var(--ink); overscroll-behavior:contain; box-shadow:0 20px 80px #0005 }
+dialog::backdrop { background:#02090d85; backdrop-filter:blur(6px) }
+dialog[open] { animation:reveal .28s ease-out }
+@keyframes reveal { from { opacity:0; transform:translateY(16px) } }
+.close { position:absolute; top:21px; right:21px; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; border:1px solid var(--line) }
+dialog h2 { font:500 clamp(24px,2.7vw,39px)/1.1 var(--display); letter-spacing:-.028em; margin:.46em 0 .9em }
+dialog p { margin:.55em 0 1.6em; font-size:clamp(15px,1.18vw,18px); line-height:1.55; font-weight:405; color:var(--muted) }
+#notes small { color:var(--ink); letter-spacing:.09em }
+#notes p:last-child { margin-bottom:0 }
+.entries { display:grid }
+.entries button { display:flex; align-items:center; gap:1em; justify-content:start; min-height:clamp(44px,6.5dvh,63px); padding:8px .18em; border-top:1px solid var(--line); font-size:clamp(15px,1.1vw,18px); text-align:left }
+.entries button:after { content:"↗"; margin-left:auto; font-size:1.16em }
+.entries i { width:11px; height:11px; border-radius:50% }
+.entries em { font-style:normal; color:#b6c8c2; font-size:.77em; font-variant-numeric:tabular-nums }
+.entries [aria-current=true],.entries [aria-current=true] em { color:var(--accent) }
+body.static :is(.body-view button,.gaze-view .act),body.static.sent .hello-view .act { display:none }
+@media (hover:hover) {
+  nav button:hover,.sound:hover,.entries button:hover,.next:hover { color:var(--accent) }
+  .index:hover,.secondary:hover,.close:hover,.top:hover,.row button:not([aria-pressed=true]):hover { background:#ffffff22; border-color:#fffa }
+  .primary:hover { color:#101819; background:var(--ink); transform:translateY(-2px) }
+  .explore:hover svg,.next:hover svg { transform:translateY(3px) }
+  .body-view .act:hover svg { transform:rotate(55deg) }
+  .steps button:hover:after { opacity:1; translate:0 }
+  .row button:hover span { opacity:1; translate:-50% 0 }
+}
+@media (max-width:1100px), (max-aspect-ratio:6/5) {
+  :root { --edge:4vw; --copy:clamp(15px,1.65vw,18px) }
+  .chapter { width:39% }
+  .gaze-view { width:33.5%; right:6% }
+  .controls { gap:.62em 1.1em }
+  .primary,.secondary,.top { font-size:13px; padding:0 1.14em; gap:.9em }
+  .explore { font-size:15px }
+  .steps { right:.5vw }
+  .chapter h2 { font-size:min(5vw,8.5dvh) }
+  .tuner output { font-size:17px }
+  .row button { width:38px; height:38px }
+}
+@media (max-width:680px) and (orientation:portrait), (max-aspect-ratio:4/5) {
+  :root { --edge:5vw; --bottom:max(2.6svh,env(safe-area-inset-bottom)); --control:clamp(36px,9vw,50px); --btn:clamp(43px,5.5svh,59px); --label:clamp(10px,1.18svh,14px); --copy:clamp(14px,1.83svh,21px) }
+  body { font-size:clamp(12px,3.25vw,17px) }
+  header { top:max(1.65svh,env(safe-area-inset-top)); gap:3vw }
+  .home { gap:.46em }
+  .home b { font-size:1.02em; max-width:18vw }
+  .home svg { width:2em }
+  nav { gap:4vw; margin:0 0 0 auto }
+  nav button:first-child,.index span,.sound span,.caption,.next { display:none }
+  .sound { justify-content:center; margin-left:1vw; min-width:32px }
+  .sound>i { height:19px; gap:2px }
+  .index { width:var(--control); padding:0; justify-content:center }
+  .index.reading { border-color:var(--accent) }
+  .index svg { width:1.45em; height:1.45em }
+  .intro { top:0; left:var(--edge); height:100%; width:90%; padding-top:max(10.2svh,66px); transform:none }
+  .intro small { gap:1em; font-size:var(--label); letter-spacing:.19em; margin-bottom:1.25em }
+  h1 { width:min(60vw,30svh); font-size:min(13.5vw,7svh) }
+  .intro p { margin-top:1em; line-height:1.36; max-width:32ch; text-wrap:pretty; font-size:clamp(14px,1.75svh,21px) }
+  .explore { position:absolute; bottom:calc(var(--bottom) + var(--control) + 4.4em); margin:0; left:50%; translate:-50% 0; padding-inline:1.5em; height:var(--btn); min-width:10.5em; gap:2em; font-size:clamp(14px,1.8svh,19px) }
+  .valley img:first-child { display:none }
+  .valley img:last-child { display:block; object-position:30% 5% }
+  .valley { height:calc(100% - var(--ground)*13%) }
+  .shade { background:linear-gradient(#061314f2,transparent 56%,#080e12a1) }
+  .veil { background:linear-gradient(transparent 68%,#080f11 82%) }
+  body.detail .veil { background:linear-gradient(#0a1218f7,#0a1218a1 6%,transparent 21%,transparent 39%,#0b1417fa 66%) }
+  .controls { left:50%; transform:translateX(-50%); gap:.62em 3.8vw; width:min(91vw,530px) }
+  .row { justify-content:space-between; padding:.22em; gap:0 }
+  .row button { width:min(9.75vw,52px); height:var(--control) }
+  .row svg { width:1.46em; height:1.46em }
+  .setting { padding:0 .5em; gap:.3em }
+  .setting small { font-size:clamp(9px,2.45vw,13px); letter-spacing:.1em }
+  .setting output { font-size:clamp(11px,2.98vw,17px) }
+  .steps { right:0 }
+  .steps button { width:30px; height:clamp(31px,4.15svh,44px) }
+  .steps button:before { width:5px; height:5px }
+  .steps button[aria-current]:before { box-shadow:0 0 0 5px #0b13178f,0 0 0 6px var(--accent) }
+  .chapter,.gaze-view { width:90%; left:5%; right:auto; top:auto; bottom:var(--bottom); text-align:center; transform:none }
+  .chapter h2 { font-size:min(7.84vw,4.18svh); margin:0; line-height:1.1; max-width:100% }
+  .chapter small { font-size:var(--label); justify-content:center; letter-spacing:.18em; margin-bottom:.76em }
+  .chapter em:after { width:2em }
+  .chapter p { margin:.65em auto 0; line-height:1.35; max-width:37ch; text-wrap:balance; font-size:clamp(13px,1.68svh,20px) }
+  .chapter button { margin-top:1.23em; padding:0 1.28em; font-size:clamp(13px,1.62svh,18px); gap:.7em }
+  .tuner { max-width:min(84%,370px); margin:1.15em auto 0 }
+  .tuner output { font-size:clamp(16px,2svh,22px) }
+  .tuner input { height:32px }
+  .tuner canvas { height:3.6svh; margin-top:.58em }
+  .range { font-size:10px }
+  .gaze-view button { margin-top:1.05em }
+  dialog { width:min(490px,92vw); margin:auto; max-height:86dvh }
+  .robot img { height:77%; object-fit:cover; object-position:var(--anchor,50%) center }
+  .robot img:first-child { height:min(73%,130vw); top:22%; object-position:88% center }
+  .robot img:nth-child(2) { --anchor:81% }
+  .robot img:nth-child(4) { --anchor:85% }
+  .robot img:nth-child(3) { height:min(59%,94vw); top:9%; --anchor:5% }
+  .robot img:nth-child(5) { --anchor:81% }
+}
+@media (max-height:740px) and (orientation:portrait) {
+  :root { --bottom:max(1.8svh,env(safe-area-inset-bottom)); --btn:40px }
+  header { top:1svh }
+  .intro { padding-top:max(9.8svh,53px) }
+  .intro p { font-size:13px; margin-top:.6em; max-width:35ch }
+  .intro small { margin-bottom:.75em }
+  .explore { bottom:calc(var(--bottom) + var(--control) + 3.2em) }
+  .chapter h2 { font-size:min(7.84vw,4.4svh) }
+  .chapter small { margin-bottom:.47em; font-size:9px }
+  .chapter p { font-size:12px; margin-top:.4em; line-height:1.26 }
+  .chapter button { margin-top:.72em; padding-inline:1.15em; font-size:12px }
+  .tuner { margin-top:.74em }
+  .tuner canvas { height:3.1svh }
+  .tuner input { height:28px }
+  .range { display:none }
+  .controls { row-gap:.42em }
+}
+@media (max-height:590px) and (orientation:landscape) {
+  :root { --btn:36px; --control:33px; --bottom:3svh; --copy:13px; --label:9px }
+  body { font-size:12px }
+  header { top:1.4svh; gap:1.4em }
+  nav { gap:1.4em }
+  nav button,.sound { font-size:12px; min-height:32px }
+  .intro { top:43%; width:34vw }
+  h1 { width:min(30vw,49svh) }
+  .chapter { top:48% }
+  .intro p,.chapter p { margin-top:.7em; line-height:1.29 }
+  .intro small,.chapter small { margin-bottom:.85em; font-size:10px }
+  .explore,.chapter button { font-size:12px; margin-top:1em; padding-inline:1.07em; gap:.75em }
+  .explore { height:var(--btn) }
+  .controls { gap:.33em 1em }
+  .row { padding:2px }
+  .row button { width:34px; height:32px }
+  .row svg { width:16px; height:16px }
+  .steps button { width:30px; height:30px }
+  .setting output { font-size:11px }
+  .tuner { margin-top:.6em }
+  .tuner canvas { height:6svh; margin-top:.4em }
+  .tuner input { height:25px }
+  .range,.next { display:none }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *:after, *:before { animation:none!important; transition:none!important }
+}
+</style>
+</head>
+<body>
+<div class="story">
+<main>
+  <canvas class="terrain" aria-hidden="true"></canvas>
+  <div class="valley" aria-hidden="true">
+    <img src="art/vigil-valley.webp" alt="">
+    <img src="art/vigil-hills.webp" alt="">
+  </div>
+  <div class="sky" id="dawn"></div><div class="sky" id="day"></div><div class="sky on" id="dusk"></div><div class="sky" id="night"></div>
+  <div class="shade"></div>
+  <div class="studio-light"></div>
+  <canvas class="air" aria-hidden="true"></canvas>
+  <header>
+    <button class="home" aria-label="{{Başa dön||Back to top}}">
+      <svg viewBox="0 0 46 34" aria-hidden="true" fill="currentColor">
+        <path d="M0 3h11l11.5 21L35 0h11L28 34H17z"/>
+        <path d="M15 3h10l-5 9z"/>
+      </svg>
+      <b data-brand>VIGIL</b>
+    </button>
+    <nav aria-label="{{Menü||Menu}}">
+      <button aria-pressed="true">{{Giriş||Intro}}</button>
+      <button aria-pressed="false">{{Notlar||Notes}}</button>
+      <button aria-pressed="false">{{Arşiv||Archive}}</button>
+    </nav>
+    <button class="sound" aria-pressed="false" aria-label="{{Telsiz sesi||Radio sound}}">
+      <i aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i>
+      <span>{{Ses kapalı||Sound off}}</span>
+    </button>
+    <button class="index" aria-label="{{Bölümler||Chapters}}" aria-haspopup="dialog"><span>{{Bölümler||Chapters}}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+  </header>
+  <section class="intro">
+    <small><svg viewBox="0 0 50 22" aria-hidden="true"><path d="M1 11h8l3-5 5 14L22 2l5 15 4-11 4 8 3-3h11"/></svg>{{Son Frekans||The Last Frequency}}</small>
+    <h1 class="original"><span data-brand>VIGIL</span>
+      <svg class="wordmark" viewBox="0 0 444 109" fill="currentColor" aria-hidden="true">
+        <path d="M0 2h32l31 73L94 2h32L79 107H47zm136 0h28v105h-28z"/>
+        <path d="M289 35h-30c-4-8-12-11-25-11-20 0-30 11-30 31 0 19 10 30 30 30 16 0 25-6 27-15h-31V49h60v24c-7 24-25 36-57 36-37 0-59-19-59-54C174 19 197 0 234 0c31 0 49 12 55 35Z"/>
+        <path d="M303 2h28v105h-28zm46 0h28v80h67l-12 25h-83z"/>
+      </svg>
+    </h1>
+    <p>{{Vadi yedi yıldır sessizdi.<br>Bu sabah üç kısa sinyal geldi.||Seven years of silence.<br>Then three short signals at dawn.}}</p>
+    <button class="explore primary">{{İzi sür||Follow the signal}}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
+  </section>
+  <div class="robot" role="img" aria-label="{{Hareketli gözleri ve eklemleri olan tam boy robot||Full-length robot with articulated eyes and limbs}}">
+    <img src="art/vigil.webp" alt="">
+    <img src="art/vigil-body.webp" hidden alt="">
+    <img src="art/vigil-optics.webp" hidden alt="">
+    <img src="art/vigil-core.webp" hidden alt="">
+    <img src="art/vigil-wave.webp" hidden alt="">
+    <canvas></canvas>
+  </div>
+  <div class="veil"></div>
+  <canvas class="air" aria-hidden="true"></canvas>
+  <section class="controls" aria-label="{{Sahne ayarları||Scene controls}}">
+    <div class="setting"><small id="time">{{Saat||Time}}</small><output></output></div>
+    <div class="row" role="group" aria-labelledby="time">
+      <button><svg viewBox="0 0 24 24"><path d="M2 18h20M6 21h12M7 15a5 5 0 0 1 10 0M12 7V2m-3 3 3-3 3 3M3 9l2 2m14 0 2-2M2 15h2m16 0h2"/></svg><span>{{Şafak||Dawn}}</span></button>
+      <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>{{Öğle||Noon}}</span></button>
+      <button><svg viewBox="0 0 24 24"><path d="M2 18h20M6 21h12M7 15a5 5 0 0 1 10 0M12 7V2m-3 2 3 3 3-3M3 9l2 2m14 0 2-2M2 15h2m16 0h2"/></svg><span>{{Gün batımı||Sunset}}</span></button>
+      <button><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/></svg><span>{{Gece||Night}}</span></button>
+    </div>
+    <div class="setting"><small id="season">{{Mevsim||Season}}</small><output></output></div>
+    <div class="row" role="group" aria-labelledby="season">
+      <button><svg viewBox="0 0 24 24"><path d="M12 22v-9M12 14Q2 14 3 4q10 0 9 10L7 9m5 9Q12 8 21 8q0 10-9 10l5-5"/></svg><span>{{İlkbahar||Spring}}</span></button>
+      <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg><span>{{Yaz||Summer}}</span></button>
+      <button><svg viewBox="0 0 24 24"><path d="M5 18Q2 4 21 3 20 21 5 18ZM3 21 16 8"/></svg><span>{{Sonbahar||Autumn}}</span></button>
+      <button><svg viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l3-1-1-3M18 18l-1-3 3-1M4 14l3 1-1 3M18 6l-1 3 3 1"/></svg><span>{{Kış||Winter}}</span></button>
+    </div>
+  </section>
+  <div class="caption">
+    <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19v-7m-4 9h8m-8-6a6 6 0 0 1 0-9m8 9a6 6 0 0 0 0-9M5 18A10 10 0 0 1 5 3m14 15a10 10 0 0 0 0-15M11 10.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/></svg>{{İstasyon||Station}} 07</span>
+    <div></div>
+  </div>
+  <section class="chapter body-view" inert>
+    <small><em>01</em>{{GÖVDE||CHASSIS}}</small>
+    <h2>{{Eski şampiyon||Old champ}}</h2>
+    <p>{{Bir zamanlar ringe çıkardı. Şimdi sırtında bir alıcı taşıyor. O üç sesi ilk o duydu.||He used to fight in the ring. Now he carries a receiver on his back. He heard the three tones first.}}</p>
+    <button class="act primary">{{360° döndür||Rotate 360°}}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 9a8 8 0 1 0 0 6m0-11v5h-5"/></svg></button>
+    <button class="secondary guard" aria-pressed="false">{{Gard al||Guard up}}</button>
+  </section>
+  <section class="chapter gaze-view" inert>
+    <small><em>02</em>{{ALICI||RECEIVER}}</small>
+    <h2>{{Dinle||Listen}}</h2>
+    <p>{{Gözleri seni izliyor. Frekansı kaydırarak en güçlü sinyali bul.||His eyes follow you. Slide the dial to find the strongest signal.}}</p>
+    <div class="tuner">
+      <div class="readout"><output for="dial"></output><div class="reception"><i aria-hidden="true"></i><span role="status"></span></div></div>
+      <canvas width="620" height="70" aria-hidden="true"></canvas>
+      <input id="dial" type="range" min="880" max="1080" value="923" aria-label="{{Frekans||Frequency}}">
+      <div class="range" aria-hidden="true"><b>88</b><b>93</b><b>98</b><b>103</b><b>108</b></div>
+    </div>
+    <button class="act secondary">{{Göz kırp||Blink}}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg></button>
+    <button class="primary scan">{{Otomatik tara||Auto scan}}</button>
+  </section>
+  <section class="chapter power-view" inert>
+    <small><em>03</em>{{VERİCİ||TRANSMITTER}}</small>
+    <h2>{{Güç ver||Power up}}</h2>
+    <p aria-live="polite"></p>
+    <button class="act primary">{{Türbini çalıştır||Start turbine}}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg></button>
+  </section>
+  <section class="chapter hello-view" inert>
+    <small><em>04</em>{{İLETİŞİM||CONTACT}}</small>
+    <h2>{{Yankı||Echo}}</h2>
+    <p aria-live="polite"></p>
+    <button class="act primary">{{Yanıt gönder||Send reply}}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 21 3l-7 18-3-8-8-3zm8 3L21 3"/></svg></button>
+    <button class="top">{{Başa dön||Back to top}} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></button>
+  </section>
+  <div class="steps" role="group" aria-label="{{Bölümler||Chapters}}">
+    <button aria-label="{{Giriş||Intro}}" aria-current="step"></button>
+    <button aria-label="{{Gövde||Chassis}}"></button>
+    <button aria-label="{{Dinle||Listen}}"></button>
+    <button aria-label="{{Güç ver||Power up}}"></button>
+    <button aria-label="{{Yankı||Echo}}"></button>
+  </div>
+  <button class="next" hidden>{{Sonraki bölüm||Next chapter}}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
+  <div class="rail"></div>
+</main>
+</div>
+<dialog aria-labelledby="heading">
+  <button class="close" aria-label="{{Kapat||Close}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  <small class="panel-id">{{İstasyon||Station}} 07</small>
+  <h2 id="heading"></h2>
+  <section id="notes">
+    <small>01 / {{Son maç||Last bout}}</small>
+    <p>{{Sol kaşındaki üç çizgiyi son maçından önce boyadım. Hâlâ gardını kaldırınca önce bana bakar.||I painted those three stripes on his left brow before his last bout. He still looks at me before he raises his guard.}}</p>
+    <small>02 / {{Tamir||Repairs}}</small>
+    <p>{{Tribünün hoparlöründen bir alıcı yaptık. Her sabah çanağın altına gider, antenini doğuya çevirir.||We made a receiver out of a stadium speaker. Every morning he walks to the dish and points his antenna east.}}</p>
+    <small>03 / {{Bu sabah||This morning}}</small>
+    <p>{{Eski bir not buldum. “101,7 MHz. Üç kısa ses duyarsan ışığı yak. Eve dönüyoruz.”||I found an old note. “101.7 MHz. When you hear three short tones, switch on the light. We’re coming home.”}}</p>
+  </section>
+  <div class="entries"></div>
+</dialog>
+<!--kit-->
+<script>
+<!--scene: studio-->
+<!--scene: valley-->
+const valleyMesh="@mesh(Valley)";
+const asset=@model(Vigil);
+<!--scene: vigil-->
+</script>
+</body>
+</html>

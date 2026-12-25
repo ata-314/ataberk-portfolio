@@ -1,0 +1,219 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stoa — {{Atina Okulu’ndan Sokrates’in Ölümü’ne||From The School of Athens to The Death of Socrates}}</title>
+<!--fonts: cormorant figtree-->
+<style>
+:root { --accent: #e9c687; --paper:#fff9ea; --gutter:clamp(20px,2.3vw,60px); --serif:'Cormorant Garamond','Times New Roman',serif; color-scheme:dark }
+* { box-sizing:border-box }
+body { margin:0; background:#100d0a; color:var(--paper); font:500 clamp(11px,.86vw,16px)/1.2 Figtree,Arial,sans-serif }
+button { padding:0; color:inherit; background:none; cursor:pointer; font:inherit; text-transform:inherit; letter-spacing:inherit; border:none; min-height:44px }
+a { color:inherit; text-underline-offset:4px }
+:focus-visible { outline:2px solid var(--accent); outline-offset:5px }
+main { height:1210svh }
+#stage { position:fixed; inset:0; overflow:hidden; user-select:none; background:#15100c; text-transform:uppercase; letter-spacing:.045em; touch-action:pan-y pinch-zoom }
+#world { cursor:grab; touch-action:pan-y pinch-zoom }
+#world:active { cursor:grabbing }
+.full, .still { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+#world { pointer-events:auto }
+.still { object-fit:cover; opacity:0 }
+#stage[data-static="0"] #athens, #stage[data-static="1"] #david { opacity:1; object-fit:contain }
+#museum { filter:saturate(1.24) contrast(1.075) }
+h1.quote { font-size:min(5.1vw,9vh) }
+#shade { background:radial-gradient(ellipse 23% 38% at 94% 49%,#12090469,transparent),linear-gradient(180deg,#0d0804af,transparent 18%,transparent 56%,#0b080556 72%,#0b0805dc),radial-gradient(ellipse 83% 86% at 49% 43%,transparent 30%,#10090427 59%,#0c0805b3) }
+#dust { overflow:hidden }
+#dust i { position:absolute; width:2px; height:2px; border-radius:50%; background:#fff4d7; animation:drift 15s infinite linear }
+@keyframes drift { 0% { opacity:0; transform:translate(0,5vh) } 40% { opacity:.68 } 100% { opacity:0; transform:translate(6vw,-15vh) } }
+#light { mix-blend-mode:screen }
+#curtain { z-index:4; background:#100d09; display:grid; place-items:center }
+.signature { text-align:center; width:86%; overflow-wrap:anywhere }
+.signature span { display:block; font:400 clamp(38px,6.4vw,110px)/.95 var(--serif); letter-spacing:.08em }
+.signature small { display:block; margin-top:1.5em; color:var(--accent); letter-spacing:.46em; font-size:clamp(9px,.8vw,16px) }
+#stage.entering #world { animation:arrive 2s cubic-bezier(.24,.72,.22,1) both }
+#stage.entering #info, #stage.entering #aside, #stage.entering #controls, #stage.entering header { animation:inscription .8s 1.12s cubic-bezier(.2,.65,.3,1) backwards }
+@keyframes arrive { from { transform:scale(1.14) } to { transform:scale(1) } }
+@keyframes inscription { from { opacity:0; translate:0 22px; filter:blur(6px) } to { opacity:1; translate:0 0; filter:blur(0) } }
+header, #controls, #work, #info, #guide, #aside, #line, #chapters { position:absolute }
+header { inset:calc(var(--gutter)*.62) var(--gutter) auto; display:flex; justify-content:space-between; align-items:flex-start; text-shadow:0 1px 9px #160d04 }
+header button { text-shadow:inherit }
+#about, #sound, #next, #tour { display:flex; gap:10px; align-items:center }
+#about i { font:22px/1 var(--serif); font-style:italic; text-transform:none }
+#logo { position:absolute; top:4px; left:50%; transform:translateX(-50%); text-align:center; width:40%; overflow-wrap:anywhere }
+#logo span { display:block; text-wrap:balance; font:400 clamp(23px,2.35vw,48px)/.85 var(--serif); letter-spacing:-.045em }
+#logo small { display:block; font-size:.74em; letter-spacing:.36em; padding-left:.36em; margin-top:6px }
+.wave { display:flex; height:18px; align-items:center; gap:3px }
+.wave i { width:1px; height:5px; background:currentColor }
+.wave i:nth-child(2),.wave i:nth-child(4) { height:10px; animation-delay:-.55s }
+.wave i:nth-child(3) { height:16px; animation-delay:-.25s }
+[aria-pressed=true] .wave i { animation-name:pulse; animation-duration:.7s; animation-direction:alternate; animation-iteration-count:infinite }
+@keyframes pulse { from { transform:scaleY(.38) } to { transform:scaleY(1.45) } }
+#info { bottom:var(--gutter); left:var(--gutter); width:72%; pointer-events:none; text-shadow:0 2px 20px #1e120888 }
+#info.raised { bottom:calc(var(--gutter) + clamp(74px,7vw,120px)) }
+#credit { display:flex; align-items:center; gap:12px; margin:0 0 clamp(14px,1.5vw,30px) }
+#credit:before { content:""; width:30px; height:1px; background:var(--accent) }
+h1 { margin:0 0 0 -.04em; font:400 min(6.25vw,11.6vh)/.82 var(--serif); letter-spacing:-.06em; white-space:pre-line }
+#aside { right:var(--gutter); width:clamp(165px,15vw,285px); top:49%; transform:translateY(-50%); letter-spacing:.025em; line-height:1.32; margin:0; text-shadow:0 1px 5px #0d0604,0 0 18px #140d06; pointer-events:none; text-wrap:balance }
+#guide { margin:0; width:90%; left:5%; top:50%; transform:translateY(-50%); text-align:center; text-shadow:0 0 8px black,0 1px 24px black; pointer-events:none }
+#work { top:13%; right:var(--gutter); background:var(--paper); color:#21140b; padding:.74em; border-bottom:2px solid var(--accent); width:clamp(148px,15vw,256px); text-align:left; text-transform:none; letter-spacing:0; box-shadow:0 8px 45px #11070140 }
+#work .print { position:relative; display:block; margin-bottom:.65em; overflow:hidden }
+#work img { width:100%; display:block }
+#work .point { position:absolute; width:13%; aspect-ratio:1; border-radius:50%; border:1px solid var(--paper); box-shadow:0 0 0 200px #150d0554,0 0 9px #fcd887; transform:translate(-50%,-50%); transition:left .65s,top .65s,opacity .3s }
+#work .point:before { content:""; position:absolute; background:var(--accent); box-shadow:0 0 6px #fff6d3; width:4px; height:4px; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50% }
+#work:hover .point { opacity:0 }
+#stage[data-chapter="5"] #work { right:auto; left:var(--gutter) }
+#stage[data-chapter="5"] #aside { top:58% }
+@media(max-aspect-ratio:11/10), (max-width:740px) {
+  #stage[data-chapter="5"] #aside { top:auto }
+  #stage[data-chapter="5"] #work { right:var(--gutter); left:auto }
+}
+@media(max-height:540px) and (orientation:landscape) {
+  #stage[data-chapter="5"] #aside { top:45% }
+}
+#work:after { content:'↗'; float:right }
+#chapters { bottom:var(--gutter); left:var(--gutter); display:flex; gap:16px }
+#chapters button { text-align:left; display:flex; align-items:center; gap:12px; padding-top:10px; border-top:1px solid #fff6; opacity:.66; font-size:.93em }
+#chapters button[aria-current=true],#chapters button:hover { opacity:1; border-color:var(--accent) }
+#chapters img { width:clamp(70px,7vw,125px); aspect-ratio:1.65; object-fit:cover }
+#chapters small { display:block; margin-bottom:5px; color:var(--accent); font-size:.9em }
+#controls { right:var(--gutter); bottom:var(--gutter); display:flex; align-items:center; gap:20px }
+#tour { justify-content:center; min-width:44px }
+#tour svg { width:18px; height:18px }
+#next i { border-radius:50%; width:clamp(46px,4.1vw,78px); aspect-ratio:1; display:grid; place-items:center; border:1px solid #fff9; transition:background .3s,color .3s }
+#next svg { width:46%; transition:transform .4s }
+#next.back svg { transform:rotate(180deg) }
+#next:hover i { background:var(--accent); color:var(--on-accent) }
+#next:not(.back):hover svg { transform:translateY(3px) }
+#line { left:0; bottom:0; height:2px; background:var(--accent); width:100%; transform-origin:0 }
+[hidden] { display:none!important }
+dialog { border:none; padding:clamp(26px,4vw,68px); width:min(93vw,680px); max-height:88dvh; background:#f7f1e4; color:#29190f; font-size:16px; line-height:1.46; overscroll-behavior:contain }
+dialog::backdrop { background:#100b07b8; backdrop-filter:blur(6px) }
+dialog form { position:absolute; right:15px; top:12px }
+dialog form button { width:44px; font-size:28px }
+dialog h2 { margin:.4em 0; font:400 clamp(36px,4vw,64px)/.95 var(--serif); letter-spacing:-.05em }
+dialog hr { margin:1.6em 0; border:none; border-top:1px solid #29190f44 }
+dialog p { margin:.7em 0 }
+dialog small { font-size:13px }
+dialog nav { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0 }
+dialog nav button { text-align:left; line-height:1.25 }
+dialog img { width:100%; display:block; margin-bottom:8px }
+dialog nav button:hover { text-decoration:underline }
+body:has(dialog[open]) { overflow:hidden }
+@media(max-aspect-ratio:11/10), (max-width:740px) {
+  #info { width:calc(100% - var(--gutter)*2); bottom:calc(var(--gutter) + 130px) }
+  #info.raised { bottom:calc(var(--gutter) + 130px) }
+  h1 { font-size:min(9.65vw,7vh); line-height:.9 }
+  h1.quote { font-size:min(7.7vw,6vh) }
+  #aside { top:auto; transform:none; left:var(--gutter); bottom:calc(var(--gutter) + 65px); width:82%; text-wrap:pretty; font-size:10px; line-height:1.32 }
+  #credit { font-size:10px; margin-bottom:12px }
+  #next span, #chapters img { display:none }
+  #controls { gap:5px }
+  #chapters { gap:10px; max-width:calc(100% - 146px) }
+  #chapters button { font-size:9px }
+  #work { top:max(76px,10%); width:105px; font-size:9px }
+  #work:after { display:none }
+  #sound,#about { font-size:10px; gap:6px }
+  #logo span { font-size:22px }
+  #shade { background:linear-gradient(#100a06e6,transparent 24%,transparent 45%,#0f0a07bd 76%,#100c09fa) }
+}
+@media(max-width:900px) {
+  #next span { display:none }
+  #controls { gap:6px }
+}
+@media(max-width:380px) {
+  #aside { width:calc(100% - 40px) }
+  #info,#info.raised { bottom:calc(var(--gutter) + 132px) }
+}
+@media(max-height:540px) and (orientation:landscape) {
+  #info,#info.raised { bottom:18px; width:65% }
+  #credit { margin-bottom:8px }
+  #chapters,#work { display:none }
+  h1 { font-size:9.6vh }
+  #aside { inset:45% 18px auto auto; width:22%; font-size:9px }
+  #controls { bottom:12px }
+  header { top:6px }
+}
+@media(prefers-reduced-motion:reduce) {
+  #dust, #curtain, #light { display:none }
+  * { animation:none!important; transition:none!important }
+}
+</style>
+</head>
+<body>
+<main aria-label="{{Sanal sergi||Virtual exhibition}}">
+<div id="stage" data-static="0">
+  <img id="athens" class="still" src="art/stoa-athens.webp" alt="">
+  <img id="david" class="still" src="art/stoa-david.webp" alt="">
+  <img id="gallery" hidden src="art/stoa-gallery.webp" alt="">
+  <img id="arch" hidden src="art/stoa-arch.webp" alt="">
+  <div id="world" class="full" aria-hidden="true">
+    <canvas id="museum" class="full"></canvas>
+    <canvas id="hall" class="full"></canvas>
+    <canvas id="light" class="full"></canvas>
+    <div id="dust" class="full"></div>
+    <div id="shade" class="full"></div>
+  </div>
+  <div id="curtain" class="full" aria-hidden="true">
+    <div class="signature"><span data-brand>Stoa</span><small>{{Sanal sergi||Virtual exhibition}}</small></div>
+  </div>
+  <header>
+    <button id="about" aria-haspopup="dialog"><i>i</i>{{Hakkında||About}}</button>
+    <button id="logo" aria-label="{{Başa dön||Back to start}}"><span data-brand>Stoa</span><small>{{Müzesi||Museum}}</small></button>
+    <button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>{{Ses||Sound}}</span></button>
+  </header>
+  <div id="info" aria-live="polite" aria-atomic="true"><div id="credit"></div><h1></h1></div>
+  <p id="aside"></p>
+  <p id="guide"></p>
+  <button id="work" hidden aria-haspopup="dialog"><span class="print"><img alt=""><i class="point"></i></span><span class="caption"></span></button>
+  <nav id="chapters" hidden aria-label="{{Eserler||Works}}">
+    <button data-go=".146"><img alt=""><span><small>I / 1509–11</small>{{Atina Okulu||School of Athens}}</span></button>
+    <button data-go=".455"><img alt=""><span><small>II / 1787</small>{{Sokrates’in Ölümü||Death of Socrates}}</span></button>
+  </nav>
+  <div id="controls">
+    <button id="tour" aria-pressed="false" aria-label="{{Otomatik tur||Automatic tour}}" title="{{Otomatik tur||Automatic tour}}">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 3L16 10L5 17Z"/></svg>
+    </button>
+    <button id="next"><span></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></i></button>
+  </div>
+  <div id="line"></div>
+</div>
+</main>
+<dialog aria-labelledby="intro">
+  <form method="dialog"><button aria-label="{{Kapat||Close}}">×</button></form>
+  <small><span data-brand>Stoa</span> &nbsp; / &nbsp; {{Sanal sergi||Virtual exhibition}} &nbsp; · &nbsp; 01</small>
+  <h2 id="intro">{{İki resim, bir soru||Two paintings, one question}}</h2>
+  <p>{{Platon’un eli göğü işaret ediyor. Yaklaşık üç yüzyıl sonra David, aynı hareketi onun hocası Sokrates’e yaptırıyor. Biri tartışmanın ortasında, diğeri ölümün eşiğinde. İkisi nereye bakmamızı istiyor?||Plato points to the sky. Nearly three centuries later, David gives the same gesture to his teacher, Socrates. One is in the middle of a debate, the other at the end of his life. Where do they want us to look?}}</p>
+  <p>{{İki eser, on durak. Kaydırarak, sürükleyerek veya ok tuşlarıyla ilerle. Oynat düğmesi 66 saniyelik turu başlatır.||Two paintings, ten stops. Scroll, drag or use the arrow keys to explore. Press play for the 66-second tour.}}</p>
+  <nav>
+    <button data-go=".146"><img alt=""><strong>{{Atina Okulu||The School of Athens}}</strong><br><small>{{Raffaello||Raphael}} · 1509–1511</small></button>
+    <button data-go=".455"><img alt=""><strong>{{Sokrates’in Ölümü||The Death of Socrates}}</strong><br><small>Jacques-Louis David · 1787</small></button>
+  </nav>
+  <hr>
+  <small>{{Eser görselleri||Artwork images}} · Wikimedia Commons<br>
+    <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg">{{Vatikan Müzeleri||Vatican Museums}}</a> &nbsp; / &nbsp;
+    <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg">The Metropolitan Museum of Art</a><br>
+    {{Bu kurgusal sergide salon ve kemer dokuları yapay zekâyla üretildi.||The gallery and arch textures in this fictional exhibition were generated with AI.}}
+  </small>
+</dialog>
+<!--kit-->
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const clamp = x => Math.max(0, Math.min(1, x));
+const mix = (a,b,t) => a+(b-a)*t;
+function ease(a,b,t) {
+  const u=clamp((t-a)/(b-a));
+  return u*u*(3-2*u);
+}
+const exhibition = {};
+const works = [$('#athens'),$('#david')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+<!--scene: stoa-->
+<!--scene: hemlock-->
+<!--scene: portico-->
+<!--scene: passage-->
+<!--scene: tour-->
+</script>
+</body>
+</html>

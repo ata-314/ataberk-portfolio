@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import type { Locale } from "@/lib/i18n";
+import { locales, type Locale } from "@/lib/i18n";
 import { BASE_URL, PERSON_ID } from "@/lib/url";
 import { site } from "@/content/site";
 import { contactPath } from "@/content/contact";
@@ -19,7 +19,7 @@ import { CopyText, SharePage, ViewBeacon } from "./Actions";
 import { Newsletter } from "./Newsletter";
 import { TemplateGallery } from "./TemplateGallery";
 import { TemplateStudio } from "./TemplateStudio";
-import { Crumbs, HubMast, JsonLd, Related, homeCrumb } from "./parts";
+import { Crumbs, JsonLd, Related, homeCrumb } from "./parts";
 import "./templates.css";
 
 // The website templates (/tr/web-sitesi-sablonlari, /en/website-templates):
@@ -27,17 +27,25 @@ import "./templates.css";
 
 const copy = {
   tr: {
-    inside: "Bu şablonda ne var", adapt: "Kendine uyarla", prompt: "Baştan kurduran prompt", more: "Diğer şablonlar", faq: "Sık sorulanlar", how: "Nasıl kullanılır", fonts: "Yazı tipi", file: "Dosya", tone: "Ton", industry: "Sektör", licence: "Kullanım", updated: "Güncellendi",
+    inside: "Bu şablonda ne var", adapt: "Kendine uyarla", prompt: "Baştan kurduran prompt", more: "Diğer şablonlar", faq: "Sık sorulanlar", how: "Üç adımda yayına çık", fonts: "Yazı tipi", file: "Dosya", tone: "Ton", industry: "Sektör", licence: "Kullanım", updated: "Güncellendi",
     fileValue: "Tek HTML dosyası, kurulum yok", licenceValue: "Kendi işin ve müşteri projelerin için ücretsiz. Şablonu şablon olarak yeniden satma.",
     promptNote: "Claude Code ya da kullandığın başka bir araca yapıştır. Bu şablonun kopyasını değil, aynı fikirle kurulmuş yeni bir sayfa verir. Köşeli parantezli yerleri yukarıdaki düğme senin adın ve renginle doldurur.",
-    steps: ["Bir şablon seç, adını ve rengini gir. Sayfa anında değişir.", "HTML olarak indir. Metinleri ve görselleri bir düzenleyiciyle ya da yapay zekâ aracıyla değiştir.", "Dosyayı index.html adıyla Vercel, Netlify ya da kendi hesabına yükle."],
+    steps: [
+      { t: "Seç ve uyarla", d: "Bir şablon seç, adını ve rengini gir. Sayfa anında değişir." },
+      { t: "İndir", d: "Tek HTML dosyası. Metinleri ve görselleri bir düzenleyiciyle ya da yapay zekâ aracıyla değiştir." },
+      { t: "Yayına al", d: "Dosyayı index.html adıyla Vercel, Netlify ya da kendi hesabına yükle." },
+    ],
     own: { title: "Sana özel olsun", text: "Markan için sıfırdan bir site tasarlayıp kurayım.", go: "Projeni anlat" },
   },
   en: {
-    inside: "What is in this template", adapt: "Make it yours", prompt: "The prompt that builds it", more: "Other templates", faq: "Questions", how: "How to use them", fonts: "Typeface", file: "File", tone: "Tone", industry: "Industry", licence: "Use", updated: "Updated",
+    inside: "What is in this template", adapt: "Make it yours", prompt: "The prompt that builds it", more: "Other templates", faq: "Questions", how: "Go live in three steps", fonts: "Typeface", file: "File", tone: "Tone", industry: "Industry", licence: "Use", updated: "Updated",
     fileValue: "One HTML file, nothing to install", licenceValue: "Free for your own business and for client projects. Do not resell the template as a template.",
     promptNote: "Paste it into Claude Code or the tool you use. It gives you a new page built on the same idea, not a copy of this one. The button above fills the bracketed parts with your name and colour.",
-    steps: ["Choose a template and enter your name and colour. The page changes at once.", "Download it as HTML. Change the texts and pictures in an editor or with an AI tool.", "Upload the file as index.html to Vercel, Netlify or your own hosting."],
+    steps: [
+      { t: "Choose and adapt", d: "Choose a template and enter your name and colour. The page changes at once." },
+      { t: "Download", d: "One HTML file. Change the texts and pictures in an editor or with an AI tool." },
+      { t: "Publish", d: "Upload the file as index.html to Vercel, Netlify or your own hosting." },
+    ],
     own: { title: "Have one made for you", text: "I design and build a site from scratch for your brand.", go: "Tell me about it" },
   },
 };
@@ -56,25 +64,32 @@ export function TemplatesHub({ locale }: { locale: Locale }) {
   const c = copy[locale];
   const path = templatePath(locale);
   return (
-    <main id="content" className="sub-page relative z-10">
+    <main id="content" className="sub-page tp-hub relative z-10">
       <PageMotion />
-      <HubMast crumbs={[homeCrumb(locale), { label: h.name }]} title={h.h1} lead={h.lead} />
-      <div className="hx-shell">
-        <section aria-label={h.name}>
-          <TemplateGallery
-            locale={locale}
-            items={templates.map((t) => ({
-              key: t.key, href: templatePath(locale, t), live: templateLive(locale, t), poster: templatePoster(locale, t), name: t.name[locale], title: t.title[locale],
-              category: t.category, categoryLabel: templateCategories[t.category][locale], tone: t.tone,
-            }))}
-            categories={TEMPLATE_CATEGORIES.filter((x) => templates.some((t) => t.category === x)).map((x) => ({ id: x, label: templateCategories[x][locale] }))}
-            tones={(["light", "dark", "colour"] as const).map((x) => ({ id: x, label: templateTones[x][locale] }))}
-            cta={{ href: contactPath(locale), ...c.own }}
-          />
-        </section>
-        <section aria-labelledby="how">
-          <h2 id="how" className="hx-h2">{c.how}</h2>
-          <ol className="tp-steps">{c.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+      <TemplateGallery
+        locale={locale}
+        languages={locales.length}
+        items={templates.map((t) => ({
+          key: t.key, openLive: t.openLive, href: templatePath(locale, t), live: templateLive(locale, t), poster: templatePoster(locale, t),
+          name: t.name[locale], title: t.title[locale], accent: t.accent, description: t.description[locale],
+          category: t.category, categoryLabel: templateCategories[t.category][locale], tone: t.tone, toneLabel: templateTones[t.tone][locale],
+        }))}
+        categories={TEMPLATE_CATEGORIES.filter((x) => templates.some((t) => t.category === x)).map((x) => ({ id: x, label: templateCategories[x][locale] }))}
+        tones={(["light", "dark", "colour"] as const).map((x) => ({ id: x, label: templateTones[x][locale] }))}
+        cta={{ href: contactPath(locale), ...c.own }}
+      />
+      <div className="hx-shell tp-shell">
+        <section className="tp-guide" aria-labelledby="how">
+          <svg className="tp-tide" viewBox="0 0 1200 380" preserveAspectRatio="none" aria-hidden>
+            {Array.from({ length: 48 }, (_, i) => (
+              <path key={i} strokeDasharray={i % 5 === 0 ? "1 7" : "0.3 4"}
+                d={`M-50 ${42 + i * 6} C210 ${-140 + i * 15} 320 ${405 - i * 6} 585 ${171 + i * 3} S940 ${-165 + i * 15} 1250 ${160 - i * 3}`} />
+            ))}
+          </svg>
+          <h2 id="how" className="hx-h2">{c.how}<span>.</span></h2>
+          <ol className="tp-steps">{c.steps.map((s, index) => (
+            <li key={s.t}><b><span aria-hidden>0{index + 1}</span>{s.t}</b>{s.d}</li>
+          ))}</ol>
         </section>
         <Newsletter locale={locale} source="templates-hub" />
         <section aria-labelledby="faq">
@@ -169,7 +184,7 @@ export function TemplatePage({ locale, template: t }: { locale: Locale; template
         </div>
         <section className="tp-more" aria-labelledby="more">
           <h2 id="more" className="hx-h2">{c.more}</h2>
-          <ul className="tp-grid" data-filtered>
+          <ul className="tp-more-grid">
             {[...templates.slice(templates.indexOf(t) + 1), ...templates.slice(0, templates.indexOf(t))].slice(0, 3).map((x) => (
               <li key={x.key}>
                 <Link href={templatePath(locale, x)} className="tp-card">
