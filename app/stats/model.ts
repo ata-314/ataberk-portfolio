@@ -293,6 +293,7 @@ export const HOME_SECTIONS: [string, string][] = [
   ["about", "Hakkımda"],
   ["work", "İşler"],
   ["audit", "Site değerlendirmesi teklifi"],
+  ["templates", "Site şablonları"],
   ["manifesto", "Manifesto"],
   ["ai-systems", "AI sistemleri"],
   ["contact", "İletişim formu"],

@@ -18,6 +18,8 @@ import { AISystems } from "@/components/sections/AISystems";
 import { FlightGap } from "@/components/sections/FlightGap";
 import { InlineCta } from "@/components/sections/InlineCta";
 import { AuditOffer } from "@/components/contact/AuditOffer";
+import { TemplateWall } from "@/components/sections/TemplateWall";
+import { templates, templatePath } from "@/content/hub/templates";
 import { ProjectBuilder } from "@/components/builder/ProjectBuilder";
 import {
   AboutPreview,
@@ -34,6 +36,8 @@ export default async function Home({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = site[locale];
+  // Nine screens fill the wall; the brightest one stands in the middle.
+  const wall = [...templates].sort((a, b) => Number(b.key === "soda") - Number(a.key === "soda")).slice(0, 9);
   // The stage waits for the bird bake before its first frame; start the
   // download with the page instead of after the stage's script has run.
   preload("/models/bird-bake.bin", { as: "fetch", crossOrigin: "anonymous", fetchPriority: "low" });
@@ -73,6 +77,13 @@ export default async function Home({
         <WorkSection locale={locale} />
         <InlineCta locale={locale} after="work" />
         <AuditOffer locale={locale} />
+        <FlightGap />
+        <TemplateWall
+          locale={locale}
+          total={templates.length}
+          hub={templatePath(locale)}
+          tiles={wall.map((x) => ({ key: x.key, name: x.name[locale], href: templatePath(locale, x) }))}
+        />
         <FlightGap size="lg" />
         <Manifesto line={t.manifesto.line} sub={t.manifesto.sub} />
         <FlightGap size="lg" />

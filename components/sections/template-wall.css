@@ -1,0 +1,53 @@
+/* Free templates on the home page. Base: a plain grid (phones, reduced
+   motion). Large screens pin it and pull the camera back out of the first tile. */
+.tw { --gap: 0.6rem; --fold: 24deg; --others: 1; }
+.tw-stage { padding: 5rem 1.25rem; }
+.tw-head { max-width: 88rem; margin: 0 auto 2rem; display: grid; gap: 1.25rem; }
+.tw-head h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.3rem, 4.4vw, 4.6rem); line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+.tw-head p { max-width: 30rem; line-height: 1.55; color: var(--bone-dim); text-wrap: pretty; }
+.tw-all { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.1rem; min-height: 3rem; padding: 0 1.4rem; border-radius: 999px; background: var(--lime); color: var(--ink); font-weight: 600; text-shadow: none; transition: background 0.25s; }
+.tw-all:hover { background: var(--bone); }
+.tw-all span { transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
+.tw-all:hover span { transform: translateX(0.25rem); }
+
+.tw-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); list-style: none; }
+.tw-tile { aspect-ratio: 8 / 5; }
+.tw-tile:first-child { grid-column: span 2; }
+.tw-tile a { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 0.7rem; background: var(--coal); }
+.tw-tile video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tw-tile a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); transition: box-shadow 0.3s; }
+.tw-tile a > span { position: absolute; left: 0.5rem; bottom: 0.5rem; max-width: calc(100% - 1rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.3rem 0.65rem; border-radius: 999px; background: rgb(10 10 11 / 0.82); color: var(--bone); font-size: 0.75rem; font-weight: 550; }
+@media (max-width: 899px) {
+  .tw-tile a > span { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+  .tw-tile:not(:first-child) i { display: none; }
+}
+.tw-tile i { font-style: normal; }
+.tw-tile a:hover::after, .tw-tile a:focus-visible::after { box-shadow: inset 0 0 0 2px var(--lime); }
+.tw-tile a:focus-visible { outline: none; }
+
+@media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .tw { height: 290svh; --gap: 0.75rem; }
+  .tw-stage { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
+  .tw-head { position: absolute; z-index: 2; left: 50%; top: clamp(5.25rem, 11svh, 7rem); width: min(100% - 5rem, 104rem); max-width: none; translate: -50% 0; margin: 0; grid-template-columns: 1fr auto; align-items: end; gap: 3rem; }
+  .tw-head h2 { white-space: nowrap; font-size: clamp(2.2rem, min(4.2vw, 7.4svh), 4.8rem); }
+  .tw-head > div { display: flex; align-items: center; gap: 2rem; }
+  .tw-head p { max-width: 23rem; }
+  .tw-all { margin: 0; flex: none; }
+  .tw-lean, .tw-wall { transform-style: preserve-3d; }
+  .tw-lean { position: absolute; inset: 0; }
+  .tw-stage { perspective: 1500px; perspective-origin: 50% 60%; }
+  /* Four columns by three rows of 8:5 screens; the first covers four cells. */
+  .tw-wall { position: absolute; bottom: clamp(2rem, 6svh, 4rem); left: 50%; width: min(86vw, (100svh - 19.5rem) * 2.13); margin-left: calc(min(86vw, (100svh - 19.5rem) * 2.13) / -2); grid-template-columns: repeat(4, minmax(0, 1fr)); transform-origin: 50% 33.33%; }
+  /* Keeps the bird's grains from showing through the gaps between screens. */
+  .tw-wall::before { content: ""; position: absolute; inset: 0.4rem; border-radius: 1rem; background: var(--ink); transform: translateZ(-2px); }
+  .tw-tile:first-child { grid-area: 1 / 2 / 3 / 4; aspect-ratio: auto; }
+  .tw-tile:not(:first-child) { opacity: var(--others); }
+  /* Auto placement fills left, right, left, right, then the bottom row. */
+  .tw-tile:is(:nth-child(2), :nth-child(4), :nth-child(6)) { transform-origin: calc(100% + var(--gap) / 2) 50%; transform: rotateY(var(--fold)); }
+  .tw-tile:is(:nth-child(3), :nth-child(5), :nth-child(9)) { transform-origin: calc(var(--gap) / -2) 50%; transform: rotateY(calc(var(--fold) * -1)); }
+  .tw:not([data-open="true"]) .tw-tile:not(:first-child) { pointer-events: none; }
+  .tw-tile a > span { opacity: 0; translate: 0 0.4rem; transition: opacity 0.25s, translate 0.35s; }
+  .tw[data-open="true"] .tw-tile a:is(:hover, :focus-visible) > span { opacity: 1; translate: 0 0; }
+  .tw:not([data-open="true"]) .tw-tile a::after { box-shadow: none; }
+}
+@media (min-width: 900px) and (max-width: 1199px) { .tw-head p { display: none; } }
