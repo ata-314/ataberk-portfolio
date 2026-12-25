@@ -13,8 +13,8 @@
 .tw-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); list-style: none; }
 .tw-tile { aspect-ratio: 8 / 5; }
 .tw-tile:first-child { grid-column: span 2; }
-.tw-tile a { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 0.7rem; background: var(--coal); }
-.tw-tile video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tw-tile a { position: relative; display: block; height: 100%; border-radius: 0.7rem; }
+.tw-tile video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0.7rem; }
 .tw-tile a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); transition: box-shadow 0.3s; }
 .tw-tile a > span { position: absolute; left: 0.5rem; bottom: 0.5rem; max-width: calc(100% - 1rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.3rem 0.65rem; border-radius: 999px; background: rgb(10 10 11 / 0.82); color: var(--bone); font-size: 0.75rem; font-weight: 550; }
 @media (max-width: 899px) {
@@ -41,7 +41,8 @@
   /* Keeps the bird's grains from showing through the gaps between screens. */
   .tw-wall::before { content: ""; position: absolute; inset: 0.4rem; border-radius: 1rem; background: var(--ink); transform: translateZ(-2px); }
   .tw-tile:first-child { grid-area: 1 / 2 / 3 / 4; aspect-ratio: auto; }
-  .tw-tile:not(:first-child) { opacity: var(--others); }
+  .tw[data-full="true"] .tw-stage { clip-path: none !important; }
+  .tw:not([data-open="true"]) .tw-tile:not(:first-child) { opacity: var(--others); }
   /* Auto placement fills left, right, left, right, then the bottom row. */
   .tw-tile:is(:nth-child(2), :nth-child(4), :nth-child(6)) { transform-origin: calc(100% + var(--gap) / 2) 50%; transform: rotateY(var(--fold)); }
   .tw-tile:is(:nth-child(3), :nth-child(5), :nth-child(9)) { transform-origin: calc(var(--gap) / -2) 50%; transform: rotateY(calc(var(--fold) * -1)); }

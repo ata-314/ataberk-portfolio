@@ -70,7 +70,12 @@ export function TemplateWall({ locale, tiles, total, hub }: { locale: Locale; ti
       pull(run.progress);
       gsap.fromTo(stage, { clipPath: "inset(9% 9% 9% 9% round 28px)" }, {
         clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
-        scrollTrigger: { trigger: section, start: "top 85%", end: "top top", scrub: true },
+        scrollTrigger: {
+          trigger: section, start: "top 85%", end: "top top", scrub: true,
+          // A finished clip still costs a mask on every frame; drop it.
+          onToggle: (s) => { section.dataset.full = String(s.progress === 1); },
+          onRefresh: (s) => { section.dataset.full = String(s.progress === 1); },
+        },
       });
 
       // The open wall leans a little towards the cursor.
@@ -90,6 +95,7 @@ export function TemplateWall({ locale, tiles, total, hub }: { locale: Locale; ti
         section.style.removeProperty("--fold");
         section.style.removeProperty("--others");
         delete section.dataset.open;
+        delete section.dataset.full;
       };
     });
     return () => mm.revert();
